@@ -1,0 +1,1970 @@
+# HTML Forms
+
+Forms allow users to **enter, select, and submit information** on a webpage.
+
+Forms are used everywhere on the web:
+
+- Login pages
+- Registration pages
+- Search boxes
+- Contact forms
+- Checkout pages
+- Feedback forms
+- Course enrollment
+- Account settings
+- Application forms
+
+HTML provides semantic elements for creating forms and collecting user input.
+
+A simple form looks like this:
+
+```html
+<form>
+  <label for="name">Name</label>
+
+  <input
+    id="name"
+    name="name"
+    type="text"
+  >
+
+  <button type="submit">
+    Submit
+  </button>
+</form>
+```
+
+---
+
+## The `<form>` element
+
+The `<form>` element represents a section containing interactive controls for submitting information.
+
+For example:
+
+```html
+<form>
+  ...
+</form>
+```
+
+Form controls are placed inside the form.
+
+A form can contain:
+
+```text
+labels
+inputs
+textareas
+select menus
+checkboxes
+radio buttons
+buttons
+```
+
+---
+
+## The `<label>` element
+
+The `<label>` element identifies what a form control is for.
+
+For example:
+
+```html
+<label for="name">
+  Full Name
+</label>
+
+<input
+  id="name"
+  type="text"
+>
+```
+
+The `for` value connects the label to the input's `id`.
+
+The relationship is:
+
+```text
+label for="name"
+        ↓
+input id="name"
+```
+
+This is important for usability and accessibility.
+
+---
+
+## Why labels matter
+
+A visible label tells users what information they should enter.
+
+For example:
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="email"
+  type="email"
+>
+```
+
+A user immediately knows what the field is asking for.
+
+Labels also make form controls easier to use with assistive technologies.
+
+---
+
+## Label and input association
+
+The `for` attribute must match the input's `id`.
+
+Correct:
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="email"
+  type="email"
+>
+```
+
+Incorrect:
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="user-email"
+  type="email"
+>
+```
+
+The values do not match.
+
+---
+
+## Wrapping an input inside a label
+
+Another valid approach is to place the control inside its label.
+
+For example:
+
+```html
+<label>
+  Full Name
+
+  <input
+    type="text"
+    name="name"
+  >
+</label>
+```
+
+This creates an implicit association.
+
+For larger forms, explicitly connecting `for` and `id` can make the relationship easier to understand in the HTML.
+
+---
+
+## The `<input>` element
+
+The `<input>` element is used for many types of user input.
+
+For example:
+
+```html
+<input
+  type="text"
+  name="username"
+>
+```
+
+The `type` attribute determines the kind of input control.
+
+Common types include:
+
+```text
+text
+email
+password
+number
+tel
+url
+search
+date
+time
+checkbox
+radio
+file
+hidden
+```
+
+---
+
+## Text input
+
+A text input is used for short text.
+
+```html
+<label for="name">
+  Name
+</label>
+
+<input
+  id="name"
+  name="name"
+  type="text"
+>
+```
+
+Examples of suitable values include:
+
+```text
+Name
+Username
+City
+Company
+Job title
+```
+
+---
+
+## The `name` attribute
+
+The `name` attribute identifies the form control when form data is submitted.
+
+For example:
+
+```html
+<input
+  id="email"
+  name="email"
+  type="email"
+>
+```
+
+Here:
+
+```text
+id   → identifies the element in the document
+name → identifies the submitted form field
+```
+
+Do not confuse these two attributes.
+
+---
+
+## Placeholder text
+
+The `placeholder` attribute provides a short hint about the expected input.
+
+For example:
+
+```html
+<input
+  id="username"
+  name="username"
+  type="text"
+  placeholder="Enter your username"
+>
+```
+
+Placeholder text disappears when the user enters a value.
+
+---
+
+## Placeholder is not a label
+
+Do not use a placeholder instead of a label.
+
+Avoid:
+
+```html
+<input
+  type="email"
+  placeholder="Email Address"
+>
+```
+
+Prefer:
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+  placeholder="you@example.com"
+>
+```
+
+The label identifies the field.
+
+The placeholder can provide an example or additional hint.
+
+---
+
+## Email input
+
+Use `type="email"` for email addresses.
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+>
+```
+
+Browsers can provide appropriate input behavior and basic validation for email fields.
+
+---
+
+## Password input
+
+Use `type="password"` for password fields.
+
+```html
+<label for="password">
+  Password
+</label>
+
+<input
+  id="password"
+  name="password"
+  type="password"
+>
+```
+
+The browser normally hides the entered characters.
+
+Password handling and security must also be implemented correctly on the server.
+
+HTML alone does not make password storage secure.
+
+---
+
+## Number input
+
+Use `type="number"` when the value is genuinely numeric.
+
+For example:
+
+```html
+<label for="age">
+  Age
+</label>
+
+<input
+  id="age"
+  name="age"
+  type="number"
+  min="1"
+  max="120"
+>
+```
+
+The `min` and `max` attributes can constrain the accepted range.
+
+---
+
+## Telephone input
+
+Use `type="tel"` for telephone numbers.
+
+```html
+<label for="phone">
+  Phone Number
+</label>
+
+<input
+  id="phone"
+  name="phone"
+  type="tel"
+>
+```
+
+Unlike `number`, telephone input is intended for phone numbers.
+
+Phone numbers are not mathematical values.
+
+They may contain:
+
+```text
++
+spaces
+parentheses
+hyphens
+extensions
+```
+
+---
+
+## URL input
+
+Use `type="url"` for web addresses.
+
+```html
+<label for="website">
+  Website
+</label>
+
+<input
+  id="website"
+  name="website"
+  type="url"
+  placeholder="https://example.com"
+>
+```
+
+The browser can perform basic URL validation.
+
+---
+
+## Search input
+
+Use `type="search"` for search fields.
+
+```html
+<label for="search">
+  Search
+</label>
+
+<input
+  id="search"
+  name="q"
+  type="search"
+>
+```
+
+This communicates that the field is intended for search input.
+
+---
+
+## Date input
+
+Use `type="date"` when users need to select a date.
+
+```html
+<label for="birthday">
+  Date of Birth
+</label>
+
+<input
+  id="birthday"
+  name="birthday"
+  type="date"
+>
+```
+
+The browser can provide an appropriate date-selection interface.
+
+---
+
+## Time input
+
+Use `type="time"` when users need to enter a time.
+
+```html
+<label for="meeting-time">
+  Meeting Time
+</label>
+
+<input
+  id="meeting-time"
+  name="meeting-time"
+  type="time"
+>
+```
+
+The interface can vary depending on the browser and device.
+
+---
+
+## Checkboxes
+
+Checkboxes are useful when users can select zero or more options.
+
+For example:
+
+```html
+<fieldset>
+
+  <legend>
+    Skills
+  </legend>
+
+  <label>
+    <input
+      type="checkbox"
+      name="skills"
+      value="html"
+    >
+    HTML
+  </label>
+
+  <label>
+    <input
+      type="checkbox"
+      name="skills"
+      value="css"
+    >
+    CSS
+  </label>
+
+  <label>
+    <input
+      type="checkbox"
+      name="skills"
+      value="javascript"
+    >
+    JavaScript
+  </label>
+
+</fieldset>
+```
+
+Users can select multiple options.
+
+---
+
+## Radio buttons
+
+Radio buttons are useful when users should select one option from a group.
+
+For example:
+
+```html
+<fieldset>
+
+  <legend>
+    Experience Level
+  </legend>
+
+  <label>
+    <input
+      type="radio"
+      name="level"
+      value="beginner"
+    >
+    Beginner
+  </label>
+
+  <label>
+    <input
+      type="radio"
+      name="level"
+      value="intermediate"
+    >
+    Intermediate
+  </label>
+
+  <label>
+    <input
+      type="radio"
+      name="level"
+      value="advanced"
+    >
+    Advanced
+  </label>
+
+</fieldset>
+```
+
+The radio buttons share the same:
+
+```text
+name="level"
+```
+
+This groups them together.
+
+---
+
+## Checkbox vs radio button
+
+The distinction is important.
+
+```text
+Checkbox → zero or more choices
+Radio     → one choice from a group
+```
+
+For example:
+
+```text
+Skills:
+☑ HTML
+☑ CSS
+☑ JavaScript
+```
+
+Multiple skills can be selected.
+
+But:
+
+```text
+Experience:
+○ Beginner
+○ Intermediate
+○ Advanced
+```
+
+Only one experience level should normally be selected.
+
+---
+
+## The `<textarea>` element
+
+The `<textarea>` element is used for multi-line text.
+
+For example:
+
+```html
+<label for="message">
+  Message
+</label>
+
+<textarea
+  id="message"
+  name="message"
+  rows="5"
+  cols="40"
+></textarea>
+```
+
+It is useful for:
+
+- Messages
+- Comments
+- Feedback
+- Descriptions
+- Addresses
+- Long-form responses
+
+---
+
+## Textarea dimensions
+
+The `rows` and `cols` attributes provide default sizing hints.
+
+For example:
+
+```html
+<textarea
+  rows="6"
+  cols="50"
+></textarea>
+```
+
+CSS is commonly used for responsive sizing:
+
+```css
+textarea {
+  width: 100%;
+  min-height: 150px;
+}
+```
+
+---
+
+## The `<select>` element
+
+The `<select>` element creates a selection menu.
+
+For example:
+
+```html
+<label for="course">
+  Choose a course
+</label>
+
+<select
+  id="course"
+  name="course"
+>
+  <option value="html">
+    HTML
+  </option>
+
+  <option value="css">
+    CSS
+  </option>
+
+  <option value="javascript">
+    JavaScript
+  </option>
+</select>
+```
+
+The user can choose an option from the list.
+
+---
+
+## The `<option>` element
+
+Each choice inside a `<select>` is represented using `<option>`.
+
+For example:
+
+```html
+<option value="html">
+  HTML
+</option>
+```
+
+The visible text is:
+
+```text
+HTML
+```
+
+The submitted value is:
+
+```text
+html
+```
+
+This allows the visible label and submitted value to be different when necessary.
+
+---
+
+## The `selected` attribute
+
+You can specify an initially selected option.
+
+For example:
+
+```html
+<select name="course">
+
+  <option value="html">
+    HTML
+  </option>
+
+  <option
+    value="css"
+    selected
+  >
+    CSS
+  </option>
+
+</select>
+```
+
+CSS will initially be selected.
+
+---
+
+## The `multiple` attribute
+
+The `multiple` attribute allows users to select more than one option.
+
+For example:
+
+```html
+<select
+  name="skills"
+  multiple
+>
+  <option value="html">
+    HTML
+  </option>
+
+  <option value="css">
+    CSS
+  </option>
+
+  <option value="javascript">
+    JavaScript
+  </option>
+</select>
+```
+
+Whether this is a good user experience depends on the number of choices and the context.
+
+---
+
+## The `<button>` element
+
+Buttons allow users to perform actions.
+
+For example:
+
+```html
+<button type="submit">
+  Submit
+</button>
+```
+
+Buttons can have different types.
+
+Common values include:
+
+```text
+submit
+button
+reset
+```
+
+---
+
+## Submit buttons
+
+A submit button submits the form.
+
+```html
+<form>
+
+  <label for="email">
+    Email
+  </label>
+
+  <input
+    id="email"
+    name="email"
+    type="email"
+  >
+
+  <button type="submit">
+    Subscribe
+  </button>
+
+</form>
+```
+
+The browser attempts to submit the form when the user activates the button.
+
+---
+
+## Regular buttons
+
+Use `type="button"` when a button should perform a custom action without submitting the form.
+
+For example:
+
+```html
+<button type="button">
+  Show Password
+</button>
+```
+
+JavaScript can later be used to make the button perform an action.
+
+---
+
+## Reset buttons
+
+A reset button restores form controls to their initial values.
+
+For example:
+
+```html
+<button type="reset">
+  Reset Form
+</button>
+```
+
+Use reset buttons carefully.
+
+Accidentally clearing a user's work can be frustrating.
+
+---
+
+## The `action` attribute
+
+The `action` attribute specifies where form data should be submitted.
+
+For example:
+
+```html
+<form action="/submit">
+  ...
+</form>
+```
+
+When the form is submitted, the browser sends the form data according to the form's configuration.
+
+In a traditional HTML application, the destination might be a server endpoint.
+
+---
+
+## The `method` attribute
+
+The `method` attribute specifies the HTTP method used to submit the form.
+
+Common methods include:
+
+```text
+GET
+POST
+```
+
+For example:
+
+```html
+<form
+  action="/search"
+  method="get"
+>
+  ...
+</form>
+```
+
+And:
+
+```html
+<form
+  action="/register"
+  method="post"
+>
+  ...
+</form>
+```
+
+---
+
+## GET forms
+
+GET is commonly used when submitting information that represents a query or retrieval request.
+
+For example, a search form:
+
+```html
+<form
+  action="/search"
+  method="get"
+>
+
+  <label for="query">
+    Search
+  </label>
+
+  <input
+    id="query"
+    name="q"
+    type="search"
+  >
+
+  <button type="submit">
+    Search
+  </button>
+
+</form>
+```
+
+The submitted values can appear in the URL as query parameters.
+
+---
+
+## POST forms
+
+POST is commonly used when submitting data that should be processed by the server.
+
+For example:
+
+```html
+<form
+  action="/register"
+  method="post"
+>
+
+  <label for="email">
+    Email
+  </label>
+
+  <input
+    id="email"
+    name="email"
+    type="email"
+  >
+
+  <button type="submit">
+    Create Account
+  </button>
+
+</form>
+```
+
+The server receives the submitted form data in the request body.
+
+The choice between GET and POST depends on what the form is doing.
+
+---
+
+## The `required` attribute
+
+The `required` attribute indicates that a field must have a value before the form can be submitted.
+
+For example:
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+  required
+>
+```
+
+The browser can prevent submission when the required field is empty.
+
+---
+
+## Minimum and maximum length
+
+The `minlength` and `maxlength` attributes can constrain text input.
+
+For example:
+
+```html
+<label for="username">
+  Username
+</label>
+
+<input
+  id="username"
+  name="username"
+  type="text"
+  minlength="3"
+  maxlength="20"
+  required
+>
+```
+
+These provide browser-level validation hints.
+
+Server-side validation is still necessary.
+
+---
+
+## Minimum and maximum values
+
+For numeric inputs, `min` and `max` can define allowed ranges.
+
+For example:
+
+```html
+<label for="age">
+  Age
+</label>
+
+<input
+  id="age"
+  name="age"
+  type="number"
+  min="18"
+  max="100"
+>
+```
+
+The browser can use these constraints during form validation.
+
+---
+
+## The `pattern` attribute
+
+The `pattern` attribute can specify a regular expression that text input should match.
+
+For example:
+
+```html
+<label for="code">
+  Access Code
+</label>
+
+<input
+  id="code"
+  name="code"
+  type="text"
+  pattern="[A-Z]{3}[0-9]{3}"
+>
+```
+
+This pattern expects three uppercase letters followed by three digits.
+
+Pattern validation should be used carefully and should be explained to users when appropriate.
+
+---
+
+## `autocomplete`
+
+The `autocomplete` attribute provides hints about the type of information a field represents.
+
+For example:
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+  autocomplete="email"
+>
+```
+
+Other useful values include:
+
+```text
+name
+given-name
+family-name
+email
+tel
+street-address
+postal-code
+country
+username
+current-password
+new-password
+```
+
+Appropriate autocomplete hints can make forms faster and easier to complete.
+
+---
+
+## Autofocus
+
+The `autofocus` attribute requests that the browser focus a control when the page loads.
+
+For example:
+
+```html
+<input
+  id="search"
+  name="q"
+  type="search"
+  autofocus
+>
+```
+
+Use autofocus carefully.
+
+Automatically moving focus can be disruptive, especially for users who rely on assistive technology.
+
+---
+
+## Disabled controls
+
+The `disabled` attribute prevents a control from being interacted with.
+
+For example:
+
+```html
+<input
+  type="text"
+  value="Unavailable"
+  disabled
+>
+```
+
+A disabled form control generally cannot be edited or focused normally.
+
+Disabled controls also do not participate in form submission in the same way as enabled successful controls.
+
+---
+
+## Read-only controls
+
+The `readonly` attribute prevents users from editing a value while still allowing the control to participate differently from a disabled control.
+
+For example:
+
+```html
+<input
+  type="text"
+  value="Account ID: 1024"
+  readonly
+>
+```
+
+Use `readonly` when the value is relevant but should not be edited by the user.
+
+---
+
+## File input
+
+The `file` input allows users to select files.
+
+For example:
+
+```html
+<label for="resume">
+  Upload Resume
+</label>
+
+<input
+  id="resume"
+  name="resume"
+  type="file"
+>
+```
+
+The server must still validate uploaded files.
+
+Never trust the filename or client-provided file information as proof that a file is safe.
+
+---
+
+## Accepting specific file types
+
+The `accept` attribute can provide a hint about which file types the user should select.
+
+For example:
+
+```html
+<input
+  id="resume"
+  name="resume"
+  type="file"
+  accept=".pdf,.doc,.docx"
+>
+```
+
+The `accept` attribute is a user-interface hint.
+
+Server-side validation is still required.
+
+---
+
+## Form grouping with `<fieldset>`
+
+The `<fieldset>` element groups related controls.
+
+For example:
+
+```html
+<fieldset>
+
+  <legend>
+    Personal Information
+  </legend>
+
+  <label for="name">
+    Name
+  </label>
+
+  <input
+    id="name"
+    name="name"
+    type="text"
+  >
+
+</fieldset>
+```
+
+Grouping related controls can make complex forms easier to understand.
+
+---
+
+## The `<legend>` element
+
+The `<legend>` provides a caption for a `<fieldset>`.
+
+For example:
+
+```html
+<fieldset>
+
+  <legend>
+    Contact Preferences
+  </legend>
+
+  ...
+
+</fieldset>
+```
+
+This is especially useful for groups such as radio buttons and checkboxes.
+
+---
+
+## A complete registration form
+
+Here is a simple registration form:
+
+```html
+<form
+  action="/register"
+  method="post"
+>
+
+  <fieldset>
+
+    <legend>
+      Create an Account
+    </legend>
+
+    <label for="name">
+      Full Name
+    </label>
+
+    <input
+      id="name"
+      name="name"
+      type="text"
+      autocomplete="name"
+      required
+    >
+
+    <label for="email">
+      Email Address
+    </label>
+
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+    >
+
+    <label for="password">
+      Password
+    </label>
+
+    <input
+      id="password"
+      name="password"
+      type="password"
+      autocomplete="new-password"
+      minlength="8"
+      required
+    >
+
+    <button type="submit">
+      Create Account
+    </button>
+
+  </fieldset>
+
+</form>
+```
+
+This example combines several concepts from the lesson.
+
+---
+
+## A complete contact form
+
+A contact form might look like:
+
+```html
+<form
+  action="/contact"
+  method="post"
+>
+
+  <fieldset>
+
+    <legend>
+      Contact Us
+    </legend>
+
+    <label for="name">
+      Name
+    </label>
+
+    <input
+      id="name"
+      name="name"
+      type="text"
+      autocomplete="name"
+      required
+    >
+
+    <label for="email">
+      Email
+    </label>
+
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+    >
+
+    <label for="message">
+      Message
+    </label>
+
+    <textarea
+      id="message"
+      name="message"
+      rows="6"
+      required
+    ></textarea>
+
+    <button type="submit">
+      Send Message
+    </button>
+
+  </fieldset>
+
+</form>
+```
+
+---
+
+## Form validation is not only a frontend task
+
+HTML provides useful browser-level validation.
+
+For example:
+
+```html
+<input
+  type="email"
+  required
+>
+```
+
+However, client-side validation should never be the only validation.
+
+A server must validate submitted data because users can send requests without using your webpage or can bypass browser validation.
+
+Think of validation as:
+
+```text
+Browser validation → helpful user experience
+Server validation   → required security and data integrity
+```
+
+---
+
+## Never trust submitted form data
+
+Suppose your form contains:
+
+```html
+<input
+  type="number"
+  name="age"
+  min="18"
+  max="100"
+>
+```
+
+A malicious or custom client can still submit unexpected data directly to your server.
+
+Your backend must validate:
+
+- Data type
+- Allowed values
+- Length
+- Format
+- Authorization
+- Business rules
+
+HTML cannot enforce server-side security.
+
+---
+
+## Form accessibility
+
+Accessible forms should have:
+
+- Clear labels
+- Logical grouping
+- Meaningful button text
+- Keyboard accessibility
+- Appropriate input types
+- Useful validation messages
+- Correct relationships between controls and labels
+
+For example:
+
+```html
+<label for="email">
+  Email Address
+</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+  autocomplete="email"
+  required
+>
+```
+
+This is much better than an unlabeled input.
+
+---
+
+## Error messages
+
+When a form contains an error, users should be able to understand:
+
+1. What went wrong.
+2. Which field needs attention.
+3. How to fix it.
+
+For example:
+
+```text
+Email Address
+[wrong-email]
+
+Please enter a valid email address.
+```
+
+Do not rely only on color to communicate an error.
+
+Use text and appropriate semantic or accessibility techniques.
+
+---
+
+## Form button text
+
+Use action-oriented button text.
+
+Prefer:
+
+```html
+<button type="submit">
+  Create Account
+</button>
+```
+
+over:
+
+```html
+<button type="submit">
+  Submit
+</button>
+```
+
+Both can be valid, but descriptive text tells users what will happen.
+
+For a contact form:
+
+```html
+<button type="submit">
+  Send Message
+</button>
+```
+
+is clearer than:
+
+```html
+<button type="submit">
+  Submit
+</button>
+```
+
+---
+
+## Practice
+
+Create a student registration form.
+
+Your form should contain:
+
+1. Full name.
+2. Email address.
+3. Phone number.
+4. Password.
+5. Date of birth.
+6. Experience level using radio buttons.
+7. Skills using checkboxes.
+8. Course selection using `<select>`.
+9. A short introduction using `<textarea>`.
+10. Resume upload.
+11. A required terms checkbox.
+12. Submit and reset buttons.
+13. Proper labels.
+14. Appropriate autocomplete values.
+15. Basic HTML validation.
+
+<PracticeBox
+  title="Build a student registration form"
+  description="Create an accessible registration form using different input types, labels, validation, grouped controls, and action buttons."
+  hint="Start with form, then add fieldsets for related groups. Every important input should have a meaningful label and name."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which attribute connects a label to an input using the input's id?"
+  options={[
+    "name",
+    "for",
+    "connect",
+    "target"
+  ]}
+  answer={1}
+  explanation="The label's for attribute should match the form control's id."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="Which input type is most appropriate for an email address?"
+  options={[
+    "text",
+    "email",
+    "mail",
+    "address"
+  ]}
+  answer={1}
+  explanation="The email input type communicates that the field expects an email address and enables appropriate browser behavior and validation."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="What is the main difference between checkboxes and radio buttons?"
+  options={[
+    "Checkboxes are always required",
+    "Radio buttons allow unlimited selections",
+    "Checkboxes can allow multiple selections while radio buttons normally select one option from a group",
+    "There is no difference"
+  ]}
+  answer={2}
+  explanation="Checkboxes are appropriate for zero or more selections, while radio buttons are normally used when one option should be selected from a group."
+/>
+
+---
+
+## Try it yourself
+
+Build a complete course enrollment form.
+
+Include:
+
+```text
+Student Information
+├── Full Name
+├── Email
+├── Phone
+└── Date of Birth
+
+Course Selection
+├── Course
+├── Experience Level
+└── Skills
+
+Additional Information
+├── Introduction
+└── Resume
+
+Agreement
+└── Terms checkbox
+```
+
+Finish the form with:
+
+```text
+Enroll Now
+Reset
+```
+
+Use semantic grouping, meaningful labels, appropriate input types, and basic HTML validation.
+
+<TryIt
+  title="Build a course enrollment form"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Using placeholder text instead of labels
+
+Avoid:
+
+```html
+<input
+  type="email"
+  placeholder="Email"
+>
+```
+
+Prefer:
+
+```html
+<label for="email">
+  Email
+</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+  placeholder="you@example.com"
+>
+```
+
+---
+
+### Mistake 2: Forgetting the `name` attribute
+
+Avoid:
+
+```html
+<input
+  id="email"
+  type="email"
+>
+```
+
+when the value needs to be submitted as a form field.
+
+Prefer:
+
+```html
+<input
+  id="email"
+  name="email"
+  type="email"
+>
+```
+
+The `id` and `name` serve different purposes.
+
+---
+
+### Mistake 3: Using the wrong input type
+
+Avoid:
+
+```html
+<input
+  type="text"
+  name="email"
+>
+```
+
+when the field specifically expects an email address.
+
+Prefer:
+
+```html
+<input
+  type="email"
+  name="email"
+>
+```
+
+Choose the input type that best describes the expected data.
+
+---
+
+### Mistake 4: Using `number` for phone numbers
+
+Avoid:
+
+```html
+<input
+  type="number"
+  name="phone"
+>
+```
+
+Prefer:
+
+```html
+<input
+  type="tel"
+  name="phone"
+>
+```
+
+Phone numbers are identifiers, not mathematical quantities.
+
+---
+
+### Mistake 5: Forgetting to group radio buttons
+
+Radio buttons that belong to the same choice should share the same `name`.
+
+Correct:
+
+```html
+<input
+  type="radio"
+  name="level"
+  value="beginner"
+>
+
+<input
+  type="radio"
+  name="level"
+  value="advanced"
+>
+```
+
+---
+
+### Mistake 6: Using a button for navigation
+
+A button performs an action.
+
+A link navigates:
+
+```html
+<a href="/courses">
+  Browse Courses
+</a>
+```
+
+A form button submits or performs a form-related action:
+
+```html
+<button type="submit">
+  Enroll Now
+</button>
+```
+
+Choose the element based on its purpose.
+
+---
+
+### Mistake 7: Relying only on browser validation
+
+HTML validation improves the user experience, but it is not a security boundary.
+
+Always validate submitted data on the server.
+
+---
+
+### Mistake 8: Using disabled fields when the value must be submitted
+
+Disabled controls are generally not submitted as successful form controls.
+
+If a value should be submitted but should not be edited, consider whether `readonly` is more appropriate for that particular control.
+
+---
+
+## Key takeaway
+
+Forms allow users to provide information to a website.
+
+Important elements include:
+
+```text
+<form>       → form container
+<label>      → identifies a control
+<input>      → single-line or specialized input
+<textarea>   → multi-line input
+<select>     → selection menu
+<option>     → selection choice
+<button>     → form action
+<fieldset>   → group of related controls
+<legend>     → name for a fieldset
+```
+
+Important attributes include:
+
+```text
+id           → identifies a control in the document
+name         → identifies submitted form data
+type         → determines input behavior
+required     → requires a value
+placeholder  → provides an input hint
+autocomplete → provides input-type hints
+min/max      → numeric boundaries
+minlength/
+maxlength    → text length boundaries
+pattern      → pattern constraint
+action       → submission destination
+method       → submission method
+```
+
+Remember:
+
+```text
+Label → tells users what a field means
+Input → collects information
+Button → performs an action
+Form → groups controls for submission
+```
+
+And most importantly:
+
+```text
+Client-side validation → user experience
+Server-side validation → security and data integrity
+```
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Create a form using `<form>`.
+- Associate labels with controls.
+- Use `<input>`.
+- Choose appropriate input types.
+- Use text, email, password, number, tel, URL, search, date, and time inputs.
+- Create checkboxes.
+- Create radio-button groups.
+- Use `<textarea>`.
+- Create dropdowns with `<select>` and `<option>`.
+- Create submit, button, and reset buttons.
+- Use `name` correctly.
+- Understand `action` and `method`.
+- Use required fields.
+- Use basic HTML validation attributes.
+- Use `autocomplete`.
+- Group controls with `<fieldset>` and `<legend>`.
+- Create file-upload fields.
+- Understand the difference between `disabled` and `readonly`.
+- Build accessible forms.
+- Explain why server-side validation is required.
+
+If you can build the course enrollment form with meaningful labels, appropriate input types, grouped controls, and basic validation, you are ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Semantic Elements**.
+
+You will learn how elements such as:
+
+```html
+<header>
+<nav>
+<main>
+<section>
+<article>
+<aside>
+<footer>
+```
+
+help communicate the structure and meaning of a webpage.
+
+We will combine many of the HTML concepts you have learned so far to build a more semantic webpage structure.

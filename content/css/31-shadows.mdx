@@ -1,0 +1,130 @@
+---
+title: "CSS Shadows"
+description: "Use box and text shadows to create hierarchy and depth while avoiding excessive visual noise and performance problems."
+---
+
+# CSS Shadows
+
+## 1. Shadow anatomy
+
+A box shadow can be written as:
+
+```css
+.card {
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 12%);
+}
+```
+
+The major components are:
+
+```text
+horizontal offset
+vertical offset
+blur radius
+spread radius
+color
+```
+
+## 2. Subtle elevation
+
+A production interface often benefits from restrained shadows:
+
+```css
+.card {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 8%),
+    0 8px 24px rgb(0 0 0 / 8%);
+}
+```
+
+Multiple shadows can create more natural depth than one extremely dark shadow.
+
+## 3. Inset shadows
+
+```css
+.input {
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 12%);
+}
+```
+
+Inset shadows appear inside the element and can communicate recessed surfaces.
+
+## 4. Text shadows
+
+```css
+.hero-title {
+  text-shadow:
+    0 2px 12px rgb(0 0 0 / 20%);
+}
+```
+
+Do not use text shadows as a substitute for sufficient contrast.
+
+## 5. Elevation hierarchy
+
+A useful system can define levels:
+
+```text
+flat
+↓
+subtle separation
+↓
+card elevation
+↓
+floating control
+↓
+modal
+```
+
+If every element receives a large shadow, elevation stops communicating hierarchy.
+
+## 6. Performance
+
+Large blurred shadows can be more expensive to render, especially when many large elements animate them. Avoid animating huge shadows when a transform or opacity transition can communicate the same change more efficiently.
+
+<PracticeBox
+  title="Build an elevation scale"
+  description="Create subtle, medium, and high-elevation shadow tokens. Apply them to cards, dropdowns, and dialogs and compare whether each level communicates a distinct layer."
+  hint="Change blur, spread, and opacity before making shadows dramatically darker."
+/>
+
+<Quiz
+  question="Why should shadows be used selectively?"
+  options={[
+    "Too much elevation weakens hierarchy and can add rendering cost",
+    "Shadows are invalid in modern CSS",
+    "Shadows only work on text",
+    "Every shadow changes HTML structure"
+  ]}
+  answer={0}
+  explanation="Excessive shadows create visual noise and large effects can have rendering costs."
+/>
+
+<TryIt title="Design a restrained elevation system" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Shadows**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

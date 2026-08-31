@@ -1,0 +1,123 @@
+---
+title: "Opacity and Filters"
+description: "Understand opacity, alpha colors, filter effects, backdrop filtering, fallbacks, accessibility, and performance trade-offs."
+---
+
+# Opacity and Filters
+
+## 1. Opacity versus alpha
+
+```css
+.card {
+  opacity: 0.8;
+}
+```
+
+Opacity affects the entire rendered element, including descendants.
+
+If only the background should be translucent:
+
+```css
+.card {
+  background: rgb(255 255 255 / 80%);
+}
+```
+
+the text can remain fully opaque.
+
+## 2. CSS filters
+
+```css
+.image {
+  filter: grayscale(100%);
+}
+```
+
+Common functions include:
+
+```text
+blur()
+brightness()
+contrast()
+grayscale()
+hue-rotate()
+invert()
+saturate()
+sepia()
+```
+
+They can be combined:
+
+```css
+.image {
+  filter: brightness(1.05) saturate(1.1);
+}
+```
+
+## 3. Backdrop filtering
+
+```css
+.panel {
+  background: rgb(255 255 255 / 70%);
+  backdrop-filter: blur(12px);
+}
+```
+
+This affects content behind the element rather than its own descendants.
+
+Always provide a usable fallback when the effect is unavailable.
+
+## 4. Visual effects and accessibility
+
+Do not rely on low opacity alone to communicate disabled or secondary content if the resulting contrast becomes insufficient.
+
+Also avoid using blur or color manipulation as the only way to communicate important information.
+
+## 5. Performance
+
+Large blur areas and many filtered elements can increase rendering work. Test effects on realistic devices and avoid applying expensive filters to huge page regions without a reason.
+
+<PracticeBox
+  title="Compare transparency and filters"
+  description="Build two panels: one using opacity and one using an alpha background. Add a subtle image filter and compare the visual and layout effects."
+  hint="Inspect descendants to see the difference between opacity and background transparency."
+/>
+
+<Quiz
+  question="What is the key difference between opacity and an alpha background?"
+  options={[
+    "Opacity affects the whole rendered element; alpha can affect only a background layer",
+    "They are always identical",
+    "Opacity affects only borders",
+    "Alpha backgrounds remove descendants"
+  ]}
+  answer={0}
+  explanation="opacity affects the complete rendered element and its descendants, while an alpha background can be limited to the background."
+/>
+
+<TryIt title="Experiment with CSS visual effects" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Opacity and Filters**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

@@ -1,0 +1,106 @@
+---
+title: "Margin"
+description: "Understand external spacing, shorthand notation, auto margins, margin collapsing, logical margins, and when gap is a better choice."
+---
+
+# Margin
+
+Margin controls space outside an element.
+
+## 1. Margin versus padding
+
+Margin is external space; padding is internal space. For a card, think:
+
+```text
+margin → distance from neighboring boxes
+border → component boundary
+padding → distance from boundary to content
+content → actual content
+```
+
+Choosing the correct layer prevents spacing rules from becoming confusing.
+
+## 2. Shorthand
+
+Margin shorthand follows top, right, bottom, left:
+
+```css
+.box { margin: 1rem; }
+.box { margin: 1rem 2rem; }
+.box { margin: 1rem 2rem 3rem; }
+.box { margin: 1rem 2rem 3rem 4rem; }
+```
+
+Two values mean block and inline sides in the physical shorthand model; four values follow clockwise physical sides.
+
+## 3. Auto margins
+
+A common centered container is:
+
+```css
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+```
+
+`auto` consumes available space in contexts where automatic margins participate in sizing. It is especially useful for centering a block with a constrained width.
+
+## 4. Margin collapse
+
+Vertical margins can collapse in normal block flow. Adjacent block margins may combine rather than add.
+
+This is one reason `gap` is often clearer for spacing between children of Flexbox or Grid.
+
+Margin collapsing does not behave the same way in every layout context; flex and grid containers use different spacing mechanics.
+
+## 5. Logical margins
+
+Prefer logical properties when the design means an inline or block relationship:
+
+```css
+.card {
+  margin-block: 1rem;
+  margin-inline: auto;
+}
+```
+
+This supports writing-direction changes more naturally than hard-coded left/right rules.
+
+## 6. When to use margin or gap
+
+Use margin when the spacing belongs to an individual element's external relationship. Use `gap` when the layout container controls spacing between its children.
+
+```css
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+```
+
+This is usually easier to maintain than adding margins to every child.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Margin**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

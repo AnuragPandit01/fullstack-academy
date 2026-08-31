@@ -1,0 +1,2955 @@
+---
+title: "JavaScript Functions"
+description: "Learn JavaScript functions from the fundamentals to advanced reusable program design, including parameters, return values, scope, callbacks, recursion, closures, higher-order functions, and practical testing."
+---
+
+# JavaScript Functions
+
+A function is a reusable block of code designed to perform a specific task.
+
+Instead of repeating:
+
+```js
+console.log("Welcome, Alex");
+console.log("Welcome, Sam");
+console.log("Welcome, Jordan");
+```
+
+you can define reusable behavior:
+
+```js
+function greet(name) {
+  console.log(`Welcome, ${name}`);
+}
+
+greet("Alex");
+greet("Sam");
+greet("Jordan");
+```
+
+Functions are one of the most important concepts in JavaScript because they allow us to:
+
+```text
+Reuse logic
+Organize programs
+Accept input
+Return results
+Separate responsibilities
+Reduce duplication
+Create abstractions
+Handle events
+Process data
+Build reusable APIs
+```
+
+---
+
+# Why Functions Matter
+
+Imagine a shopping application that calculates totals in twenty different places.
+
+Without functions, the calculation might be duplicated:
+
+```js
+const total1 = price1 * quantity1;
+const total2 = price2 * quantity2;
+const total3 = price3 * quantity3;
+```
+
+A function centralizes the logic:
+
+```js
+function calculateTotal(price, quantity) {
+  return price * quantity;
+}
+```
+
+Now:
+
+```js
+const total1 = calculateTotal(price1, quantity1);
+const total2 = calculateTotal(price2, quantity2);
+const total3 = calculateTotal(price3, quantity3);
+```
+
+If the business rule changes, there is one primary piece of logic to update.
+
+---
+
+# Declaring a Function
+
+The basic function declaration syntax is:
+
+```js
+function functionName() {
+  // statements
+}
+```
+
+Example:
+
+```js
+function sayHello() {
+  console.log("Hello!");
+}
+```
+
+Defining a function does not normally execute its body.
+
+You call it:
+
+```js
+sayHello();
+```
+
+---
+
+# Calling a Function
+
+A function call executes the function:
+
+```js
+function sayHello() {
+  console.log("Hello!");
+}
+
+sayHello();
+```
+
+Output:
+
+```text
+Hello!
+```
+
+Call it multiple times:
+
+```js
+sayHello();
+sayHello();
+sayHello();
+```
+
+The same logic is reused.
+
+---
+
+# Function Parameters
+
+Parameters allow a function to receive input.
+
+```js
+function greet(name) {
+  console.log(`Hello, ${name}`);
+}
+```
+
+Here:
+
+```text
+name
+```
+
+is a parameter.
+
+Call the function:
+
+```js
+greet("Alex");
+```
+
+The value `"Alex"` is an argument.
+
+---
+
+# Parameters vs Arguments
+
+Consider:
+
+```js
+function add(a, b) {
+  return a + b;
+}
+
+add(10, 20);
+```
+
+```text
+a, b
+→ parameters
+
+10, 20
+→ arguments
+```
+
+Parameters are names defined by the function.
+
+Arguments are values supplied when calling it.
+
+---
+
+# Multiple Parameters
+
+Functions can accept multiple parameters:
+
+```js
+function calculateArea(width, height) {
+  return width * height;
+}
+
+const area = calculateArea(10, 5);
+
+console.log(area);
+```
+
+Result:
+
+```text
+50
+```
+
+Keep parameters meaningful and avoid unnecessarily large parameter lists.
+
+---
+
+# Return Values
+
+A function can produce a result with `return`.
+
+```js
+function add(a, b) {
+  return a + b;
+}
+
+const result = add(10, 20);
+
+console.log(result);
+```
+
+Result:
+
+```text
+30
+```
+
+The returned value can be:
+
+```text
+Stored
+Printed
+Passed to another function
+Compared
+Used in calculations
+Returned by another function
+```
+
+---
+
+# `return` Ends the Function
+
+When JavaScript reaches `return`, the current function finishes.
+
+```js
+function checkAge(age) {
+  if (age < 18) {
+    return "Minor";
+  }
+
+  return "Adult";
+}
+```
+
+Once the first `return` executes, the later statements in that function do not execute.
+
+---
+
+# A Function Without `return`
+
+```js
+function greet(name) {
+  console.log(`Hello, ${name}`);
+}
+
+const result = greet("Alex");
+
+console.log(result);
+```
+
+The function does not explicitly return a value.
+
+The result is:
+
+```text
+Hello, Alex
+undefined
+```
+
+`console.log()` displays something; it does not return that displayed text to your program.
+
+---
+
+# `return` vs `console.log`
+
+This distinction is essential.
+
+Using:
+
+```js
+function add(a, b) {
+  console.log(a + b);
+}
+```
+
+displays the result.
+
+Using:
+
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+
+gives the calling code a result.
+
+For reusable logic, returning values is often more flexible.
+
+---
+
+# Functions as Input/Output Units
+
+A useful mental model:
+
+```text
+Input
+  ↓
+Function
+  ↓
+Processing
+  ↓
+Output
+```
+
+Example:
+
+```js
+function calculateTax(price, rate) {
+  return price * rate;
+}
+```
+
+Input:
+
+```text
+price
+rate
+```
+
+Output:
+
+```text
+tax amount
+```
+
+---
+
+# Default Parameters
+
+A parameter can have a default value.
+
+```js
+function greet(name = "Guest") {
+  return `Hello, ${name}`;
+}
+
+console.log(greet());
+console.log(greet("Alex"));
+```
+
+Output:
+
+```text
+Hello, Guest
+Hello, Alex
+```
+
+The default is used when the argument is `undefined`.
+
+---
+
+# Default Parameter vs `null`
+
+Consider:
+
+```js
+function greet(name = "Guest") {
+  return name;
+}
+
+console.log(greet(undefined));
+console.log(greet(null));
+```
+
+The default applies to `undefined`.
+
+It does not automatically replace `null`.
+
+This distinction matters when processing API or form data.
+
+---
+
+# Rest Parameters
+
+A function can collect multiple arguments with `...`.
+
+```js
+function sum(...numbers) {
+  let total = 0;
+
+  for (const number of numbers) {
+    total += number;
+  }
+
+  return total;
+}
+
+console.log(sum(10, 20, 30));
+```
+
+Result:
+
+```text
+60
+```
+
+Inside the function:
+
+```text
+numbers
+```
+
+is an array containing the supplied arguments.
+
+---
+
+# Rest Parameters With Other Parameters
+
+A rest parameter must be last.
+
+Valid:
+
+```js
+function logValues(label, ...values) {
+  console.log(label);
+  console.log(values);
+}
+```
+
+Invalid structure:
+
+```js
+// function example(...values, label) {}
+```
+
+Only one rest parameter is allowed in a parameter list.
+
+---
+
+# Function Expressions
+
+A function can be stored in a variable.
+
+```js
+const greet = function (name) {
+  return `Hello, ${name}`;
+};
+
+console.log(greet("Alex"));
+```
+
+This is a function expression.
+
+Functions are values in JavaScript.
+
+---
+
+# Arrow Functions
+
+A shorter function syntax is the arrow function:
+
+```js
+const add = (a, b) => {
+  return a + b;
+};
+```
+
+For a single expression, it can be shortened:
+
+```js
+const add = (a, b) => a + b;
+```
+
+Both can calculate the same result.
+
+---
+
+# Arrow Function Parameters
+
+One parameter can omit parentheses:
+
+```js
+const square = number => number * number;
+```
+
+Multiple parameters require parentheses:
+
+```js
+const add = (a, b) => a + b;
+```
+
+No parameters require parentheses:
+
+```js
+const getMessage = () => "Hello";
+```
+
+For consistency in larger codebases, follow the project's established style.
+
+---
+
+# Explicit vs Implicit Return
+
+Explicit return:
+
+```js
+const square = (number) => {
+  return number * number;
+};
+```
+
+Implicit return:
+
+```js
+const square = number => number * number;
+```
+
+The second form works because the expression after `=>` is returned automatically.
+
+---
+
+# Arrow Function Object Returns
+
+This can be confusing:
+
+```js
+const createUser = name => {
+  name
+};
+```
+
+The braces create a function body.
+
+To implicitly return an object, wrap it in parentheses:
+
+```js
+const createUser = name => ({
+  name
+});
+```
+
+This returns:
+
+```js
+{
+  name: "Alex"
+}
+```
+
+---
+
+# Function Scope
+
+Variables declared inside a function are local to that function.
+
+```js
+function example() {
+  const message = "Hello";
+
+  console.log(message);
+}
+
+example();
+```
+
+This works inside the function.
+
+Outside:
+
+```js
+console.log(message);
+```
+
+the variable does not exist.
+
+---
+
+# Local Variables
+
+```js
+function calculateTotal() {
+  const price = 100;
+  const quantity = 2;
+
+  return price * quantity;
+}
+```
+
+`price` and `quantity` belong to that function's local scope.
+
+This prevents unrelated code from accidentally modifying them.
+
+---
+
+# Global Variables
+
+A variable declared outside functions may be accessible from nested scopes:
+
+```js
+const taxRate = 0.18;
+
+function calculateTax(price) {
+  return price * taxRate;
+}
+```
+
+This works, but global mutable state can make programs harder to reason about.
+
+Prefer passing important dependencies explicitly when practical:
+
+```js
+function calculateTax(price, taxRate) {
+  return price * taxRate;
+}
+```
+
+Now the function's behavior is easier to understand from its inputs.
+
+---
+
+# Lexical Scope
+
+Functions can access variables from their surrounding lexical scope.
+
+```js
+const appName = "My App";
+
+function showAppName() {
+  console.log(appName);
+}
+
+showAppName();
+```
+
+The function can read `appName` because it was created within a scope where `appName` exists.
+
+This concept becomes especially important with closures.
+
+---
+
+# Shadowing
+
+A local variable can have the same name as an outer variable.
+
+```js
+const name = "Alex";
+
+function showName() {
+  const name = "Sam";
+
+  console.log(name);
+}
+
+showName();
+
+console.log(name);
+```
+
+Output:
+
+```text
+Sam
+Alex
+```
+
+The inner variable shadows the outer variable inside its scope.
+
+Avoid unnecessary shadowing because it can reduce readability.
+
+---
+
+# Function Hoisting
+
+Function declarations are hoisted.
+
+This can work:
+
+```js
+sayHello();
+
+function sayHello() {
+  console.log("Hello");
+}
+```
+
+Function declarations can therefore be called before their textual position.
+
+Do not rely on this merely to make code harder to read. Organize functions clearly.
+
+---
+
+# Function Expressions and Hoisting
+
+A function expression assigned to `const` behaves differently:
+
+```js
+greet();
+
+const greet = function () {
+  console.log("Hello");
+};
+```
+
+This causes an error because the `const` binding cannot be used before initialization.
+
+The same general principle applies to arrow functions stored in `const`.
+
+---
+
+# Functions Calling Functions
+
+Functions can use other functions.
+
+```js
+function calculateSubtotal(price, quantity) {
+  return price * quantity;
+}
+
+function calculateTax(amount, rate) {
+  return amount * rate;
+}
+
+const subtotal = calculateSubtotal(1000, 2);
+const tax = calculateTax(subtotal, 0.18);
+
+console.log(tax);
+```
+
+Breaking a large task into smaller functions can improve readability and testing.
+
+---
+
+# Function Composition
+
+One function's output can become another function's input.
+
+```js
+function double(value) {
+  return value * 2;
+}
+
+function addTen(value) {
+  return value + 10;
+}
+
+const result = addTen(double(5));
+
+console.log(result);
+```
+
+Execution:
+
+```text
+5
+↓
+double
+↓
+10
+↓
+addTen
+↓
+20
+```
+
+This is a basic form of function composition.
+
+---
+
+# Pure Functions
+
+A pure function generally:
+
+```text
+Produces the same output for the same inputs
+Does not modify external state
+```
+
+Example:
+
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+
+Given the same inputs:
+
+```js
+add(2, 3);
+```
+
+it consistently returns:
+
+```text
+5
+```
+
+Pure functions are easier to test and reason about.
+
+---
+
+# Impure Functions
+
+A function may interact with external state.
+
+```js
+let total = 0;
+
+function addToTotal(value) {
+  total += value;
+}
+```
+
+The result depends on external state.
+
+This is not automatically bad.
+
+Applications need side effects such as:
+
+```text
+Updating the DOM
+Writing to storage
+Sending network requests
+Logging
+Changing application state
+```
+
+The important skill is knowing where side effects occur.
+
+---
+
+# Side Effects
+
+A side effect is an observable interaction outside the function's returned value.
+
+Examples:
+
+```js
+console.log("Hello");
+```
+
+or:
+
+```js
+document.body.textContent = "Hello";
+```
+
+or:
+
+```js
+localStorage.setItem("theme", "dark");
+```
+
+Pure computation and side effects can often be separated for cleaner architecture.
+
+---
+
+# Function Design
+
+A function should ideally have a clear responsibility.
+
+Prefer:
+
+```js
+function calculateTotal(price, quantity) {
+  return price * quantity;
+}
+```
+
+over a giant function that:
+
+```text
+Validates input
+Calculates totals
+Updates the DOM
+Saves to storage
+Sends an API request
+Shows a notification
+```
+
+Large workflows can call several smaller functions.
+
+---
+
+# Validation Inside Functions
+
+Functions can protect themselves from invalid inputs.
+
+```js
+function calculateArea(width, height) {
+  if (width < 0 || height < 0) {
+    return null;
+  }
+
+  return width * height;
+}
+```
+
+The correct validation strategy depends on the application.
+
+Later, error handling will provide more techniques.
+
+---
+
+# Guard Clauses
+
+Guard clauses handle invalid or exceptional cases early.
+
+```js
+function getDiscount(price) {
+  if (price <= 0) {
+    return 0;
+  }
+
+  if (price >= 5000) {
+    return 500;
+  }
+
+  return 0;
+}
+```
+
+This can be easier to read than deeply nested conditionals.
+
+---
+
+# Function Parameters Should Be Intentional
+
+This is difficult to understand:
+
+```js
+function process(a, b, c, d, e, f, g) {
+  // ...
+}
+```
+
+Better:
+
+```js
+function calculateOrderTotal({
+  price,
+  quantity,
+  discount,
+  tax
+}) {
+  // ...
+}
+```
+
+Object parameters can make larger sets of related options more readable.
+
+Object destructuring will be covered more deeply later.
+
+---
+
+# Returning Objects
+
+Functions can return structured data.
+
+```js
+function createSummary(price, quantity) {
+  const subtotal = price * quantity;
+
+  return {
+    price,
+    quantity,
+    subtotal
+  };
+}
+```
+
+Then:
+
+```js
+const summary = createSummary(100, 3);
+
+console.log(summary.subtotal);
+```
+
+---
+
+# Returning Arrays
+
+```js
+function getRange(start, end) {
+  const values = [];
+
+  for (let i = start; i <= end; i++) {
+    values.push(i);
+  }
+
+  return values;
+}
+
+console.log(getRange(1, 5));
+```
+
+Result:
+
+```text
+[1, 2, 3, 4, 5]
+```
+
+---
+
+# Functions as Values
+
+Because functions are values, they can be:
+
+```text
+Stored in variables
+Stored in arrays
+Stored in objects
+Passed as arguments
+Returned from functions
+```
+
+Example:
+
+```js
+const operations = [
+  x => x + 1,
+  x => x * 2
+];
+
+console.log(operations[0](5));
+console.log(operations[1](5));
+```
+
+This idea leads to higher-order functions.
+
+---
+
+# Callback Functions
+
+A callback is a function passed to another function.
+
+```js
+function processUser(name, callback) {
+  callback(name);
+}
+
+processUser("Alex", function (name) {
+  console.log(`Hello, ${name}`);
+});
+```
+
+The callback can also be an arrow function:
+
+```js
+processUser("Alex", name => {
+  console.log(`Hello, ${name}`);
+});
+```
+
+Callbacks are fundamental to JavaScript.
+
+---
+
+# Higher-Order Functions
+
+A higher-order function either:
+
+```text
+Accepts a function
+Returns a function
+Or both
+```
+
+Example:
+
+```js
+function applyOperation(a, b, operation) {
+  return operation(a, b);
+}
+
+const result = applyOperation(
+  10,
+  5,
+  (x, y) => x + y
+);
+
+console.log(result);
+```
+
+Result:
+
+```text
+15
+```
+
+---
+
+# Returning a Function
+
+A function can create and return another function.
+
+```js
+function createMultiplier(multiplier) {
+  return function (value) {
+    return value * multiplier;
+  };
+}
+
+const double = createMultiplier(2);
+
+console.log(double(5));
+```
+
+Result:
+
+```text
+10
+```
+
+This is a powerful pattern.
+
+---
+
+# Closures
+
+A closure occurs when a function retains access to variables from its surrounding lexical scope even after the outer function has finished.
+
+Example:
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return function () {
+    count++;
+
+    return count;
+  };
+}
+
+const counter = createCounter();
+
+console.log(counter());
+console.log(counter());
+console.log(counter());
+```
+
+Output:
+
+```text
+1
+2
+3
+```
+
+The returned function retains access to `count`.
+
+---
+
+# Why Closures Matter
+
+Closures are useful for:
+
+```text
+Private state
+Factories
+Callbacks
+Event handlers
+Memoization
+Function configuration
+Modules
+Encapsulation
+```
+
+They are a foundational advanced JavaScript concept.
+
+---
+
+# Closure With Configuration
+
+```js
+function createGreeting(prefix) {
+  return function (name) {
+    return `${prefix}, ${name}!`;
+  };
+}
+
+const welcome = createGreeting("Welcome");
+const hello = createGreeting("Hello");
+
+console.log(welcome("Alex"));
+console.log(hello("Sam"));
+```
+
+Each returned function retains its own `prefix`.
+
+---
+
+# Recursion
+
+A recursive function calls itself.
+
+Example:
+
+```js
+function countdown(number) {
+  if (number <= 0) {
+    return;
+  }
+
+  console.log(number);
+
+  countdown(number - 1);
+}
+
+countdown(5);
+```
+
+Output:
+
+```text
+5
+4
+3
+2
+1
+```
+
+A recursive function needs a **base case** that stops recursion.
+
+---
+
+# Recursive Factorial
+
+```js
+function factorial(number) {
+  if (number <= 1) {
+    return 1;
+  }
+
+  return number * factorial(number - 1);
+}
+
+console.log(factorial(5));
+```
+
+Result:
+
+```text
+120
+```
+
+Conceptually:
+
+```text
+5 × 4 × 3 × 2 × 1
+```
+
+---
+
+# Recursion vs Iteration
+
+Many recursive problems can also be solved with loops.
+
+Recursive:
+
+```js
+function countdown(n) {
+  if (n <= 0) {
+    return;
+  }
+
+  console.log(n);
+  countdown(n - 1);
+}
+```
+
+Iterative:
+
+```js
+for (let n = 5; n > 0; n--) {
+  console.log(n);
+}
+```
+
+Recursion can make tree and nested-data problems easier to express.
+
+Loops are often simpler for straightforward repetition.
+
+---
+
+# Recursion Must Progress
+
+Dangerous:
+
+```js
+function broken(number) {
+  return broken(number);
+}
+```
+
+There is no path to a base case.
+
+This can eventually cause a stack overflow.
+
+Correct recursion needs:
+
+```text
+Base case
++
+Progress toward base case
+```
+
+---
+
+# Function Call Stack
+
+When functions call other functions, JavaScript keeps track of active calls.
+
+Example:
+
+```js
+function first() {
+  second();
+}
+
+function second() {
+  third();
+}
+
+function third() {
+  console.log("Done");
+}
+
+first();
+```
+
+Conceptually:
+
+```text
+first
+  ↓
+second
+  ↓
+third
+```
+
+The call stack tracks these active function calls.
+
+Deep recursion can therefore consume significant stack space.
+
+---
+
+# `this` and Functions
+
+JavaScript functions also interact with `this`.
+
+For a regular function, the value of `this` depends on how the function is called.
+
+Example:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+
+user.greet();
+```
+
+Here `this` refers to the object used for the method call.
+
+Arrow functions behave differently and do not create their own `this`.
+
+This distinction becomes important when working with objects, classes, and event handlers.
+
+---
+
+# Regular Function vs Arrow Function and `this`
+
+Regular method:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+```
+
+Avoid replacing it blindly with:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet: () => {
+    console.log(this.name);
+  }
+};
+```
+
+Arrow functions do not bind their own `this`.
+
+The correct choice depends on the required behavior.
+
+---
+
+# Methods
+
+A function stored as an object property is commonly called a method.
+
+```js
+const calculator = {
+  add(a, b) {
+    return a + b;
+  },
+
+  multiply(a, b) {
+    return a * b;
+  }
+};
+
+console.log(calculator.add(2, 3));
+```
+
+Methods are especially important when working with objects and classes.
+
+---
+
+# Function Length and Responsibility
+
+Avoid giant functions.
+
+If a function handles:
+
+```text
+Validation
+Calculation
+Formatting
+DOM updates
+Network communication
+Storage
+Logging
+```
+
+consider separating responsibilities.
+
+For example:
+
+```js
+validateOrder();
+calculateOrder();
+formatOrder();
+renderOrder();
+saveOrder();
+```
+
+Each function can have a clearer purpose.
+
+---
+
+# Naming Functions
+
+Function names should describe actions.
+
+Good:
+
+```text
+calculateTotal()
+validateEmail()
+createUser()
+fetchProducts()
+renderCart()
+formatCurrency()
+```
+
+Less useful:
+
+```text
+doStuff()
+handleIt()
+processData()
+run()
+```
+
+Specific names make code easier to understand.
+
+---
+
+# Function Testing
+
+A function is easy to test when its inputs and outputs are clear.
+
+Example:
+
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+
+Tests:
+
+```js
+console.log(add(2, 3) === 5);
+console.log(add(0, 5) === 5);
+console.log(add(-2, 2) === 0);
+```
+
+Testing edge cases is just as important as testing normal values.
+
+---
+
+# Testing Edge Cases
+
+For:
+
+```js
+function divide(a, b) {
+  return a / b;
+}
+```
+
+consider:
+
+```text
+Normal numbers
+Zero numerator
+Zero denominator
+Negative values
+Decimals
+Very large numbers
+Invalid values
+```
+
+A function should have a clearly understood behavior for important edge cases.
+
+---
+
+# Common Mistake: Forgetting `return`
+
+Broken:
+
+```js
+function add(a, b) {
+  a + b;
+}
+
+const result = add(2, 3);
+
+console.log(result);
+```
+
+The expression is calculated and discarded.
+
+Correct:
+
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+
+---
+
+# Common Mistake: Confusing `return` and `console.log`
+
+Broken expectation:
+
+```js
+function add(a, b) {
+  console.log(a + b);
+}
+
+const total = add(2, 3);
+```
+
+`total` is `undefined`.
+
+Correct when a value is needed:
+
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+
+---
+
+# Common Mistake: Mutating External State
+
+Consider:
+
+```js
+let total = 0;
+
+function add(value) {
+  total += value;
+}
+```
+
+This works, but behavior depends on external mutable state.
+
+A more predictable approach:
+
+```js
+function add(total, value) {
+  return total + value;
+}
+```
+
+This is not always the correct architecture, but it illustrates why explicit inputs and outputs are valuable.
+
+---
+
+# Common Mistake: Too Many Responsibilities
+
+Avoid:
+
+```js
+function processOrder() {
+  // validate
+  // calculate
+  // update database
+  // render UI
+  // send email
+  // log analytics
+}
+```
+
+A large workflow can coordinate smaller functions:
+
+```js
+function processOrder(order) {
+  validateOrder(order);
+
+  const total = calculateOrderTotal(order);
+
+  saveOrder(order, total);
+  renderOrderSummary(order, total);
+}
+```
+
+This separation becomes increasingly important in larger applications.
+
+---
+
+# Common Mistake: Overusing Anonymous Functions
+
+Anonymous functions are useful:
+
+```js
+numbers.map(number => number * 2);
+```
+
+But if logic becomes substantial:
+
+```js
+numbers.map(number => {
+  // many lines...
+});
+```
+
+a named function may communicate intent better:
+
+```js
+function double(number) {
+  return number * 2;
+}
+
+numbers.map(double);
+```
+
+Array methods will be covered later.
+
+---
+
+# Common Mistake: Deeply Nested Callbacks
+
+This can become difficult to maintain:
+
+```js
+doSomething(a => {
+  doSomethingElse(a, b => {
+    anotherThing(b, c => {
+      finish(c);
+    });
+  });
+});
+```
+
+Modern JavaScript provides promises and `async/await` for many asynchronous workflows.
+
+Those concepts will be covered later.
+
+---
+
+# Debugging Lab 1
+
+Find the bug:
+
+```js
+function multiply(a, b) {
+  a * b;
+}
+
+console.log(multiply(5, 4));
+```
+
+Why is the result not `20`?
+
+---
+
+# Debugging Lab 2
+
+What does this return?
+
+```js
+function greet(name) {
+  console.log(`Hello ${name}`);
+}
+
+const message = greet("Alex");
+
+console.log(message);
+```
+
+Explain the difference between displaying and returning a value.
+
+---
+
+# Debugging Lab 3
+
+Find the issue:
+
+```js
+function factorial(n) {
+  return n * factorial(n - 1);
+}
+
+console.log(factorial(5));
+```
+
+What is missing?
+
+---
+
+# Debugging Lab 4
+
+What happens here?
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return function () {
+    count++;
+    return count;
+  };
+}
+
+const a = createCounter();
+const b = createCounter();
+
+console.log(a());
+console.log(a());
+console.log(b());
+console.log(b());
+```
+
+Explain why the counters do not share the same value.
+
+---
+
+# Debugging Lab 5
+
+Find the design problem:
+
+```js
+let taxRate = 0.18;
+
+function calculateTax(price) {
+  return price * taxRate;
+}
+```
+
+Rewrite it so the function's dependency is explicit.
+
+---
+
+# Practice: Basic Functions
+
+## Exercise 1
+
+Create:
+
+```js
+greet(name)
+```
+
+Return a greeting.
+
+## Exercise 2
+
+Create:
+
+```js
+square(number)
+```
+
+Return the square.
+
+## Exercise 3
+
+Create:
+
+```js
+isEven(number)
+```
+
+Return a boolean.
+
+## Exercise 4
+
+Create:
+
+```js
+calculateRectangleArea(width, height)
+```
+
+Return the area.
+
+## Exercise 5
+
+Create:
+
+```js
+calculateAverage(a, b, c)
+```
+
+Return the average.
+
+---
+
+# Practice: Parameters and Returns
+
+## Exercise 6
+
+Create a function that accepts:
+
+```text
+price
+quantity
+```
+
+and returns the subtotal.
+
+## Exercise 7
+
+Create a function that accepts:
+
+```text
+subtotal
+taxRate
+```
+
+and returns the tax.
+
+## Exercise 8
+
+Create a function that accepts:
+
+```text
+name
+role
+```
+
+and returns a formatted profile string.
+
+---
+
+# Practice: Default Parameters
+
+## Exercise 9
+
+Create:
+
+```js
+greet(name = "Guest")
+```
+
+Test:
+
+```text
+No argument
+Normal name
+undefined
+null
+```
+
+Explain the differences.
+
+---
+
+# Practice: Rest Parameters
+
+## Exercise 10
+
+Create:
+
+```js
+sum(...numbers)
+```
+
+and calculate the total using a loop.
+
+## Exercise 11
+
+Create:
+
+```js
+findMaximum(...numbers)
+```
+
+Return the largest value.
+
+## Exercise 12
+
+Create:
+
+```js
+countPositive(...numbers)
+```
+
+Return how many values are positive.
+
+---
+
+# Practice: Arrow Functions
+
+## Exercise 13
+
+Convert:
+
+```js
+function square(number) {
+  return number * number;
+}
+```
+
+into an arrow function.
+
+## Exercise 14
+
+Create:
+
+```js
+const isAdult = ...
+```
+
+using an arrow function.
+
+## Exercise 15
+
+Create an arrow function that returns an object containing:
+
+```text
+name
+age
+```
+
+---
+
+# Practice: Function Composition
+
+## Exercise 16
+
+Create:
+
+```text
+double()
+addTen()
+```
+
+Then compose them.
+
+## Exercise 17
+
+Create:
+
+```text
+calculateSubtotal()
+calculateTax()
+calculateTotal()
+```
+
+Pass the output of one function into another.
+
+---
+
+# Practice: Callbacks
+
+## Exercise 18
+
+Create:
+
+```js
+processNumber(number, callback)
+```
+
+Call the callback with the number.
+
+## Exercise 19
+
+Create a callback that doubles a value.
+
+## Exercise 20
+
+Create a callback that checks whether a number is even.
+
+---
+
+# Practice: Closures
+
+## Exercise 21
+
+Create a counter closure.
+
+It should support:
+
+```text
+increment
+```
+
+and preserve its own private count.
+
+## Exercise 22
+
+Create:
+
+```js
+createMultiplier(multiplier)
+```
+
+Return a function that multiplies future values by that multiplier.
+
+## Exercise 23
+
+Create:
+
+```js
+createPrefixer(prefix)
+```
+
+Return a function that adds the prefix to future strings.
+
+---
+
+# Practice: Recursion
+
+## Exercise 24
+
+Write a recursive countdown.
+
+## Exercise 25
+
+Write a recursive factorial function.
+
+## Exercise 26
+
+Write a recursive function that calculates the sum from `1` to `n`.
+
+## Exercise 27
+
+Write a recursive function that reverses a string.
+
+Then compare the solution with an iterative approach.
+
+---
+
+# Practice: Function Design
+
+## Exercise 28
+
+Take one large function you have written and divide it into at least three smaller functions.
+
+## Exercise 29
+
+Identify one function that depends on global state.
+
+Rewrite it so the dependency is passed as a parameter.
+
+## Exercise 30
+
+Write tests for a function using:
+
+```text
+Normal values
+Zero
+Negative values
+Empty values
+Boundary values
+Invalid values
+```
+
+---
+
+# Output Prediction
+
+Predict before running.
+
+## Question 1
+
+```js
+function add(a, b) {
+  return a + b;
+}
+
+console.log(add(2, 3));
+```
+
+## Question 2
+
+```js
+function greet(name) {
+  console.log(`Hello ${name}`);
+}
+
+console.log(greet("Alex"));
+```
+
+## Question 3
+
+```js
+function getValue() {
+  return 10;
+  console.log("Hello");
+}
+
+console.log(getValue());
+```
+
+## Question 4
+
+```js
+const square = number => number * number;
+
+console.log(square(5));
+```
+
+## Question 5
+
+```js
+function sum(...numbers) {
+  let total = 0;
+
+  for (const number of numbers) {
+    total += number;
+  }
+
+  return total;
+}
+
+console.log(sum(1, 2, 3, 4));
+```
+
+## Question 6
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return () => ++count;
+}
+
+const counter = createCounter();
+
+console.log(counter());
+console.log(counter());
+```
+
+## Question 7
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return () => ++count;
+}
+
+const a = createCounter();
+const b = createCounter();
+
+console.log(a());
+console.log(b());
+console.log(a());
+```
+
+## Question 8
+
+```js
+function factorial(n) {
+  if (n <= 1) {
+    return 1;
+  }
+
+  return n * factorial(n - 1);
+}
+
+console.log(factorial(4));
+```
+
+## Question 9
+
+```js
+function outer() {
+  const message = "Hello";
+
+  return function inner() {
+    return message;
+  };
+}
+
+const fn = outer();
+
+console.log(fn());
+```
+
+## Question 10
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    return this.name;
+  }
+};
+
+console.log(user.greet());
+```
+
+---
+
+# Coding Challenge 1 — Calculator Functions
+
+Build a calculator using separate functions:
+
+```text
+add
+subtract
+multiply
+divide
+remainder
+power
+```
+
+Each operation should:
+
+```text
+Accept arguments
+Return a value
+Avoid unnecessary global state
+Handle important edge cases
+```
+
+Then create a dispatcher that selects the appropriate operation.
+
+---
+
+# Coding Challenge 2 — Shopping Functions
+
+Build separate functions for:
+
+```text
+calculateSubtotal()
+calculateDiscount()
+calculateTax()
+calculateFinalTotal()
+```
+
+Then compose them into:
+
+```js
+calculateOrderSummary()
+```
+
+Return an object containing:
+
+```text
+subtotal
+discount
+tax
+total
+```
+
+Test:
+
+```text
+Normal order
+Zero discount
+High discount
+Zero quantity
+Invalid values
+```
+
+---
+
+# Coding Challenge 3 — User Validation
+
+Create functions:
+
+```text
+validateName()
+validateEmail()
+validateAge()
+validatePassword()
+```
+
+Then create:
+
+```text
+validateUser()
+```
+
+which combines their results.
+
+Keep each function responsible for one validation rule.
+
+---
+
+# Coding Challenge 4 — Callback Processor
+
+Create:
+
+```js
+processNumbers(numbers, callback)
+```
+
+The function should process every number using the supplied callback.
+
+Test it with callbacks that:
+
+```text
+Double values
+Square values
+Add 10
+Check whether values are even
+```
+
+Do not hard-code the operation inside `processNumbers`.
+
+---
+
+# Coding Challenge 5 — Function Factory
+
+Create:
+
+```js
+createDiscountCalculator(rate)
+```
+
+It should return a function that calculates a discount using the configured rate.
+
+Example concept:
+
+```js
+const tenPercent = createDiscountCalculator(0.10);
+
+console.log(tenPercent(1000));
+```
+
+Create separate calculators for:
+
+```text
+5%
+10%
+20%
+```
+
+Explain how the returned functions remember their configured rate.
+
+---
+
+# Coding Challenge 6 — Counter Factory
+
+Create a function:
+
+```js
+createCounter(initialValue)
+```
+
+It should return an object with methods:
+
+```text
+increment()
+decrement()
+getValue()
+reset()
+```
+
+Each counter should maintain independent state.
+
+Test:
+
+```text
+Two counters
+Different initial values
+Multiple increments
+Multiple decrements
+Reset
+```
+
+---
+
+# Advanced Challenge — Memoization
+
+Create a function that remembers previously calculated results.
+
+Concept:
+
+```js
+const expensiveFunction = ...
+const memoizedFunction = ...
+```
+
+When the same input is provided again, return the previously calculated result instead of repeating the work.
+
+Start with a simple single-argument implementation.
+
+Then consider:
+
+```text
+What counts as the same input?
+Where is the cache stored?
+What happens if the cache grows indefinitely?
+```
+
+Closures can be used to keep the cache private.
+
+---
+
+# Advanced Challenge — Function Composition
+
+Create reusable functions:
+
+```text
+trimText
+convertToLowerCase
+removeExtraSpaces
+addPrefix
+```
+
+Then compose them into a processing pipeline.
+
+For example:
+
+```text
+Raw text
+↓
+Trim
+↓
+Lowercase
+↓
+Normalize spaces
+↓
+Add prefix
+↓
+Final text
+```
+
+Avoid creating one giant function containing all transformations.
+
+---
+
+# Advanced Challenge — Retry Wrapper
+
+Create a higher-order function that accepts another function and a maximum number of attempts.
+
+Concept:
+
+```js
+retry(operation, attempts)
+```
+
+The wrapper should:
+
+```text
+Call operation
+Detect failure
+Retry when allowed
+Stop after maximum attempts
+Return success
+Report final failure
+```
+
+Use a synchronous example first.
+
+Later, the same design will become much more useful with asynchronous operations.
+
+---
+
+# Advanced Challenge — Recursive Tree Processing
+
+Consider:
+
+```js
+const menu = {
+  title: "Products",
+  children: [
+    {
+      title: "Laptops",
+      children: []
+    },
+    {
+      title: "Accessories",
+      children: [
+        {
+          title: "Mice",
+          children: []
+        }
+      ]
+    }
+  ]
+};
+```
+
+Write a recursive function that prints every menu title regardless of nesting depth.
+
+Then extend it to count all nodes.
+
+This prepares you for real recursive data structures.
+
+---
+
+# Advanced Challenge — Function-Based State Machine
+
+Create functions representing states:
+
+```text
+idle
+loading
+success
+error
+```
+
+Create a state manager that chooses behavior based on the current state.
+
+The system should support:
+
+```text
+Start
+Success
+Failure
+Retry
+Reset
+```
+
+Focus on separating:
+
+```text
+State
+Transition logic
+Side effects
+Presentation
+```
+
+This exercise introduces ideas used later in application architecture.
+
+---
+
+# Function Quality Checklist
+
+Before considering a function complete, ask:
+
+```text
+Does it have a clear purpose?
+Are its inputs explicit?
+Does it return a predictable result?
+Does it have unnecessary side effects?
+Are parameter names meaningful?
+Are edge cases handled?
+Is the function too large?
+Can it be tested independently?
+Does it depend unnecessarily on global state?
+Is the name clear?
+```
+
+---
+
+# Function Design Principles
+
+Prefer:
+
+```text
+Small focused functions
+Explicit inputs
+Predictable outputs
+Meaningful names
+Minimal hidden state
+Reusable logic
+Clear side effects
+Simple interfaces
+```
+
+Avoid:
+
+```text
+Giant functions
+Unnecessary global state
+Hidden dependencies
+Vague names
+Excessive parameters
+Deep callback nesting
+Unexplained side effects
+```
+
+---
+
+# When Not to Create a Function
+
+Do not create functions purely because every two lines of code must become a function.
+
+This can be unnecessary:
+
+```js
+function addOne(number) {
+  return number + 1;
+}
+
+const result = addOne(5);
+```
+
+For a tiny one-off expression, direct code may be clearer.
+
+Functions become especially valuable when logic is:
+
+```text
+Repeated
+Complex
+Meaningful as a concept
+Independently testable
+Likely to change
+Useful in multiple places
+```
+
+Abstraction should reduce complexity, not increase it.
+
+---
+
+# Functions and Architecture
+
+Functions are the building blocks for larger programs.
+
+A typical application may separate:
+
+```text
+Input handling
+Validation
+Business logic
+Data access
+Formatting
+UI rendering
+Side effects
+```
+
+into separate functions or modules.
+
+For example:
+
+```text
+User input
+   ↓
+validateUser()
+   ↓
+createUser()
+   ↓
+saveUser()
+   ↓
+renderUser()
+```
+
+As the project grows, these functions can be organized into modules.
+
+Modules will be covered later.
+
+---
+
+<PracticeBox
+  title="Function mastery lab"
+  description="Build a small order-processing system using focused functions for validation, calculation, formatting, and final reporting. Avoid global mutable state."
+  hint="Each function should have a clear input/output contract. Test each function independently before combining them."
+/>
+
+<PracticeBox
+  title="Closure and callback lab"
+  description="Create a configurable function factory, a private counter, and a callback-based processor. Explain what state each closure retains."
+  hint="Create two independent instances and prove that their private state does not interfere with each other."
+/>
+
+<PracticeBox
+  title="Function refactoring lab"
+  description="Take a large function containing validation, calculations, and output. Split it into focused functions without changing the final behavior."
+  hint="Do not split code mechanically. Each new function should represent a meaningful responsibility."
+/>
+
+<Quiz
+  question="What is the primary purpose of a return statement inside a function?"
+  options={[
+    "To print a value to the console",
+    "To provide a result to the caller and finish the current function",
+    "To create a loop",
+    "To declare a parameter"
+  ]}
+  answer={1}
+  explanation="return supplies a value to the calling code and immediately ends the current function execution."
+/>
+
+<Quiz
+  question="What is the difference between a parameter and an argument?"
+  options={[
+    "They are always identical concepts",
+    "A parameter is defined by the function; an argument is a value supplied when calling it",
+    "An argument is always a string",
+    "A parameter can only be a number"
+  ]}
+  answer={1}
+  explanation="Parameters are the named inputs in a function definition, while arguments are the actual values passed during a call."
+/>
+
+<Quiz
+  question="What does a rest parameter such as ...numbers collect?"
+  options={[
+    "Only the first argument",
+    "All remaining arguments into an array",
+    "Object properties",
+    "Only string arguments"
+  ]}
+  answer={1}
+  explanation="A rest parameter gathers remaining arguments into an array."
+/>
+
+<Quiz
+  question="What is a callback function?"
+  options={[
+    "A function passed to another function",
+    "A function that can never return",
+    "A function that must be recursive",
+    "A variable containing a number"
+  ]}
+  answer={0}
+  explanation="A callback is a function supplied to another function so that it can be invoked as part of that function's behavior."
+/>
+
+<Quiz
+  question="What is a higher-order function?"
+  options={[
+    "A function that only uses numbers",
+    "A function that accepts or returns another function",
+    "A function that always contains a loop",
+    "A function that must be recursive"
+  ]}
+  answer={1}
+  explanation="Higher-order functions work with functions as values by accepting them, returning them, or both."
+/>
+
+<Quiz
+  question="What allows a returned function to remember variables from its outer function?"
+  options={[
+    "Loop syntax",
+    "Closure",
+    "The switch statement",
+    "Strict equality"
+  ]}
+  answer={1}
+  explanation="A closure allows a function to retain access to variables from its surrounding lexical scope."
+/>
+
+<Quiz
+  question="What is essential for safe recursion?"
+  options={[
+    "A global variable",
+    "A base case and progress toward that base case",
+    "A switch statement",
+    "A callback"
+  ]}
+  answer={1}
+  explanation="Recursive functions need a stopping condition and must make progress toward it to avoid unbounded recursion."
+/>
+
+<Quiz
+  question="Why are pure functions often easier to test?"
+  options={[
+    "They never accept parameters",
+    "Their behavior depends mainly on explicit inputs and avoids hidden external state",
+    "They always use loops",
+    "They automatically catch every error"
+  ]}
+  answer={1}
+  explanation="Pure functions have predictable outputs for given inputs and avoid modifying external state, making their behavior easier to isolate and test."
+/>
+
+<Quiz
+  question="Which is generally a good function-design practice?"
+  options={[
+    "Give every function many unrelated responsibilities",
+    "Hide all dependencies in global variables",
+    "Keep functions focused on clear responsibilities",
+    "Avoid returning values"
+  ]}
+  answer={2}
+  explanation="Focused functions with clear responsibilities are easier to understand, reuse, test, and maintain."
+/>
+
+<TryIt title="Experiment with JavaScript functions" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain why functions are important.
+- Declare and call functions.
+- Use parameters and arguments.
+- Return values from functions.
+- Understand `return` versus `console.log`.
+- Use default parameters.
+- Use rest parameters.
+- Create function expressions.
+- Create arrow functions.
+- Understand explicit and implicit returns.
+- Return objects from arrow functions.
+- Explain function and block scope.
+- Understand lexical scope.
+- Recognize variable shadowing.
+- Understand function declaration hoisting.
+- Understand why function expressions stored in `const` behave differently.
+- Compose functions.
+- Explain pure and impure functions.
+- Recognize side effects.
+- Design focused functions.
+- Use guard clauses.
+- Pass functions as callbacks.
+- Build higher-order functions.
+- Return functions from other functions.
+- Explain closures.
+- Use closures to preserve private state.
+- Write recursive functions.
+- Identify recursion base cases.
+- Understand basic call-stack behavior.
+- Explain important differences involving `this`.
+- Write object methods.
+- Test functions with normal and edge-case inputs.
+- Refactor large functions into smaller responsibilities.
+- Decide when creating a function improves code and when it creates unnecessary abstraction.
+
+---
+
+# Final Challenge
+
+Build a **Reusable Order Processing Engine** using functions.
+
+Your engine should provide separate functions for:
+
+```text
+validateProduct()
+validateQuantity()
+calculateSubtotal()
+calculateDiscount()
+calculateTax()
+calculateTotal()
+createOrderSummary()
+formatOrderSummary()
+```
+
+Then create:
+
+```js
+processOrder()
+```
+
+that coordinates those functions.
+
+Requirements:
+
+```text
+No unnecessary global mutable state
+Explicit inputs
+Predictable return values
+Meaningful function names
+Validation before calculations
+Clear handling of invalid data
+At least one callback
+At least one closure-based utility
+At least one higher-order function
+```
+
+Add tests for:
+
+```text
+Normal order
+Empty order
+Zero quantity
+Negative quantity
+Missing product
+Large order
+Zero discount
+High discount
+Invalid tax rate
+Multiple products
+```
+
+Then refactor your implementation.
+
+Ask:
+
+```text
+Can any function be smaller?
+Are any responsibilities mixed?
+Are dependencies explicit?
+Are return values predictable?
+Are side effects isolated?
+Can every important function be tested independently?
+```
+
+The goal is to move beyond writing functions that merely work.
+
+The goal is to design **reusable, understandable, testable functions**.
+
+---
+
+# Next Lesson
+
+Continue to **Scope, Hoisting & Execution Context** to understand how JavaScript manages variables, function calls, lexical environments, closures, hoisting, and execution at a deeper level.

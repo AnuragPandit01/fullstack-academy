@@ -1,0 +1,92 @@
+---
+title: "Borders"
+description: "Learn border width, style, color, radius, individual sides, state changes, and production-friendly border patterns."
+---
+
+# Borders
+
+Borders define a visible boundary around an element.
+
+## 1. Border anatomy
+
+```css
+.card {
+  border-width: 1px;
+  border-style: solid;
+  border-color: #d1d5db;
+}
+```
+
+The shorthand is:
+
+```css
+border: 1px solid #d1d5db;
+```
+
+## 2. Sides and styles
+
+You can target sides independently:
+
+```css
+.card {
+  border-block-end: 1px solid currentColor;
+}
+```
+
+Common styles include `solid`, `dashed`, `dotted`, `double`, and `none`.
+
+## 3. Radius and states
+
+Borders commonly work with radius and interactive states:
+
+```css
+.input {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.input:focus-visible {
+  border-color: currentColor;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+```
+
+## 4. Avoiding layout shifts
+
+If a border appears only on hover, dimensions can change. Keep a border present and change its color when possible:
+
+```css
+.button {
+  border: 1px solid transparent;
+}
+
+.button:hover {
+  border-color: currentColor;
+}
+```
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Borders**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

@@ -1,0 +1,1323 @@
+# CSS Units
+
+CSS units define the size of values used throughout a stylesheet.
+
+They are used for:
+
+- Widths
+- Heights
+- Spacing
+- Typography
+- Positioning
+- Borders
+- Responsive layouts
+
+Choosing the right unit is important because different units behave differently as the viewport, parent element, or root font size changes.
+
+---
+
+# Why CSS Units Matter
+
+Compare these two declarations:
+
+```css
+.card {
+  width: 300px;
+}
+```
+
+and:
+
+```css
+.card {
+  width: 50%;
+}
+```
+
+The first uses a fixed CSS pixel value.
+
+The second depends on the size of the containing block.
+
+Understanding these differences helps you build layouts that work across different screen sizes.
+
+---
+
+# Absolute and Relative Units
+
+CSS units can broadly be understood as:
+
+```text
+Absolute units
+↓
+Represent a fixed physical or CSS length
+
+Relative units
+↓
+Depend on another measurement or context
+```
+
+Common units you should know include:
+
+```text
+px
+%
+em
+rem
+vw
+vh
+vmin
+vmax
+```
+
+Modern CSS also provides additional viewport and container-relative units, which we will encounter later.
+
+---
+
+# The `px` Unit
+
+`px` represents a CSS pixel.
+
+Example:
+
+```css
+.card {
+  width: 300px;
+  padding: 24px;
+}
+```
+
+Pixels are useful when you need predictable values for:
+
+- Borders
+- Small spacing
+- Icons
+- Fixed dimensions
+- Fine visual adjustments
+
+However, using pixels for everything can make responsive designs harder to manage.
+
+---
+
+# Pixels Are CSS Units
+
+A CSS pixel is not necessarily the same as one physical pixel on a device.
+
+High-density displays can use multiple physical pixels to represent a CSS pixel.
+
+Therefore, think of `px` as a CSS measurement rather than a guaranteed physical screen pixel.
+
+---
+
+# Percentages
+
+The `%` unit is relative to another value determined by the property and its layout context.
+
+For example:
+
+```css
+.container {
+  width: 80%;
+}
+```
+
+The width is calculated relative to the relevant containing block.
+
+Percentages are useful for flexible layouts.
+
+---
+
+## Percentage Width
+
+Consider:
+
+```css
+.container {
+  width: 80%;
+}
+```
+
+If the containing block is 1000px wide, the resulting width is approximately:
+
+```text
+800px
+```
+
+If the containing block becomes 600px wide:
+
+```text
+480px
+```
+
+The percentage adapts automatically.
+
+---
+
+# Percentage Height
+
+Percentage heights can behave differently from percentage widths.
+
+For example:
+
+```css
+.card {
+  height: 50%;
+}
+```
+
+For a percentage height to resolve as expected, the containing block may need a definite height.
+
+This is one reason percentage heights can sometimes appear to behave unexpectedly.
+
+---
+
+# `em`
+
+The `em` unit is relative to the computed font size of the relevant element or its parent context, depending on the property.
+
+For example:
+
+```css
+.card {
+  font-size: 20px;
+}
+
+.card h2 {
+  font-size: 1.5em;
+}
+```
+
+The heading's `1.5em` is based on its inherited/computed font-size context.
+
+This makes `em` useful for component-relative sizing.
+
+---
+
+# `em` and Nesting
+
+Because `em` values can compound through nested elements, be careful with deeply nested typography.
+
+For example:
+
+```css
+.parent {
+  font-size: 1.2em;
+}
+
+.child {
+  font-size: 1.2em;
+}
+```
+
+The child can become larger relative to the already-scaled parent.
+
+This can be useful in some component designs, but it can also create unexpected scaling if used without planning.
+
+---
+
+# `rem`
+
+The `rem` unit is relative to the root element's font size.
+
+For example:
+
+```css
+html {
+  font-size: 16px;
+}
+
+.card {
+  padding: 2rem;
+}
+```
+
+The `2rem` value corresponds to:
+
+```text
+2 × 16px = 32px
+```
+
+assuming the root font size is 16px.
+
+---
+
+# Why `rem` Is Popular
+
+`rem` is often useful for:
+
+- Typography
+- Spacing
+- Component dimensions
+- Consistent design systems
+
+For example:
+
+```css
+body {
+  font-size: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+}
+```
+
+Using `rem` can create a consistent scale across the application.
+
+---
+
+# `em` vs `rem`
+
+The key difference is the reference point.
+
+```text
+em
+↓
+Relative to the relevant font-size context
+
+rem
+↓
+Relative to the root element's font size
+```
+
+A simple example:
+
+```css
+html {
+  font-size: 16px;
+}
+
+.parent {
+  font-size: 20px;
+}
+
+.child-em {
+  font-size: 1.5em;
+}
+
+.child-rem {
+  font-size: 1.5rem;
+}
+```
+
+The two values can produce different results because they use different reference points.
+
+---
+
+# Viewport Units
+
+Viewport units are relative to the browser viewport.
+
+Common units include:
+
+```text
+vw
+vh
+vmin
+vmax
+```
+
+They are useful for responsive layouts and viewport-based sizing.
+
+---
+
+# `vw`
+
+`vw` means viewport width.
+
+```text
+1vw = 1% of the viewport width
+```
+
+For example:
+
+```css
+.hero {
+  width: 80vw;
+}
+```
+
+If the viewport width is 1000px:
+
+```text
+80vw = 800px
+```
+
+If the viewport width changes, the value changes as well.
+
+---
+
+# `vh`
+
+`vh` means viewport height.
+
+```text
+1vh = 1% of the viewport height
+```
+
+For example:
+
+```css
+.hero {
+  min-height: 100vh;
+}
+```
+
+This is commonly used for full-height sections.
+
+---
+
+# `vmin`
+
+`vmin` is based on the smaller dimension of the viewport.
+
+For example:
+
+```css
+.box {
+  width: 50vmin;
+}
+```
+
+The browser uses the smaller of the viewport width and height as the reference.
+
+This can be useful when creating elements that should scale consistently within the viewport.
+
+---
+
+# `vmax`
+
+`vmax` is based on the larger dimension of the viewport.
+
+For example:
+
+```css
+.box {
+  width: 50vmax;
+}
+```
+
+The browser uses the larger of the viewport width and height.
+
+---
+
+# Modern Viewport Units
+
+Modern browsers also provide viewport units that distinguish between different viewport states.
+
+Important examples include:
+
+```text
+svh
+lvh
+dvh
+```
+
+These represent:
+
+```text
+svh
+↓
+Small viewport height
+
+lvh
+↓
+Large viewport height
+
+dvh
+↓
+Dynamic viewport height
+```
+
+These units are especially useful when dealing with mobile browser interface changes.
+
+---
+
+# `dvh`
+
+`dvh` represents the dynamic viewport height.
+
+For example:
+
+```css
+.hero {
+  min-height: 100dvh;
+}
+```
+
+The dynamic viewport can adjust as browser UI appears or disappears.
+
+This can make full-screen mobile layouts behave more naturally than relying only on traditional `vh`.
+
+---
+
+# `svh`
+
+`svh` represents the small viewport height.
+
+Example:
+
+```css
+.hero {
+  min-height: 100svh;
+}
+```
+
+It is based on the smaller viewport state.
+
+This can be useful when you want to avoid content being hidden behind browser interface areas.
+
+---
+
+# `lvh`
+
+`lvh` represents the large viewport height.
+
+Example:
+
+```css
+.hero {
+  min-height: 100lvh;
+}
+```
+
+It represents the larger viewport state available when browser UI is minimized.
+
+---
+
+# Comparing Viewport Height Units
+
+Think of them as:
+
+```text
+svh
+↓
+Small viewport
+
+dvh
+↓
+Current/dynamic viewport
+
+lvh
+↓
+Large viewport
+```
+
+For mobile interfaces, understanding these units can prevent common full-screen layout problems.
+
+---
+
+# Container Query Units
+
+Modern CSS also provides units relative to a query container.
+
+Examples include:
+
+```text
+cqw
+cqh
+cqi
+cqb
+cqmin
+cqmax
+```
+
+For example:
+
+```css
+.card-title {
+  font-size: 5cqw;
+}
+```
+
+These units become useful when components need to respond to their container rather than the entire viewport.
+
+Container queries will be studied in more detail later.
+
+---
+
+# `ch`
+
+The `ch` unit is based on the width of the `0` glyph in the relevant font.
+
+For example:
+
+```css
+.article {
+  max-width: 65ch;
+}
+```
+
+This is particularly useful for controlling readable text line lengths.
+
+A value such as:
+
+```css
+max-width: 65ch;
+```
+
+can create a comfortable reading width without relying on a fixed pixel width.
+
+---
+
+# `ex`
+
+The `ex` unit is based on the x-height of the relevant font.
+
+For example:
+
+```css
+.element {
+  height: 10ex;
+}
+```
+
+It is less commonly used than `rem`, `em`, `px`, or viewport units.
+
+You should recognize it, but you generally will not need it for everyday layouts.
+
+---
+
+# `lh`
+
+The `lh` unit represents the element's computed line height.
+
+For example:
+
+```css
+.heading {
+  height: 2lh;
+}
+```
+
+This can be useful when creating layouts related to text line height.
+
+---
+
+# `rlh`
+
+The `rlh` unit represents the root element's computed line height.
+
+Example:
+
+```css
+.section {
+  padding-block: 2rlh;
+}
+```
+
+It can be useful when building spacing systems related to document typography.
+
+---
+
+# Fractional Units and CSS Grid
+
+CSS Grid introduces a particularly useful unit:
+
+```text
+fr
+```
+
+`fr` means a fraction of the available space in a grid container.
+
+For example:
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+```
+
+This creates two equal tracks.
+
+---
+
+# Multiple Fractional Units
+
+You can use different fractions:
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+```
+
+The available space is divided into three fractions:
+
+```text
+1fr
++
+2fr
+=
+3fr
+```
+
+The first column receives one part and the second receives two parts.
+
+Grid will be covered in detail in the layout section.
+
+---
+
+# `auto`
+
+`auto` is not a measurement unit, but it is an important CSS value.
+
+For example:
+
+```css
+.container {
+  width: auto;
+}
+```
+
+Its meaning depends on the property.
+
+Another common example is:
+
+```css
+.card {
+  margin-inline: auto;
+}
+```
+
+This can center a block when the layout conditions allow it.
+
+---
+
+# Choosing the Right Unit
+
+There is no single best CSS unit.
+
+Choose based on what you are trying to achieve.
+
+For example:
+
+```text
+px
+↓
+Precise small values
+
+%
+↓
+Container-relative sizing
+
+rem
+↓
+Root-relative typography and spacing
+
+em
+↓
+Component/context-relative sizing
+
+vw / vh
+↓
+Viewport-relative sizing
+
+ch
+↓
+Readable text width
+
+fr
+↓
+Grid space distribution
+
+cqw / cqh
+↓
+Container-relative sizing
+```
+
+---
+
+# Units for Typography
+
+A practical typography system may use:
+
+```css
+html {
+  font-size: 16px;
+}
+
+body {
+  font-size: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+```
+
+For responsive typography, you can combine units with CSS functions:
+
+```css
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+```
+
+This will be explored more deeply in the typography and responsive design lessons.
+
+---
+
+# Units for Spacing
+
+A design system can use `rem` for spacing:
+
+```css
+.card {
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.button {
+  padding: 0.75rem 1.25rem;
+}
+```
+
+This creates a consistent spacing scale.
+
+---
+
+# Units for Borders
+
+Borders often work well with pixels:
+
+```css
+.card {
+  border: 1px solid #ddd;
+}
+```
+
+Small fixed values are appropriate for many border use cases.
+
+---
+
+# Units for Layout Width
+
+A responsive container can combine percentages and a maximum width:
+
+```css
+.container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+```
+
+This creates a flexible width while preventing the content from becoming excessively wide.
+
+---
+
+# Combining Units
+
+CSS allows different units to be combined in many functions.
+
+For example:
+
+```css
+.container {
+  width: calc(100% - 32px);
+}
+```
+
+Here:
+
+```text
+100%
+-
+32px
+```
+
+are combined in one calculation.
+
+Another example:
+
+```css
+.sidebar {
+  width: min(30vw, 320px);
+}
+```
+
+Different units can work together when the CSS function and property support them.
+
+---
+
+# Unitless Values
+
+Some CSS properties accept numbers without units.
+
+For example:
+
+```css
+line-height: 1.5;
+```
+
+or:
+
+```css
+opacity: 0.8;
+```
+
+Do not automatically add `px` to every number.
+
+For example, this is usually preferred:
+
+```css
+line-height: 1.5;
+```
+
+instead of:
+
+```css
+line-height: 1.5px;
+```
+
+---
+
+# Zero Values
+
+A zero length can generally be written without a unit.
+
+For example:
+
+```css
+margin: 0;
+padding: 0;
+border-width: 0;
+```
+
+There is no need to write:
+
+```css
+margin: 0px;
+```
+
+unless a specific context or project convention makes that style desirable.
+
+---
+
+# Responsive Unit Strategy
+
+A practical responsive design often combines several units.
+
+For example:
+
+```css
+.container {
+  width: min(100% - 2rem, 1200px);
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.card {
+  padding: 1.5rem;
+}
+```
+
+This combines:
+
+```text
+%
+px
+rem
+vw
+```
+
+Each unit has a different job.
+
+---
+
+# Common Mistakes
+
+## Mistake 1: Using `px` for everything
+
+This:
+
+```css
+.title {
+  font-size: 48px;
+}
+
+.container {
+  width: 1200px;
+}
+
+.card {
+  padding: 32px;
+}
+```
+
+may work on one screen but can become less flexible across different contexts.
+
+Fixed units are not bad, but they should be used intentionally.
+
+---
+
+## Mistake 2: Confusing `em` and `rem`
+
+Remember:
+
+```text
+em
+↓
+Context-relative font sizing
+
+rem
+↓
+Root-relative sizing
+```
+
+---
+
+## Mistake 3: Using viewport units everywhere
+
+This:
+
+```css
+body {
+  font-size: 5vw;
+}
+```
+
+can produce text that is too small or too large depending on the viewport.
+
+A bounded approach is often better:
+
+```css
+body {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+```
+
+---
+
+## Mistake 4: Ignoring percentage context
+
+A percentage does not always refer to the viewport.
+
+Its reference depends on the property and layout context.
+
+Always understand what the percentage is relative to.
+
+---
+
+## Mistake 5: Forgetting mobile viewport behavior
+
+Traditional:
+
+```css
+height: 100vh;
+```
+
+can behave unexpectedly on some mobile browsers.
+
+Modern viewport units such as:
+
+```css
+min-height: 100dvh;
+```
+
+can be more appropriate for dynamic full-screen layouts.
+
+---
+
+# Practice
+
+Create this HTML:
+
+```html
+<section class="hero">
+
+  <div class="hero-content">
+
+    <p class="hero-label">
+      CSS
+    </p>
+
+    <h1>
+      Learn CSS Units
+    </h1>
+
+    <p>
+      Build layouts that adapt to different
+      screens and content sizes.
+    </p>
+
+  </div>
+
+</section>
+```
+
+Write CSS that:
+
+1. Uses `rem` for spacing.
+2. Uses `%` for a flexible content width.
+3. Uses `max-width` with `px`.
+4. Uses `clamp()` for the heading size.
+5. Uses `dvh` for the hero height.
+6. Uses `ch` to control paragraph line length.
+7. Centers the content.
+8. Works on small and large screens.
+
+<PracticeBox
+  title="Practice CSS units"
+  description="Build a responsive hero using rem, percentage, px, clamp(), dvh, and ch."
+  hint="Use each unit for a specific purpose instead of forcing the entire layout to use one unit."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="What is 1rem relative to?"
+  options={[
+    "The viewport width",
+    "The root element's font size",
+    "The parent element's width",
+    "The browser window height"
+  ]}
+  answer={1}
+  explanation="rem is relative to the root element's font size."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="What does 1vw represent?"
+  options={[
+    "1% of the viewport width",
+    "1% of the viewport height",
+    "1 pixel",
+    "1% of the root font size"
+  ]}
+  answer={0}
+  explanation="1vw represents 1% of the viewport width."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which unit is especially useful for controlling readable text line length?"
+  options={[
+    "px",
+    "ch",
+    "vh",
+    "fr"
+  ]}
+  answer={1}
+  explanation="ch is based on the width of the 0 glyph and is commonly useful for text line-length constraints."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which unit represents a fraction of available space in CSS Grid?"
+  options={[
+    "fr",
+    "grid",
+    "part",
+    "ratio"
+  ]}
+  answer={0}
+  explanation="The fr unit represents a fraction of the available space in a grid container."
+/>
+
+---
+
+# Try it yourself
+
+Build a responsive course card.
+
+Start with:
+
+```html
+<article class="course-card">
+
+  <p class="course-card__label">
+    CSS
+  </p>
+
+  <h2 class="course-card__title">
+    CSS Units
+  </h2>
+
+  <p class="course-card__description">
+    Learn how different CSS units affect
+    responsive layouts.
+  </p>
+
+  <a href="#">
+    Continue
+  </a>
+
+</article>
+```
+
+Try using:
+
+```css
+.course-card {
+  width: min(100% - 2rem, 40rem);
+  padding: 1.5rem;
+  margin-inline: auto;
+}
+
+.course-card__title {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+}
+
+.course-card__description {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+```
+
+Then experiment with:
+
+```text
+px
+%
+em
+rem
+vw
+vh
+dvh
+ch
+fr
+```
+
+Observe how changing the viewport affects each value.
+
+<TryIt
+  title="Experiment with CSS units"
+/>
+
+---
+
+# Key Takeaway
+
+CSS units describe how CSS values are measured.
+
+Important units include:
+
+```text
+px
+%
+em
+rem
+vw
+vh
+vmin
+vmax
+svh
+lvh
+dvh
+ch
+fr
+```
+
+Remember the basic ideas:
+
+```text
+px
+↓
+CSS pixel
+
+%
+↓
+Relative to a property-dependent context
+
+em
+↓
+Relative to the relevant font-size context
+
+rem
+↓
+Relative to the root font size
+
+vw
+↓
+Viewport width
+
+vh
+↓
+Viewport height
+
+ch
+↓
+Character-width-based measurement
+
+fr
+↓
+Fraction of available Grid space
+```
+
+Modern responsive layouts often combine units instead of relying on only one.
+
+For example:
+
+```css
+.container {
+  width: min(100% - 2rem, 1200px);
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+```
+
+The goal is not to memorize every unit.
+
+The goal is to understand **what each unit is relative to and why you would choose it**.
+
+---
+
+# What You Should Know Before Continuing
+
+You should be able to:
+
+- Explain the purpose of CSS units.
+- Distinguish absolute and relative units.
+- Use `px`.
+- Use percentages.
+- Understand percentage context.
+- Use `em`.
+- Use `rem`.
+- Explain the difference between `em` and `rem`.
+- Use `vw`.
+- Use `vh`.
+- Understand `vmin` and `vmax`.
+- Recognize `svh`, `lvh`, and `dvh`.
+- Understand why dynamic viewport units can help on mobile.
+- Recognize container query units.
+- Understand the purpose of `ch`.
+- Recognize `ex`, `lh`, and `rlh`.
+- Understand the `fr` unit used by CSS Grid.
+- Understand unitless values.
+- Understand why zero values can usually omit units.
+- Combine units with CSS functions.
+- Choose units intentionally for responsive layouts.
+
+---
+
+# Next Lesson
+
+Next, we will learn about **CSS Typography**.
+
+You will work with font families, font sizes, font weights, line height, letter spacing, text alignment, text decoration, web fonts, and readable responsive typography.

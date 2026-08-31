@@ -1,0 +1,86 @@
+---
+title: "CSS Grid"
+description: "Master two-dimensional layout, tracks, fractions, repeat, minmax, auto-fit, placement, implicit tracks, and responsive Grid patterns."
+---
+
+# CSS Grid
+
+CSS Grid is a two-dimensional layout system.
+
+## 1. Tracks
+
+Define columns with:
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+```
+
+`fr` represents a flexible share of available grid space.
+
+## 2. Repeat and minmax
+
+```css
+.grid {
+  grid-template-columns:
+    repeat(3, 1fr);
+}
+```
+
+A highly useful responsive pattern is:
+
+```css
+grid-template-columns:
+  repeat(auto-fit, minmax(16rem, 1fr));
+```
+
+## 3. Rows and implicit tracks
+
+Grid can define rows explicitly, but it can also create implicit tracks when items require them. Properties such as `grid-auto-rows` let you control automatically generated tracks.
+
+## 4. Placement
+
+Items can span tracks:
+
+```css
+.feature {
+  grid-column: span 2;
+}
+```
+
+Explicit placement is useful when the visual structure has meaningful relationships.
+
+## 5. Grid versus Flexbox
+
+Use Grid when rows and columns both form part of the layout structure. Use Flexbox when the primary relationship is one-dimensional. They are complementary, not competing technologies.
+
+## 6. Responsive Grid
+
+Grid can often respond fluidly without many breakpoints. Let tracks adapt first, then introduce media queries only when the content or composition genuinely needs a different arrangement.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Grid**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

@@ -1,0 +1,2153 @@
+---
+title: "JavaScript Control Flow"
+description: "Learn how JavaScript controls program execution using conditions, branching, switch statements, loops, early exits, and structured decision-making."
+---
+
+# JavaScript Control Flow
+
+A JavaScript program does not have to execute every statement in a simple top-to-bottom sequence.
+
+Real programs need to make decisions:
+
+```text
+If the user is logged in → show the dashboard
+If payment fails → show an error
+If the score is high → award a bonus
+If an item is unavailable → disable checkout
+```
+
+They also need to repeat work:
+
+```text
+Process every product
+Display every student
+Count from 1 to 100
+Retry an operation
+Read items until a condition changes
+```
+
+**Control flow** is the set of language features that determines which statements execute, when they execute, and how often they execute.
+
+---
+
+# Why Control Flow Matters
+
+Without control flow, programs could mostly:
+
+```text
+Store values
+Calculate values
+Print values
+```
+
+Control flow adds behavior.
+
+For example:
+
+```js
+const age = 20;
+
+if (age >= 18) {
+  console.log("Adult");
+}
+```
+
+The program makes a decision based on data.
+
+That same idea powers:
+
+```text
+Authentication
+Authorization
+Validation
+Games
+Shopping carts
+Dashboards
+Search
+Pagination
+Data processing
+API handling
+```
+
+---
+
+# Sequential Execution
+
+JavaScript normally executes statements in order.
+
+```js
+console.log("Step 1");
+console.log("Step 2");
+console.log("Step 3");
+```
+
+Output:
+
+```text
+Step 1
+Step 2
+Step 3
+```
+
+Control-flow statements allow that normal sequence to branch, repeat, or terminate.
+
+---
+
+# Blocks
+
+A block is a group of statements surrounded by curly braces:
+
+```js
+{
+  const message = "Hello";
+
+  console.log(message);
+}
+```
+
+Blocks are used by many control-flow structures:
+
+```js
+if (...) {
+}
+
+for (...) {
+}
+
+while (...) {
+}
+```
+
+Variables declared with `let` and `const` are block-scoped.
+
+---
+
+# `if`
+
+The basic conditional statement is:
+
+```js
+if (condition) {
+  // code
+}
+```
+
+Example:
+
+```js
+const age = 20;
+
+if (age >= 18) {
+  console.log("You are an adult.");
+}
+```
+
+The block executes only when the condition is truthy.
+
+---
+
+# Boolean Conditions
+
+A condition normally evaluates to a boolean.
+
+```js
+const age = 20;
+
+const isAdult = age >= 18;
+
+if (isAdult) {
+  console.log("Access allowed");
+}
+```
+
+The expression:
+
+```js
+age >= 18
+```
+
+produces:
+
+```text
+true
+```
+
+---
+
+# `if` With a False Condition
+
+```js
+const age = 15;
+
+if (age >= 18) {
+  console.log("Adult");
+}
+```
+
+Nothing is printed because the condition is false.
+
+This is important:
+
+```text
+if
+↓
+condition evaluated
+↓
+true  → execute block
+false → skip block
+```
+
+---
+
+# `else`
+
+Use `else` when there are two alternatives.
+
+```js
+const age = 15;
+
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+```
+
+Exactly one of these blocks executes.
+
+---
+
+# `else if`
+
+Use `else if` when there are multiple mutually exclusive possibilities.
+
+```js
+const score = 75;
+
+if (score >= 90) {
+  console.log("A");
+} else if (score >= 80) {
+  console.log("B");
+} else if (score >= 70) {
+  console.log("C");
+} else {
+  console.log("Needs improvement");
+}
+```
+
+JavaScript checks the conditions from top to bottom.
+
+The first matching branch executes.
+
+---
+
+# Order of Conditions Matters
+
+Consider:
+
+```js
+const score = 95;
+
+if (score >= 50) {
+  console.log("Pass");
+} else if (score >= 90) {
+  console.log("Excellent");
+}
+```
+
+The output is:
+
+```text
+Pass
+```
+
+The `>= 50` condition matched first.
+
+Better:
+
+```js
+if (score >= 90) {
+  console.log("Excellent");
+} else if (score >= 50) {
+  console.log("Pass");
+}
+```
+
+Always consider whether an earlier condition makes later conditions unreachable.
+
+---
+
+# Nested `if`
+
+An `if` can appear inside another `if`.
+
+```js
+const isLoggedIn = true;
+const isAdmin = true;
+
+if (isLoggedIn) {
+  if (isAdmin) {
+    console.log("Admin dashboard");
+  }
+}
+```
+
+Nested conditions are valid, but excessive nesting can make code harder to understand.
+
+Sometimes combining conditions is clearer:
+
+```js
+if (isLoggedIn && isAdmin) {
+  console.log("Admin dashboard");
+}
+```
+
+---
+
+# Truthy Conditions
+
+JavaScript allows expressions that are not literally booleans.
+
+```js
+const username = "Alex";
+
+if (username) {
+  console.log("Username exists");
+}
+```
+
+The non-empty string is truthy.
+
+Similarly:
+
+```js
+const items = [];
+
+if (items) {
+  console.log("This runs");
+}
+```
+
+An empty array is truthy.
+
+Remember that JavaScript truthiness is not the same as checking whether a collection contains elements.
+
+---
+
+# Explicit Boolean Conditions
+
+Compare:
+
+```js
+if (age >= 18) {
+  ...
+}
+```
+
+with:
+
+```js
+if (Boolean(age >= 18)) {
+  ...
+}
+```
+
+The second is unnecessary because the comparison already returns a boolean.
+
+Prefer the simpler version.
+
+---
+
+# Combining Conditions
+
+Use logical operators:
+
+```js
+const age = 25;
+const hasId = true;
+
+if (age >= 18 && hasId) {
+  console.log("Access granted");
+}
+```
+
+OR:
+
+```js
+const isAdmin = false;
+const isModerator = true;
+
+if (isAdmin || isModerator) {
+  console.log("Can moderate");
+}
+```
+
+NOT:
+
+```js
+const isBlocked = false;
+
+if (!isBlocked) {
+  console.log("Allowed");
+}
+```
+
+---
+
+# Guard Conditions
+
+A useful style is to check invalid or exceptional cases early.
+
+Instead of deeply nesting:
+
+```js
+if (user) {
+  if (user.isActive) {
+    if (user.hasPermission) {
+      console.log("Allowed");
+    }
+  }
+}
+```
+
+you can often write:
+
+```js
+if (!user) {
+  console.log("No user");
+} else if (!user.isActive) {
+  console.log("Inactive user");
+} else if (!user.hasPermission) {
+  console.log("Permission denied");
+} else {
+  console.log("Allowed");
+}
+```
+
+In functions, early `return` statements can make this even clearer.
+
+---
+
+# `switch`
+
+A `switch` statement is useful when one value needs to be compared against multiple discrete cases.
+
+```js
+const day = "Monday";
+
+switch (day) {
+  case "Monday":
+    console.log("Start of week");
+    break;
+
+  case "Friday":
+    console.log("Almost weekend");
+    break;
+
+  default:
+    console.log("Regular day");
+}
+```
+
+---
+
+# Why `break` Matters
+
+Without `break`, execution can continue into the next case.
+
+```js
+const value = 1;
+
+switch (value) {
+  case 1:
+    console.log("One");
+
+  case 2:
+    console.log("Two");
+}
+```
+
+This can produce:
+
+```text
+One
+Two
+```
+
+This behavior is called **fall-through**.
+
+Normally, use `break` when you want one matching case to finish.
+
+---
+
+# `default`
+
+The `default` case runs when no case matches.
+
+```js
+const role = "guest";
+
+switch (role) {
+  case "admin":
+    console.log("Admin");
+    break;
+
+  case "user":
+    console.log("User");
+    break;
+
+  default:
+    console.log("Unknown role");
+}
+```
+
+---
+
+# Grouping Cases
+
+Sometimes multiple cases should perform the same action.
+
+```js
+const day = "Saturday";
+
+switch (day) {
+  case "Saturday":
+  case "Sunday":
+    console.log("Weekend");
+    break;
+
+  default:
+    console.log("Weekday");
+}
+```
+
+Both weekend cases share the same block.
+
+---
+
+# `switch` vs `if/else`
+
+Use `switch` when:
+
+```text
+One expression
+Many discrete known values
+```
+
+Example:
+
+```js
+switch (role) {
+  ...
+}
+```
+
+Use `if/else` when conditions involve ranges or complex logic:
+
+```js
+if (score >= 90) {
+  ...
+}
+```
+
+Neither is automatically better.
+
+Choose the structure that communicates the decision clearly.
+
+---
+
+# `for` Loop
+
+A `for` loop repeats code while a condition remains true.
+
+Basic structure:
+
+```js
+for (initialization; condition; update) {
+  // repeated code
+}
+```
+
+Example:
+
+```js
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+```
+
+---
+
+# Understanding a `for` Loop
+
+```js
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+The three parts are:
+
+```text
+let i = 1
+→ initialization
+
+i <= 5
+→ condition
+
+i++
+→ update
+```
+
+Execution:
+
+```text
+initialize
+check
+run body
+update
+check again
+...
+```
+
+---
+
+# Loop Counters
+
+Counters are commonly used with loops.
+
+```js
+for (let count = 0; count < 3; count++) {
+  console.log("Hello");
+}
+```
+
+Output:
+
+```text
+Hello
+Hello
+Hello
+```
+
+The loop runs three times because:
+
+```text
+count = 0
+count = 1
+count = 2
+```
+
+At `count = 3`, the condition becomes false.
+
+---
+
+# Off-by-One Errors
+
+A common mistake is using the wrong boundary.
+
+```js
+for (let i = 0; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+This prints:
+
+```text
+0
+1
+2
+3
+4
+5
+```
+
+That is six iterations.
+
+If you wanted five values:
+
+```js
+for (let i = 0; i < 5; i++) {
+  console.log(i);
+}
+```
+
+prints:
+
+```text
+0
+1
+2
+3
+4
+```
+
+Always decide whether your boundary should be:
+
+```text
+<
+<=
+>
+>=
+```
+
+---
+
+# Looping Over an Array With `for`
+
+```js
+const languages = ["HTML", "CSS", "JavaScript"];
+
+for (let i = 0; i < languages.length; i++) {
+  console.log(languages[i]);
+}
+```
+
+Output:
+
+```text
+HTML
+CSS
+JavaScript
+```
+
+This pattern is foundational.
+
+---
+
+# `while`
+
+A `while` loop repeats while its condition is true.
+
+```js
+let count = 1;
+
+while (count <= 5) {
+  console.log(count);
+
+  count++;
+}
+```
+
+The condition is checked before every iteration.
+
+---
+
+# Avoiding Infinite Loops
+
+This is dangerous:
+
+```js
+let count = 1;
+
+while (count <= 5) {
+  console.log(count);
+}
+```
+
+`count` never changes.
+
+Therefore:
+
+```text
+count <= 5
+```
+
+remains true forever.
+
+A loop needs a reliable path toward termination.
+
+---
+
+# `do...while`
+
+A `do...while` loop executes its body at least once.
+
+```js
+let count = 10;
+
+do {
+  console.log(count);
+
+  count++;
+} while (count < 5);
+```
+
+Even though the condition is initially false, the body executes once.
+
+Output:
+
+```text
+10
+```
+
+Use `do...while` when the body must run before the condition is tested.
+
+---
+
+# `for...of`
+
+`for...of` is convenient for iterating over iterable values such as arrays and strings.
+
+```js
+const languages = ["HTML", "CSS", "JavaScript"];
+
+for (const language of languages) {
+  console.log(language);
+}
+```
+
+Output:
+
+```text
+HTML
+CSS
+JavaScript
+```
+
+This is often clearer than manually managing an array index when you do not need the index.
+
+---
+
+# `for...of` With Strings
+
+```js
+const word = "Code";
+
+for (const character of word) {
+  console.log(character);
+}
+```
+
+Output:
+
+```text
+C
+o
+d
+e
+```
+
+---
+
+# `for...in`
+
+`for...in` iterates over enumerable property keys.
+
+For an object:
+
+```js
+const user = {
+  name: "Alex",
+  age: 21
+};
+
+for (const key in user) {
+  console.log(key, user[key]);
+}
+```
+
+Possible output:
+
+```text
+name Alex
+age 21
+```
+
+For arrays, prefer `for...of` or array methods rather than `for...in`, because `for...in` is designed around object property keys.
+
+---
+
+# `break`
+
+`break` exits a loop immediately.
+
+```js
+for (let i = 1; i <= 10; i++) {
+  if (i === 5) {
+    break;
+  }
+
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+```
+
+The loop stops when `i` becomes `5`.
+
+---
+
+# `continue`
+
+`continue` skips the current iteration and proceeds to the next one.
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+1
+2
+4
+5
+```
+
+Use it when skipping certain items makes the logic clearer.
+
+---
+
+# `break` vs `continue`
+
+Remember:
+
+```text
+break
+↓
+leave the loop
+
+continue
+↓
+skip this iteration
+↓
+continue with the next iteration
+```
+
+---
+
+# Nested Loops
+
+Loops can contain other loops.
+
+```js
+for (let row = 1; row <= 3; row++) {
+  for (let column = 1; column <= 3; column++) {
+    console.log(row, column);
+  }
+}
+```
+
+This is useful for:
+
+```text
+Matrices
+Grids
+Tables
+Combinations
+Nested data
+```
+
+But nested loops can become expensive when datasets are large.
+
+---
+
+# Labeled Statements
+
+JavaScript allows labels:
+
+```js
+outerLoop:
+for (let i = 0; i < 3; i++) {
+  for (let j = 0; j < 3; j++) {
+    if (i === 1 && j === 1) {
+      break outerLoop;
+    }
+
+    console.log(i, j);
+  }
+}
+```
+
+A labeled `break` can exit an outer loop.
+
+Labels are valid but uncommon in normal application code. Prefer clearer structure when possible.
+
+---
+
+# Early `return`
+
+Inside a function, `return` can terminate execution of that function.
+
+```js
+function checkAge(age) {
+  if (age < 18) {
+    return "Minor";
+  }
+
+  return "Adult";
+}
+```
+
+This can prevent unnecessary nesting.
+
+Early returns are especially useful for validation and guard clauses.
+
+Functions will be studied in depth later.
+
+---
+
+# Control Flow and Functions
+
+A function can contain control flow:
+
+```js
+function getDiscount(price) {
+  if (price >= 5000) {
+    return 500;
+  }
+
+  return 0;
+}
+```
+
+Later, functions will let us package these decisions into reusable behavior.
+
+---
+
+# Control Flow and User Input
+
+Suppose a form provides:
+
+```js
+const age = 21;
+```
+
+A program can validate it:
+
+```js
+if (age < 0) {
+  console.log("Invalid age");
+} else if (age < 18) {
+  console.log("Minor");
+} else {
+  console.log("Adult");
+}
+```
+
+The program handles multiple possible states.
+
+---
+
+# Control Flow and Authentication
+
+```js
+const isLoggedIn = true;
+const isVerified = true;
+
+if (!isLoggedIn) {
+  console.log("Please log in");
+} else if (!isVerified) {
+  console.log("Verify your account");
+} else {
+  console.log("Welcome");
+}
+```
+
+This pattern appears in real applications.
+
+---
+
+# Control Flow and Shopping
+
+```js
+const stock = 4;
+const requestedQuantity = 3;
+
+if (stock <= 0) {
+  console.log("Out of stock");
+} else if (requestedQuantity > stock) {
+  console.log("Not enough stock");
+} else {
+  console.log("Added to cart");
+}
+```
+
+Business rules are often implemented through combinations of conditions.
+
+---
+
+# Control Flow and Validation
+
+Good validation checks important cases explicitly:
+
+```js
+const email = "";
+
+if (!email) {
+  console.log("Email is required");
+} else {
+  console.log("Email provided");
+}
+```
+
+Later, you will learn stronger validation techniques for real-world data.
+
+---
+
+# Common Mistake: Missing Braces
+
+Although JavaScript permits some single-statement `if` blocks without braces:
+
+```js
+if (isLoggedIn)
+  console.log("Welcome");
+```
+
+using braces is generally clearer:
+
+```js
+if (isLoggedIn) {
+  console.log("Welcome");
+}
+```
+
+Especially in production code, braces reduce accidental errors when adding statements later.
+
+---
+
+# Common Mistake: Wrong Condition Order
+
+Incorrect:
+
+```js
+if (score >= 40) {
+  console.log("Pass");
+} else if (score >= 90) {
+  console.log("Excellent");
+}
+```
+
+The second branch can never execute.
+
+Correct:
+
+```js
+if (score >= 90) {
+  console.log("Excellent");
+} else if (score >= 40) {
+  console.log("Pass");
+}
+```
+
+---
+
+# Common Mistake: Infinite `while` Loop
+
+Incorrect:
+
+```js
+let count = 0;
+
+while (count < 5) {
+  console.log(count);
+}
+```
+
+The update is missing.
+
+Correct:
+
+```js
+let count = 0;
+
+while (count < 5) {
+  console.log(count);
+  count++;
+}
+```
+
+---
+
+# Common Mistake: Off-by-One
+
+Incorrect when you want five iterations:
+
+```js
+for (let i = 0; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+Correct:
+
+```js
+for (let i = 0; i < 5; i++) {
+  console.log(i);
+}
+```
+
+---
+
+# Common Mistake: Forgetting `break`
+
+```js
+switch (role) {
+  case "admin":
+    console.log("Admin");
+  case "user":
+    console.log("User");
+}
+```
+
+If fall-through is not intended, add:
+
+```js
+break;
+```
+
+---
+
+# Common Mistake: Using `for...in` for Arrays
+
+Avoid:
+
+```js
+const numbers = [10, 20, 30];
+
+for (const index in numbers) {
+  console.log(index);
+}
+```
+
+This gives property keys, typically:
+
+```text
+0
+1
+2
+```
+
+For values:
+
+```js
+for (const number of numbers) {
+  console.log(number);
+}
+```
+
+---
+
+# Debugging Lab 1
+
+What does this print?
+
+```js
+const score = 85;
+
+if (score >= 50) {
+  console.log("Pass");
+} else if (score >= 80) {
+  console.log("Excellent");
+} else {
+  console.log("Fail");
+}
+```
+
+Is that the result you intended?
+
+Fix the logic if necessary.
+
+---
+
+# Debugging Lab 2
+
+Find why this loop never ends:
+
+```js
+let i = 0;
+
+while (i < 5) {
+  console.log(i);
+}
+```
+
+Add the minimum change required to make it terminate.
+
+---
+
+# Debugging Lab 3
+
+How many times does this execute?
+
+```js
+for (let i = 0; i <= 10; i++) {
+  console.log(i);
+}
+```
+
+Then modify it to execute exactly ten times.
+
+---
+
+# Debugging Lab 4
+
+What is wrong?
+
+```js
+const numbers = [10, 20, 30];
+
+for (const number in numbers) {
+  console.log(numbers[number] * 2);
+}
+```
+
+This may work for a simple array, but is `for...in` the best tool here?
+
+Rewrite it with `for...of`.
+
+---
+
+# Debugging Lab 5
+
+Predict the output:
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+
+  console.log(i);
+}
+```
+
+Explain why `3` is missing.
+
+---
+
+# Practice: Conditions
+
+## Exercise 1
+
+Create an age variable.
+
+Print:
+
+```text
+Minor
+Adult
+```
+
+based on the age.
+
+## Exercise 2
+
+Create a score.
+
+Print:
+
+```text
+Fail
+Pass
+Excellent
+```
+
+using sensible ranges.
+
+## Exercise 3
+
+Check whether a number is:
+
+```text
+Positive
+Negative
+Zero
+```
+
+## Exercise 4
+
+Check whether a user is allowed to access a page based on:
+
+```text
+logged in
+verified
+not blocked
+```
+
+---
+
+# Practice: `switch`
+
+## Exercise 5
+
+Create a `switch` for:
+
+```text
+admin
+editor
+author
+user
+guest
+```
+
+Print a suitable description for each.
+
+## Exercise 6
+
+Create a `switch` for numbers `1` through `7` representing weekdays.
+
+## Exercise 7
+
+Group Saturday and Sunday into one weekend case.
+
+---
+
+# Practice: Loops
+
+## Exercise 8
+
+Print numbers:
+
+```text
+1 to 20
+```
+
+## Exercise 9
+
+Print even numbers from:
+
+```text
+2 to 20
+```
+
+## Exercise 10
+
+Print odd numbers from:
+
+```text
+1 to 19
+```
+
+## Exercise 11
+
+Calculate the sum of numbers from:
+
+```text
+1 to 100
+```
+
+## Exercise 12
+
+Print the multiplication table of a number.
+
+---
+
+# Practice: Arrays
+
+## Exercise 13
+
+Given:
+
+```js
+const products = ["Laptop", "Mouse", "Keyboard"];
+```
+
+Print every product using:
+
+```text
+for
+for...of
+```
+
+Compare the readability.
+
+## Exercise 14
+
+Given an array of numbers, calculate the total using a loop.
+
+## Exercise 15
+
+Count how many numbers are greater than `50`.
+
+## Exercise 16
+
+Find the first negative number and stop searching once you find it.
+
+Use `break`.
+
+---
+
+# Practice: `continue`
+
+## Exercise 17
+
+Print numbers from `1` to `20` but skip multiples of `3`.
+
+## Exercise 18
+
+Given an array of products, skip unavailable products.
+
+---
+
+# Practice: Nested Loops
+
+## Exercise 19
+
+Print a 5 × 5 grid of coordinates:
+
+```text
+row 1, column 1
+row 1, column 2
+...
+```
+
+## Exercise 20
+
+Print this pattern:
+
+```text
+*
+**
+***
+****
+*****
+```
+
+Use nested or controlled loops.
+
+---
+
+# Output Prediction
+
+Predict the result before running.
+
+## Question 1
+
+```js
+if (true) {
+  console.log("A");
+}
+
+console.log("B");
+```
+
+## Question 2
+
+```js
+const age = 17;
+
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+```
+
+## Question 3
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+```
+
+## Question 4
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+
+  console.log(i);
+}
+```
+
+## Question 5
+
+```js
+let i = 0;
+
+while (i < 3) {
+  console.log(i);
+  i++;
+}
+```
+
+## Question 6
+
+```js
+const value = 2;
+
+switch (value) {
+  case 1:
+    console.log("One");
+    break;
+  case 2:
+    console.log("Two");
+    break;
+  default:
+    console.log("Other");
+}
+```
+
+## Question 7
+
+```js
+const value = 1;
+
+switch (value) {
+  case 1:
+    console.log("One");
+  case 2:
+    console.log("Two");
+}
+```
+
+## Question 8
+
+```js
+const values = [10, 20, 30];
+
+for (const value of values) {
+  console.log(value);
+}
+```
+
+## Question 9
+
+```js
+for (let i = 5; i > 2; i--) {
+  console.log(i);
+}
+```
+
+## Question 10
+
+```js
+const age = 25;
+const hasId = false;
+
+if (age >= 18 && hasId) {
+  console.log("Allowed");
+} else {
+  console.log("Denied");
+}
+```
+
+---
+
+# Coding Challenge 1 — Grade Calculator
+
+Create a program that accepts a score and produces:
+
+```text
+Invalid
+Fail
+Pass
+Good
+Excellent
+```
+
+Requirements:
+
+```text
+Handle invalid scores
+Use ordered conditions
+Explain the thresholds
+Test boundary values
+```
+
+Test:
+
+```text
+-1
+0
+39
+40
+59
+60
+79
+80
+89
+90
+100
+101
+```
+
+---
+
+# Coding Challenge 2 — Login Flow
+
+Create a login decision system using:
+
+```text
+isLoggedIn
+isVerified
+isBlocked
+```
+
+The program should display an appropriate message for every state.
+
+Test all meaningful combinations.
+
+Then refactor the code to reduce unnecessary nesting.
+
+---
+
+# Coding Challenge 3 — Inventory Processor
+
+Given:
+
+```js
+const products = [
+  { name: "Laptop", stock: 3 },
+  { name: "Mouse", stock: 0 },
+  { name: "Keyboard", stock: 5 }
+];
+```
+
+Loop through the products.
+
+Display:
+
+```text
+Available
+Out of stock
+```
+
+Then calculate how many products are currently available.
+
+---
+
+# Coding Challenge 4 — Number Analyzer
+
+Given an array of numbers:
+
+```text
+Find the first negative number
+Count positive numbers
+Count zeros
+Calculate the total
+Stop early when a specific condition is met
+```
+
+Use appropriate loops, conditions, `break`, and `continue`.
+
+---
+
+# Coding Challenge 5 — Menu System
+
+Create a menu system using `switch`.
+
+Options:
+
+```text
+1 → View profile
+2 → View orders
+3 → Settings
+4 → Help
+5 → Logout
+```
+
+Handle an invalid option.
+
+Then rewrite the same behavior using `if/else`.
+
+Compare which version communicates the menu structure more clearly.
+
+---
+
+# Advanced Challenge — Transaction Processor
+
+Create a simplified transaction processor.
+
+Each transaction contains:
+
+```text
+type
+amount
+status
+```
+
+Possible types:
+
+```text
+deposit
+withdrawal
+refund
+```
+
+Possible statuses:
+
+```text
+pending
+completed
+failed
+```
+
+Your program should:
+
+1. Loop through transactions.
+2. Ignore failed transactions.
+3. Handle each transaction type.
+4. Calculate the resulting balance.
+5. Count completed transactions.
+6. Stop processing if a transaction has an invalid amount.
+7. Print a final summary.
+
+Think carefully about:
+
+```text
+Validation
+Condition order
+Loop termination
+continue
+break
+```
+
+---
+
+# Advanced Challenge — Nested Data
+
+Consider:
+
+```js
+const departments = [
+  {
+    name: "Development",
+    employees: [
+      { name: "Alex", active: true },
+      { name: "Sam", active: false }
+    ]
+  },
+  {
+    name: "Design",
+    employees: [
+      { name: "Jordan", active: true }
+    ]
+  }
+];
+```
+
+Use nested loops to:
+
+```text
+Print every department
+Print every employee
+Count active employees
+Skip inactive employees
+```
+
+Then consider how you would solve the same problem using array methods after you learn them.
+
+---
+
+# Control Flow Design Principles
+
+Good control flow should be:
+
+```text
+Readable
+Predictable
+Easy to test
+Easy to debug
+Appropriate for the problem
+```
+
+Avoid:
+
+```text
+Deep nesting
+Huge conditional chains
+Unreachable branches
+Infinite loops
+Unnecessary break/continue
+Clever but confusing expressions
+```
+
+The objective is not to use every control-flow feature.
+
+The objective is to express the program's behavior clearly.
+
+---
+
+# Choosing the Right Tool
+
+Use:
+
+```text
+if
+→ one or several conditions
+
+if / else
+→ two alternatives
+
+else if
+→ multiple conditional ranges or rules
+
+switch
+→ one value with multiple discrete cases
+
+for
+→ known/reasonably structured iteration
+
+while
+→ repeat while a condition remains true
+
+do...while
+→ body must execute at least once
+
+for...of
+→ iterate over values
+
+for...in
+→ iterate over enumerable object keys
+
+break
+→ stop the loop/switch
+
+continue
+→ skip the current iteration
+
+return
+→ exit a function
+```
+
+---
+
+# Control Flow and Maintainability
+
+Consider:
+
+```js
+if (user) {
+  if (user.active) {
+    if (user.verified) {
+      if (user.hasPermission) {
+        // ...
+      }
+    }
+  }
+}
+```
+
+This can become difficult to maintain.
+
+A guard-style approach can be easier:
+
+```js
+if (!user) {
+  return;
+}
+
+if (!user.active) {
+  return;
+}
+
+if (!user.verified) {
+  return;
+}
+
+if (!user.hasPermission) {
+  return;
+}
+
+// Main logic
+```
+
+The best structure depends on the surrounding function and requirements, but reducing unnecessary nesting is a useful design principle.
+
+---
+
+<PracticeBox
+  title="Control flow mastery"
+  description="Build a small command-line style application with validation, multiple decisions, a switch menu, loops, break, continue, and at least one early return."
+  hint="Do not add control-flow features just to satisfy a checklist. Use each one where it naturally improves the program."
+/>
+
+<PracticeBox
+  title="Loop debugging lab"
+  description="Create three broken loops: one infinite loop, one off-by-one loop, and one loop that skips the wrong values. Diagnose and correct each."
+  hint="Before running a loop, write down its first value, last expected value, number of iterations, and update step."
+/>
+
+<Quiz
+  question="Which statement executes when an if condition is false and no earlier branch matches?"
+  options={[
+    "The if block",
+    "The else block, if one exists",
+    "Every else-if block",
+    "The program always stops"
+  ]}
+  answer={1}
+  explanation="If the condition is false, JavaScript checks the next else-if branch or executes else when no earlier branch matches."
+/>
+
+<Quiz
+  question="Why is break commonly used inside switch cases?"
+  options={[
+    "To repeat the case",
+    "To prevent unintended fall-through into later cases",
+    "To convert the value to a string",
+    "To start a loop"
+  ]}
+  answer={1}
+  explanation="break exits the switch so execution does not continue into later cases unless fall-through is intentionally desired."
+/>
+
+<Quiz
+  question="Which loop is usually convenient when you need the values of an array rather than its indexes?"
+  options={[
+    "for...in",
+    "for...of",
+    "switch",
+    "do...while"
+  ]}
+  answer={1}
+  explanation="for...of iterates over iterable values, making it a natural choice when array indexes are not needed."
+/>
+
+<Quiz
+  question="What is the main danger of a while loop whose controlling value never changes?"
+  options={[
+    "It always returns undefined",
+    "It creates an infinite loop",
+    "It automatically becomes a switch",
+    "It deletes the variable"
+  ]}
+  answer={1}
+  explanation="If the condition remains true and there is no other exit path, the loop can continue indefinitely."
+/>
+
+<Quiz
+  question="When is switch often a good fit?"
+  options={[
+    "When comparing one value against several discrete known cases",
+    "Only when calculating averages",
+    "Only for arrays",
+    "Whenever a loop is required"
+  ]}
+  answer={0}
+  explanation="switch is useful when one expression needs to be matched against several discrete cases."
+/>
+
+<Quiz
+  question="What does continue do inside a loop?"
+  options={[
+    "Terminates the entire program",
+    "Exits the function permanently",
+    "Skips the current iteration and proceeds toward the next iteration",
+    "Restarts the JavaScript engine"
+  ]}
+  answer={2}
+  explanation="continue skips the remainder of the current iteration and continues with the loop's next iteration."
+/>
+
+<TryIt title="Experiment with JavaScript control flow" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain what control flow means.
+- Use `if`, `else`, and `else if`.
+- Order conditional branches correctly.
+- Combine conditions with logical operators.
+- Use guard-style logic to reduce unnecessary nesting.
+- Use `switch` and `default`.
+- Explain switch fall-through.
+- Use `break` and `continue`.
+- Build `for` loops.
+- Build `while` loops.
+- Build `do...while` loops.
+- Use `for...of` for iterable values.
+- Use `for...in` for enumerable object keys.
+- Recognize off-by-one errors.
+- Prevent infinite loops.
+- Work with nested loops.
+- Use early `return` inside functions.
+- Choose the appropriate control-flow structure for a problem.
+- Debug control-flow mistakes.
+- Build small programs that combine decisions and iteration.
+
+---
+
+# Final Challenge
+
+Build a **Console-Based Store Manager**.
+
+Your program should process a collection of products and support:
+
+```text
+View products
+Check stock
+Calculate inventory value
+Find unavailable products
+Find products above a chosen price
+Stop processing when invalid data is encountered
+```
+
+Use:
+
+```text
+if / else
+switch
+for or for...of
+continue
+break
+```
+
+Your program should also handle:
+
+```text
+Empty product list
+Zero stock
+Negative stock
+Invalid price
+Missing product name
+```
+
+Before writing the code, design the control flow on paper:
+
+```text
+Input
+  ↓
+Validate
+  ↓
+Choose operation
+  ↓
+Process products
+  ↓
+Handle exceptional cases
+  ↓
+Produce result
+```
+
+Then implement it.
+
+Finally, test boundary cases and explain why every branch and loop behaves as expected.
+
+---
+
+# Next Lesson
+
+Continue to **Loops** to learn how to package logic into reusable blocks, accept inputs through parameters, return values, control scope, and build reusable JavaScript behavior.

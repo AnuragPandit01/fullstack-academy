@@ -1,0 +1,1748 @@
+# CSS Selectors
+
+CSS selectors are used to tell the browser **which HTML elements a CSS rule should apply to**.
+
+If CSS properties and values describe **what should change**, selectors describe **where that change should happen**.
+
+For example:
+
+```css
+p {
+  color: blue;
+}
+```
+
+Here:
+
+```text
+p
+↓
+Selector
+
+color
+↓
+Property
+
+blue
+↓
+Value
+```
+
+The selector is what connects your CSS rule to HTML.
+
+---
+
+## Why selectors matter
+
+Consider this HTML:
+
+```html
+<h1>FullStack Academy</h1>
+
+<p>Learn HTML.</p>
+
+<p>Learn CSS.</p>
+
+<p>Learn JavaScript.</p>
+```
+
+Suppose you want all paragraphs to be gray.
+
+You can write:
+
+```css
+p {
+  color: gray;
+}
+```
+
+The browser finds every matching `<p>` element and applies the declaration.
+
+Selectors therefore control **which elements receive your styles**.
+
+---
+
+## The basic structure
+
+A CSS rule has this structure:
+
+```css
+selector {
+  property: value;
+}
+```
+
+For example:
+
+```css
+h1 {
+  color: orange;
+}
+```
+
+The browser reads this as:
+
+```text
+Find matching h1 elements
+        ↓
+Apply color: orange
+```
+
+---
+
+## Universal selector
+
+The universal selector is:
+
+```css
+*
+```
+
+It matches all elements.
+
+For example:
+
+```css
+* {
+  box-sizing: border-box;
+}
+```
+
+This rule targets every element.
+
+A common use is applying a predictable box-sizing model:
+
+```css
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+```
+
+The universal selector is powerful, so use it intentionally.
+
+---
+
+## Element selectors
+
+An element selector targets HTML elements by their tag name.
+
+For example:
+
+```css
+p {
+  color: gray;
+}
+```
+
+This targets:
+
+```html
+<p>First paragraph</p>
+<p>Second paragraph</p>
+```
+
+Another example:
+
+```css
+h1 {
+  font-size: 40px;
+}
+```
+
+This targets `<h1>` elements.
+
+Other examples:
+
+```css
+button {
+  padding: 12px 20px;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+```
+
+Element selectors are useful when a style should consistently apply to an entire element type.
+
+---
+
+## Class selectors
+
+Class selectors begin with a period:
+
+```css
+.class-name
+```
+
+Suppose the HTML is:
+
+```html
+<p class="intro">
+  Welcome to CSS.
+</p>
+```
+
+The CSS can be:
+
+```css
+.intro {
+  color: gray;
+}
+```
+
+The browser finds elements containing the `intro` class.
+
+---
+
+## Reusing classes
+
+A class can normally be applied to multiple elements.
+
+HTML:
+
+```html
+<p class="highlight">
+  Learn HTML.
+</p>
+
+<p class="highlight">
+  Learn CSS.
+</p>
+
+<p class="highlight">
+  Learn JavaScript.
+</p>
+```
+
+CSS:
+
+```css
+.highlight {
+  background-color: yellow;
+}
+```
+
+All three elements can receive the same style.
+
+This makes classes extremely useful for reusable component styles.
+
+---
+
+## Multiple classes on one element
+
+An element can have more than one class.
+
+For example:
+
+```html
+<button class="button primary">
+  Start Learning
+</button>
+```
+
+CSS:
+
+```css
+.button {
+  padding: 12px 20px;
+}
+
+.primary {
+  background-color: blue;
+  color: white;
+}
+```
+
+The button receives both sets of styles.
+
+This is useful when one class represents a common component style and another represents a variation.
+
+---
+
+## ID selectors
+
+ID selectors begin with `#`.
+
+HTML:
+
+```html
+<h1 id="page-title">
+  CSS Fundamentals
+</h1>
+```
+
+CSS:
+
+```css
+#page-title {
+  color: orange;
+}
+```
+
+The selector:
+
+```css
+#page-title
+```
+
+targets the element whose ID is `page-title`.
+
+---
+
+## IDs versus classes
+
+A class is generally intended for reusable styling.
+
+An ID identifies a particular element in a document.
+
+For example:
+
+```html
+<h1 id="page-title">
+  CSS Fundamentals
+</h1>
+
+<p class="description">
+  Learn CSS selectors.
+</p>
+
+<p class="description">
+  Practice writing selectors.
+</p>
+```
+
+Here:
+
+```text
+#page-title
+↓
+Specific element identity
+
+.description
+↓
+Reusable styling
+```
+
+For most reusable component styling, classes are the better choice.
+
+---
+
+## Grouping selectors
+
+You can apply the same rule to several selectors by separating them with commas.
+
+For example:
+
+```css
+h1,
+h2,
+h3 {
+  font-family: Arial, sans-serif;
+}
+```
+
+This means:
+
+```text
+h1
+h2
+h3
+↓
+All receive the same declarations
+```
+
+Without grouping, you would have to repeat the rule:
+
+```css
+h1 {
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  font-family: Arial, sans-serif;
+}
+
+h3 {
+  font-family: Arial, sans-serif;
+}
+```
+
+Grouping reduces unnecessary repetition.
+
+---
+
+## Descendant selectors
+
+A descendant selector uses a space between selectors.
+
+For example:
+
+```css
+.card p {
+  color: gray;
+}
+```
+
+This means:
+
+```text
+p elements
+that are somewhere inside
+.card
+```
+
+HTML:
+
+```html
+<article class="card">
+
+  <h2>CSS</h2>
+
+  <p>
+    Learn CSS selectors.
+  </p>
+
+</article>
+```
+
+The paragraph matches:
+
+```css
+.card p
+```
+
+---
+
+## Descendant selectors can go deeper
+
+Consider:
+
+```html
+<article class="card">
+
+  <div class="content">
+
+    <p>
+      Learn CSS.
+    </p>
+
+  </div>
+
+</article>
+```
+
+This selector:
+
+```css
+.card p {
+  color: gray;
+}
+```
+
+still matches the paragraph.
+
+The paragraph does not have to be a direct child.
+
+It only needs to be a descendant.
+
+---
+
+## Child selectors
+
+The child combinator is:
+
+```css
+>
+```
+
+For example:
+
+```css
+.card > p {
+  color: gray;
+}
+```
+
+This targets `<p>` elements that are **direct children** of `.card`.
+
+Consider:
+
+```html
+<article class="card">
+
+  <p>Direct child</p>
+
+  <div>
+    <p>Nested paragraph</p>
+  </div>
+
+</article>
+```
+
+The selector:
+
+```css
+.card > p
+```
+
+matches:
+
+```html
+<p>Direct child</p>
+```
+
+but not:
+
+```html
+<p>Nested paragraph</p>
+```
+
+because the second paragraph is inside a `<div>`.
+
+---
+
+## Descendant versus child
+
+Compare:
+
+```css
+.card p {
+  color: blue;
+}
+```
+
+and:
+
+```css
+.card > p {
+  color: red;
+}
+```
+
+The first means:
+
+```text
+Any p inside .card
+```
+
+The second means:
+
+```text
+Only p elements directly inside .card
+```
+
+Understanding this difference is important when building complex interfaces.
+
+---
+
+## Adjacent sibling selector
+
+The adjacent sibling combinator is:
+
+```css
++
+```
+
+It selects an element that comes **immediately after** another element.
+
+For example:
+
+```css
+h2 + p {
+  margin-top: 0;
+}
+```
+
+HTML:
+
+```html
+<h2>CSS Selectors</h2>
+
+<p>
+  This paragraph immediately follows the heading.
+</p>
+```
+
+The paragraph matches because it is the next sibling after `<h2>`.
+
+---
+
+## General sibling selector
+
+The general sibling combinator is:
+
+```css
+~
+```
+
+It selects matching siblings that appear after another element.
+
+For example:
+
+```css
+h2 ~ p {
+  color: gray;
+}
+```
+
+HTML:
+
+```html
+<h2>CSS Selectors</h2>
+
+<p>First paragraph.</p>
+
+<div>Some other content.</div>
+
+<p>Another paragraph.</p>
+```
+
+Both paragraphs can match because they are siblings that occur after the `<h2>`.
+
+The second paragraph does not have to be immediately after the heading.
+
+---
+
+## Attribute selectors
+
+CSS can select elements based on attributes.
+
+For example:
+
+```css
+[type="email"] {
+  border-color: blue;
+}
+```
+
+This targets:
+
+```html
+<input type="email">
+```
+
+Another example:
+
+```css
+[target="_blank"] {
+  text-decoration: underline;
+}
+```
+
+This can target links such as:
+
+```html
+<a href="/docs" target="_blank">
+  Documentation
+</a>
+```
+
+Attribute selectors are especially useful for forms and state-like HTML attributes.
+
+---
+
+## Attribute exists selector
+
+You can select elements simply because an attribute exists.
+
+For example:
+
+```css
+[disabled] {
+  opacity: 0.5;
+}
+```
+
+This targets elements containing the `disabled` attribute.
+
+HTML:
+
+```html
+<button disabled>
+  Submit
+</button>
+```
+
+---
+
+## Attribute starts-with selector
+
+The `^=` operator means an attribute value starts with a specific string.
+
+For example:
+
+```css
+a[href^="https://"] {
+  color: green;
+}
+```
+
+This can target links whose `href` begins with:
+
+```text
+https://
+```
+
+---
+
+## Attribute ends-with selector
+
+The `$=` operator means an attribute value ends with a specific string.
+
+For example:
+
+```css
+a[href$=".pdf"] {
+  color: red;
+}
+```
+
+This can target PDF links:
+
+```html
+<a href="/files/guide.pdf">
+  Download guide
+</a>
+```
+
+---
+
+## Attribute contains selector
+
+The `*=` operator means an attribute value contains a particular string.
+
+For example:
+
+```css
+a[href*="github"] {
+  font-weight: bold;
+}
+```
+
+This can match URLs containing:
+
+```text
+github
+```
+
+---
+
+## Combining selectors
+
+Selectors can be combined.
+
+For example:
+
+```css
+.card.featured {
+  border: 2px solid orange;
+}
+```
+
+This means:
+
+```text
+An element that has BOTH:
+.card
+.featured
+```
+
+HTML:
+
+```html
+<article class="card featured">
+  Featured course
+</article>
+```
+
+---
+
+## Element and class combination
+
+You can combine an element selector with a class selector.
+
+For example:
+
+```css
+button.primary {
+  background-color: blue;
+}
+```
+
+This means:
+
+```text
+button
++
+.primary
+```
+
+The selector matches:
+
+```html
+<button class="primary">
+  Start
+</button>
+```
+
+It does not match:
+
+```html
+<a class="primary">
+  Start
+</a>
+```
+
+because the element is not a button.
+
+---
+
+## Class combinations
+
+You can require several classes:
+
+```css
+.card.featured.active {
+  border: 2px solid orange;
+}
+```
+
+The element must contain all three classes:
+
+```html
+<article class="card featured active">
+  Course
+</article>
+```
+
+---
+
+## The `:not()` pseudo-class
+
+The `:not()` pseudo-class allows you to exclude matching elements.
+
+For example:
+
+```css
+button:not(.primary) {
+  background-color: gray;
+}
+```
+
+This means:
+
+```text
+Select buttons
+except buttons with .primary
+```
+
+HTML:
+
+```html
+<button class="primary">
+  Save
+</button>
+
+<button>
+  Cancel
+</button>
+```
+
+The second button matches the rule.
+
+---
+
+## The `:first-child` pseudo-class
+
+`:first-child` selects an element when it is the first child of its parent.
+
+For example:
+
+```css
+li:first-child {
+  font-weight: bold;
+}
+```
+
+HTML:
+
+```html
+<ul>
+
+  <li>First</li>
+  <li>Second</li>
+  <li>Third</li>
+
+</ul>
+```
+
+The first `<li>` matches.
+
+---
+
+## The `:last-child` pseudo-class
+
+`:last-child` selects an element when it is the last child of its parent.
+
+```css
+li:last-child {
+  border-bottom: none;
+}
+```
+
+This is commonly useful for lists.
+
+---
+
+## The `:nth-child()` pseudo-class
+
+`:nth-child()` lets you select elements based on their position.
+
+For example:
+
+```css
+li:nth-child(2) {
+  color: blue;
+}
+```
+
+This selects the second child.
+
+You can also use:
+
+```css
+li:nth-child(odd) {
+  background-color: #f5f5f5;
+}
+```
+
+and:
+
+```css
+li:nth-child(even) {
+  background-color: white;
+}
+```
+
+This is useful for alternating table rows and list items.
+
+---
+
+## The `:hover` pseudo-class
+
+`:hover` matches an element while the pointer is over it.
+
+For example:
+
+```css
+button:hover {
+  transform: translateY(-2px);
+}
+```
+
+This creates a visual interaction when the user points at the button.
+
+---
+
+## The `:focus` pseudo-class
+
+`:focus` matches an element when it receives focus.
+
+For example:
+
+```css
+input:focus {
+  border-color: blue;
+}
+```
+
+Keyboard users can also move focus between interactive elements.
+
+Never remove focus styles without providing an accessible replacement.
+
+---
+
+## The `:focus-visible` pseudo-class
+
+`:focus-visible` can be used when you want a focus indicator to appear when it is especially relevant to keyboard or accessibility interaction.
+
+For example:
+
+```css
+button:focus-visible {
+  outline: 3px solid orange;
+  outline-offset: 3px;
+}
+```
+
+Visible focus indicators are important for keyboard accessibility.
+
+---
+
+## The `:checked` pseudo-class
+
+`:checked` can select checked form controls.
+
+For example:
+
+```css
+input:checked {
+  accent-color: blue;
+}
+```
+
+HTML:
+
+```html
+<input type="checkbox">
+```
+
+When the checkbox is checked, the selector matches it.
+
+---
+
+## The `:disabled` pseudo-class
+
+`:disabled` selects disabled form controls.
+
+```css
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+HTML:
+
+```html
+<button disabled>
+  Submit
+</button>
+```
+
+---
+
+## The `:required` pseudo-class
+
+`:required` selects required form controls.
+
+```css
+input:required {
+  border-left: 3px solid orange;
+}
+```
+
+HTML:
+
+```html
+<input
+  type="email"
+  required
+>
+```
+
+---
+
+## The `:valid` and `:invalid` pseudo-classes
+
+These can be used with form validation.
+
+For example:
+
+```css
+input:valid {
+  border-color: green;
+}
+
+input:invalid {
+  border-color: red;
+}
+```
+
+Use validation styling carefully so that color is not the only indication of an error.
+
+---
+
+## Pseudo-elements
+
+Pseudo-elements allow CSS to style a particular part of an element or generate additional visual content.
+
+Common pseudo-elements include:
+
+```text
+::before
+::after
+::first-letter
+::first-line
+::marker
+::selection
+```
+
+For example:
+
+```css
+p::first-letter {
+  font-size: 2rem;
+}
+```
+
+Pseudo-elements will be covered in greater detail in a later lesson.
+
+---
+
+## `::before`
+
+The `::before` pseudo-element creates generated content before an element's content.
+
+For example:
+
+```css
+.note::before {
+  content: "Note: ";
+  font-weight: bold;
+}
+```
+
+HTML:
+
+```html
+<p class="note">
+  Save your work frequently.
+</p>
+```
+
+The generated text appears before the paragraph's normal content.
+
+---
+
+## `::after`
+
+Similarly:
+
+```css
+.external-link::after {
+  content: " ↗";
+}
+```
+
+This can add a visual indicator after a link.
+
+Generated content should be used for decoration or supplemental information, not for essential content that users must be able to access.
+
+---
+
+## `::marker`
+
+The `::marker` pseudo-element styles list markers.
+
+For example:
+
+```css
+li::marker {
+  font-size: 1.2em;
+}
+```
+
+It can be useful when customizing ordered and unordered lists.
+
+---
+
+## `::selection`
+
+The `::selection` pseudo-element styles selected text.
+
+For example:
+
+```css
+::selection {
+  background-color: orange;
+  color: black;
+}
+```
+
+The style applies when users select text.
+
+---
+
+## Selector specificity preview
+
+When several selectors match the same element, CSS needs a way to determine which declarations have priority.
+
+For example:
+
+```css
+p {
+  color: blue;
+}
+
+.note {
+  color: green;
+}
+
+#important-note {
+  color: red;
+}
+```
+
+HTML:
+
+```html
+<p
+  id="important-note"
+  class="note"
+>
+  Important message.
+</p>
+```
+
+All three selectors match.
+
+The ID selector has greater specificity than the class and element selectors, so the text becomes red.
+
+Specificity is a major CSS topic and will be studied separately.
+
+---
+
+## Selector specificity is not simply "later wins"
+
+Consider:
+
+```css
+p {
+  color: blue;
+}
+
+.note {
+  color: green;
+}
+```
+
+HTML:
+
+```html
+<p class="note">
+  Hello
+</p>
+```
+
+Both rules match.
+
+The class selector has greater specificity than the element selector, so the text becomes green.
+
+This is why understanding selectors is also the beginning of understanding the cascade and specificity.
+
+---
+
+## Source order
+
+When selectors have the same specificity, source order can matter.
+
+For example:
+
+```css
+.note {
+  color: blue;
+}
+
+.note {
+  color: green;
+}
+```
+
+Both selectors have the same specificity.
+
+The later declaration wins:
+
+```css
+color: green;
+```
+
+This is one part of the larger CSS cascade.
+
+---
+
+## Common selector mistakes
+
+### Forgetting the period for a class
+
+Incorrect:
+
+```css
+card {
+  padding: 20px;
+}
+```
+
+Correct:
+
+```css
+.card {
+  padding: 20px;
+}
+```
+
+HTML:
+
+```html
+<div class="card">
+  Content
+</div>
+```
+
+---
+
+### Forgetting the hash for an ID
+
+Incorrect:
+
+```css
+page-title {
+  color: blue;
+}
+```
+
+Correct:
+
+```css
+#page-title {
+  color: blue;
+}
+```
+
+---
+
+### Confusing descendant and child selectors
+
+This:
+
+```css
+.card p
+```
+
+means:
+
+```text
+Any paragraph inside .card
+```
+
+While:
+
+```css
+.card > p
+```
+
+means:
+
+```text
+Only direct-child paragraphs
+```
+
+---
+
+### Using IDs for everything
+
+Avoid creating selectors such as:
+
+```css
+#header
+#hero
+#card
+#button
+#footer
+```
+
+when the styling is meant to be reusable.
+
+Prefer meaningful classes:
+
+```css
+.header
+.hero
+.card
+.button
+.footer
+```
+
+---
+
+### Overly complicated selectors
+
+A selector such as:
+
+```css
+main .container .content .card div p span {
+  color: red;
+}
+```
+
+may work, but it creates unnecessary coupling to the HTML structure.
+
+A simpler selector is often better:
+
+```css
+.card-label {
+  color: red;
+}
+```
+
+Prefer selectors that describe the styling purpose rather than depending heavily on document nesting.
+
+---
+
+## Selector strategy for real projects
+
+For reusable interfaces, a practical approach is:
+
+```html
+<article class="course-card">
+
+  <h2 class="course-card__title">
+    CSS
+  </h2>
+
+  <p class="course-card__description">
+    Learn modern CSS.
+  </p>
+
+  <a class="course-card__link" href="#">
+    Start Learning
+  </a>
+
+</article>
+```
+
+Then:
+
+```css
+.course-card {
+  padding: 24px;
+}
+
+.course-card__title {
+  margin-bottom: 8px;
+}
+
+.course-card__description {
+  color: #666;
+}
+
+.course-card__link {
+  text-decoration: none;
+}
+```
+
+This approach creates clear relationships between components and their styles.
+
+---
+
+## A selector reference
+
+| Selector | Meaning |
+|---|---|
+| `*` | All elements |
+| `p` | All `<p>` elements |
+| `.card` | Elements with class `card` |
+| `#title` | Element with ID `title` |
+| `h1, h2` | Both `h1` and `h2` |
+| `.card p` | Any `p` inside `.card` |
+| `.card > p` | Direct-child `p` of `.card` |
+| `h2 + p` | `p` immediately after `h2` |
+| `h2 ~ p` | `p` siblings after `h2` |
+| `[disabled]` | Elements with `disabled` |
+| `[type="email"]` | Elements with `type="email"` |
+| `.card.featured` | Element with both classes |
+| `button.primary` | `button` with class `primary` |
+| `:hover` | Hover state |
+| `:focus` | Focus state |
+| `:first-child` | First child |
+| `:last-child` | Last child |
+| `:nth-child()` | Child by position |
+| `:not()` | Excludes matching elements |
+| `::before` | Generated content before |
+| `::after` | Generated content after |
+
+---
+
+## Practice
+
+Use this HTML:
+
+```html
+<section class="courses">
+
+  <h2>Popular Courses</h2>
+
+  <article class="course-card featured">
+    <h3>HTML</h3>
+    <p>Learn semantic HTML.</p>
+    <a href="#">Learn HTML</a>
+  </article>
+
+  <article class="course-card">
+    <h3>CSS</h3>
+    <p>Learn modern CSS.</p>
+    <a href="#">Learn CSS</a>
+  </article>
+
+  <article class="course-card">
+    <h3>JavaScript</h3>
+    <p>Learn JavaScript.</p>
+    <a href="#">Learn JavaScript</a>
+  </article>
+
+</section>
+```
+
+Write selectors that:
+
+1. Style every `.course-card`.
+2. Style only the featured card.
+3. Style all `<h3>` elements inside course cards.
+4. Style only paragraphs inside course cards.
+5. Style the links inside course cards.
+6. Style the first course card.
+7. Style the last course card.
+8. Style the featured card differently.
+9. Add a hover effect to course cards.
+10. Add a focus-visible style to the links.
+
+Try solving these without looking at a solution.
+
+<PracticeBox
+  title="Practice CSS selectors"
+  description="Use element, class, descendant, child, pseudo-class, and combined selectors to style the course cards."
+  hint="Start with .course-card and gradually make your selectors more specific."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which selector targets every element with the class card?"
+  options={[
+    "card",
+    "#card",
+    ".card",
+    "*card"
+  ]}
+  answer={2}
+  explanation="A class selector begins with a period, so .card targets elements whose class includes card."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="What does .card > p select?"
+  options={[
+    "Every paragraph on the page",
+    "Every paragraph somewhere inside .card",
+    "Only paragraphs that are direct children of .card",
+    "Only the first paragraph inside .card"
+  ]}
+  answer={2}
+  explanation="The > child combinator selects only direct children."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which selector targets an element with both card and featured classes?"
+  options={[
+    ".card .featured",
+    ".card, .featured",
+    ".card.featured",
+    "#card.featured"
+  ]}
+  answer={2}
+  explanation="Combining classes without a space, .card.featured, requires the same element to contain both classes."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which selector targets a disabled button?"
+  options={[
+    "button.disabled",
+    "button:disabled",
+    "button#disabled",
+    "button::disabled"
+  ]}
+  answer={1}
+  explanation=":disabled is a pseudo-class that matches disabled form controls."
+/>
+
+---
+
+## Try it yourself
+
+Build a small course list and experiment with selectors.
+
+HTML:
+
+```html
+<section class="course-list">
+
+  <article class="course-card">
+    <span class="badge">HTML</span>
+    <h2>HTML Fundamentals</h2>
+    <p>Learn the structure of webpages.</p>
+    <a href="#">Start Learning</a>
+  </article>
+
+  <article class="course-card featured">
+    <span class="badge">CSS</span>
+    <h2>CSS Fundamentals</h2>
+    <p>Learn how to style modern interfaces.</p>
+    <a href="#">Start Learning</a>
+  </article>
+
+  <article class="course-card">
+    <span class="badge">JavaScript</span>
+    <h2>JavaScript Fundamentals</h2>
+    <p>Learn programming for the web.</p>
+    <a href="#">Start Learning</a>
+  </article>
+
+</section>
+```
+
+Experiment with:
+
+```css
+.course-card
+.course-card.featured
+.course-card h2
+.course-card > p
+.course-card a:hover
+.course-card a:focus-visible
+.course-card:first-child
+.course-card:last-child
+```
+
+Try creating different visual treatments without changing the HTML.
+
+<TryIt
+  title="Experiment with CSS selectors"
+/>
+
+---
+
+## Key takeaway
+
+Selectors determine **which HTML elements CSS rules apply to**.
+
+The most important selectors to remember are:
+
+```css
+*
+```
+
+Universal selector.
+
+```css
+p
+```
+
+Element selector.
+
+```css
+.card
+```
+
+Class selector.
+
+```css
+#title
+```
+
+ID selector.
+
+```css
+.card p
+```
+
+Descendant selector.
+
+```css
+.card > p
+```
+
+Child selector.
+
+```css
+h2 + p
+```
+
+Adjacent sibling selector.
+
+```css
+h2 ~ p
+```
+
+General sibling selector.
+
+```css
+[type="email"]
+```
+
+Attribute selector.
+
+```css
+button:hover
+```
+
+Pseudo-class.
+
+```css
+.card::before
+```
+
+Pseudo-element.
+
+---
+
+## What you should know before continuing
+
+You should be able to:
+
+- Explain what a CSS selector does.
+- Use universal selectors.
+- Use element selectors.
+- Use class selectors.
+- Use ID selectors.
+- Group selectors.
+- Combine classes.
+- Combine element and class selectors.
+- Use descendant selectors.
+- Use child selectors.
+- Use sibling combinators.
+- Use attribute selectors.
+- Use common pseudo-classes.
+- Understand the basic idea of pseudo-elements.
+- Distinguish `:hover` from `::before`.
+- Understand why classes are useful for reusable styling.
+- Recognize the difference between `.card p` and `.card > p`.
+- Understand that selector specificity affects competing rules.
+- Write selectors for real components without unnecessarily depending on deep HTML nesting.
+
+---
+
+## Next lesson
+
+Next, we will go deeper into **Classes and IDs**.
+
+You will learn how to choose between classes and IDs, how reusable classes should be designed, how multiple classes work together, and how these choices affect maintainability and CSS specificity.

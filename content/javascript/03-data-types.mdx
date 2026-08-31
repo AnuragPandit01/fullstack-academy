@@ -1,0 +1,2197 @@
+---
+title: "JavaScript Data Types"
+description: "Learn the values JavaScript can represent, understand primitive and object types, inspect values safely, and build a reliable mental model for JavaScript type behavior."
+---
+
+# JavaScript Data Types
+
+Every JavaScript program works with values.
+
+Examples include:
+
+```js
+"Hello"
+42
+true
+null
+undefined
+```
+
+JavaScript also works with more complex values such as:
+
+```js
+[1, 2, 3]
+{ name: "Alex" }
+function greet() {}
+```
+
+A **data type** describes the kind of value you are working with and determines which operations and behaviors are available.
+
+Understanding types is essential because JavaScript is dynamically typed. A program can be syntactically correct while still producing an unexpected result because two values are different types.
+
+---
+
+# Why Data Types Matter
+
+Consider:
+
+```js
+const price = 500;
+const quantity = 2;
+
+console.log(price * quantity);
+```
+
+The values are numbers, so multiplication behaves as expected.
+
+Now consider:
+
+```js
+const price = "500";
+const quantity = 2;
+
+console.log(price * quantity);
+```
+
+JavaScript performs type coercion and produces:
+
+```text
+1000
+```
+
+But:
+
+```js
+console.log(price + quantity);
+```
+
+produces:
+
+```text
+5002
+```
+
+The difference comes from the types and the operation being performed.
+
+This is why developers need to understand:
+
+```text
+What type is this value?
+How does JavaScript treat it?
+What operation am I performing?
+Will conversion happen?
+```
+
+---
+
+# JavaScript's Main Types
+
+At a high level, JavaScript values can be divided into:
+
+```text
+Primitive values
+        +
+Objects
+```
+
+The primitive types are:
+
+```text
+string
+number
+bigint
+boolean
+undefined
+symbol
+null
+```
+
+Everything else that is an object belongs to the object category, including arrays and functions in JavaScript's object model.
+
+---
+
+# Primitive Values
+
+Primitive values are the fundamental values of JavaScript.
+
+Examples:
+
+```js
+const name = "Alex";
+const age = 21;
+const isStudent = true;
+const result = undefined;
+const emptyValue = null;
+```
+
+Primitive values are not objects themselves.
+
+They have important differences from objects, especially when values are copied and compared.
+
+---
+
+# String
+
+A string represents text.
+
+```js
+const name = "Alex";
+```
+
+You can use single quotes:
+
+```js
+const city = 'Delhi';
+```
+
+Double quotes:
+
+```js
+const country = "India";
+```
+
+Or template literals:
+
+```js
+const message = `Hello`;
+```
+
+All three can represent string values.
+
+---
+
+# String Examples
+
+```js
+const firstName = "Alex";
+const lastName = "Sharma";
+
+console.log(firstName);
+console.log(lastName);
+```
+
+Combine strings:
+
+```js
+const fullName = firstName + " " + lastName;
+
+console.log(fullName);
+```
+
+Result:
+
+```text
+Alex Sharma
+```
+
+You can also use template literals:
+
+```js
+const fullName = `${firstName} ${lastName}`;
+
+console.log(fullName);
+```
+
+Template literals will be covered in more detail when we study strings.
+
+---
+
+# Number
+
+JavaScript uses the `number` type for most numeric values.
+
+Examples:
+
+```js
+const age = 25;
+const price = 499.99;
+const temperature = -10;
+const score = 0;
+```
+
+Both integers and floating-point values use the `number` type.
+
+```js
+console.log(typeof 10);
+console.log(typeof 10.5);
+```
+
+Both produce:
+
+```text
+number
+```
+
+---
+
+# Number Operations
+
+```js
+const a = 20;
+const b = 5;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+```
+
+Results:
+
+```text
+25
+15
+100
+4
+```
+
+Numbers are used everywhere:
+
+```text
+Prices
+Scores
+Quantities
+Measurements
+Indexes
+Counters
+Coordinates
+Statistics
+```
+
+---
+
+# Special Number Values
+
+JavaScript's `number` type also includes special values.
+
+## `NaN`
+
+`NaN` means **Not-a-Number**.
+
+For example:
+
+```js
+const result = Number("hello");
+
+console.log(result);
+```
+
+The result is:
+
+```text
+NaN
+```
+
+Interestingly:
+
+```js
+console.log(typeof NaN);
+```
+
+returns:
+
+```text
+number
+```
+
+This can be surprising at first.
+
+---
+
+# Infinity
+
+JavaScript can represent positive and negative infinity.
+
+```js
+console.log(1 / 0);
+```
+
+Result:
+
+```text
+Infinity
+```
+
+And:
+
+```js
+console.log(-1 / 0);
+```
+
+Result:
+
+```text
+-Infinity
+```
+
+Infinity is a special numeric value, not a separate JavaScript type.
+
+---
+
+# Safe Numeric Limits
+
+JavaScript numbers use a floating-point representation based on IEEE 754.
+
+For integer calculations, this means there is a limit to which integers can be represented exactly.
+
+You may encounter:
+
+```js
+Number.MAX_SAFE_INTEGER
+```
+
+which represents the largest integer that can safely be represented exactly using the ordinary `number` integer range.
+
+For extremely large integers, JavaScript provides `BigInt`.
+
+---
+
+# BigInt
+
+`bigint` is used for integers larger than the safe integer range of `number` when exact integer arithmetic is required.
+
+Example:
+
+```js
+const hugeNumber = 9007199254740993n;
+
+console.log(hugeNumber);
+```
+
+The `n` suffix creates a BigInt literal.
+
+Check its type:
+
+```js
+console.log(typeof hugeNumber);
+```
+
+Result:
+
+```text
+bigint
+```
+
+---
+
+# BigInt Restrictions
+
+You should not freely mix `number` and `bigint` in arithmetic.
+
+For example:
+
+```js
+const a = 10n;
+const b = 5;
+
+console.log(a + b);
+```
+
+This causes a TypeError.
+
+Instead, use compatible types:
+
+```js
+const a = 10n;
+const b = 5n;
+
+console.log(a + b);
+```
+
+Use BigInt when its exact integer behavior is actually needed. Do not use it automatically for ordinary numbers.
+
+---
+
+# Boolean
+
+A boolean represents one of two logical values:
+
+```js
+true
+false
+```
+
+Example:
+
+```js
+const isLoggedIn = true;
+const isAdmin = false;
+```
+
+Booleans are heavily used for decisions:
+
+```js
+if (isLoggedIn) {
+  console.log("Welcome");
+}
+```
+
+---
+
+# Boolean Examples
+
+```js
+const hasPermission = true;
+
+if (hasPermission) {
+  console.log("Access granted");
+} else {
+  console.log("Access denied");
+}
+```
+
+Another example:
+
+```js
+const age = 20;
+const isAdult = age >= 18;
+
+console.log(isAdult);
+```
+
+The comparison produces a boolean.
+
+---
+
+# Undefined
+
+`undefined` generally means a value has not been assigned or is absent in a particular context.
+
+Example:
+
+```js
+let score;
+
+console.log(score);
+```
+
+Output:
+
+```text
+undefined
+```
+
+You can also explicitly assign it:
+
+```js
+let value = undefined;
+```
+
+But in most application code, explicitly assigning `undefined` is often unnecessary.
+
+---
+
+# Missing Object Properties
+
+An undefined value can also appear when accessing a property that does not exist:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(user.age);
+```
+
+Since `age` is not present, the result is:
+
+```text
+undefined
+```
+
+This becomes important when working with objects and APIs.
+
+---
+
+# Null
+
+`null` represents an intentional absence of a value.
+
+For example:
+
+```js
+const selectedUser = null;
+```
+
+This can communicate:
+
+> There is currently no selected user.
+
+Another example:
+
+```js
+let currentImage = null;
+```
+
+Later:
+
+```js
+currentImage = "profile.jpg";
+```
+
+The distinction is useful:
+
+```text
+undefined → value is absent/uninitialized in a context
+null      → absence is intentionally represented
+```
+
+The exact semantics depend on the context, but this is a useful working model.
+
+---
+
+# The `typeof` Operator
+
+`typeof` lets you inspect the type category of a value.
+
+Examples:
+
+```js
+console.log(typeof "Hello");
+console.log(typeof 42);
+console.log(typeof true);
+console.log(typeof undefined);
+console.log(typeof 10n);
+```
+
+Typical output:
+
+```text
+string
+number
+boolean
+undefined
+bigint
+```
+
+It is useful during debugging and learning.
+
+---
+
+# The `typeof null` Surprise
+
+Consider:
+
+```js
+console.log(typeof null);
+```
+
+The result is:
+
+```text
+object
+```
+
+This is a long-standing behavior of JavaScript.
+
+It does **not** mean that `null` is actually an object in the conceptual list of JavaScript primitive types.
+
+Remember:
+
+```text
+null is a primitive
+typeof null returns "object"
+```
+
+This is a famous JavaScript historical quirk.
+
+---
+
+# Symbols
+
+A `Symbol` creates a unique primitive value.
+
+Example:
+
+```js
+const id = Symbol("id");
+
+console.log(typeof id);
+```
+
+Result:
+
+```text
+symbol
+```
+
+Two separately created symbols are unique:
+
+```js
+const a = Symbol("id");
+const b = Symbol("id");
+
+console.log(a === b);
+```
+
+Result:
+
+```text
+false
+```
+
+Symbols are often useful for creating unique property keys and for certain advanced language protocols.
+
+They are not a beginner everyday tool, but understanding that `symbol` is a primitive type is important.
+
+---
+
+# Objects
+
+Objects allow us to represent collections of related data and behavior.
+
+Example:
+
+```js
+const user = {
+  name: "Alex",
+  age: 21
+};
+```
+
+The object contains properties:
+
+```text
+name → "Alex"
+age  → 21
+```
+
+Access them with:
+
+```js
+console.log(user.name);
+console.log(user.age);
+```
+
+---
+
+# Arrays Are Objects
+
+Arrays are specialized objects used for ordered collections.
+
+```js
+const languages = ["HTML", "CSS", "JavaScript"];
+```
+
+Access values using indexes:
+
+```js
+console.log(languages[0]);
+console.log(languages[1]);
+console.log(languages[2]);
+```
+
+Output:
+
+```text
+HTML
+CSS
+JavaScript
+```
+
+Check the type:
+
+```js
+console.log(typeof languages);
+```
+
+Result:
+
+```text
+object
+```
+
+Later we will use `Array.isArray()` when we need to specifically determine whether a value is an array.
+
+---
+
+# Functions Are Objects
+
+Functions are callable values and are also objects in JavaScript's type system.
+
+```js
+function greet() {
+  console.log("Hello");
+}
+
+console.log(typeof greet);
+```
+
+The result is:
+
+```text
+function
+```
+
+This is another special result of `typeof`.
+
+Functions will become a major subject later because JavaScript treats functions as first-class values.
+
+---
+
+# Primitive vs Object
+
+Consider:
+
+```js
+const name = "Alex";
+```
+
+`name` contains a primitive string.
+
+Now:
+
+```js
+const user = {
+  name: "Alex"
+};
+```
+
+`user` contains an object.
+
+The distinction matters when values are copied.
+
+---
+
+# Copying Primitive Values
+
+Consider:
+
+```js
+let a = 10;
+let b = a;
+
+b = 20;
+
+console.log(a);
+console.log(b);
+```
+
+Output:
+
+```text
+10
+20
+```
+
+The value was copied.
+
+Changing `b` does not change `a`.
+
+---
+
+# Copying Object References
+
+Now consider:
+
+```js
+const userA = {
+  name: "Alex"
+};
+
+const userB = userA;
+
+userB.name = "Sam";
+
+console.log(userA.name);
+console.log(userB.name);
+```
+
+Output:
+
+```text
+Sam
+Sam
+```
+
+This is because `userA` and `userB` refer to the same object.
+
+A simplified mental model is:
+
+```text
+userA ─────┐
+           ↓
+        Object
+           ↑
+userB ─────┘
+```
+
+Understanding this behavior becomes essential when working with arrays, objects, functions, application state, and APIs.
+
+---
+
+# Dynamic Typing
+
+JavaScript is dynamically typed.
+
+A variable can be assigned a value of one type and later reassigned a value of another type.
+
+```js
+let value = 100;
+
+console.log(typeof value);
+
+value = "Hello";
+
+console.log(typeof value);
+
+value = true;
+
+console.log(typeof value);
+```
+
+Output:
+
+```text
+number
+string
+boolean
+```
+
+The variable itself does not have a permanently fixed type in the way a statically typed declaration might.
+
+The current value has a type.
+
+---
+
+# Type Checking vs Type Conversion
+
+These are different operations.
+
+Type checking asks:
+
+> What type is this value?
+
+Example:
+
+```js
+typeof value
+```
+
+Type conversion asks:
+
+> Can I convert this value into another type?
+
+Examples:
+
+```js
+Number("100");
+String(100);
+Boolean(1);
+```
+
+Do not confuse checking a type with converting a value.
+
+---
+
+# Explicit Type Conversion
+
+You can explicitly convert values.
+
+String to number:
+
+```js
+const value = "42";
+const numberValue = Number(value);
+
+console.log(numberValue);
+console.log(typeof numberValue);
+```
+
+Result:
+
+```text
+42
+number
+```
+
+Number to string:
+
+```js
+const value = 42;
+const text = String(value);
+
+console.log(text);
+console.log(typeof text);
+```
+
+Result:
+
+```text
+42
+string
+```
+
+Explicit conversion is often clearer than relying on implicit coercion.
+
+---
+
+# Boolean Conversion
+
+You can convert values to boolean:
+
+```js
+console.log(Boolean(1));
+console.log(Boolean(0));
+console.log(Boolean("hello"));
+console.log(Boolean(""));
+```
+
+Typical output:
+
+```text
+true
+false
+true
+false
+```
+
+This leads to the concept of **truthy** and **falsy** values.
+
+---
+
+# Truthy and Falsy Values
+
+JavaScript treats some values as false when converted to boolean.
+
+Important falsy values include:
+
+```text
+false
+0
+-0
+0n
+""
+null
+undefined
+NaN
+```
+
+Most other values are truthy.
+
+For example:
+
+```js
+if ("hello") {
+  console.log("Runs");
+}
+```
+
+The string `"hello"` is truthy.
+
+---
+
+# Empty String vs Non-Empty String
+
+```js
+console.log(Boolean(""));
+console.log(Boolean(" "));
+console.log(Boolean("hello"));
+```
+
+The empty string:
+
+```text
+""
+```
+
+is falsy.
+
+A string containing a space:
+
+```text
+" "
+```
+
+is non-empty and therefore truthy.
+
+This distinction is important in form validation and conditional logic.
+
+---
+
+# Zero vs Non-Zero
+
+```js
+console.log(Boolean(0));
+console.log(Boolean(1));
+console.log(Boolean(-1));
+```
+
+Results:
+
+```text
+false
+true
+true
+```
+
+A common mistake is assuming every number is truthy.
+
+Zero is falsy.
+
+---
+
+# Objects and Truthiness
+
+Even an empty object is truthy:
+
+```js
+console.log(Boolean({}));
+```
+
+Result:
+
+```text
+true
+```
+
+An empty array is also truthy:
+
+```js
+console.log(Boolean([]));
+```
+
+Result:
+
+```text
+true
+```
+
+This can surprise beginners coming from languages where empty collections are treated as false.
+
+---
+
+# Type Coercion
+
+JavaScript sometimes automatically converts values during operations.
+
+This is called **type coercion**.
+
+For example:
+
+```js
+console.log("5" + 2);
+```
+
+Result:
+
+```text
+52
+```
+
+The `+` operator with a string can perform string concatenation.
+
+But:
+
+```js
+console.log("5" - 2);
+```
+
+produces:
+
+```text
+3
+```
+
+JavaScript converts the string to a number for the subtraction operation.
+
+This behavior is one reason type awareness is important.
+
+---
+
+# Avoid Blind Trust in Coercion
+
+Code such as:
+
+```js
+const result = userInput * 2;
+```
+
+may work because JavaScript converts the input.
+
+But relying on implicit conversion everywhere can make code harder to reason about.
+
+Often clearer:
+
+```js
+const numberInput = Number(userInput);
+const result = numberInput * 2;
+```
+
+Now the conversion is explicit.
+
+---
+
+# `Number()` and Invalid Input
+
+Consider:
+
+```js
+const value = Number("hello");
+
+console.log(value);
+```
+
+Result:
+
+```text
+NaN
+```
+
+Therefore, conversion does not guarantee a meaningful number.
+
+When processing user input, validate the result appropriately.
+
+For example:
+
+```js
+const value = Number("hello");
+
+if (Number.isNaN(value)) {
+  console.log("Invalid number");
+}
+```
+
+---
+
+# `Number.isNaN()`
+
+Use:
+
+```js
+Number.isNaN(value)
+```
+
+when you specifically need to determine whether the value is the numeric `NaN`.
+
+Example:
+
+```js
+const result = Number("hello");
+
+console.log(Number.isNaN(result));
+```
+
+Output:
+
+```text
+true
+```
+
+This is preferable to making broad assumptions about values during validation.
+
+---
+
+# Practical Example: Form Input
+
+HTML form controls commonly provide strings.
+
+Suppose:
+
+```js
+const quantityInput = "3";
+```
+
+This is a string:
+
+```js
+console.log(typeof quantityInput);
+```
+
+Result:
+
+```text
+string
+```
+
+Convert it when a numeric calculation is needed:
+
+```js
+const quantity = Number(quantityInput);
+
+const price = 500;
+const total = price * quantity;
+
+console.log(total);
+```
+
+Output:
+
+```text
+1500
+```
+
+This pattern is extremely common in frontend development.
+
+---
+
+# Practical Example: API Data
+
+Suppose an API returns:
+
+```js
+const responseData = {
+  name: "Alex",
+  age: 21,
+  active: true
+};
+```
+
+Different properties have different types:
+
+```js
+console.log(typeof responseData.name);
+console.log(typeof responseData.age);
+console.log(typeof responseData.active);
+```
+
+Output:
+
+```text
+string
+number
+boolean
+```
+
+Real applications frequently process data containing multiple types.
+
+---
+
+# Practical Example: Optional Data
+
+Consider:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(user.phone);
+```
+
+The result is:
+
+```text
+undefined
+```
+
+A program may need to handle missing data safely.
+
+Later you will learn tools such as:
+
+```text
+Optional chaining
+Nullish coalescing
+Default values
+Validation
+```
+
+These become important when consuming APIs and working with user data.
+
+---
+
+# Practical Example: Product Data
+
+```js
+const product = {
+  name: "Laptop",
+  price: 60000,
+  available: true,
+  tags: ["computer", "electronics"]
+};
+
+console.log(typeof product.name);
+console.log(typeof product.price);
+console.log(typeof product.available);
+console.log(typeof product.tags);
+```
+
+The last result is:
+
+```text
+object
+```
+
+because arrays are objects.
+
+To specifically test the array:
+
+```js
+console.log(Array.isArray(product.tags));
+```
+
+Result:
+
+```text
+true
+```
+
+---
+
+# Common Mistake: Assuming `typeof` Gives Every Detail
+
+This:
+
+```js
+typeof []
+```
+
+returns:
+
+```text
+object
+```
+
+It does not say:
+
+```text
+array
+```
+
+Use:
+
+```js
+Array.isArray([])
+```
+
+when you need to distinguish arrays from ordinary objects.
+
+---
+
+# Common Mistake: Confusing `null` and `undefined`
+
+These are not identical:
+
+```js
+const a = null;
+let b;
+
+console.log(a);
+console.log(b);
+```
+
+The first explicitly represents an absent value.
+
+The second has not been assigned a value.
+
+Treat them deliberately rather than using them interchangeably without understanding the surrounding logic.
+
+---
+
+# Common Mistake: Assuming Strings Are Numbers
+
+This:
+
+```js
+const price = "500";
+```
+
+is a string.
+
+This:
+
+```js
+const price = 500;
+```
+
+is a number.
+
+They may look similar when displayed, but their types differ.
+
+Check:
+
+```js
+console.log(typeof price);
+```
+
+when debugging unexpected behavior.
+
+---
+
+# Common Mistake: Empty Arrays Are Falsy
+
+This assumption is wrong:
+
+```js
+if ([]) {
+  console.log("Runs");
+}
+```
+
+The block runs because arrays are objects and objects are truthy.
+
+The same is true for:
+
+```js
+if ({}) {
+  console.log("Runs");
+}
+```
+
+---
+
+# Common Mistake: Mixing BigInt and Number
+
+Avoid:
+
+```js
+const large = 100n;
+const normal = 10;
+
+console.log(large + normal);
+```
+
+Use:
+
+```js
+const large = 100n;
+const normal = 10n;
+
+console.log(large + normal);
+```
+
+or intentionally convert between representations when appropriate.
+
+---
+
+# Debugging Lab 1
+
+What is the type of each value?
+
+```js
+const a = "100";
+const b = 100;
+const c = true;
+const d = null;
+const e = undefined;
+const f = [1, 2, 3];
+const g = { name: "Alex" };
+```
+
+Write down your predictions before using `typeof`.
+
+---
+
+# Debugging Lab 2
+
+Why does this produce a surprising result?
+
+```js
+const value = "10";
+
+console.log(value + 5);
+console.log(value - 5);
+```
+
+Explain the behavior of both operations.
+
+---
+
+# Debugging Lab 3
+
+Find the problem:
+
+```js
+const input = "hello";
+const total = input * 5;
+
+console.log(total);
+```
+
+Does the code crash?
+
+If not, is the result useful?
+
+What validation should happen?
+
+---
+
+# Debugging Lab 4
+
+Predict the result:
+
+```js
+const value = [];
+
+if (value) {
+  console.log("Truthy");
+} else {
+  console.log("Falsy");
+}
+```
+
+Explain why.
+
+---
+
+# Practice: Identify the Type
+
+For each value, identify its type.
+
+## Exercise 1
+
+```js
+"JavaScript"
+```
+
+## Exercise 2
+
+```js
+42
+```
+
+## Exercise 3
+
+```js
+42.5
+```
+
+## Exercise 4
+
+```js
+false
+```
+
+## Exercise 5
+
+```js
+null
+```
+
+## Exercise 6
+
+```js
+undefined
+```
+
+## Exercise 7
+
+```js
+9007199254740993n
+```
+
+## Exercise 8
+
+```js
+Symbol("id")
+```
+
+## Exercise 9
+
+```js
+[10, 20, 30]
+```
+
+## Exercise 10
+
+```js
+{ name: "Alex" }
+```
+
+---
+
+# Practice: Use `typeof`
+
+Write a program that creates at least one value of every primitive type and prints its type.
+
+Include:
+
+```text
+string
+number
+bigint
+boolean
+undefined
+symbol
+null
+```
+
+For `null`, observe the result of `typeof` and explain the historical quirk.
+
+---
+
+# Practice: Type Conversion
+
+## Exercise 11
+
+Convert:
+
+```js
+"100"
+```
+
+into a number.
+
+---
+
+## Exercise 12
+
+Convert:
+
+```js
+250
+```
+
+into a string.
+
+---
+
+## Exercise 13
+
+Convert:
+
+```js
+1
+```
+
+into a boolean.
+
+---
+
+## Exercise 14
+
+Convert:
+
+```js
+""
+```
+
+into a boolean.
+
+Predict the result before running it.
+
+---
+
+## Exercise 15
+
+Convert:
+
+```js
+"hello"
+```
+
+into a number.
+
+What result do you get?
+
+Is it a valid numeric result?
+
+---
+
+# Practice: Truthy and Falsy
+
+For each value, predict whether it is truthy or falsy:
+
+```js
+0
+1
+""
+"hello"
+null
+undefined
+[]
+{}
+NaN
+false
+true
+```
+
+Then verify your predictions with:
+
+```js
+Boolean(value)
+```
+
+---
+
+# Practice: Build a Type Inspector
+
+Create a variable:
+
+```js
+const value = ...;
+```
+
+Then print:
+
+```text
+Value
+Type
+Boolean conversion
+```
+
+Test your program with:
+
+```text
+A string
+A number
+0
+An empty string
+null
+undefined
+An array
+An object
+```
+
+Compare the results.
+
+---
+
+# Practice: Shopping Input
+
+Pretend a form gives you:
+
+```js
+const priceInput = "1500";
+const quantityInput = "3";
+```
+
+Convert both values to numbers and calculate:
+
+```text
+subtotal
+```
+
+Then test what happens when:
+
+```js
+const quantityInput = "abc";
+```
+
+How should your program respond?
+
+---
+
+# Practice: User Age
+
+Start with:
+
+```js
+const ageInput = "21";
+```
+
+Convert it to a number.
+
+Then determine whether the person is an adult.
+
+Test at least:
+
+```text
+17
+18
+21
+"abc"
+```
+
+Your program should not blindly assume that every input is valid.
+
+---
+
+# Output Prediction
+
+Predict the output before running each example.
+
+## Question 1
+
+```js
+console.log(typeof "42");
+```
+
+---
+
+## Question 2
+
+```js
+console.log(typeof 42);
+```
+
+---
+
+## Question 3
+
+```js
+console.log("5" + 2);
+```
+
+---
+
+## Question 4
+
+```js
+console.log("5" - 2);
+```
+
+---
+
+## Question 5
+
+```js
+console.log(typeof null);
+```
+
+---
+
+## Question 6
+
+```js
+console.log(Boolean([]));
+```
+
+---
+
+## Question 7
+
+```js
+console.log(Boolean(""));
+```
+
+---
+
+## Question 8
+
+```js
+console.log(Number("25"));
+```
+
+---
+
+## Question 9
+
+```js
+console.log(Number("hello"));
+```
+
+---
+
+## Question 10
+
+```js
+const a = { value: 10 };
+const b = a;
+
+b.value = 20;
+
+console.log(a.value);
+```
+
+Explain why the result is not `10`.
+
+---
+
+# Coding Challenge 1 — Type Report
+
+Create a program that stores several values:
+
+```text
+name
+age
+isLoggedIn
+accountBalance
+selectedProduct
+```
+
+Print each value and its type.
+
+Then add an array and an object.
+
+Investigate what `typeof` reports for each.
+
+---
+
+# Coding Challenge 2 — Safe Number Input
+
+Create a variable containing a numeric string.
+
+Convert it to a number.
+
+If the conversion produces `NaN`, print:
+
+```text
+Invalid number
+```
+
+Otherwise print:
+
+```text
+Valid number: ...
+```
+
+Test at least five inputs.
+
+---
+
+# Coding Challenge 3 — Shopping Calculator
+
+Use:
+
+```js
+const priceInput = "799";
+const quantityInput = "4";
+```
+
+Your program should:
+
+1. Display the original types.
+2. Convert the inputs.
+3. Validate the numeric values.
+4. Calculate the total.
+5. Display the final result.
+
+Then test invalid input.
+
+---
+
+# Coding Challenge 4 — Truthiness Tester
+
+Create a program that tests multiple values.
+
+For each value, display:
+
+```text
+Value:
+Type:
+Truthy/Falsy:
+```
+
+Include:
+
+```text
+0
+1
+""
+"hello"
+null
+undefined
+[]
+{}
+false
+true
+```
+
+Do not rely on memorization alone. Use JavaScript to verify your reasoning.
+
+---
+
+# Coding Challenge 5 — Reference Behavior
+
+Create an object:
+
+```js
+const original = {
+  score: 100
+};
+```
+
+Create another variable referencing it.
+
+Change the score through the second variable.
+
+Observe the first variable.
+
+Then create two independent objects with the same property values and compare their behavior.
+
+The goal is to understand the difference between:
+
+```text
+Same primitive value
+Same object reference
+Separate objects
+```
+
+---
+
+# Real-World Rule: Know Your Data
+
+When data enters your application from outside sources, do not blindly assume its type.
+
+Possible sources include:
+
+```text
+Forms
+URL parameters
+Local storage
+Cookies
+APIs
+JSON
+User input
+Database responses
+Browser APIs
+```
+
+For example, a form field often provides text:
+
+```js
+const quantity = "5";
+```
+
+Your application may need:
+
+```js
+const numericQuantity = Number(quantity);
+```
+
+Then validate it before using it in important calculations.
+
+This habit prevents many subtle bugs.
+
+---
+
+# A Practical Type-Safety Mindset
+
+Before performing an operation, ask:
+
+```text
+What type is this?
+What type do I need?
+Should I convert it?
+What happens if conversion fails?
+What happens for empty input?
+What happens for null or undefined?
+```
+
+This mindset becomes increasingly important as applications become larger.
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain what a data type is.
+- Distinguish primitive values from objects.
+- Identify JavaScript's primitive types.
+- Work with strings, numbers, booleans, `undefined`, and `null`.
+- Explain the purpose of BigInt and Symbol at a basic level.
+- Understand that arrays and functions have special relationships with JavaScript's object model.
+- Use `typeof` for basic type inspection.
+- Explain why `typeof null` returns `"object"`.
+- Understand dynamic typing.
+- Distinguish type checking from type conversion.
+- Perform explicit conversions using `Number()`, `String()`, and `Boolean()`.
+- Recognize truthy and falsy values.
+- Understand basic type coercion.
+- Recognize why user input often requires conversion and validation.
+- Explain the difference between copying primitive values and copying object references.
+- Debug common type-related problems.
+
+<PracticeBox
+  title="Type mastery lab"
+  description="Create a type-inspection program that tests every JavaScript primitive type plus arrays, objects, and functions. Record the value, typeof result, and boolean conversion for each."
+  hint="Pay special attention to null, NaN, arrays, empty strings, empty arrays, and empty objects. Predict first, then verify."
+/>
+
+<PracticeBox
+  title="Input validation challenge"
+  description="Build a small calculator that accepts numeric values as strings, converts them, validates the conversion, and refuses invalid input instead of producing misleading results."
+  hint="Test normal numbers, decimal numbers, empty strings, whitespace, and completely invalid text."
+/>
+
+<Quiz
+  question="Which of the following is a JavaScript primitive type?"
+  options={[
+    "array",
+    "object",
+    "string",
+    "function"
+  ]}
+  answer={2}
+  explanation="String is one of JavaScript's primitive types. Arrays and functions have object-related behavior in JavaScript's model."
+/>
+
+<Quiz
+  question="What does typeof null return?"
+  options={[
+    "null",
+    "undefined",
+    "object",
+    "boolean"
+  ]}
+  answer={2}
+  explanation='typeof null returns "object" because of a long-standing historical behavior in JavaScript. null itself is a primitive.'
+/>
+
+<Quiz
+  question="What is the type of 100n?"
+  options={[
+    "number",
+    "integer",
+    "bigint",
+    "string"
+  ]}
+  answer={2}
+  explanation="The n suffix creates a BigInt literal, whose type is bigint."
+/>
+
+<Quiz
+  question="What happens when an empty array is converted to a boolean?"
+  options={[
+    "It becomes false because it is empty",
+    "It becomes true because arrays are objects and objects are truthy",
+    "It causes a TypeError",
+    "It becomes undefined"
+  ]}
+  answer={1}
+  explanation="An empty array is still an object and is truthy in JavaScript."
+/>
+
+<Quiz
+  question="Why can '5' + 2 produce 52 while '5' - 2 produces 3?"
+  options={[
+    "JavaScript randomly chooses a result",
+    "The plus operation can perform string concatenation while subtraction coerces the value numerically",
+    "Strings can only be used with subtraction",
+    "Numbers cannot be added to strings"
+  ]}
+  answer={1}
+  explanation="The operators have different coercion behavior. With +, a string can cause concatenation; subtraction performs numeric coercion."
+/>
+
+<TryIt title="Experiment with JavaScript data types" />
+
+---
+
+# Final Challenge
+
+Build a **Product Input Validator**.
+
+Your program should receive values representing:
+
+```text
+Product name
+Price
+Quantity
+Available status
+```
+
+Treat price and quantity as if they came from HTML form fields, meaning they initially arrive as strings.
+
+Your program should:
+
+1. Inspect the original types.
+2. Convert numeric values.
+3. Validate the conversion.
+4. Calculate the subtotal.
+5. Check the availability value.
+6. Handle invalid input.
+7. Display a readable result.
+8. Test at least five different input combinations.
+
+Then deliberately introduce:
+
+```text
+A numeric string
+An invalid numeric string
+An empty string
+null
+undefined
+```
+
+and observe how your program behaves.
+
+Do not move on until you can explain **why** each result occurs.
+
+---
+
+# Next Lesson
+
+Continue to **Operators** to learn how JavaScript performs arithmetic, comparisons, assignments, logical operations, and other forms of computation.

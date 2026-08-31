@@ -1,0 +1,147 @@
+---
+title: "Component CSS"
+description: "Design reusable component styles with clear ownership, variants, states, customization APIs, and minimal coupling to page structure."
+---
+
+# Component CSS
+
+## 1. Component ownership
+
+A component stylesheet should answer:
+
+```text
+What is the base appearance?
+What are its variants?
+What are its states?
+What values can be customized?
+```
+
+Example:
+
+```css
+.card {
+  --card-padding: 1.5rem;
+  padding: var(--card-padding);
+  border: 1px solid var(--border);
+}
+```
+
+## 2. Elements
+
+Component elements can use predictable names:
+
+```css
+.card__title { }
+.card__body { }
+.card__actions { }
+```
+
+Avoid tying the component to an arbitrary page hierarchy.
+
+## 3. Variants
+
+```css
+.card--featured {
+  --card-padding: 2rem;
+}
+```
+
+A variant is a deliberate configuration of the component.
+
+## 4. States
+
+```css
+.card.is-loading { }
+.card.is-active { }
+```
+
+A state represents a current condition rather than a permanent variant.
+
+## 5. Custom-property APIs
+
+```css
+.card {
+  --card-radius: 1rem;
+  border-radius: var(--card-radius);
+}
+```
+
+A consuming context can customize the component without rewriting internal selectors.
+
+## 6. Avoid ancestor coupling
+
+Fragile:
+
+```css
+.dashboard main .content .card h2 { }
+```
+
+Better:
+
+```css
+.card__title { }
+```
+
+The second component can move to another page without losing its styling.
+
+## 7. Component states should remain complete
+
+A production component should consider:
+
+```text
+default
+hover
+focus-visible
+active
+disabled
+loading
+error
+selected
+```
+
+Not every component needs every state, but every interactive state should have an intentional visual treatment.
+
+<PracticeBox
+  title="Build a production component stylesheet"
+  description="Create a reusable course card with base styles, a featured variant, loading state, selected state, focus treatment, and customizable radius and spacing."
+  hint="Keep the component independent from the page containing it."
+/>
+
+<Quiz
+  question="What is a useful purpose of component CSS?"
+  options={[
+    "Give reusable UI clear ownership, variants, and states",
+    "Force every rule to be global",
+    "Replace semantic HTML",
+    "Remove interactive states"
+  ]}
+  answer={0}
+  explanation="Component CSS should make reusable UI predictable and independently maintainable."
+/>
+
+<TryIt title="Design a reusable CSS component" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Component CSS**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

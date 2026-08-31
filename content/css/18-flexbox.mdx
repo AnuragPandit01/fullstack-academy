@@ -1,0 +1,97 @@
+---
+title: "Flexbox"
+description: "Master one-dimensional layout from fundamentals through flexible sizing, wrapping, axes, intrinsic sizing, nested layouts, and production patterns."
+---
+
+# Flexbox
+
+Flexbox is a one-dimensional layout system.
+
+## 1. Mental model
+
+A flex container has a main axis and cross axis. `flex-direction` determines the main axis.
+
+```css
+.container {
+  display: flex;
+  flex-direction: row;
+}
+```
+
+## 2. Core container properties
+
+```css
+.container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+```
+
+`flex-wrap` allows items to create multiple lines. `gap` expresses spacing between flex items.
+
+## 3. Flexible sizing
+
+A flex item can use:
+
+```css
+.item {
+  flex: 1 1 16rem;
+}
+```
+
+This shorthand represents grow, shrink, and basis. Understanding the three components is important for predicting how available space is distributed.
+
+## 4. Intrinsic sizing and min-width
+
+Flex items have intrinsic sizing behavior that can surprise developers. Long content may prevent shrinking. A flexible content column often benefits from:
+
+```css
+.main {
+  min-width: 0;
+}
+```
+
+## 5. Real-world patterns
+
+Flexbox works well for navigation bars, toolbars, button groups, vertical stacks, and one-dimensional card rows. Use Grid when the relationship between rows and columns is structural.
+
+## 6. Nested flex layouts
+
+A page can use Flexbox at several levels:
+
+```text
+toolbar
+  ↓
+button group
+    ↓
+icon + label
+```
+
+Each flex context should have a clear responsibility rather than using one enormous container for the whole page.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Flexbox**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

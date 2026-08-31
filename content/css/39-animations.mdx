@@ -1,0 +1,137 @@
+---
+title: "CSS Animations"
+description: "Master keyframes, animation timing, iteration, fill modes, sequencing, loading patterns, and accessible motion."
+---
+
+# CSS Animations
+
+## 1. Transitions versus animations
+
+Transitions are ideal for changes between states.
+
+Keyframe animations can define an entire sequence.
+
+```css
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+```
+
+## 2. Applying an animation
+
+```css
+.card {
+  animation:
+    fade-in 400ms ease both;
+}
+```
+
+## 3. Multiple stages
+
+```css
+@keyframes slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+```
+
+## 4. Animation properties
+
+Important properties include:
+
+```text
+animation-name
+animation-duration
+animation-timing-function
+animation-delay
+animation-iteration-count
+animation-direction
+animation-fill-mode
+animation-play-state
+```
+
+## 5. Fill modes
+
+`forwards`, `backwards`, and `both` affect how styles apply before and after animation timing.
+
+Understand fill modes before relying on an animation to establish the permanent visual state of a component.
+
+## 6. Infinite animation
+
+```css
+.loader {
+  animation:
+    pulse 1.2s ease-in-out infinite;
+}
+```
+
+Infinite motion should generally communicate something meaningful, such as loading or activity. Decorative infinite motion can be distracting.
+
+## 7. Reduced motion
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    animation: none;
+  }
+}
+```
+
+The UI should still communicate the relevant state without requiring animation.
+
+## 8. Production considerations
+
+Avoid animating huge areas or expensive visual effects unnecessarily. Prefer simple properties such as transform and opacity for common motion.
+
+<PracticeBox
+  title="Create an accessible animation"
+  description="Build an entrance animation with opacity and transform, a loading indicator, and a reduced-motion alternative. Decide which animation should loop and why."
+  hint="Every animation should have a purpose."
+/>
+
+<Quiz
+  question="Which at-rule defines animation keyframes?"
+  options={["@keyframes", "@frames", "@animation", "@sequence"]}
+  answer={0}
+  explanation="@keyframes defines the stages used by a CSS animation."
+/>
+
+<TryIt title="Build purposeful CSS animations" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Animations**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

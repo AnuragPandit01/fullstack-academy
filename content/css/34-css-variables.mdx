@@ -1,0 +1,146 @@
+---
+title: "CSS Custom Properties"
+description: "Master custom properties, inheritance, fallbacks, component APIs, themes, semantic tokens, and runtime customization."
+---
+
+# CSS Custom Properties
+
+## 1. What custom properties are
+
+Custom properties use a double hyphen:
+
+```css
+:root {
+  --color-primary: #2563eb;
+  --space-md: 1rem;
+}
+```
+
+Read them with:
+
+```css
+.button {
+  background: var(--color-primary);
+  padding: var(--space-md);
+}
+```
+
+## 2. They inherit
+
+Custom properties normally inherit:
+
+```css
+.card {
+  --accent: #2563eb;
+}
+
+.card-title {
+  color: var(--accent);
+}
+```
+
+This makes them powerful for component customization.
+
+## 3. Fallbacks
+
+```css
+color: var(--text-color, #111827);
+```
+
+The fallback is useful when the variable is missing or invalid at the relevant stage.
+
+## 4. Component APIs
+
+A component can expose controlled customization:
+
+```css
+.button {
+  --button-background: #2563eb;
+  background: var(--button-background);
+}
+
+.button--danger {
+  --button-background: #dc2626;
+}
+```
+
+The component's internal rules remain stable.
+
+## 5. Semantic themes
+
+Prefer semantic roles:
+
+```css
+:root {
+  --surface: white;
+  --text: #111827;
+  --accent: #2563eb;
+}
+```
+
+Then:
+
+```css
+body {
+  background: var(--surface);
+  color: var(--text);
+}
+```
+
+A dark theme can redefine the semantic roles without changing every component.
+
+## 6. Custom properties are not preprocessor variables
+
+CSS custom properties exist at runtime. They participate in inheritance and can be changed dynamically.
+
+That makes them useful for:
+
+- Themes
+- Component configuration
+- Runtime state
+- Responsive values
+- Design tokens
+
+## 7. Debugging
+
+Developer Tools can show the custom property declaration and where it came from. If `var(--name)` produces an unexpected result, inspect inheritance and the cascade rather than assuming the variable itself is wrong.
+
+<PracticeBox
+  title="Build a runtime theme"
+  description="Create semantic surface, text, border, accent, spacing, and radius custom properties. Build light and dark themes and customize one component locally."
+  hint="Separate semantic roles from raw color names."
+/>
+
+<Quiz
+  question="Which syntax reads a CSS custom property?"
+  options={["var(--name)", "get(--name)", "prop(--name)", "value(--name)"]}
+  answer={0}
+  explanation="The var() function reads a custom property."
+/>
+
+<TryIt title="Build a theme with custom properties" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Custom Properties**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

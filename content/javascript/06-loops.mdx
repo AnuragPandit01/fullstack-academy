@@ -1,0 +1,2568 @@
+---
+title: "JavaScript Loops"
+description: "Learn JavaScript loops from the fundamentals to advanced iteration, including for, while, do...while, for...of, for...in, nested loops, break, continue, labels, and practical data-processing patterns."
+---
+
+# JavaScript Loops
+
+Loops allow a program to repeat a block of code without writing the same instructions again and again.
+
+For example, instead of writing:
+
+```js
+console.log(1);
+console.log(2);
+console.log(3);
+console.log(4);
+console.log(5);
+```
+
+you can write:
+
+```js
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+Loops are fundamental to programming.
+
+They are used for:
+
+```text
+Processing arrays
+Reading collections
+Generating tables
+Calculating totals
+Searching data
+Filtering data
+Building repeated UI
+Processing records
+Traversing nested structures
+Running repeated tasks
+```
+
+---
+
+# The Basic Idea Behind a Loop
+
+A loop normally has:
+
+```text
+Starting point
+Condition
+Repeated work
+Progress toward termination
+```
+
+Conceptually:
+
+```text
+Start
+  ↓
+Check condition
+  ↓
+True? ── No ──→ Stop
+  │
+ Yes
+  ↓
+Run body
+  ↓
+Update state
+  ↓
+Check condition again
+```
+
+A loop must have a reliable way to eventually stop.
+
+---
+
+# Your First `for` Loop
+
+```js
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+```
+
+The loop has three main parts:
+
+```js
+let i = 1
+```
+
+Initialization.
+
+```js
+i <= 5
+```
+
+Condition.
+
+```js
+i++
+```
+
+Update.
+
+---
+
+# Understanding the Execution Order
+
+For:
+
+```js
+for (let i = 1; i <= 3; i++) {
+  console.log(i);
+}
+```
+
+JavaScript effectively performs:
+
+```text
+i = 1
+check i <= 3
+print 1
+i++
+check i <= 3
+print 2
+i++
+check i <= 3
+print 3
+i++
+check i <= 3
+stop
+```
+
+Understanding this sequence is more important than memorizing the syntax.
+
+---
+
+# Looping From Zero
+
+Arrays commonly use zero-based indexes.
+
+```js
+const languages = [
+  "HTML",
+  "CSS",
+  "JavaScript"
+];
+
+for (let i = 0; i < languages.length; i++) {
+  console.log(languages[i]);
+}
+```
+
+Output:
+
+```text
+HTML
+CSS
+JavaScript
+```
+
+The important pattern is:
+
+```js
+i = 0
+i < array.length
+i++
+```
+
+---
+
+# Why `< length` Is Common
+
+For:
+
+```js
+const items = ["A", "B", "C"];
+```
+
+the indexes are:
+
+```text
+0
+1
+2
+```
+
+The length is:
+
+```text
+3
+```
+
+Therefore:
+
+```js
+i < items.length
+```
+
+allows:
+
+```text
+0 < 3
+1 < 3
+2 < 3
+```
+
+but stops at:
+
+```text
+3 < 3
+```
+
+which is false.
+
+---
+
+# Off-by-One Errors
+
+An off-by-one error occurs when a loop runs one time too many or one time too few.
+
+Example:
+
+```js
+for (let i = 0; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+This produces:
+
+```text
+0
+1
+2
+3
+4
+5
+```
+
+That is six iterations.
+
+If you need five iterations:
+
+```js
+for (let i = 0; i < 5; i++) {
+  console.log(i);
+}
+```
+
+produces:
+
+```text
+0
+1
+2
+3
+4
+```
+
+Always carefully define the boundary.
+
+---
+
+# Counting Backward
+
+A `for` loop can count downward.
+
+```js
+for (let i = 5; i >= 1; i--) {
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+5
+4
+3
+2
+1
+```
+
+The update is:
+
+```js
+i--
+```
+
+---
+
+# Custom Step Sizes
+
+You do not have to increase by one.
+
+```js
+for (let i = 0; i <= 20; i += 5) {
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+0
+5
+10
+15
+20
+```
+
+This is useful when working with:
+
+```text
+Pages
+Intervals
+Coordinates
+Ranges
+Batches
+```
+
+---
+
+# Looping Over an Array With an Index
+
+```js
+const products = [
+  "Laptop",
+  "Mouse",
+  "Keyboard"
+];
+
+for (let i = 0; i < products.length; i++) {
+  console.log(
+    `${i + 1}. ${products[i]}`
+  );
+}
+```
+
+Output:
+
+```text
+1. Laptop
+2. Mouse
+3. Keyboard
+```
+
+Use an index-based loop when you actually need the index or need to control traversal precisely.
+
+---
+
+# Reading and Updating Array Values
+
+```js
+const numbers = [10, 20, 30];
+
+for (let i = 0; i < numbers.length; i++) {
+  numbers[i] *= 2;
+}
+
+console.log(numbers);
+```
+
+Result:
+
+```text
+[20, 40, 60]
+```
+
+This pattern is useful when you intentionally need to modify array elements by index.
+
+---
+
+# `while` Loop
+
+A `while` loop repeats while its condition is true.
+
+```js
+let count = 1;
+
+while (count <= 5) {
+  console.log(count);
+
+  count++;
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+```
+
+The condition is checked before each iteration.
+
+---
+
+# When to Use `while`
+
+A `while` loop is useful when the number of iterations is not naturally expressed as a simple counter.
+
+For example:
+
+```js
+let attempts = 0;
+let success = false;
+
+while (attempts < 3 && !success) {
+  attempts++;
+
+  // Attempt an operation...
+}
+```
+
+The loop can continue based on changing state.
+
+Do not use `while` merely because you can. Choose the structure that makes the stopping condition clear.
+
+---
+
+# Preventing Infinite Loops
+
+This loop is broken:
+
+```js
+let count = 0;
+
+while (count < 5) {
+  console.log(count);
+}
+```
+
+`count` never changes.
+
+Therefore:
+
+```text
+count < 5
+```
+
+remains true.
+
+A corrected version:
+
+```js
+let count = 0;
+
+while (count < 5) {
+  console.log(count);
+
+  count++;
+}
+```
+
+Every loop should have a clear termination strategy.
+
+---
+
+# `do...while`
+
+A `do...while` loop executes its body at least once.
+
+```js
+let count = 10;
+
+do {
+  console.log(count);
+
+  count++;
+} while (count < 5);
+```
+
+Output:
+
+```text
+10
+```
+
+The condition is checked **after** the body.
+
+---
+
+# `while` vs `do...while`
+
+`while`:
+
+```text
+Check
+↓
+Maybe execute
+```
+
+`do...while`:
+
+```text
+Execute once
+↓
+Check
+↓
+Maybe execute again
+```
+
+Use `do...while` when the operation must happen at least once before deciding whether to continue.
+
+---
+
+# `for...of`
+
+`for...of` is designed to iterate over values from an iterable.
+
+Example:
+
+```js
+const languages = [
+  "HTML",
+  "CSS",
+  "JavaScript"
+];
+
+for (const language of languages) {
+  console.log(language);
+}
+```
+
+Output:
+
+```text
+HTML
+CSS
+JavaScript
+```
+
+This is often cleaner than an index-based loop when you do not need the index.
+
+---
+
+# `for...of` With Strings
+
+Strings are iterable:
+
+```js
+const word = "CODE";
+
+for (const character of word) {
+  console.log(character);
+}
+```
+
+Output:
+
+```text
+C
+O
+D
+E
+```
+
+---
+
+# `for...of` With Sets
+
+```js
+const roles = new Set([
+  "admin",
+  "editor",
+  "user"
+]);
+
+for (const role of roles) {
+  console.log(role);
+}
+```
+
+`for...of` works with many iterable objects, not just arrays.
+
+---
+
+# `for...of` With Maps
+
+A `Map` yields key-value pairs when iterated.
+
+```js
+const scores = new Map([
+  ["Alex", 90],
+  ["Sam", 85]
+]);
+
+for (const [name, score] of scores) {
+  console.log(name, score);
+}
+```
+
+Output:
+
+```text
+Alex 90
+Sam 85
+```
+
+Maps and Sets will be studied more deeply later.
+
+---
+
+# `for...in`
+
+`for...in` iterates over enumerable property keys.
+
+```js
+const user = {
+  name: "Alex",
+  age: 21,
+  role: "developer"
+};
+
+for (const key in user) {
+  console.log(key, user[key]);
+}
+```
+
+Possible output:
+
+```text
+name Alex
+age 21
+role developer
+```
+
+It is primarily useful for object property enumeration.
+
+---
+
+# `for...in` Is Not the Preferred Array Loop
+
+Avoid using:
+
+```js
+for (const index in numbers) {
+  ...
+}
+```
+
+for ordinary array iteration.
+
+For array values, prefer:
+
+```js
+for (const number of numbers) {
+  ...
+}
+```
+
+For index-aware processing:
+
+```js
+for (let i = 0; i < numbers.length; i++) {
+  ...
+}
+```
+
+`for...in` is about enumerable property keys, not specifically array values.
+
+---
+
+# `break`
+
+`break` immediately exits the nearest loop.
+
+```js
+for (let i = 1; i <= 10; i++) {
+  if (i === 5) {
+    break;
+  }
+
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+```
+
+The loop stops when `i` reaches `5`.
+
+---
+
+# Searching With `break`
+
+```js
+const numbers = [4, 8, 12, -3, 20];
+
+let firstNegative;
+
+for (const number of numbers) {
+  if (number < 0) {
+    firstNegative = number;
+    break;
+  }
+}
+
+console.log(firstNegative);
+```
+
+Once the required value is found, continuing the loop is unnecessary.
+
+---
+
+# `continue`
+
+`continue` skips the remainder of the current iteration.
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+
+  console.log(i);
+}
+```
+
+Output:
+
+```text
+1
+2
+4
+5
+```
+
+The loop itself continues; only that iteration is skipped.
+
+---
+
+# `break` vs `continue`
+
+Remember:
+
+```text
+break
+→ stop the loop completely
+
+continue
+→ skip this iteration
+→ continue toward the next iteration
+```
+
+---
+
+# Skipping Invalid Data
+
+```js
+const values = [10, -1, 20, null, 30];
+
+for (const value of values) {
+  if (value === null) {
+    continue;
+  }
+
+  console.log(value);
+}
+```
+
+This can be useful when a program intentionally wants to ignore known irrelevant entries.
+
+Do not use `continue` to hide data-quality problems that should instead be reported.
+
+---
+
+# Nested Loops
+
+A loop can contain another loop.
+
+```js
+for (let row = 1; row <= 3; row++) {
+  for (let column = 1; column <= 3; column++) {
+    console.log(row, column);
+  }
+}
+```
+
+The inner loop completes for every iteration of the outer loop.
+
+Conceptually:
+
+```text
+row 1
+  column 1
+  column 2
+  column 3
+
+row 2
+  column 1
+  column 2
+  column 3
+
+row 3
+  column 1
+  column 2
+  column 3
+```
+
+---
+
+# Nested Loop Complexity
+
+If an outer loop runs:
+
+```text
+N times
+```
+
+and an inner loop also runs:
+
+```text
+N times
+```
+
+the combined work can be approximately:
+
+```text
+N × N
+```
+
+or:
+
+```text
+O(n²)
+```
+
+This becomes important when processing large datasets.
+
+A nested loop is not automatically bad, but you should understand its cost.
+
+---
+
+# Nested Loop Example: Multiplication Table
+
+```js
+for (let row = 1; row <= 5; row++) {
+  for (let column = 1; column <= 5; column++) {
+    console.log(
+      `${row} × ${column} = ${row * column}`
+    );
+  }
+}
+```
+
+This demonstrates how nested loops can generate combinations.
+
+---
+
+# Nested Loop Example: Grid
+
+```js
+for (let row = 0; row < 3; row++) {
+  for (let column = 0; column < 4; column++) {
+    console.log(`(${row}, ${column})`);
+  }
+}
+```
+
+This pattern is useful for:
+
+```text
+Grid systems
+Tables
+Game boards
+Matrices
+Coordinate systems
+```
+
+---
+
+# Labeled Loops
+
+JavaScript allows labels for statements.
+
+```js
+outer:
+for (let i = 0; i < 3; i++) {
+  for (let j = 0; j < 3; j++) {
+    if (i === 1 && j === 1) {
+      break outer;
+    }
+
+    console.log(i, j);
+  }
+}
+```
+
+The labeled `break` exits the outer loop.
+
+Labels are valid but uncommon.
+
+Prefer simpler control flow when possible.
+
+---
+
+# Loop Variables and Scope
+
+Variables declared with `let` inside a loop are scoped appropriately.
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+```
+
+After the loop:
+
+```js
+console.log(i);
+```
+
+will fail because `i` does not exist outside the loop's block.
+
+This is one reason `let` is generally preferred for loop counters.
+
+---
+
+# `const` in `for...of`
+
+This is perfectly valid:
+
+```js
+const products = [
+  "Laptop",
+  "Mouse",
+  "Keyboard"
+];
+
+for (const product of products) {
+  console.log(product);
+}
+```
+
+Each iteration receives its own loop binding.
+
+Use `const` when the loop variable itself does not need reassignment.
+
+---
+
+# Looping Through Object Properties Safely
+
+```js
+const user = {
+  name: "Alex",
+  age: 21
+};
+
+for (const key in user) {
+  if (Object.hasOwn(user, key)) {
+    console.log(key, user[key]);
+  }
+}
+```
+
+This makes it explicit that you only want the object's own properties.
+
+Prototype inheritance and object property enumeration will be studied more deeply later.
+
+---
+
+# Looping Through Arrays of Objects
+
+Real applications frequently process arrays of objects.
+
+```js
+const products = [
+  { name: "Laptop", price: 70000 },
+  { name: "Mouse", price: 1200 },
+  { name: "Keyboard", price: 2500 }
+];
+
+for (const product of products) {
+  console.log(
+    product.name,
+    product.price
+  );
+}
+```
+
+This is a fundamental data-processing pattern.
+
+---
+
+# Calculating a Total
+
+```js
+const prices = [100, 250, 50];
+
+let total = 0;
+
+for (const price of prices) {
+  total += price;
+}
+
+console.log(total);
+```
+
+Result:
+
+```text
+400
+```
+
+This is called an **accumulator pattern**.
+
+---
+
+# The Accumulator Pattern
+
+The general structure is:
+
+```js
+let result = initialValue;
+
+for (const item of items) {
+  result = update(result, item);
+}
+```
+
+For a sum:
+
+```js
+let total = 0;
+
+for (const number of numbers) {
+  total += number;
+}
+```
+
+For a count:
+
+```js
+let count = 0;
+
+for (const item of items) {
+  if (condition(item)) {
+    count++;
+  }
+}
+```
+
+You will use accumulator patterns constantly in programming.
+
+---
+
+# Finding the Maximum
+
+```js
+const numbers = [12, 45, 7, 89, 34];
+
+let maximum = numbers[0];
+
+for (const number of numbers) {
+  if (number > maximum) {
+    maximum = number;
+  }
+}
+
+console.log(maximum);
+```
+
+Result:
+
+```text
+89
+```
+
+This pattern demonstrates state changing during iteration.
+
+---
+
+# Counting Matching Values
+
+```js
+const numbers = [
+  10,
+  55,
+  20,
+  75,
+  90
+];
+
+let count = 0;
+
+for (const number of numbers) {
+  if (number >= 50) {
+    count++;
+  }
+}
+
+console.log(count);
+```
+
+Result:
+
+```text
+3
+```
+
+---
+
+# Finding the First Match
+
+```js
+const users = [
+  { name: "Alex", active: false },
+  { name: "Sam", active: false },
+  { name: "Jordan", active: true }
+];
+
+let firstActiveUser;
+
+for (const user of users) {
+  if (user.active) {
+    firstActiveUser = user;
+    break;
+  }
+}
+
+console.log(firstActiveUser);
+```
+
+`break` avoids unnecessary processing after the desired result is found.
+
+---
+
+# Processing Until Invalid Data
+
+Sometimes a sequence should stop when invalid data appears.
+
+```js
+const values = [10, 20, 30, -1, 40];
+
+let total = 0;
+
+for (const value of values) {
+  if (value < 0) {
+    break;
+  }
+
+  total += value;
+}
+
+console.log(total);
+```
+
+Result:
+
+```text
+60
+```
+
+The later `40` is never processed.
+
+---
+
+# Looping With Conditions
+
+You can combine loops with complex conditions.
+
+```js
+const users = [
+  { name: "Alex", age: 22, active: true },
+  { name: "Sam", age: 16, active: true },
+  { name: "Jordan", age: 30, active: false }
+];
+
+for (const user of users) {
+  if (!user.active || user.age < 18) {
+    continue;
+  }
+
+  console.log(user.name);
+}
+```
+
+This prints only active adult users.
+
+---
+
+# Avoiding Unnecessary Work
+
+If a loop has already found the result it needs, continuing may be wasteful.
+
+Instead of:
+
+```js
+for (const item of items) {
+  if (item.id === targetId) {
+    found = item;
+  }
+}
+```
+
+if you only need the first match:
+
+```js
+for (const item of items) {
+  if (item.id === targetId) {
+    found = item;
+    break;
+  }
+}
+```
+
+The correct approach depends on whether duplicate matches matter.
+
+---
+
+# Looping and Asynchronous Code
+
+Normal loops execute synchronously unless their body performs asynchronous work.
+
+This is important:
+
+```js
+for (const user of users) {
+  console.log(user.name);
+}
+```
+
+does not automatically wait for promises.
+
+Later, when asynchronous JavaScript is introduced, you will learn patterns such as:
+
+```js
+for (const user of users) {
+  await processUser(user);
+}
+```
+
+and why this behaves differently from:
+
+```js
+users.forEach(async (user) => {
+  await processUser(user);
+});
+```
+
+Do not assume every loop handles asynchronous work the same way.
+
+---
+
+# Common Mistake: Wrong Boundary
+
+Incorrect:
+
+```js
+const items = ["A", "B", "C"];
+
+for (let i = 0; i <= items.length; i++) {
+  console.log(items[i]);
+}
+```
+
+When:
+
+```text
+i === items.length
+```
+
+the index is out of range.
+
+Use:
+
+```js
+i < items.length
+```
+
+for normal zero-based traversal.
+
+---
+
+# Common Mistake: Forgetting the Update
+
+Broken:
+
+```js
+let i = 0;
+
+while (i < 10) {
+  console.log(i);
+}
+```
+
+Correct:
+
+```js
+let i = 0;
+
+while (i < 10) {
+  console.log(i);
+  i++;
+}
+```
+
+Always identify what changes between iterations.
+
+---
+
+# Common Mistake: Updating the Wrong Variable
+
+Broken:
+
+```js
+let i = 0;
+let j = 0;
+
+while (i < 5) {
+  console.log(i);
+  j++;
+}
+```
+
+`i` never changes.
+
+Correct:
+
+```js
+let i = 0;
+
+while (i < 5) {
+  console.log(i);
+  i++;
+}
+```
+
+---
+
+# Common Mistake: Modifying an Array During Traversal
+
+This can become difficult to reason about:
+
+```js
+const numbers = [1, 2, 3, 4, 5];
+
+for (let i = 0; i < numbers.length; i++) {
+  if (numbers[i] % 2 === 0) {
+    numbers.splice(i, 1);
+  }
+}
+```
+
+Removing elements changes indexes while the loop is running.
+
+Safer approaches may include:
+
+```text
+Build a new array
+Traverse backward when appropriate
+Use array methods
+Use a deliberate index strategy
+```
+
+Array transformation methods will be studied later.
+
+---
+
+# Common Mistake: Using `for...in` for Values
+
+Instead of:
+
+```js
+const numbers = [10, 20, 30];
+
+for (const value in numbers) {
+  console.log(value);
+}
+```
+
+remember that `value` is actually a property key.
+
+For values:
+
+```js
+for (const number of numbers) {
+  console.log(number);
+}
+```
+
+---
+
+# Common Mistake: Too Much Nesting
+
+This can become difficult:
+
+```js
+for (const department of departments) {
+  if (department.active) {
+    for (const employee of department.employees) {
+      if (employee.active) {
+        if (employee.hasPermission) {
+          // ...
+        }
+      }
+    }
+  }
+}
+```
+
+Sometimes guard conditions and helper functions can make complex processing easier to maintain.
+
+The important skill is not avoiding nesting at all costs, but recognizing when it harms readability.
+
+---
+
+# Debugging Lab 1
+
+What is wrong?
+
+```js
+for (let i = 0; i <= 10; i++) {
+  console.log(i);
+}
+```
+
+If the goal is exactly ten iterations starting at zero, fix it.
+
+---
+
+# Debugging Lab 2
+
+Why does this never stop?
+
+```js
+let count = 0;
+
+while (count < 5) {
+  console.log(count);
+}
+```
+
+Fix it.
+
+---
+
+# Debugging Lab 3
+
+What is printed?
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+
+  console.log(i);
+}
+```
+
+Explain why.
+
+---
+
+# Debugging Lab 4
+
+What is wrong with:
+
+```js
+const numbers = [10, 20, 30];
+
+for (const number in numbers) {
+  console.log(number);
+}
+```
+
+Rewrite it to print the actual values.
+
+---
+
+# Debugging Lab 5
+
+Predict the result:
+
+```js
+let total = 0;
+
+for (const number of [10, 20, 30]) {
+  total += number;
+}
+
+console.log(total);
+```
+
+Then modify the program to count how many numbers are greater than `15`.
+
+---
+
+# Debugging Lab 6
+
+Find the termination problem:
+
+```js
+let i = 10;
+
+while (i > 0) {
+  console.log(i);
+  i++;
+}
+```
+
+What should the update be?
+
+---
+
+# Practice: Basic Loops
+
+## Exercise 1
+
+Print numbers from:
+
+```text
+1 to 100
+```
+
+## Exercise 2
+
+Print numbers from:
+
+```text
+100 down to 1
+```
+
+## Exercise 3
+
+Print every second number from:
+
+```text
+0 to 50
+```
+
+## Exercise 4
+
+Print multiples of `5` from:
+
+```text
+5 to 100
+```
+
+---
+
+# Practice: Number Problems
+
+## Exercise 5
+
+Calculate the sum from:
+
+```text
+1 to 100
+```
+
+## Exercise 6
+
+Calculate the product of numbers from:
+
+```text
+1 to 10
+```
+
+This is related to factorial.
+
+## Exercise 7
+
+Given a number, print its multiplication table from:
+
+```text
+1 to 10
+```
+
+## Exercise 8
+
+Count how many numbers from `1` to `100` are divisible by both `3` and `5`.
+
+---
+
+# Practice: Arrays
+
+## Exercise 9
+
+Given:
+
+```js
+const fruits = [
+  "Apple",
+  "Banana",
+  "Orange",
+  "Mango"
+];
+```
+
+Print every fruit using `for...of`.
+
+## Exercise 10
+
+Print each fruit with its index using an index-based `for` loop.
+
+## Exercise 11
+
+Calculate the total of:
+
+```js
+const prices = [100, 250, 75, 500];
+```
+
+## Exercise 12
+
+Find the largest number in an array.
+
+## Exercise 13
+
+Find the smallest number in an array.
+
+## Exercise 14
+
+Count how many numbers are even.
+
+## Exercise 15
+
+Find the first number greater than `100` and stop processing.
+
+---
+
+# Practice: Objects
+
+## Exercise 16
+
+Given:
+
+```js
+const user = {
+  name: "Alex",
+  age: 21,
+  city: "Delhi"
+};
+```
+
+Use `for...in` to print every property key and value.
+
+## Exercise 17
+
+Create an object containing five products and print every property.
+
+---
+
+# Practice: Nested Loops
+
+## Exercise 18
+
+Generate a 5 × 5 coordinate grid.
+
+## Exercise 19
+
+Print a multiplication table from `1 × 1` through `10 × 10`.
+
+## Exercise 20
+
+Generate this pattern:
+
+```text
+*
+**
+***
+****
+*****
+```
+
+## Exercise 21
+
+Generate:
+
+```text
+*****
+****
+***
+**
+*
+```
+
+---
+
+# Practice: `break` and `continue`
+
+## Exercise 22
+
+Print numbers from `1` to `50`, but stop at `25`.
+
+## Exercise 23
+
+Print numbers from `1` to `50`, skipping multiples of `5`.
+
+## Exercise 24
+
+Given an array, stop at the first negative value.
+
+## Exercise 25
+
+Given an array of users, skip inactive users and process only active users.
+
+---
+
+# Practice: Accumulators
+
+## Exercise 26
+
+Calculate an array's total.
+
+## Exercise 27
+
+Calculate an array's average.
+
+## Exercise 28
+
+Count values greater than `50`.
+
+## Exercise 29
+
+Count positive, negative, and zero values separately.
+
+## Exercise 30
+
+Calculate the total price of products:
+
+```js
+const products = [
+  { name: "Laptop", price: 70000 },
+  { name: "Mouse", price: 1200 },
+  { name: "Keyboard", price: 2500 }
+];
+```
+
+---
+
+# Output Prediction
+
+Predict before running.
+
+## Question 1
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+```
+
+## Question 2
+
+```js
+for (let i = 3; i > 0; i--) {
+  console.log(i);
+}
+```
+
+## Question 3
+
+```js
+let i = 0;
+
+while (i < 3) {
+  console.log(i);
+  i++;
+}
+```
+
+## Question 4
+
+```js
+let i = 10;
+
+do {
+  console.log(i);
+} while (i < 5);
+```
+
+## Question 5
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    break;
+  }
+
+  console.log(i);
+}
+```
+
+## Question 6
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+
+  console.log(i);
+}
+```
+
+## Question 7
+
+```js
+const values = [10, 20, 30];
+
+for (const value of values) {
+  console.log(value);
+}
+```
+
+## Question 8
+
+```js
+const values = [10, 20, 30];
+
+for (const value in values) {
+  console.log(value);
+}
+```
+
+What is different between Questions 7 and 8?
+
+## Question 9
+
+```js
+let total = 0;
+
+for (const value of [5, 10, 15]) {
+  total += value;
+}
+
+console.log(total);
+```
+
+## Question 10
+
+```js
+for (let row = 1; row <= 2; row++) {
+  for (let column = 1; column <= 3; column++) {
+    console.log(row, column);
+  }
+}
+```
+
+How many times does the inner body execute?
+
+---
+
+# Coding Challenge 1 — Number Analyzer
+
+Create a program that processes numbers from `1` to `100`.
+
+Calculate:
+
+```text
+Total
+Even count
+Odd count
+Numbers divisible by 3
+Numbers divisible by 5
+Numbers divisible by both 3 and 5
+```
+
+Print a clear summary.
+
+---
+
+# Coding Challenge 2 — Shopping Cart Processor
+
+Given:
+
+```js
+const cart = [
+  {
+    name: "Laptop",
+    price: 70000,
+    quantity: 1
+  },
+  {
+    name: "Mouse",
+    price: 1200,
+    quantity: 2
+  },
+  {
+    name: "Keyboard",
+    price: 2500,
+    quantity: 1
+  }
+];
+```
+
+Calculate:
+
+```text
+Subtotal for each item
+Grand total
+Total number of items
+Most expensive product
+```
+
+Use loops before attempting the problem with array methods.
+
+---
+
+# Coding Challenge 3 — Student Analyzer
+
+Given:
+
+```js
+const students = [
+  { name: "Alex", score: 85 },
+  { name: "Sam", score: 42 },
+  { name: "Jordan", score: 92 },
+  { name: "Taylor", score: 31 }
+];
+```
+
+Use a loop to determine:
+
+```text
+Highest score
+Lowest score
+Average score
+Number of passes
+Number of failures
+```
+
+Then print a report.
+
+---
+
+# Coding Challenge 4 — Search System
+
+Create a simple search system.
+
+Given an array of products:
+
+```text
+Search by product name
+Stop when an exact match is found
+Report if no match exists
+Count how many products were checked
+```
+
+Use:
+
+```text
+for...of
+break
+conditionals
+```
+
+Then consider how early termination improves the algorithm.
+
+---
+
+# Coding Challenge 5 — Inventory Processor
+
+Process:
+
+```js
+const products = [
+  { name: "Laptop", stock: 5, price: 70000 },
+  { name: "Mouse", stock: 0, price: 1200 },
+  { name: "Keyboard", stock: 8, price: 2500 },
+  { name: "Monitor", stock: 3, price: 18000 }
+];
+```
+
+Calculate:
+
+```text
+Available products
+Out-of-stock products
+Total inventory units
+Total inventory value
+```
+
+Skip out-of-stock products when calculating available inventory value.
+
+---
+
+# Coding Challenge 6 — Matrix Analyzer
+
+Given:
+
+```js
+const matrix = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
+```
+
+Use nested loops to calculate:
+
+```text
+Total
+Largest value
+Smallest value
+Main diagonal total
+```
+
+Do not use array methods yet.
+
+---
+
+# Coding Challenge 7 — Duplicate Detection
+
+Given:
+
+```js
+const numbers = [4, 8, 2, 4, 9, 8];
+```
+
+Using loops, determine whether duplicates exist.
+
+Then create a version that reports the duplicate values.
+
+After solving it, think about how a `Set` could make the problem more efficient. You will study `Set` more deeply later.
+
+---
+
+# Advanced Challenge — Transaction Processing
+
+Given transactions:
+
+```js
+const transactions = [
+  { type: "deposit", amount: 5000 },
+  { type: "withdrawal", amount: 1000 },
+  { type: "withdrawal", amount: 500 },
+  { type: "deposit", amount: 2000 }
+];
+```
+
+Process them sequentially.
+
+Rules:
+
+```text
+Deposit → increase balance
+Withdrawal → decrease balance
+Negative amount → invalid
+Withdrawal greater than balance → reject
+```
+
+Calculate:
+
+```text
+Final balance
+Successful transactions
+Rejected transactions
+Total deposited
+Total withdrawn
+```
+
+Then extend the program so processing stops if malformed transaction data is encountered.
+
+---
+
+# Advanced Challenge — Nested Department Data
+
+Given:
+
+```js
+const departments = [
+  {
+    name: "Development",
+    employees: [
+      { name: "Alex", active: true },
+      { name: "Sam", active: false }
+    ]
+  },
+  {
+    name: "Design",
+    employees: [
+      { name: "Jordan", active: true },
+      { name: "Taylor", active: true }
+    ]
+  }
+];
+```
+
+Use nested loops to:
+
+```text
+Print every department
+Print every employee
+Count all employees
+Count active employees
+Skip inactive employees when displaying active staff
+```
+
+Then think about whether the nested loop can be replaced by a more suitable data-processing technique.
+
+---
+
+# Advanced Challenge — Prime Numbers
+
+Write a program that prints all prime numbers between:
+
+```text
+2 and 100
+```
+
+Start with a straightforward nested-loop solution.
+
+For each number:
+
+```text
+Assume it is prime
+Try possible divisors
+If a divisor is found → not prime
+Stop unnecessary checking early
+```
+
+Use `break` when a divisor proves that the number is not prime.
+
+Then investigate how the algorithm could be optimized by checking only up to the square root of the candidate.
+
+---
+
+# Advanced Challenge — Loop Performance
+
+Compare these approaches conceptually:
+
+```js
+for (let i = 0; i < items.length; i++) {
+  // ...
+}
+```
+
+and:
+
+```js
+for (const item of items) {
+  // ...
+}
+```
+
+Ask:
+
+```text
+Do I need the index?
+Do I need to modify the array?
+Is readability more important than micro-optimization?
+Does the data structure support iteration?
+```
+
+Do not optimize loops without identifying an actual performance requirement.
+
+---
+
+# Choosing the Right Loop
+
+Use:
+
+```text
+for
+→ controlled iteration, especially when initialization,
+  condition, and update are clear
+
+while
+→ condition-driven repetition
+
+do...while
+→ body must execute at least once
+
+for...of
+→ iterate over values
+
+for...in
+→ enumerate object property keys
+
+break
+→ stop early
+
+continue
+→ skip current iteration
+```
+
+The best loop is the one that makes the intended iteration obvious.
+
+---
+
+# Loop Design Checklist
+
+Before writing a loop, ask:
+
+```text
+What am I iterating over?
+What is the starting state?
+What condition ends the loop?
+How does state change?
+Can the loop become infinite?
+Do I need the index?
+Do I need the value?
+Should I stop early?
+Should I skip certain entries?
+Could the loop become expensive for large data?
+```
+
+These questions prevent many common loop bugs.
+
+---
+
+# Loop Invariants
+
+For more advanced problem solving, think about what must remain true during every iteration.
+
+Example:
+
+```js
+let total = 0;
+
+for (const price of prices) {
+  total += price;
+}
+```
+
+A useful invariant is:
+
+> After each iteration, `total` contains the sum of all processed prices so far.
+
+Thinking this way helps when debugging algorithms and proving that a loop produces the correct result.
+
+---
+
+# Complexity Awareness
+
+A single pass through `n` items is generally:
+
+```text
+O(n)
+```
+
+Two independent passes are still generally:
+
+```text
+O(n)
+```
+
+A nested loop where both loops depend on `n` can be:
+
+```text
+O(n²)
+```
+
+For example:
+
+```js
+for (const a of items) {
+  for (const b of items) {
+    // ...
+  }
+}
+```
+
+As data grows, algorithmic complexity becomes increasingly important.
+
+Do not automatically remove every nested loop.
+
+First determine:
+
+```text
+Is the dataset large?
+Is the algorithm actually slow?
+Can a better data structure solve the problem?
+Is the nested relationship required?
+```
+
+---
+
+# Loops and Readability
+
+Compare:
+
+```js
+for (let i = 0; i < products.length; i++) {
+  if (products[i].stock > 0) {
+    if (products[i].price > 10000) {
+      console.log(products[i].name);
+    }
+  }
+}
+```
+
+with:
+
+```js
+for (const product of products) {
+  if (product.stock <= 0) {
+    continue;
+  }
+
+  if (product.price <= 10000) {
+    continue;
+  }
+
+  console.log(product.name);
+}
+```
+
+The second version can make the main operation easier to see.
+
+Neither style is universally correct.
+
+Choose based on clarity.
+
+---
+
+<PracticeBox
+  title="Loop mastery lab"
+  description="Build a data-processing program that uses for, while, for...of, break, continue, nested loops, and an accumulator. Test it with empty, small, normal, and large datasets."
+  hint="Before running the program, write down the loop's initial state, termination condition, update rule, and expected number of iterations."
+/>
+
+<PracticeBox
+  title="Loop debugging lab"
+  description="Create one infinite loop, one off-by-one loop, one incorrect for...in array loop, and one nested-loop bug. Diagnose and fix all four."
+  hint="Do not immediately rewrite the loop. Identify exactly which part of the loop lifecycle is wrong."
+/>
+
+<Quiz
+  question="Which part of a for loop normally controls how the loop progresses toward termination?"
+  options={[
+    "The update expression",
+    "The console",
+    "The variable name only",
+    "The function declaration"
+  ]}
+  answer={0}
+  explanation="The update expression changes the loop state between iterations, such as i++ or i--."
+/>
+
+<Quiz
+  question="What is the usual condition for traversing every element of a zero-based array with an index?"
+  options={[
+    "i <= array.length",
+    "i < array.length",
+    "i > array.length",
+    "i === array.length"
+  ]}
+  answer={1}
+  explanation="Valid zero-based indexes go from 0 through array.length - 1, so i < array.length is the normal boundary."
+/>
+
+<Quiz
+  question="Which loop executes its body at least once before checking its condition?"
+  options={[
+    "for",
+    "while",
+    "do...while",
+    "for...in"
+  ]}
+  answer={2}
+  explanation="do...while executes the body first and checks the condition afterward."
+/>
+
+<Quiz
+  question="What does break do inside a loop?"
+  options={[
+    "Skips only the current iteration",
+    "Exits the loop",
+    "Restarts the loop",
+    "Increases the counter"
+  ]}
+  answer={1}
+  explanation="break immediately exits the nearest loop."
+/>
+
+<Quiz
+  question="What does continue do?"
+  options={[
+    "Exits the entire program",
+    "Exits the function",
+    "Skips the current iteration and continues toward the next one",
+    "Stops all nested loops permanently"
+  ]}
+  answer={2}
+  explanation="continue skips the rest of the current iteration and proceeds toward the next iteration."
+/>
+
+<Quiz
+  question="Which loop is normally best suited to iterate over the values of an array when the index is not needed?"
+  options={[
+    "for...in",
+    "for...of",
+    "switch",
+    "if"
+  ]}
+  answer={1}
+  explanation="for...of directly iterates over iterable values."
+/>
+
+<Quiz
+  question="What does for...in normally provide when used with an object?"
+  options={[
+    "The object's property keys",
+    "Only numeric values",
+    "Only methods",
+    "Promises"
+  ]}
+  answer={0}
+  explanation="for...in enumerates enumerable property keys."
+/>
+
+<Quiz
+  question="What is a common problem with two loops nested over the same large dataset?"
+  options={[
+    "They always fail to execute",
+    "The amount of work can grow approximately quadratically",
+    "They automatically become asynchronous",
+    "They cannot use conditions"
+  ]}
+  answer={1}
+  explanation="Two dependent loops over n items can result in approximately O(n²) work."
+/>
+
+<TryIt title="Experiment with JavaScript loops" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain why loops are used.
+- Describe the lifecycle of a loop.
+- Build `for` loops.
+- Build `while` loops.
+- Build `do...while` loops.
+- Iterate over arrays with `for...of`.
+- Enumerate object keys with `for...in`.
+- Use zero-based array indexes correctly.
+- Avoid off-by-one errors.
+- Prevent infinite loops.
+- Use custom increments and decrements.
+- Use `break` to stop early.
+- Use `continue` to skip iterations.
+- Build nested loops.
+- Understand basic loop complexity.
+- Use accumulators to calculate totals and counts.
+- Search data efficiently with early termination.
+- Process arrays of objects.
+- Handle invalid data intentionally.
+- Recognize common loop bugs.
+- Think about loop invariants.
+- Choose an appropriate loop for the problem.
+- Understand why loop readability and algorithmic complexity both matter.
+
+---
+
+# Final Challenge
+
+Build a **Mini Data Processing Engine** using plain JavaScript loops.
+
+The engine should process:
+
+```js
+const records = [
+  {
+    id: 1,
+    name: "Laptop",
+    category: "Electronics",
+    price: 70000,
+    quantity: 2,
+    active: true
+  },
+  {
+    id: 2,
+    name: "Mouse",
+    category: "Electronics",
+    price: 1200,
+    quantity: 5,
+    active: true
+  },
+  {
+    id: 3,
+    name: "Desk",
+    category: "Furniture",
+    price: 9000,
+    quantity: 0,
+    active: false
+  }
+];
+```
+
+Your program should calculate:
+
+```text
+Total records
+Active records
+Inactive records
+Total inventory units
+Total inventory value
+Most expensive product
+First out-of-stock product
+Products above a chosen price
+Category totals
+```
+
+Requirements:
+
+```text
+Use at least one for loop
+Use at least one for...of loop
+Use at least one while or do...while loop
+Use break
+Use continue
+Use an accumulator
+Handle invalid records
+Test an empty dataset
+Test a single-record dataset
+Test normal data
+```
+
+Then create a second version that deliberately contains:
+
+```text
+An off-by-one error
+An infinite-loop bug
+An incorrect break
+An incorrect continue
+An incorrect accumulator
+```
+
+Debug each problem and document:
+
+```text
+What was wrong?
+Why did it happen?
+How did you identify it?
+What changed?
+Why is the corrected version better?
+```
+
+This final exercise should demonstrate that you understand loops as a **problem-solving tool**, not just their syntax.
+
+---
+
+# Next Lesson
+
+Continue to **Functions** to learn how to turn repeated logic into reusable units, pass data through parameters, return results, and control function scope.

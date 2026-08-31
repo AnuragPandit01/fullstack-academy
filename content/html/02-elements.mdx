@@ -1,0 +1,925 @@
+# HTML Elements
+
+HTML pages are built from **elements**.
+
+An HTML element tells the browser what a piece of content means and how it should be structured.
+
+For example:
+
+```html
+<h1>Welcome to FullStack Academy</h1>
+<p>This is my first paragraph.</p>
+```
+
+Here we have two HTML elements:
+
+- `<h1>` creates a main heading.
+- `<p>` creates a paragraph.
+
+Understanding HTML elements is one of the most important foundations of web development.
+
+---
+
+## What is an HTML element?
+
+An HTML element usually consists of:
+
+1. An opening tag
+2. Content
+3. A closing tag
+
+For example:
+
+```html
+<p>Hello World</p>
+```
+
+Let's break it down:
+
+```text
+<p>          Hello World          </p>
+ ↑               ↑                 ↑
+Opening        Content           Closing
+ tag                              tag
+```
+
+The complete structure is called an **HTML element**.
+
+---
+
+## Tags and elements are not exactly the same
+
+Beginners often use the words "tag" and "element" interchangeably.
+
+They are related, but they are not exactly the same.
+
+The following are tags:
+
+```html
+<p>
+</p>
+```
+
+Together with their content:
+
+```html
+<p>Hello World</p>
+```
+
+they form an element.
+
+### Simple way to remember
+
+Think of it like this:
+
+```text
+Tag + Content + Tag = Element
+```
+
+For example:
+
+```html
+<h1>Hello</h1>
+```
+
+is an HTML element.
+
+---
+
+## Opening and closing tags
+
+Most HTML elements have an opening tag and a closing tag.
+
+Example:
+
+```html
+<p>This is a paragraph.</p>
+```
+
+The opening tag is:
+
+```html
+<p>
+```
+
+The closing tag is:
+
+```html
+</p>
+```
+
+Notice that the closing tag contains a forward slash:
+
+```html
+</p>
+```
+
+The slash tells the browser that the element is being closed.
+
+---
+
+## Example: A heading
+
+```html
+<h1>My Website</h1>
+```
+
+Here:
+
+```text
+<h1>       → opening tag
+My Website → content
+</h1>      → closing tag
+```
+
+The browser understands that this content represents a level-one heading.
+
+---
+
+## Example: A paragraph
+
+```html
+<p>Learning HTML is fun.</p>
+```
+
+Here:
+
+```text
+<p>                    → opening tag
+Learning HTML is fun.  → content
+</p>                   → closing tag
+```
+
+The browser displays the text as a paragraph.
+
+---
+
+## HTML elements can contain other elements
+
+HTML elements can be placed inside other HTML elements.
+
+This is called **nesting**.
+
+For example:
+
+```html
+<div>
+  <h1>My Website</h1>
+  <p>Welcome to my website.</p>
+</div>
+```
+
+The `<h1>` and `<p>` elements are inside the `<div>` element.
+
+We can visualize it like this:
+
+```text
+<div>
+│
+├── <h1>
+│
+└── <p>
+```
+
+This creates a parent-child relationship.
+
+The `<div>` is the parent.
+
+The `<h1>` and `<p>` are children.
+
+---
+
+## Correct nesting
+
+When elements are nested, they should be properly closed.
+
+Correct:
+
+```html
+<p>
+  Hello <strong>World</strong>
+</p>
+```
+
+The `<strong>` element is opened and closed inside the `<p>` element.
+
+Incorrect:
+
+```html
+<p>
+  Hello <strong>World
+</p>
+</strong>
+```
+
+The elements overlap incorrectly.
+
+### Remember
+
+The element you open last should normally be closed first.
+
+```text
+Open A
+  Open B
+  Close B
+Close A
+```
+
+This is similar to stacking objects.
+
+---
+
+## A real-world example
+
+Consider this HTML:
+
+```html
+<article>
+  <h1>My First Blog Post</h1>
+
+  <p>
+    HTML is the foundation of the web.
+  </p>
+
+  <p>
+    I am learning how websites work.
+  </p>
+</article>
+```
+
+The structure is:
+
+```text
+article
+│
+├── h1
+│
+├── p
+│
+└── p
+```
+
+This is much easier for the browser and humans to understand than putting everything into one large block of text.
+
+---
+
+## Common HTML elements
+
+HTML provides many elements for different types of content.
+
+Here are some important ones:
+
+| Element | Purpose |
+|---|---|
+| `<h1>` | Main heading |
+| `<h2>` | Section heading |
+| `<h3>` | Subsection heading |
+| `<p>` | Paragraph |
+| `<a>` | Link |
+| `<img>` | Image |
+| `<ul>` | Unordered list |
+| `<ol>` | Ordered list |
+| `<li>` | List item |
+| `<button>` | Button |
+| `<div>` | Generic block container |
+| `<span>` | Generic inline container |
+| `<strong>` | Strong importance |
+| `<em>` | Emphasis |
+
+You will learn these elements in detail throughout the HTML course.
+
+---
+
+## Headings are HTML elements
+
+HTML provides six levels of headings.
+
+They range from `<h1>` to `<h6>`.
+
+```html
+<h1>Main Heading</h1>
+<h2>Section Heading</h2>
+<h3>Subsection Heading</h3>
+<h4>Smaller Heading</h4>
+<h5>Smaller Heading</h5>
+<h6>Smallest Heading</h6>
+```
+
+The number represents the heading level.
+
+A typical page might use:
+
+```html
+<h1>My Website</h1>
+
+<h2>About Me</h2>
+
+<h3>My Education</h3>
+
+<h3>My Skills</h3>
+
+<h2>Contact</h2>
+```
+
+### Important
+
+Do not choose headings only because of their visual size.
+
+Headings describe the **structure of your content**.
+
+CSS can later change how a heading looks.
+
+---
+
+## Paragraph elements
+
+Use `<p>` for paragraphs.
+
+```html
+<p>
+  HTML provides the structure of a webpage.
+</p>
+
+<p>
+  CSS controls its presentation.
+</p>
+
+<p>
+  JavaScript adds behavior and interactivity.
+</p>
+```
+
+Each `<p>` represents a separate paragraph.
+
+---
+
+## Links are elements too
+
+Links are created using the `<a>` element.
+
+```html
+<a href="https://example.com">
+  Visit Example
+</a>
+```
+
+The complete structure is:
+
+```text
+<a>       → opening tag
+href      → attribute
+URL       → attribute value
+Visit...  → content
+</a>      → closing tag
+```
+
+You will learn attributes in the next lesson.
+
+---
+
+## Images are elements
+
+Images use the `<img>` element.
+
+```html
+<img
+  src="profile.jpg"
+  alt="Profile photograph"
+/>
+```
+
+Notice something different.
+
+There is no closing:
+
+```html
+</img>
+```
+
+The `<img>` element is a **void element**.
+
+---
+
+## What are void elements?
+
+Some HTML elements do not contain content and do not need closing tags.
+
+These are commonly called **void elements**.
+
+Examples include:
+
+```html
+<img src="image.jpg" alt="A landscape">
+
+<br>
+
+<hr>
+
+<input type="text">
+```
+
+You should not write:
+
+```html
+<img></img>
+```
+
+or:
+
+```html
+<input></input>
+```
+
+for these elements.
+
+---
+
+## Important void elements
+
+Some useful void elements are:
+
+```text
+<img>
+<br>
+<hr>
+<input>
+<meta>
+<link>
+```
+
+You will encounter these frequently while building websites.
+
+---
+
+## Block and inline elements
+
+HTML elements can behave differently in the page layout.
+
+Two useful concepts are:
+
+- Block-level elements
+- Inline elements
+
+For example:
+
+```html
+<div>
+  First block
+</div>
+
+<div>
+  Second block
+</div>
+```
+
+These normally appear on separate lines.
+
+An inline example:
+
+```html
+<p>
+  Hello <strong>World</strong>
+</p>
+```
+
+The `<strong>` element can appear within the paragraph without automatically creating a new line.
+
+Don't worry about memorizing every detail yet.
+
+CSS will allow us to control layout later.
+
+---
+
+## Semantic HTML elements
+
+Some elements describe the meaning of their content.
+
+These are called **semantic elements**.
+
+For example:
+
+```html
+<header>
+  Website Header
+</header>
+
+<nav>
+  Navigation
+</nav>
+
+<main>
+  Main Content
+</main>
+
+<footer>
+  Website Footer
+</footer>
+```
+
+These elements communicate meaning.
+
+Compare:
+
+```html
+<div>
+  Website Header
+</div>
+```
+
+with:
+
+```html
+<header>
+  Website Header
+</header>
+```
+
+Both can be styled to look similar.
+
+However, `<header>` gives the content a clearer meaning.
+
+We will study semantic HTML in much greater detail later.
+
+---
+
+## HTML elements form a document structure
+
+A real webpage contains many elements working together.
+
+For example:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+    <title>My Website</title>
+  </head>
+
+  <body>
+
+    <header>
+      <h1>My Website</h1>
+    </header>
+
+    <main>
+      <h2>About Me</h2>
+
+      <p>
+        I am learning web development.
+      </p>
+    </main>
+
+    <footer>
+      <p>Copyright 2026</p>
+    </footer>
+
+  </body>
+
+</html>
+```
+
+The structure can be visualized as:
+
+```text
+html
+│
+├── head
+│   └── title
+│
+└── body
+    │
+    ├── header
+    │   └── h1
+    │
+    ├── main
+    │   ├── h2
+    │   └── p
+    │
+    └── footer
+        └── p
+```
+
+This tree-like structure is called the **DOM structure** when the browser represents the document.
+
+You will learn about the DOM in JavaScript.
+
+---
+
+## Why structure matters
+
+Imagine a webpage where everything is written as plain text:
+
+```html
+<div>
+  My Website
+  About Me
+  I am a developer.
+  Contact
+</div>
+```
+
+The browser can display it, but the structure is unclear.
+
+A better approach is:
+
+```html
+<header>
+  <h1>My Website</h1>
+</header>
+
+<main>
+  <h2>About Me</h2>
+  <p>I am a developer.</p>
+</main>
+
+<footer>
+  <a href="/contact">Contact</a>
+</footer>
+```
+
+Now the structure is much clearer.
+
+Good HTML helps with:
+
+- Accessibility
+- Search engine optimization
+- Maintainability
+- Readability
+- Browser interpretation
+- Working with JavaScript
+
+---
+
+## A complete practical example
+
+Let's create a simple profile page.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+</head>
+
+<body>
+
+  <header>
+    <h1>Alex's Profile</h1>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>About Me</h2>
+
+      <p>
+        Hello! I am learning web development.
+      </p>
+    </section>
+
+    <section>
+      <h2>My Skills</h2>
+
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Thanks for visiting!</p>
+  </footer>
+
+</body>
+
+</html>
+```
+
+Notice how every piece of content has a purpose.
+
+---
+
+## Practice
+
+Now create your own simple profile page.
+
+Your page should contain:
+
+1. A main heading containing your name.
+2. An "About Me" section.
+3. A paragraph about yourself.
+4. A "My Skills" section.
+5. An unordered list containing at least three skills.
+6. A footer containing a short message.
+
+Try to create the structure yourself before looking at the solution.
+
+<PracticeBox
+  title="Build a profile page"
+  description="Create a complete HTML profile page using headings, paragraphs, a list, sections, and a footer."
+  hint="Start with html, head, and body. Then create header, main, section, and footer elements."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+question="What is an HTML element?"
+options={[
+"Only the opening tag",
+"Only the closing tag",
+"A complete structure such as <p>Hello</p>",
+"A CSS property"
+]}
+answer={2}
+explanation="An HTML element normally consists of an opening tag, content, and a closing tag. Some elements, such as img and input, are void elements."
+/>
+---
+
+## Another quick check
+
+<Quiz
+question="Which element is used for the main heading of a page?"
+options={[
+"<heading>",
+"<h1>",
+"<head>",
+"<title>"
+]}
+answer={1}
+explanation="The h1 element represents the highest-level heading in the page content."
+/>
+
+---
+
+## Try it yourself
+
+Now let's build a small webpage using the concepts you learned.
+
+<TryIt
+  title="Build an HTML profile page"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Forgetting the closing tag
+
+Incorrect:
+
+```html
+<p>Hello World
+```
+
+Correct:
+
+```html
+<p>Hello World</p>
+```
+
+---
+
+### Mistake 2: Incorrect nesting
+
+Incorrect:
+
+```html
+<p>
+  Hello <strong>World
+</p>
+</strong>
+```
+
+Correct:
+
+```html
+<p>
+  Hello <strong>World</strong>
+</p>
+```
+
+---
+
+### Mistake 3: Using headings only for size
+
+Avoid:
+
+```html
+<h1>Small piece of text</h1>
+```
+
+just because you want large text.
+
+Use headings according to the structure of the content.
+
+CSS can control the visual size later.
+
+---
+
+### Mistake 4: Using `<div>` for everything
+
+You might see beginners write:
+
+```html
+<div>Header</div>
+<div>Navigation</div>
+<div>Main content</div>
+<div>Footer</div>
+```
+
+Prefer meaningful semantic elements when appropriate:
+
+```html
+<header>Header</header>
+<nav>Navigation</nav>
+<main>Main content</main>
+<footer>Footer</footer>
+```
+
+You will learn semantic HTML in more detail later.
+
+---
+
+## Key takeaway
+
+HTML elements are the building blocks of HTML documents.
+
+Remember these ideas:
+
+```text
+HTML
+ ↓
+Elements
+ ↓
+Opening tag + content + closing tag
+ ↓
+Nested elements
+ ↓
+Structured document
+```
+
+For example:
+
+```html
+<h1>Hello World</h1>
+```
+
+contains:
+
+```text
+<h1>        → opening tag
+Hello World → content
+</h1>       → closing tag
+```
+
+Some elements are different:
+
+```html
+<img src="photo.jpg" alt="My photo">
+```
+
+`<img>` is a void element and does not need a closing tag.
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to explain:
+
+- What an HTML element is.
+- The difference between a tag and an element.
+- What opening and closing tags are.
+- What nesting means.
+- What void elements are.
+- How headings and paragraphs work.
+- Why semantic elements are useful.
+- How multiple elements form a webpage structure.
+
+If you can explain these concepts and build the profile page above, you're ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Attributes**.
+
+You will learn how elements can receive additional information such as:
+
+```html
+<a href="https://example.com">
+  Visit Website
+</a>
+```
+
+Here, `href` is an **attribute**.
+
+Attributes will allow you to make HTML elements much more useful and interactive.

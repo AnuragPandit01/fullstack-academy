@@ -1,0 +1,148 @@
+---
+title: "Responsive Typography"
+description: "Build fluid, readable typography using clamp, relative units, line-height, text measure, hierarchy, and accessible scaling."
+---
+
+# Responsive Typography
+
+## 1. Typography is part of responsiveness
+
+A responsive page can still fail if its text becomes:
+
+- Too small
+- Too large
+- Too tightly spaced
+- Too wide to read
+- Too cramped at intermediate widths
+
+Typography should adapt as part of the layout system.
+
+## 2. Relative units
+
+Use units such as:
+
+```css
+font-size: 1rem;
+line-height: 1.6;
+```
+
+rather than assuming a fixed pixel size is always appropriate.
+
+## 3. Fluid type with `clamp()`
+
+```css
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+```
+
+Think:
+
+```text
+minimum
+preferred fluid value
+maximum
+```
+
+This prevents uncontrolled growth or shrinking.
+
+## 4. Line height
+
+For body text:
+
+```css
+.article {
+  line-height: 1.65;
+}
+```
+
+Unitless line height scales naturally with the inherited font size.
+
+Headings often use a tighter value:
+
+```css
+h1 {
+  line-height: 1.05;
+}
+```
+
+but the correct value depends on font metrics and actual content.
+
+## 5. Text measure
+
+Long lines are difficult to scan.
+
+```css
+.prose {
+  max-width: 65ch;
+}
+```
+
+The `ch` unit can be useful for approximate character measure, though it is not a guarantee of exact character count.
+
+## 6. Do not prevent user scaling
+
+Avoid techniques that intentionally prevent normal browser text scaling. Responsive typography should work with zoom and user preferences.
+
+## 7. Type hierarchy
+
+Preserve meaningful relationships:
+
+```text
+display heading
+↓
+section heading
+↓
+lead
+↓
+body
+↓
+supporting text
+```
+
+Do not simply shrink every level by the same percentage.
+
+<PracticeBox
+  title="Create a responsive type scale"
+  description="Build a heading, lead, body, and supporting text system that remains readable from narrow mobile widths to large desktop screens."
+  hint="Use clamp for major display text and a readable max-width for paragraphs."
+/>
+
+<Quiz
+  question="What is a key benefit of clamp() for typography?"
+  options={[
+    "It bounds a fluid value between a minimum and maximum",
+    "It downloads fonts",
+    "It changes HTML",
+    "It disables zoom"
+  ]}
+  answer={0}
+  explanation="clamp() lets a value respond fluidly while enforcing lower and upper limits."
+/>
+
+<TryIt title="Build fluid responsive typography" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Responsive Typography**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

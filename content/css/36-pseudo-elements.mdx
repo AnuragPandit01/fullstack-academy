@@ -1,0 +1,131 @@
+---
+title: "Pseudo-elements"
+description: "Understand generated content, decorative layers, selection styling, first-letter behavior, positioning, and accessibility boundaries."
+---
+
+# Pseudo-elements
+
+## 1. What pseudo-elements do
+
+Pseudo-elements target a generated or special part of an element.
+
+```css
+.card::before {
+  content: "";
+}
+```
+
+## 2. Decorative content
+
+A common pattern:
+
+```css
+.badge::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+}
+```
+
+## 3. Generated text
+
+```css
+.external-link::after {
+  content: " ↗";
+}
+```
+
+Use generated text carefully. Essential information should exist in semantic HTML rather than only in CSS-generated content.
+
+## 4. Special pseudo-elements
+
+Examples include:
+
+```css
+::first-letter
+::selection
+::before
+::after
+```
+
+For example:
+
+```css
+.article p::first-letter {
+  font-size: 2rem;
+  font-weight: 700;
+}
+```
+
+## 5. Positioned decoration
+
+```css
+.card {
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+```
+
+This creates a visual layer without another DOM element.
+
+## 6. Stacking and interaction
+
+Pseudo-elements can participate in stacking and may cover interactive content. When used as overlays, consider:
+
+```css
+pointer-events: none;
+```
+
+when the layer is purely decorative.
+
+## 7. Accessibility boundary
+
+Do not move labels, warnings, error messages, or essential instructions from HTML into `content`. CSS should enhance the presentation of meaningful content, not become the content model itself.
+
+<PracticeBox
+  title="Build decorative pseudo-elements"
+  description="Create a card with an accent line, a status dot, and an external-link indicator using pseudo-elements. Verify that the meaningful text remains in HTML."
+  hint="Use pseudo-elements for decoration, not essential information."
+/>
+
+<Quiz
+  question="Which syntax creates a pseudo-element?"
+  options={[".card:hover", ".card::before", ".card#before", ".card:element"]}
+  answer={1}
+  explanation="::before is a pseudo-element."
+/>
+
+<TryIt title="Create layered component decoration" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Pseudo-elements**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

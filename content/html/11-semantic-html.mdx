@@ -1,0 +1,1571 @@
+# Semantic HTML
+
+Semantic HTML means using HTML elements that clearly communicate the **meaning and purpose of content**.
+
+Instead of using generic containers for everything, semantic HTML lets you describe what different parts of a webpage represent.
+
+For example:
+
+```html
+<header>
+  <h1>FullStack Academy</h1>
+</header>
+
+<nav>
+  <a href="/courses">Courses</a>
+  <a href="/about">About</a>
+</nav>
+
+<main>
+  <section>
+    <h2>HTML Fundamentals</h2>
+    <p>Learn how to structure webpages.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© FullStack Academy</p>
+</footer>
+```
+
+The elements themselves communicate the structure of the page.
+
+---
+
+## What does semantic mean?
+
+The word **semantic** relates to meaning.
+
+Compare these two examples.
+
+Generic structure:
+
+```html
+<div class="header">
+  ...
+</div>
+
+<div class="navigation">
+  ...
+</div>
+
+<div class="main-content">
+  ...
+</div>
+
+<div class="footer">
+  ...
+</div>
+```
+
+Semantic structure:
+
+```html
+<header>
+  ...
+</header>
+
+<nav>
+  ...
+</nav>
+
+<main>
+  ...
+</main>
+
+<footer>
+  ...
+</footer>
+```
+
+The second example communicates the purpose of each area directly through HTML elements.
+
+---
+
+## Why semantic HTML matters
+
+Semantic HTML provides several benefits.
+
+It can improve:
+
+- Accessibility
+- Document structure
+- Maintainability
+- Search-engine understanding
+- Developer readability
+- Keyboard and assistive-technology navigation
+
+Semantic HTML is not just about making code look cleaner.
+
+It helps different users and technologies understand the structure of a webpage.
+
+---
+
+## Generic elements
+
+HTML provides generic elements when no more specific semantic element is appropriate.
+
+The two most common generic elements are:
+
+```html
+<div>
+```
+
+and:
+
+```html
+<span>
+```
+
+A `<div>` is a generic block-level container.
+
+A `<span>` is a generic inline container.
+
+For example:
+
+```html
+<div class="card">
+  <h2>HTML</h2>
+  <p>Learn webpage structure.</p>
+</div>
+```
+
+Using `<div>` is completely valid when no more meaningful element fits.
+
+The goal is not to eliminate `<div>` and `<span>`.
+
+The goal is to use semantic elements when they better describe the content.
+
+---
+
+## The `<header>` element
+
+The `<header>` element represents introductory content for a page or section.
+
+For example:
+
+```html
+<header>
+  <h1>FullStack Academy</h1>
+  <p>Learn modern web development.</p>
+</header>
+```
+
+A header may contain:
+
+- Headings
+- Logos
+- Introductory content
+- Navigation
+- Search controls
+- Other relevant introductory content
+
+A page can have a header, and individual sections or articles can also have their own headers.
+
+---
+
+## A header is not always the page header
+
+The `<header>` element does not mean "the one header at the top of the website."
+
+It can belong to a specific section or article.
+
+For example:
+
+```html
+<article>
+
+  <header>
+    <h2>Introduction to HTML</h2>
+    <p>Lesson 1</p>
+  </header>
+
+  <p>
+    HTML provides structure for web content.
+  </p>
+
+</article>
+```
+
+Here the header belongs to the article.
+
+---
+
+## The `<nav>` element
+
+The `<nav>` element represents a section containing navigation links.
+
+For example:
+
+```html
+<nav aria-label="Main navigation">
+
+  <ul>
+    <li>
+      <a href="/">Home</a>
+    </li>
+
+    <li>
+      <a href="/courses">Courses</a>
+    </li>
+
+    <li>
+      <a href="/about">About</a>
+    </li>
+  </ul>
+
+</nav>
+```
+
+Navigation links can appear in many places.
+
+Examples include:
+
+- Main navigation
+- Course navigation
+- Breadcrumb navigation
+- Pagination
+- Table-of-contents navigation
+
+Not every group of links needs to be inside `<nav>`.
+
+Use `<nav>` for important navigation sections.
+
+---
+
+## The `aria-label` attribute on navigation
+
+A page can contain multiple navigation sections.
+
+For example:
+
+```html
+<nav aria-label="Main navigation">
+  ...
+</nav>
+
+<nav aria-label="Course navigation">
+  ...
+</nav>
+```
+
+The labels help users of assistive technology distinguish between different navigation regions.
+
+Use a meaningful label when multiple navigation landmarks need to be differentiated.
+
+---
+
+## The `<main>` element
+
+The `<main>` element represents the primary content of the page.
+
+For example:
+
+```html
+<main>
+
+  <h1>HTML Fundamentals</h1>
+
+  <p>
+    Learn the structure of webpages.
+  </p>
+
+</main>
+```
+
+A typical document should have one primary `<main>` content area.
+
+Content repeated across multiple pages, such as site-wide navigation or footer content, generally does not belong inside `<main>`.
+
+---
+
+## What belongs inside `<main>`?
+
+The main element can contain the central content of the page.
+
+For example:
+
+```html
+<main>
+
+  <section>
+    <h2>What you'll learn</h2>
+    <p>HTML elements and attributes.</p>
+  </section>
+
+  <section>
+    <h2>Practice</h2>
+    <p>Build your first webpage.</p>
+  </section>
+
+</main>
+```
+
+The content should represent the primary purpose of that page.
+
+---
+
+## The `<section>` element
+
+The `<section>` element represents a thematic grouping of content.
+
+For example:
+
+```html
+<section>
+
+  <h2>Course Features</h2>
+
+  <p>
+    Learn HTML through practical exercises.
+  </p>
+
+</section>
+```
+
+A section usually has a heading.
+
+Think of `<section>` as a meaningful chapter or area of a document.
+
+---
+
+## When should you use `<section>`?
+
+Use `<section>` when content forms a meaningful thematic group.
+
+For example:
+
+```html
+<section>
+  <h2>About the Course</h2>
+  ...
+</section>
+
+<section>
+  <h2>What You'll Learn</h2>
+  ...
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  ...
+</section>
+```
+
+Each group has a distinct topic.
+
+---
+
+## Do not use `<section>` just for styling
+
+Avoid:
+
+```html
+<section class="blue-box">
+  <p>Some text.</p>
+</section>
+```
+
+if the content does not represent a meaningful section.
+
+If you only need a styling container, a `<div>` may be more appropriate:
+
+```html
+<div class="blue-box">
+  <p>Some text.</p>
+</div>
+```
+
+Semantic elements should describe meaning, not simply replace every `<div>`.
+
+---
+
+## The `<article>` element
+
+The `<article>` element represents a self-contained piece of content that can stand on its own.
+
+Examples include:
+
+- Blog posts
+- News articles
+- Forum posts
+- Course lessons
+- Product reviews
+- Community posts
+
+For example:
+
+```html
+<article>
+
+  <h2>Introduction to HTML</h2>
+
+  <p>
+    HTML provides the structure of a webpage.
+  </p>
+
+</article>
+```
+
+The article should make sense as an independent piece of content.
+
+---
+
+## Article inside a section
+
+A section can contain multiple articles.
+
+For example:
+
+```html
+<section>
+
+  <h2>Latest Articles</h2>
+
+  <article>
+    <h3>Introduction to HTML</h3>
+    <p>Learn the basics of HTML.</p>
+  </article>
+
+  <article>
+    <h3>HTML Elements</h3>
+    <p>Learn how HTML elements work.</p>
+  </article>
+
+</section>
+```
+
+The section groups the articles by topic.
+
+Each article remains an independent piece of content.
+
+---
+
+## Articles can contain sections
+
+An article can also contain sections.
+
+For example:
+
+```html
+<article>
+
+  <header>
+    <h1>Learning HTML</h1>
+  </header>
+
+  <section>
+    <h2>Elements</h2>
+    <p>HTML elements provide structure.</p>
+  </section>
+
+  <section>
+    <h2>Attributes</h2>
+    <p>Attributes provide additional information.</p>
+  </section>
+
+</article>
+```
+
+This creates a meaningful document hierarchy.
+
+---
+
+## The `<aside>` element
+
+The `<aside>` element represents content that is related to the surrounding content but is not part of its main flow.
+
+Examples include:
+
+- Related links
+- Sidebars
+- Author information
+- Advertisements
+- Tips
+- Additional resources
+
+For example:
+
+```html
+<aside>
+
+  <h2>Related Lessons</h2>
+
+  <ul>
+    <li><a href="/html/elements">HTML Elements</a></li>
+    <li><a href="/html/attributes">HTML Attributes</a></li>
+  </ul>
+
+</aside>
+```
+
+---
+
+## Aside does not always mean "left sidebar"
+
+An `<aside>` can appear on either side of a layout.
+
+Its meaning is based on the relationship to the surrounding content, not its visual position.
+
+For example:
+
+```html
+<article>
+
+  <h1>HTML Images</h1>
+
+  <p>
+    Images add visual information to webpages.
+  </p>
+
+  <aside>
+    <h2>Tip</h2>
+    <p>Always provide meaningful alternative text.</p>
+  </aside>
+
+</article>
+```
+
+The tip is related to the article but is supplementary.
+
+---
+
+## The `<footer>` element
+
+The `<footer>` element represents footer content for a page or section.
+
+For example:
+
+```html
+<footer>
+  <p>© 2026 FullStack Academy</p>
+</footer>
+```
+
+A footer may contain:
+
+- Copyright information
+- Related links
+- Contact information
+- Author information
+- Legal links
+- Navigation
+
+A page and individual articles can have their own footers.
+
+---
+
+## Footer inside an article
+
+For example:
+
+```html
+<article>
+
+  <h2>Introduction to HTML</h2>
+
+  <p>
+    HTML provides structure for web content.
+  </p>
+
+  <footer>
+    <p>Written by the FullStack Academy team.</p>
+  </footer>
+
+</article>
+```
+
+Here the footer belongs to the article rather than the entire website.
+
+---
+
+## The `<address>` element
+
+The `<address>` element represents contact information associated with a page or article.
+
+For example:
+
+```html
+<address>
+  Contact:
+  <a href="mailto:hello@example.com">
+    hello@example.com
+  </a>
+</address>
+```
+
+It is commonly used for contact information related to the nearest article or document.
+
+It is not simply a generic element for every physical address.
+
+---
+
+## The `<figure>` element
+
+You learned about `<figure>` in the images lesson.
+
+It is also a semantic element.
+
+For example:
+
+```html
+<figure>
+
+  <img
+    src="html-structure.png"
+    alt="Diagram showing the structure of an HTML document"
+  >
+
+  <figcaption>
+    Basic structure of an HTML document.
+  </figcaption>
+
+</figure>
+```
+
+A figure represents self-contained content such as:
+
+- Images
+- Diagrams
+- Illustrations
+- Charts
+- Code examples
+
+---
+
+## The `<time>` element
+
+The `<time>` element represents a date or time.
+
+For example:
+
+```html
+<p>
+  Course updated
+  <time datetime="2026-08-30">
+    August 30, 2026
+  </time>
+</p>
+```
+
+The visible text is designed for people.
+
+The `datetime` value provides a machine-readable representation.
+
+---
+
+## The `<mark>` element
+
+The `<mark>` element represents text that is highlighted or marked for reference.
+
+For example:
+
+```html
+<p>
+  Search result:
+  <mark>HTML</mark>
+</p>
+```
+
+It can be useful when highlighting matching search terms or content relevant to the current context.
+
+Do not use `<mark>` simply to make text yellow.
+
+CSS controls appearance.
+
+---
+
+## The `<details>` element
+
+The `<details>` element creates a disclosure widget that users can open and close.
+
+For example:
+
+```html
+<details>
+
+  <summary>
+    What is HTML?
+  </summary>
+
+  <p>
+    HTML is the markup language used to structure web content.
+  </p>
+
+</details>
+```
+
+The `<summary>` element provides the visible label.
+
+This is useful for:
+
+- FAQs
+- Additional explanations
+- Optional information
+- Expandable content
+
+---
+
+## The `<summary>` element
+
+`<summary>` defines the visible label for a `<details>` element.
+
+For example:
+
+```html
+<details>
+
+  <summary>
+    Show answer
+  </summary>
+
+  <p>
+    HTML provides structure and meaning to web content.
+  </p>
+
+</details>
+```
+
+Users can activate the summary to reveal or hide the content.
+
+---
+
+## The `<dialog>` element
+
+The `<dialog>` element represents a dialog box or other interactive overlay.
+
+For example:
+
+```html
+<dialog id="help-dialog">
+
+  <h2>Need help?</h2>
+
+  <p>
+    Check the documentation before continuing.
+  </p>
+
+  <button type="button">
+    Close
+  </button>
+
+</dialog>
+```
+
+JavaScript is commonly used to control dialogs.
+
+You will explore interactive behavior more deeply when you learn JavaScript.
+
+---
+
+## Heading hierarchy
+
+Semantic HTML also includes using headings appropriately.
+
+The heading elements are:
+
+```text
+<h1>
+<h2>
+<h3>
+<h4>
+<h5>
+<h6>
+```
+
+A good structure might look like:
+
+```text
+<h1>HTML Fundamentals</h1>
+
+<h2>Elements</h2>
+<h3>Headings</h3>
+<h3>Paragraphs</h3>
+
+<h2>Forms</h2>
+<h3>Inputs</h3>
+<h3>Buttons</h3>
+```
+
+Headings create a hierarchy.
+
+---
+
+## Do not choose headings based only on font size
+
+Avoid:
+
+```html
+<h1>Small text</h1>
+```
+
+just because CSS happens to make it small.
+
+And avoid:
+
+```html
+<h4>Page title</h4>
+```
+
+simply because it looks visually appropriate.
+
+Use headings according to document structure.
+
+CSS controls the visual size.
+
+---
+
+## One `<h1>`?
+
+A page commonly has one primary `<h1>` describing the page's main topic.
+
+For example:
+
+```html
+<main>
+
+  <h1>HTML Fundamentals</h1>
+
+  <section>
+    <h2>Elements</h2>
+  </section>
+
+  <section>
+    <h2>Attributes</h2>
+  </section>
+
+</main>
+```
+
+The most important point is to create a logical heading hierarchy rather than choosing heading levels purely for appearance.
+
+---
+
+## Semantic HTML and accessibility
+
+Semantic elements create meaningful landmarks and relationships.
+
+For example:
+
+```html
+<header>
+<nav>
+<main>
+<aside>
+<footer>
+```
+
+Assistive technologies can use these semantic structures to help users navigate pages.
+
+This is one reason semantic HTML is preferable to a page built entirely from generic containers.
+
+---
+
+## Semantic HTML and search engines
+
+Search engines need to understand webpage content.
+
+Semantic HTML can provide clearer structural information about:
+
+- Main content
+- Navigation
+- Articles
+- Sections
+- Headings
+- Supplementary content
+
+Semantic HTML does not guarantee better search rankings by itself.
+
+However, clear structure helps machines interpret the content more reliably.
+
+---
+
+## Semantic HTML and CSS
+
+Semantic HTML and CSS have different responsibilities.
+
+HTML describes:
+
+```text
+Meaning
+Structure
+Relationships
+```
+
+CSS controls:
+
+```text
+Color
+Spacing
+Size
+Position
+Layout
+Appearance
+```
+
+For example:
+
+```html
+<nav>
+  ...
+</nav>
+```
+
+can be styled as:
+
+```css
+nav {
+  display: flex;
+  gap: 1rem;
+}
+```
+
+The CSS can change the appearance without changing the semantic meaning.
+
+---
+
+## Semantic HTML and JavaScript
+
+JavaScript adds behavior and interactivity.
+
+For example:
+
+```html
+<button type="button">
+  Open Menu
+</button>
+```
+
+JavaScript can later make the button open a navigation menu.
+
+This gives us a useful division:
+
+```text
+HTML       → structure and meaning
+CSS        → presentation
+JavaScript → behavior
+```
+
+---
+
+## A semantic webpage structure
+
+A complete webpage might look like this:
+
+```html
+<body>
+
+  <header>
+
+    <h1>FullStack Academy</h1>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <section>
+
+      <h2>Featured Courses</h2>
+
+      <article>
+        <h3>HTML Fundamentals</h3>
+        <p>Learn how to structure webpages.</p>
+      </article>
+
+      <article>
+        <h3>CSS Fundamentals</h3>
+        <p>Learn how to style webpages.</p>
+      </article>
+
+    </section>
+
+    <aside>
+      <h2>Learning Tip</h2>
+      <p>Practice each concept by building something.</p>
+    </aside>
+
+  </main>
+
+  <footer>
+    <p>© 2026 FullStack Academy</p>
+  </footer>
+
+</body>
+```
+
+This structure communicates the major regions of the page.
+
+---
+
+## A semantic blog page
+
+A blog page might use:
+
+```html
+<body>
+
+  <header>
+    <h1>Developer Journal</h1>
+
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/articles">Articles</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <article>
+
+      <header>
+        <h2>Learning Semantic HTML</h2>
+
+        <p>
+          Published
+          <time datetime="2026-08-30">
+            August 30, 2026
+          </time>
+        </p>
+      </header>
+
+      <section>
+        <h3>Why semantic HTML matters</h3>
+
+        <p>
+          Semantic elements communicate meaning and structure.
+        </p>
+      </section>
+
+      <footer>
+        <p>Author: FullStack Academy</p>
+      </footer>
+
+    </article>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Developer Journal</p>
+  </footer>
+
+</body>
+```
+
+Notice that the page and the article can each have their own header and footer.
+
+---
+
+## Semantic HTML for a course lesson
+
+A learning platform can use semantic elements effectively.
+
+```html
+<main>
+
+  <article>
+
+    <header>
+      <p>HTML Fundamentals</p>
+      <h1>Semantic HTML</h1>
+    </header>
+
+    <section>
+      <h2>What is semantic HTML?</h2>
+
+      <p>
+        Semantic HTML uses elements that communicate meaning.
+      </p>
+    </section>
+
+    <section>
+      <h2>Practice</h2>
+
+      <p>
+        Build a semantic webpage structure.
+      </p>
+    </section>
+
+    <aside>
+      <h2>Remember</h2>
+
+      <p>
+        Choose elements based on meaning, not appearance.
+      </p>
+    </aside>
+
+    <footer>
+      <p>End of lesson</p>
+    </footer>
+
+  </article>
+
+</main>
+```
+
+This is a useful structure for educational content.
+
+---
+
+## Choosing between `<section>` and `<article>`
+
+This can be confusing at first.
+
+Use `<article>` when the content is:
+
+```text
+Self-contained
+Reusable
+Independently meaningful
+```
+
+Examples:
+
+```text
+Blog post
+News story
+Forum post
+Product review
+Course lesson
+```
+
+Use `<section>` when the content is:
+
+```text
+A thematic part of a larger document
+```
+
+Examples:
+
+```text
+Course features
+Learning objectives
+Frequently asked questions
+Lesson topics
+```
+
+---
+
+## Choosing between `<div>` and semantic elements
+
+Ask yourself:
+
+> Does this container have a specific semantic meaning?
+
+If yes, use the appropriate semantic element.
+
+For example:
+
+```html
+<nav>
+  ...
+</nav>
+```
+
+instead of:
+
+```html
+<div class="navigation">
+  ...
+</div>
+```
+
+But if no semantic element fits:
+
+```html
+<div class="card">
+  ...
+</div>
+```
+
+is perfectly reasonable.
+
+---
+
+## Semantic HTML is not about using every semantic element
+
+You do not need to put every semantic element into every webpage.
+
+For example, a simple page might only need:
+
+```html
+<header>
+<main>
+<footer>
+```
+
+Another page might need:
+
+```html
+<header>
+<nav>
+<main>
+<section>
+<article>
+<aside>
+<footer>
+```
+
+Use the elements that accurately describe the content.
+
+---
+
+## Practice
+
+Create a semantic webpage for a fictional web-development academy.
+
+Your page should contain:
+
+1. A `<header>` with the academy name.
+2. A `<nav>` containing navigation links.
+3. A `<main>` containing the primary page content.
+4. At least two `<section>` elements.
+5. At least two `<article>` elements.
+6. An `<aside>` containing a learning tip.
+7. A `<footer>` with copyright information.
+8. A logical heading hierarchy.
+9. At least one `<figure>` with a caption.
+10. A `<time>` element for a publication or update date.
+
+<PracticeBox
+  title="Build a semantic academy page"
+  description="Create a complete webpage using semantic HTML elements to describe its header, navigation, main content, sections, articles, aside, and footer."
+  hint="Start with body, then add header, nav, main, and footer. Build the main content using sections and articles."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which element represents the primary content of a webpage?"
+  options={[
+    "<section>",
+    "<main>",
+    "<content>",
+    "<article>"
+  ]}
+  answer={1}
+  explanation="The main element represents the primary content of the document."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="Which element is most appropriate for an important navigation section?"
+  options={[
+    "<links>",
+    "<menu>",
+    "<nav>",
+    "<navigation>"
+  ]}
+  answer={2}
+  explanation="The nav element represents a section containing navigation links."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="When is an article element generally appropriate?"
+  options={[
+    "For every visual container",
+    "For a self-contained piece of content",
+    "Only for images",
+    "Only for the page footer"
+  ]}
+  answer={1}
+  explanation="An article represents self-contained content that can stand on its own, such as a blog post, review, or course lesson."
+/>
+
+---
+
+## Try it yourself
+
+Build a semantic course lesson page.
+
+Use this general structure:
+
+```text
+Page
+├── Header
+│   ├── Academy name
+│   └── Navigation
+│
+├── Main
+│   └── Article
+│       ├── Article Header
+│       ├── Section: Introduction
+│       ├── Section: What You'll Learn
+│       ├── Section: Practice
+│       ├── Aside: Learning Tip
+│       └── Article Footer
+│
+└── Page Footer
+```
+
+Add real content to every meaningful area.
+
+Then inspect your HTML and ask:
+
+```text
+Does every element communicate what its content means?
+```
+
+<TryIt
+  title="Build a semantic course lesson"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Using `<div>` for everything
+
+Avoid building the entire page like this:
+
+```html
+<div class="header">
+  ...
+</div>
+
+<div class="nav">
+  ...
+</div>
+
+<div class="main">
+  ...
+</div>
+
+<div class="footer">
+  ...
+</div>
+```
+
+Prefer semantic elements when they accurately describe the content:
+
+```html
+<header>
+  ...
+</header>
+
+<nav>
+  ...
+</nav>
+
+<main>
+  ...
+</main>
+
+<footer>
+  ...
+</footer>
+```
+
+---
+
+### Mistake 2: Using semantic elements only for styling
+
+Do not choose `<section>` simply because you want a box.
+
+Semantic elements describe meaning.
+
+If you only need a generic styling container:
+
+```html
+<div>
+  ...
+</div>
+```
+
+may be the correct choice.
+
+---
+
+### Mistake 3: Using `<section>` without a meaningful topic
+
+A section should represent a meaningful thematic group.
+
+Prefer:
+
+```html
+<section>
+  <h2>Course Features</h2>
+  ...
+</section>
+```
+
+over arbitrary sections used only for spacing.
+
+---
+
+### Mistake 4: Confusing `<section>` and `<article>`
+
+Remember:
+
+```text
+<section> → thematic part of a larger document
+<article> → self-contained piece of content
+```
+
+Choose based on the content's relationship and meaning.
+
+---
+
+### Mistake 5: Using `<nav>` around every group of links
+
+Not every group of links is a navigation landmark.
+
+Use `<nav>` for important navigation sections such as:
+
+```text
+Main navigation
+Course navigation
+Table of contents
+Pagination
+```
+
+---
+
+### Mistake 6: Choosing headings based on visual size
+
+Do not use:
+
+```html
+<h4>
+```
+
+just because it looks smaller.
+
+Choose the heading level according to the document hierarchy.
+
+Use CSS for visual sizing.
+
+---
+
+### Mistake 7: Multiple unrelated `<main>` elements
+
+A typical document should have one primary main content area.
+
+Do not create multiple unrelated `<main>` regions simply to divide content visually.
+
+---
+
+### Mistake 8: Thinking semantic HTML automatically solves accessibility
+
+Semantic HTML is an important foundation, but accessibility also depends on:
+
+- Keyboard behavior
+- Focus management
+- Labels
+- Color contrast
+- Form validation
+- Alternative text
+- Interactive states
+- Appropriate ARIA when necessary
+
+Use semantic HTML first, then add other accessibility techniques where needed.
+
+---
+
+## Key takeaway
+
+Semantic HTML uses elements that communicate the meaning and structure of content.
+
+Important semantic elements include:
+
+```text
+<header>      → introductory content
+<nav>         → navigation section
+<main>        → primary page content
+<section>     → thematic content group
+<article>     → self-contained content
+<aside>       → related or supplementary content
+<footer>      → footer information
+<figure>      → self-contained visual/content unit
+<figcaption>  → figure caption
+<address>     → contact information
+<time>        → date or time
+<details>     → expandable content
+<summary>     → label for details
+```
+
+Remember:
+
+```text
+HTML       → meaning and structure
+CSS        → presentation
+JavaScript → behavior
+```
+
+The goal is not to avoid `<div>`.
+
+The goal is to choose the **most meaningful element that fits the content**.
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Explain semantic HTML.
+- Explain why semantic HTML matters.
+- Use `<header>`.
+- Use `<nav>`.
+- Use `<main>`.
+- Use `<section>`.
+- Use `<article>`.
+- Use `<aside>`.
+- Use `<footer>`.
+- Understand `<figure>` and `<figcaption>`.
+- Understand `<address>`.
+- Use `<time>`.
+- Use `<details>` and `<summary>`.
+- Distinguish semantic elements from generic `<div>` and `<span>`.
+- Build a logical heading hierarchy.
+- Decide between `<section>` and `<article>`.
+- Use semantic elements for navigation and page structure.
+- Understand the relationship between HTML, CSS, and JavaScript.
+- Recognize that semantic HTML is a foundation for accessibility rather than a complete accessibility solution.
+
+If you can build a complete webpage using meaningful semantic regions instead of relying on generic containers for everything, you are ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Media**.
+
+You will learn how to add and control:
+
+```html
+<audio>
+<video>
+<source>
+<track>
+```
+
+We will explore:
+
+- Audio
+- Video
+- Controls
+- Autoplay
+- Muted media
+- Looping
+- Poster images
+- Multiple media sources
+- Captions and subtitles
+- Accessible media
+- Common media mistakes
+- Practical examples

@@ -1,0 +1,126 @@
+---
+title: "CSS Inheritance"
+description: "Understand inherited properties, initial values, inherit, unset, revert, custom-property inheritance, and debugging inherited styles."
+---
+
+# CSS Inheritance
+
+## 1. What inheritance means
+
+Some properties can receive values from an ancestor.
+
+```css
+body {
+  color: #111827;
+  font-family: system-ui, sans-serif;
+}
+```
+
+Descendant text commonly inherits these values.
+
+## 2. Not every property inherits
+
+Common inheritable properties include:
+
+```text
+color
+font-family
+font-size
+line-height
+```
+
+Properties such as margin, padding, border, width, and height normally do not inherit.
+
+## 3. `inherit`
+
+```css
+.button {
+  color: inherit;
+}
+```
+
+This explicitly requests the parent's inherited value.
+
+## 4. `initial`
+
+```css
+.button {
+  color: initial;
+}
+```
+
+This resets the property to its initial value.
+
+## 5. `unset`
+
+```css
+.button {
+  color: unset;
+}
+```
+
+For an inheritable property, `unset` behaves like `inherit`; for a non-inheritable property, it behaves like `initial`.
+
+## 6. `revert`
+
+`revert` can return a property toward the value established by an earlier cascade origin or user-agent behavior. It is useful when you need to step back from an author-level declaration without manually recreating browser defaults.
+
+## 7. Custom-property inheritance
+
+Custom properties normally inherit:
+
+```css
+.card {
+  --accent: #2563eb;
+}
+
+.card-title {
+  color: var(--accent);
+}
+```
+
+This makes them powerful for local component themes.
+
+## 8. Debugging inherited styles
+
+Developer Tools can show inherited declarations. If a component unexpectedly changes color or font, inspect ancestors and computed values before adding an override.
+
+<PracticeBox
+  title="Map inheritance"
+  description="Create nested elements and test color, font-family, line-height, margin, padding, and custom properties. Record which values inherit automatically."
+  hint="Compare matched declarations with inherited declarations in Developer Tools."
+/>
+
+<Quiz
+  question="Which property normally inherits?"
+  options={["margin", "border", "color", "padding"]}
+  answer={2}
+  explanation="color is normally inherited."
+/>
+
+<TryIt title="Explore CSS inheritance and reset keywords" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Inheritance**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

@@ -1,0 +1,1382 @@
+# CSS Typography
+
+Typography controls how text looks, feels, and reads on a web page.
+
+With CSS, you can control:
+
+- Font families
+- Font sizes
+- Font weights
+- Line height
+- Letter spacing
+- Text alignment
+- Text decoration
+- Text transformation
+- Text wrapping
+- Text spacing
+- Responsive typography
+
+Good typography is not only about making text attractive. It also improves readability, hierarchy, accessibility, and user experience.
+
+---
+
+# The `font-family` Property
+
+The `font-family` property specifies which font should be used.
+
+For example:
+
+```css
+body {
+  font-family: Arial, sans-serif;
+}
+```
+
+The browser tries to use the fonts in the order they are provided.
+
+```text
+Arial
+↓
+First choice
+
+sans-serif
+↓
+Fallback
+```
+
+---
+
+# Font Stacks
+
+A font stack provides fallback choices.
+
+For example:
+
+```css
+body {
+  font-family:
+    Inter,
+    Arial,
+    sans-serif;
+}
+```
+
+If `Inter` is unavailable, the browser can try `Arial`.
+
+If Arial is also unavailable, it can use the generic `sans-serif` family.
+
+A fallback stack makes your typography more resilient.
+
+---
+
+# Generic Font Families
+
+CSS provides generic font-family categories.
+
+Common examples include:
+
+```text
+serif
+sans-serif
+monospace
+cursive
+fantasy
+system-ui
+```
+
+For example:
+
+```css
+body {
+  font-family: system-ui, sans-serif;
+}
+```
+
+The browser chooses an appropriate system interface font.
+
+---
+
+# Serif and Sans-Serif
+
+A serif typeface generally includes small finishing strokes on letters.
+
+A sans-serif typeface does not.
+
+Examples:
+
+```css
+.serif {
+  font-family: Georgia, serif;
+}
+
+.sans-serif {
+  font-family: Arial, sans-serif;
+}
+```
+
+Neither category is universally better.
+
+Choose typography according to readability, branding, and context.
+
+---
+
+# Monospace Fonts
+
+Monospace fonts give characters equal horizontal space.
+
+They are commonly used for:
+
+- Source code
+- Terminal output
+- Technical values
+- Developer interfaces
+
+For example:
+
+```css
+code {
+  font-family: monospace;
+}
+```
+
+---
+
+# System Fonts
+
+System fonts use fonts already available on the user's operating system.
+
+For example:
+
+```css
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+```
+
+System font stacks can provide fast loading and native-looking interfaces.
+
+---
+
+# The `font-size` Property
+
+`font-size` controls the size of text.
+
+For example:
+
+```css
+p {
+  font-size: 1rem;
+}
+```
+
+You can use different CSS units:
+
+```css
+h1 {
+  font-size: 2.5rem;
+}
+```
+
+or:
+
+```css
+h1 {
+  font-size: 40px;
+}
+```
+
+Relative units are often useful for scalable typography.
+
+---
+
+# The `font-weight` Property
+
+`font-weight` controls the thickness of text.
+
+Common numeric values include:
+
+```text
+100
+200
+300
+400
+500
+600
+700
+800
+900
+```
+
+For example:
+
+```css
+h1 {
+  font-weight: 700;
+}
+```
+
+Common keyword values include:
+
+```css
+font-weight: normal;
+font-weight: bold;
+```
+
+Numeric weights are often easier to control precisely when the font supports them.
+
+---
+
+# Common Font Weight Scale
+
+A common interpretation is:
+
+```text
+100
+Thin
+
+200
+Extra Light
+
+300
+Light
+
+400
+Regular
+
+500
+Medium
+
+600
+Semi Bold
+
+700
+Bold
+
+800
+Extra Bold
+
+900
+Black
+```
+
+Not every font provides every weight.
+
+If a requested weight is unavailable, the browser determines how to handle the request based on the available font faces.
+
+---
+
+# The `font-style` Property
+
+`font-style` controls whether text is displayed normally or with an italic/oblique style.
+
+For example:
+
+```css
+em {
+  font-style: italic;
+}
+```
+
+Common values include:
+
+```text
+normal
+italic
+oblique
+```
+
+---
+
+# The `font-variant` Property
+
+`font-variant` provides controls for alternate typographic forms.
+
+A common example is:
+
+```css
+.small-caps {
+  font-variant: small-caps;
+}
+```
+
+Modern CSS also provides more specific font-variant properties for advanced typography.
+
+---
+
+# The `line-height` Property
+
+`line-height` controls the height of a line box and strongly affects readability.
+
+For example:
+
+```css
+p {
+  line-height: 1.6;
+}
+```
+
+A unitless line-height is often useful for body text because it scales with the element's font size.
+
+---
+
+# Unitless Line Height
+
+Consider:
+
+```css
+body {
+  line-height: 1.5;
+}
+```
+
+If an element has:
+
+```css
+font-size: 20px;
+```
+
+its line-height is based on the unitless multiplier.
+
+This is often more flexible than hard-coding a fixed line height.
+
+---
+
+# Fixed Line Height
+
+You can also specify a length:
+
+```css
+p {
+  line-height: 28px;
+}
+```
+
+This can be appropriate in specific designs, but fixed line heights can become less flexible when font sizes change.
+
+---
+
+# The `letter-spacing` Property
+
+`letter-spacing` controls the space between characters.
+
+For example:
+
+```css
+.heading {
+  letter-spacing: -0.02em;
+}
+```
+
+A positive value increases spacing:
+
+```css
+.label {
+  letter-spacing: 0.08em;
+}
+```
+
+Use letter spacing carefully.
+
+Large amounts of spacing can make normal text harder to read.
+
+---
+
+# The `word-spacing` Property
+
+`word-spacing` controls the spacing between words.
+
+For example:
+
+```css
+p {
+  word-spacing: 0.1em;
+}
+```
+
+It is less commonly adjusted than line-height or letter-spacing.
+
+---
+
+# The `text-align` Property
+
+`text-align` controls horizontal text alignment.
+
+Common values include:
+
+```css
+text-align: left;
+text-align: center;
+text-align: right;
+text-align: justify;
+```
+
+For example:
+
+```css
+.hero {
+  text-align: center;
+}
+```
+
+---
+
+# Logical Text Alignment
+
+Modern CSS also supports logical values such as:
+
+```css
+text-align: start;
+text-align: end;
+```
+
+These can work better with different writing directions.
+
+For example:
+
+```css
+.article {
+  text-align: start;
+}
+```
+
+Using logical properties and values can make internationalized interfaces easier to support.
+
+---
+
+# The `text-decoration` Property
+
+`text-decoration` controls decorations such as underlines.
+
+For example:
+
+```css
+a {
+  text-decoration: underline;
+}
+```
+
+You can remove a decoration:
+
+```css
+a {
+  text-decoration: none;
+}
+```
+
+Be careful when removing underlines from links.
+
+Visual distinction is important for usability.
+
+---
+
+# Text Decoration Details
+
+CSS provides more control over decorations.
+
+For example:
+
+```css
+a {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+```
+
+These properties allow you to create more deliberate link and text styles.
+
+---
+
+# The `text-transform` Property
+
+`text-transform` controls the capitalization of text.
+
+Common values include:
+
+```css
+text-transform: uppercase;
+text-transform: lowercase;
+text-transform: capitalize;
+```
+
+For example:
+
+```css
+.label {
+  text-transform: uppercase;
+}
+```
+
+The underlying HTML text does not change; CSS changes its visual presentation.
+
+---
+
+# Text Indentation
+
+The `text-indent` property controls indentation of the first line.
+
+For example:
+
+```css
+.article p {
+  text-indent: 2em;
+}
+```
+
+This can be useful in certain editorial or literary designs.
+
+It is less common in modern UI layouts.
+
+---
+
+# Text Overflow
+
+When text does not fit inside its available space, CSS provides several tools to control the result.
+
+For example:
+
+```css
+.title {
+  overflow: hidden;
+}
+```
+
+You can combine this with:
+
+```css
+white-space: nowrap;
+text-overflow: ellipsis;
+```
+
+Example:
+
+```css
+.title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+```
+
+Long text can then appear with an ellipsis when it exceeds the available width.
+
+---
+
+# Text Wrapping
+
+Modern CSS provides properties for controlling wrapping behavior.
+
+For example:
+
+```css
+.title {
+  overflow-wrap: anywhere;
+}
+```
+
+This can help prevent very long strings from overflowing a narrow container.
+
+Another useful property is:
+
+```css
+word-break: break-word;
+```
+
+Use wrapping rules carefully because aggressive breaking can reduce readability.
+
+---
+
+# `white-space`
+
+The `white-space` property controls how whitespace and wrapping are handled.
+
+For example:
+
+```css
+code {
+  white-space: pre;
+}
+```
+
+A common UI example is:
+
+```css
+.title {
+  white-space: nowrap;
+}
+```
+
+This prevents the text from wrapping to another line.
+
+---
+
+# Text Direction
+
+Text direction can be controlled with:
+
+```css
+direction: ltr;
+```
+
+or:
+
+```css
+direction: rtl;
+```
+
+where:
+
+```text
+ltr
+↓
+Left to right
+
+rtl
+↓
+Right to left
+```
+
+For multilingual applications, prefer semantic HTML and logical CSS where possible.
+
+---
+
+# The `font` Shorthand
+
+CSS provides a shorthand `font` property.
+
+For example:
+
+```css
+.heading {
+  font:
+    700 2rem/1.2
+    system-ui,
+    sans-serif;
+}
+```
+
+This can combine several font-related properties.
+
+The shorthand is powerful, but it can reset other font-related values, so use it carefully.
+
+---
+
+# Web Fonts
+
+Web fonts allow websites to use fonts that are not necessarily installed on the user's device.
+
+A common approach is:
+
+```css
+@font-face {
+  font-family: "MyFont";
+  src: url("/fonts/my-font.woff2") format("woff2");
+}
+```
+
+Then:
+
+```css
+body {
+  font-family: "MyFont", sans-serif;
+}
+```
+
+The browser downloads the font when needed.
+
+---
+
+# Font Formats
+
+Modern web projects commonly use:
+
+```text
+WOFF
+WOFF2
+```
+
+`WOFF2` is widely preferred for modern web delivery because of its compression and browser support.
+
+---
+
+# Font Loading
+
+Fonts can affect page performance.
+
+Large font files can delay text rendering or increase network usage.
+
+Good practices include:
+
+- Load only the weights you need.
+- Prefer modern font formats.
+- Use appropriate font-display behavior.
+- Avoid unnecessarily large font families.
+- Test font loading on slower connections.
+
+---
+
+# `font-display`
+
+When using `@font-face`, you can specify how the browser handles font loading.
+
+For example:
+
+```css
+@font-face {
+  font-family: "MyFont";
+  src: url("/fonts/my-font.woff2") format("woff2");
+  font-display: swap;
+}
+```
+
+`swap` allows fallback text to appear while the custom font loads.
+
+This can improve perceived performance.
+
+---
+
+# Responsive Typography
+
+Typography should adapt to different screen sizes.
+
+A simple approach is using media queries:
+
+```css
+h1 {
+  font-size: 2rem;
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+}
+```
+
+This changes the heading size at a larger viewport.
+
+---
+
+# Fluid Typography
+
+CSS functions can create smoothly scaling typography.
+
+For example:
+
+```css
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+```
+
+The value has:
+
+```text
+Minimum
+↓
+2rem
+
+Preferred
+↓
+5vw
+
+Maximum
+↓
+4rem
+```
+
+This allows the heading to scale without becoming too small or too large.
+
+---
+
+# Readable Line Length
+
+Long lines of text can become difficult to read.
+
+You can control text width using `ch`.
+
+For example:
+
+```css
+.article {
+  max-width: 65ch;
+}
+```
+
+This creates a readable text measure.
+
+The exact ideal line length depends on the font, size, language, and design.
+
+---
+
+# Typography Hierarchy
+
+A page should have a clear hierarchy.
+
+For example:
+
+```text
+Page title
+↓
+Largest / strongest
+
+Section heading
+↓
+Medium
+
+Body text
+↓
+Normal
+
+Supporting text
+↓
+Smaller / quieter
+```
+
+CSS can establish this hierarchy with:
+
+```css
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 650;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+```
+
+The exact values should match the project's design system.
+
+---
+
+# Typography and Accessibility
+
+Typography affects accessibility.
+
+Important considerations include:
+
+- Sufficient text size
+- Comfortable line height
+- Good color contrast
+- Clear hierarchy
+- Readable line length
+- Avoiding excessive letter spacing
+- Avoiding unnecessary all-caps text
+- Allowing text to scale
+
+Do not sacrifice readability just to create a visual effect.
+
+---
+
+# Avoid Styling Text by Appearance Alone
+
+Semantic HTML should communicate meaning.
+
+Use:
+
+```html
+<h1>Course Title</h1>
+```
+
+for a page heading rather than using:
+
+```html
+<div class="huge-text">
+  Course Title
+</div>
+```
+
+CSS controls presentation, while HTML communicates structure and meaning.
+
+---
+
+# A Complete Typography Example
+
+HTML:
+
+```html
+<article class="article">
+
+  <p class="article__eyebrow">
+    CSS Fundamentals
+  </p>
+
+  <h1 class="article__title">
+    Learn CSS Typography
+  </h1>
+
+  <p class="article__lead">
+    Create readable, responsive, and consistent
+    typography for modern web interfaces.
+  </p>
+
+  <p class="article__body">
+    Typography is an important part of user experience.
+    Good spacing, hierarchy, and readable line lengths
+    help users understand content more easily.
+  </p>
+
+  <a href="#">
+    Continue learning
+  </a>
+
+</article>
+```
+
+CSS:
+
+```css
+.article {
+  max-width: 65ch;
+  margin-inline: auto;
+  font-family: system-ui, sans-serif;
+}
+
+.article__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.article__title {
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 750;
+}
+
+.article__lead {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.article__body {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.article a {
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+```
+
+This example combines:
+
+```text
+Font family
+Font size
+Font weight
+Line height
+Letter spacing
+Text transformation
+Responsive sizing
+Readable line length
+Spacing
+```
+
+---
+
+# Common Mistakes
+
+## Mistake 1: Using too many fonts
+
+Using many unrelated fonts can make a website feel inconsistent.
+
+A simple system might use:
+
+```text
+One primary UI font
++
+One optional display font
++
+One monospace font for code
+```
+
+---
+
+## Mistake 2: Using very small body text
+
+Body text should remain comfortable to read.
+
+Avoid reducing text excessively just to fit more content on the screen.
+
+---
+
+## Mistake 3: Excessive letter spacing
+
+Large letter spacing can make paragraphs difficult to read.
+
+Letter spacing is often more appropriate for short labels or headings.
+
+---
+
+## Mistake 4: Removing link indicators
+
+This:
+
+```css
+a {
+  text-decoration: none;
+}
+```
+
+can make links harder to recognize.
+
+If you remove the underline, provide another clear visual treatment.
+
+---
+
+## Mistake 5: Using fixed typography everywhere
+
+A fixed value such as:
+
+```css
+h1 {
+  font-size: 64px;
+}
+```
+
+may not work well at every viewport size.
+
+Responsive approaches can help:
+
+```css
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+```
+
+---
+
+# Practice
+
+Create this HTML:
+
+```html
+<article class="lesson">
+
+  <p class="lesson__label">
+    CSS
+  </p>
+
+  <h1 class="lesson__title">
+    Learn CSS Typography
+  </h1>
+
+  <p class="lesson__intro">
+    Typography determines how comfortable and clear
+    your content is to read.
+  </p>
+
+  <p class="lesson__text">
+    Use font families, sizes, weights, line heights,
+    spacing, and responsive techniques to create
+    a strong typographic hierarchy.
+  </p>
+
+  <a href="#">
+    Continue
+  </a>
+
+</article>
+```
+
+Write CSS that:
+
+1. Sets a font family.
+2. Creates a clear heading hierarchy.
+3. Uses a responsive heading size.
+4. Sets a comfortable line height.
+5. Controls the article width.
+6. Adds letter spacing to the label.
+7. Uses uppercase text for the label.
+8. Styles the link clearly.
+9. Keeps body text readable.
+10. Works on both small and large screens.
+
+<PracticeBox
+  title="Practice CSS typography"
+  description="Build a readable lesson article using font families, responsive sizes, weights, line height, spacing, and text hierarchy."
+  hint="Start with the article width and font family, then style the label, heading, introduction, body text, and link."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which CSS property controls the size of text?"
+  options={[
+    "font-weight",
+    "font-size",
+    "text-size",
+    "font-scale"
+  ]}
+  answer={1}
+  explanation="font-size controls the size of text."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which CSS property controls the space between lines of text?"
+  options={[
+    "letter-spacing",
+    "word-spacing",
+    "line-height",
+    "text-spacing"
+  ]}
+  answer={2}
+  explanation="line-height controls the height of line boxes and the vertical spacing of text lines."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which CSS function is useful for responsive typography with a minimum and maximum?"
+  options={[
+    "calc()",
+    "clamp()",
+    "font-size()",
+    "scale()"
+  ]}
+  answer={1}
+  explanation="clamp() lets you define a minimum, preferred, and maximum value."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which unit is useful for limiting the readable width of text?"
+  options={[
+    "ch",
+    "vh",
+    "fr",
+    "px-only"
+  ]}
+  answer={0}
+  explanation="The ch unit is based on the width of the 0 glyph and is commonly useful for text measure."
+/>
+
+---
+
+# Try it yourself
+
+Build a responsive article header.
+
+Start with:
+
+```html
+<header class="article-header">
+
+  <p class="article-header__eyebrow">
+    CSS FUNDAMENTALS
+  </p>
+
+  <h1 class="article-header__title">
+    Build better typography.
+  </h1>
+
+  <p class="article-header__description">
+    Learn how font choices, spacing, hierarchy,
+    and responsive sizing improve readability.
+  </p>
+
+</header>
+```
+
+Try:
+
+```css
+.article-header {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.article-header__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.article-header__title {
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.article-header__description {
+  max-width: 60ch;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+```
+
+Then experiment with:
+
+```text
+font-family
+font-size
+font-weight
+line-height
+letter-spacing
+text-align
+text-decoration
+text-transform
+max-width
+clamp()
+```
+
+Observe how each property changes the reading experience.
+
+<TryIt
+  title="Build responsive typography"
+/>
+
+---
+
+# Key Takeaway
+
+CSS typography controls how text is presented and read.
+
+The most important properties include:
+
+```css
+font-family
+font-size
+font-weight
+font-style
+line-height
+letter-spacing
+word-spacing
+text-align
+text-decoration
+text-transform
+```
+
+Remember:
+
+```text
+font-family
+↓
+Which typeface is used
+
+font-size
+↓
+How large the text is
+
+font-weight
+↓
+How heavy the text appears
+
+line-height
+↓
+How lines are vertically spaced
+
+letter-spacing
+↓
+How characters are spaced
+
+text-align
+↓
+How text is aligned
+
+text-decoration
+↓
+How text is decorated
+
+text-transform
+↓
+How capitalization is displayed
+```
+
+For responsive typography, combine relative units and CSS functions:
+
+```css
+font-size: clamp(2rem, 5vw, 4rem);
+```
+
+For readable text width:
+
+```css
+max-width: 65ch;
+```
+
+Good typography should prioritize:
+
+```text
+Readability
+Hierarchy
+Consistency
+Accessibility
+Responsiveness
+```
+
+---
+
+# What You Should Know Before Continuing
+
+You should be able to:
+
+- Set a font family.
+- Create a font stack.
+- Use generic font families.
+- Understand serif, sans-serif, and monospace fonts.
+- Use system fonts.
+- Set font sizes.
+- Use numeric font weights.
+- Use font styles.
+- Understand line height.
+- Use unitless line-height values.
+- Control letter spacing.
+- Control word spacing.
+- Align text.
+- Use logical text alignment values.
+- Add and remove text decorations appropriately.
+- Change text capitalization.
+- Control text overflow.
+- Control text wrapping.
+- Understand `white-space`.
+- Understand basic text direction.
+- Recognize the `font` shorthand.
+- Understand the basics of web fonts.
+- Recognize WOFF and WOFF2.
+- Understand `font-display`.
+- Create responsive typography.
+- Use `clamp()` for fluid font sizes.
+- Control readable text width with `ch`.
+- Build a clear typographic hierarchy.
+- Apply typography with accessibility and readability in mind.
+
+---
+
+# Next Lesson
+
+Next, we will learn about **CSS Selectors**.
+
+You will learn how CSS targets elements using type, class, ID, attribute, grouping, descendant, child, sibling, pseudo-class, and pseudo-element selectors.

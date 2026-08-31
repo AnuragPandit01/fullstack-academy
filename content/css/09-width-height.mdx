@@ -1,0 +1,263 @@
+---
+title: "Width and Height"
+description: "Master fixed, fluid, intrinsic, minimum, and maximum sizing and learn how to build components that remain usable with real content."
+---
+
+# Width and Height
+
+## 1. Why sizing is difficult
+
+A component must accommodate its content while fitting into its available space.
+
+A rigid rule such as:
+
+```css
+.card {
+  width: 400px;
+  height: 250px;
+}
+```
+
+may look correct with one piece of content and fail when:
+
+- The viewport becomes narrower.
+- Text becomes longer.
+- The user increases text size.
+- Content is translated.
+- A description is unexpectedly long.
+- A font has different metrics.
+
+Good sizing rules describe **constraints**, not only one screenshot.
+
+## 2. `width` and `height`
+
+Basic declarations:
+
+```css
+.card {
+  width: 20rem;
+  height: 12rem;
+}
+```
+
+These are useful when the component genuinely needs a known dimension.
+
+But fixed heights are risky for content-driven components.
+
+Prefer:
+
+```css
+.card {
+  min-height: 12rem;
+}
+```
+
+when you want visual consistency while still allowing content to expand.
+
+## 3. Fluid sizing
+
+```css
+.card {
+  width: 100%;
+}
+```
+
+allows the card to use its containing block's available inline space.
+
+A common container pattern is:
+
+```css
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+```
+
+This creates a fluid outer width with a maximum constraint.
+
+## 4. Minimum and maximum constraints
+
+CSS lets you combine flexibility with boundaries:
+
+```css
+.sidebar {
+  width: 100%;
+  max-width: 22rem;
+}
+```
+
+or:
+
+```css
+.panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 60rem;
+}
+```
+
+The three important constraint properties are:
+
+```text
+min-width / min-height
+max-width / max-height
+width / height
+```
+
+Think of them as a range rather than isolated declarations.
+
+## 5. Intrinsic sizing
+
+Content itself can influence size.
+
+```css
+.label {
+  width: max-content;
+}
+```
+
+Useful intrinsic values include:
+
+```css
+min-content
+max-content
+fit-content
+```
+
+For example:
+
+```css
+nav a {
+  width: fit-content;
+}
+```
+
+can allow the link to fit its content without unnecessarily consuming all available width.
+
+## 6. Percentage heights
+
+This is a common beginner problem:
+
+```css
+.child {
+  height: 100%;
+}
+```
+
+A percentage height generally needs an appropriate definite containing-block height to resolve as expected.
+
+If the parent has no useful height constraint, `height: 100%` may not produce the result you expected.
+
+## 7. Viewport sizing
+
+Viewport units can create full-screen sections:
+
+```css
+.hero {
+  min-height: 100vh;
+}
+```
+
+For mobile interfaces, newer viewport units such as:
+
+```css
+min-height: 100dvh;
+```
+
+can better represent the dynamic viewport.
+
+Do not assume a viewport-height hero is always a better user experience. Important content should not become difficult to reach because of an overly rigid visual target.
+
+## 8. `aspect-ratio`
+
+For media and predictable proportions:
+
+```css
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+```
+
+This avoids manually calculating heights at every width.
+
+## 9. Content should usually be allowed to grow
+
+A strong rule for text-heavy components is:
+
+```text
+Set width constraints.
+Set minimum dimensions when useful.
+Avoid unnecessary fixed heights.
+Let content determine final height.
+```
+
+This is especially important for learning platforms, dashboards, forms, and articles.
+
+## 10. Debugging sizing
+
+In Developer Tools inspect:
+
+- The box model.
+- Computed width and height.
+- Minimum and maximum constraints.
+- Parent dimensions.
+- Overflow.
+- Flex/Grid sizing.
+- Intrinsic content.
+
+When a component is too large, do not immediately reduce its width. Find which constraint is actually determining its size.
+
+<PracticeBox
+  title="Build a resilient card"
+  description="Create a card with width: 100%, a max-width, a minimum height, flexible content, and an image using aspect-ratio. Test short and very long text."
+  hint="Try resizing the viewport and increasing browser text size."
+/>
+
+<Quiz
+  question="Why is min-height often safer than height for content-heavy cards?"
+  options={[
+    "It provides a minimum while allowing content to expand",
+    "It disables normal flow",
+    "It removes the box model",
+    "It forces every card to have the same final height"
+  ]}
+  answer={0}
+  explanation="min-height establishes a lower bound without preventing the element from becoming taller."
+/>
+
+<TryIt title="Experiment with CSS sizing constraints" />
+
+## Key takeaways
+
+- Prefer constraints over rigid dimensions when content is variable.
+- `min-width`, `max-width`, and their height counterparts are fundamental responsive tools.
+- Intrinsic sizing lets content participate in sizing decisions.
+- Fixed heights require a strong reason.
+- Always test sizing with realistic content.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Width and Height**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

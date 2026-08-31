@@ -1,0 +1,138 @@
+
+# Introduction to HTML
+
+HTML stands for **HyperText Markup Language**.
+
+It is the language used to describe the **structure and meaning of content on a web page**.
+
+## What does HTML do?
+
+HTML tells the browser what different pieces of content are.
+
+For example:
+
+```html
+<h1>Hello World</h1>
+<p>This is my first web page.</p>
+
+```
+The browser understands that:
+
+h1 represents a heading.
+p represents a paragraph.
+
+Your first HTML page
+
+A basic HTML document looks like this:
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <title>My First Page</title>
+  </head>
+
+  <body>
+    <h1>Hello World</h1>
+    <p>Welcome to FullStack Academy.</p>
+  </body>
+</html>
+
+```
+Understanding the structure
+```html
+<!DOCTYPE html>
+```
+Tells the browser that the document uses HTML.
+
+```html
+<html>
+```
+The root element of the HTML document.
+
+```html
+<head>
+```
+Contains information about the document.
+```html
+<title>
+```
+Defines the title displayed by the browser.
+```html
+<body>
+```
+Contains the content displayed on the page.
+
+Practice
+
+Create an HTML page containing:
+
+1. A heading with your name.
+2. A paragraph describing yourself.
+3. A second heading.
+Another paragraph.
+Key Takeaway
+
+HTML provides the structure of a web page.
+
+CSS controls its appearance.
+
+JavaScript adds behavior and interactivity.
+
+You will learn all three step by step.
+
+## A helpful reminder
+
+<Callout type="tip" title="Remember this">
+HTML describes the structure and meaning of content.
+CSS is responsible for presentation and styling.
+</Callout>
+
+## Code example
+
+<CodeBlock
+  language="html"
+  title="A simple HTML page"
+  code={`<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>My First Page</title>
+  </head>
+  <body>
+    <h1>Hello World</h1>
+    <p>Welcome to FullStack Academy.</p>
+  </body>
+</html>`}
+/>
+
+## Practice
+
+<PracticeBox
+  title="Build your first page"
+  description="Create an HTML page containing a heading with your name and a paragraph introducing yourself."
+  hint="Start with <!DOCTYPE html>, then create the html, head, and body elements."
+/>
+
+## Quick check
+
+<Quiz
+  question="What is the primary purpose of HTML?"
+  options={[
+    "To style a web page",
+    "To structure a web page",
+    "To store data",
+    "To create a database"
+  ]}
+  answer={1}
+  explanation="HTML provides the structure and meaning of web content."
+/>
+
+## Try it yourself
+
+Now let's actually create something.
+
+You can edit the HTML, CSS, and JavaScript below.
+
+<TryIt
+  title="Build your first interactive page"
+/>

@@ -1,0 +1,1260 @@
+# CSS Syntax and Rules
+
+CSS is built from **rules**.
+
+A CSS rule tells the browser which HTML elements to style and how those elements should look.
+
+The basic structure of a CSS rule is:
+
+```css
+selector {
+  property: value;
+}
+```
+
+For example:
+
+```css
+p {
+  color: blue;
+}
+```
+
+This rule tells the browser to make paragraph text blue.
+
+---
+
+## Understanding a CSS rule
+
+Consider:
+
+```css
+h1 {
+  color: orange;
+  font-size: 40px;
+}
+```
+
+The rule contains several parts:
+
+```text
+h1
+↓
+Selector
+
+color
+↓
+Property
+
+orange
+↓
+Value
+
+color: orange;
+↓
+Declaration
+```
+
+The complete block:
+
+```css
+h1 {
+  color: orange;
+  font-size: 40px;
+}
+```
+
+is a **CSS rule**.
+
+---
+
+## Selector
+
+A selector identifies the HTML element or elements that should receive the styles.
+
+For example:
+
+```css
+p {
+  color: gray;
+}
+```
+
+The selector is:
+
+```text
+p
+```
+
+It targets paragraph elements.
+
+Another example:
+
+```css
+h1 {
+  color: blue;
+}
+```
+
+The selector is:
+
+```text
+h1
+```
+
+It targets `<h1>` elements.
+
+Selectors become much more powerful as you learn classes, IDs, attributes, relationships, and pseudo-classes.
+
+---
+
+## Declaration
+
+A declaration tells the browser what change should be made.
+
+For example:
+
+```css
+color: blue;
+```
+
+This declaration contains:
+
+```text
+Property → color
+Value    → blue
+```
+
+A CSS rule can contain one declaration or many declarations.
+
+Example:
+
+```css
+h1 {
+  color: blue;
+  font-size: 40px;
+  text-align: center;
+}
+```
+
+There are three declarations in this rule.
+
+---
+
+## Property
+
+A property identifies the aspect of an element that you want to change.
+
+Examples include:
+
+```css
+color
+background-color
+font-size
+width
+height
+margin
+padding
+border
+```
+
+For example:
+
+```css
+p {
+  font-size: 18px;
+}
+```
+
+The property is:
+
+```text
+font-size
+```
+
+---
+
+## Value
+
+A value specifies what the property should use.
+
+For example:
+
+```css
+p {
+  color: green;
+}
+```
+
+Here:
+
+```text
+Property → color
+Value    → green
+```
+
+Another example:
+
+```css
+p {
+  font-size: 20px;
+}
+```
+
+Here:
+
+```text
+Property → font-size
+Value    → 20px
+```
+
+Different CSS properties accept different types of values.
+
+---
+
+## Colon
+
+A colon separates a CSS property from its value.
+
+Correct:
+
+```css
+color: blue;
+```
+
+The colon is between:
+
+```text
+color
+:
+blue
+```
+
+Without the colon, the declaration is invalid.
+
+Incorrect:
+
+```css
+color blue;
+```
+
+---
+
+## Semicolon
+
+A semicolon normally separates declarations.
+
+For example:
+
+```css
+p {
+  color: blue;
+  font-size: 18px;
+  line-height: 1.6;
+}
+```
+
+Each declaration ends with a semicolon.
+
+This makes the stylesheet easier to read and modify.
+
+Although the final declaration in a block can sometimes omit its semicolon, it is a good habit to keep semicolons consistently.
+
+---
+
+## Curly braces
+
+CSS declarations are placed inside curly braces:
+
+```css
+p {
+  color: blue;
+}
+```
+
+The opening brace:
+
+```text
+{
+```
+
+starts the declaration block.
+
+The closing brace:
+
+```text
+}
+```
+
+ends it.
+
+All declarations belonging to the selector go between these braces.
+
+---
+
+## Multiple declarations
+
+A single selector can control many properties.
+
+For example:
+
+```css
+.card {
+  width: 300px;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid gray;
+  border-radius: 12px;
+}
+```
+
+The `.card` selector has five declarations.
+
+This is one of the most common patterns in CSS.
+
+---
+
+## Multiple selectors
+
+You can apply the same declarations to several selectors by separating them with commas.
+
+For example:
+
+```css
+h1,
+h2,
+h3 {
+  font-family: Arial, sans-serif;
+}
+```
+
+The same font is applied to all three heading levels.
+
+Without grouping, you would need:
+
+```css
+h1 {
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  font-family: Arial, sans-serif;
+}
+
+h3 {
+  font-family: Arial, sans-serif;
+}
+```
+
+Grouping reduces repetition.
+
+---
+
+## Whitespace in CSS
+
+CSS generally ignores unnecessary whitespace.
+
+These rules produce the same result:
+
+```css
+p {
+  color: blue;
+}
+```
+
+and:
+
+```css
+p{color:blue;}
+```
+
+However, readable formatting is strongly recommended.
+
+Prefer:
+
+```css
+p {
+  color: blue;
+  font-size: 18px;
+}
+```
+
+over:
+
+```css
+p{color:blue;font-size:18px;}
+```
+
+Readable CSS is easier to debug and maintain.
+
+---
+
+## Line breaks
+
+CSS declarations can be written on separate lines:
+
+```css
+.card {
+  padding: 20px;
+  margin: 10px;
+  border: 1px solid gray;
+}
+```
+
+Line breaks improve readability.
+
+They do not normally change how the browser interprets the rule.
+
+---
+
+## CSS is generally case-insensitive for property names
+
+CSS property names are conventionally written in lowercase:
+
+```css
+font-size: 20px;
+background-color: white;
+```
+
+Use lowercase property names consistently.
+
+CSS naming conventions for identifiers such as classes and custom properties can have additional considerations, so consistent naming is important.
+
+---
+
+## CSS comments
+
+Comments are written between:
+
+```css
+/*
+and
+*/
+```
+
+For example:
+
+```css
+/* Main page heading */
+
+h1 {
+  color: blue;
+}
+```
+
+A multi-line comment can also be written:
+
+```css
+/*
+  Card component
+  Main layout styles
+*/
+
+.card {
+  padding: 24px;
+}
+```
+
+Comments are ignored by the browser when applying the styles.
+
+Use them to explain important decisions or organize complex stylesheets.
+
+---
+
+## Comments can temporarily disable CSS
+
+You can comment out a declaration:
+
+```css
+.card {
+  padding: 20px;
+
+  /*
+  background-color: white;
+  */
+}
+```
+
+The commented declaration will not be applied.
+
+This can be useful while debugging.
+
+---
+
+## Property values with spaces
+
+Some CSS values contain multiple parts.
+
+For example:
+
+```css
+font-family: Arial, sans-serif;
+```
+
+Or:
+
+```css
+margin: 10px 20px;
+```
+
+Or:
+
+```css
+border: 1px solid black;
+```
+
+The value can therefore contain spaces and multiple tokens.
+
+The meaning depends on the property.
+
+---
+
+## Numeric values
+
+Many CSS properties accept numbers.
+
+For example:
+
+```css
+font-size: 20px;
+width: 300px;
+opacity: 0.5;
+line-height: 1.6;
+```
+
+Different properties interpret numbers differently.
+
+For example:
+
+```css
+opacity: 0.5;
+```
+
+means 50% opacity, while:
+
+```css
+font-size: 20px;
+```
+
+sets a font size using the `px` unit.
+
+---
+
+## CSS units
+
+Some numerical values require a unit.
+
+For example:
+
+```css
+width: 300px;
+padding: 20px;
+font-size: 1rem;
+```
+
+Common CSS units include:
+
+```text
+px
+rem
+em
+%
+vw
+vh
+```
+
+Some values are unitless when the property allows them:
+
+```css
+line-height: 1.5;
+```
+
+Units will be studied in greater detail later.
+
+---
+
+## Colors as values
+
+A color property can accept different representations.
+
+Named color:
+
+```css
+color: red;
+```
+
+Hexadecimal:
+
+```css
+color: #ff0000;
+```
+
+RGB:
+
+```css
+color: rgb(255, 0, 0);
+```
+
+HSL:
+
+```css
+color: hsl(0, 100%, 50%);
+```
+
+All of these represent a color value.
+
+---
+
+## Strings as values
+
+Some CSS properties accept string values.
+
+For example:
+
+```css
+font-family: "Open Sans", sans-serif;
+```
+
+When a font name contains spaces, it is commonly written as a quoted string.
+
+Another example is a generated-content declaration:
+
+```css
+content: "Hello";
+```
+
+String values will appear in several CSS features.
+
+---
+
+## Functions as values
+
+CSS values can also use functions.
+
+For example:
+
+```css
+width: calc(100% - 40px);
+```
+
+Another example:
+
+```css
+color: rgb(20, 40, 80);
+```
+
+And:
+
+```css
+background: linear-gradient(
+  to right,
+  black,
+  white
+);
+```
+
+Functions allow CSS to perform calculations or construct more complex values.
+
+You will encounter many CSS functions as you progress.
+
+---
+
+## CSS custom properties
+
+CSS also supports custom properties, commonly called CSS variables.
+
+Example:
+
+```css
+:root {
+  --primary-color: #ff6b35;
+}
+```
+
+You can use the custom property:
+
+```css
+button {
+  background-color: var(--primary-color);
+}
+```
+
+The syntax is:
+
+```text
+--name
+```
+
+for defining a custom property and:
+
+```text
+var(--name)
+```
+
+for using it.
+
+Custom properties will be covered in depth later.
+
+---
+
+## CSS at-rules
+
+Not every CSS statement follows the basic selector-and-declaration pattern.
+
+CSS also has **at-rules**.
+
+They begin with:
+
+```text
+@
+```
+
+For example:
+
+```css
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
+```
+
+Another example:
+
+```css
+@import url("theme.css");
+```
+
+At-rules are used for special CSS instructions.
+
+You will study media queries, imports, layers, keyframes, and other at-rules later.
+
+---
+
+## A basic stylesheet
+
+Here is a small stylesheet using the concepts covered so far:
+
+```css
+/* Page styles */
+
+body {
+  margin: 0;
+  background-color: #f5f5f5;
+  color: #222222;
+  font-family: Arial, sans-serif;
+}
+
+/* Main heading */
+
+h1 {
+  color: #ff6b35;
+  font-size: 40px;
+  text-align: center;
+}
+
+/* Card */
+
+.card {
+  width: 300px;
+  padding: 24px;
+  margin: 20px;
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+}
+```
+
+This stylesheet demonstrates:
+
+```text
+Comments
+Selectors
+Properties
+Values
+Declarations
+Colors
+Units
+Multiple declarations
+Classes
+```
+
+---
+
+## Connecting CSS syntax to HTML
+
+Consider this HTML:
+
+```html
+<h1>My Website</h1>
+
+<p class="intro">
+  Welcome to my website.
+</p>
+```
+
+And this CSS:
+
+```css
+h1 {
+  color: blue;
+}
+
+.intro {
+  font-size: 18px;
+  color: gray;
+}
+```
+
+The browser matches:
+
+```text
+h1
+↓
+<h1>
+
+.intro
+↓
+<p class="intro">
+```
+
+and applies the corresponding declarations.
+
+---
+
+## CSS rule matching
+
+A CSS rule only affects elements that match its selector.
+
+For example:
+
+```css
+h1 {
+  color: blue;
+}
+```
+
+This affects:
+
+```html
+<h1>Hello</h1>
+```
+
+but does not directly target:
+
+```html
+<p>Hello</p>
+```
+
+because the paragraph does not match the `h1` selector.
+
+Selector matching becomes much more powerful with classes and other selector types.
+
+---
+
+## What happens when a CSS rule is invalid?
+
+Suppose you write:
+
+```css
+p {
+  color blue;
+}
+```
+
+The declaration is invalid because the colon is missing.
+
+The browser may ignore the invalid declaration.
+
+Another example:
+
+```css
+p {
+  unknown-property: value;
+  color: blue;
+}
+```
+
+The unknown property is ignored, while the valid `color` declaration can still be applied.
+
+This is one reason it is important to inspect your styles using Developer Tools.
+
+---
+
+## Common syntax mistakes
+
+### Missing colon
+
+Incorrect:
+
+```css
+color blue;
+```
+
+Correct:
+
+```css
+color: blue;
+```
+
+### Missing semicolon
+
+Prefer:
+
+```css
+color: blue;
+font-size: 20px;
+```
+
+rather than:
+
+```css
+color: blue
+font-size: 20px;
+```
+
+### Missing closing brace
+
+Incorrect:
+
+```css
+p {
+  color: blue;
+```
+
+Correct:
+
+```css
+p {
+  color: blue;
+}
+```
+
+### Incorrect property name
+
+Incorrect:
+
+```css
+font-sizee: 20px;
+```
+
+Correct:
+
+```css
+font-size: 20px;
+```
+
+### Incorrect value
+
+For example:
+
+```css
+font-size: enormous;
+```
+
+is not a valid value for the normal `font-size` property.
+
+---
+
+## Reading CSS from left to right
+
+When debugging a simple CSS declaration, read it as:
+
+```text
+property
+   ↓
+color
+   ↓
+:
+   ↓
+value
+   ↓
+blue
+   ↓
+;
+```
+
+Example:
+
+```css
+color: blue;
+```
+
+Then identify the selector:
+
+```css
+p {
+  color: blue;
+}
+```
+
+Now you know:
+
+```text
+p
+↓
+Which element?
+
+color
+↓
+What should change?
+
+blue
+↓
+How should it change?
+```
+
+This mental model is useful throughout CSS.
+
+---
+
+## Practice
+
+Create a stylesheet for a simple profile card.
+
+Use this HTML:
+
+```html
+<article class="profile-card">
+
+  <h1>Alex Developer</h1>
+
+  <p class="role">
+    Frontend Developer
+  </p>
+
+  <p>
+    I am learning HTML, CSS, and JavaScript.
+  </p>
+
+  <a href="/courses">
+    View Courses
+  </a>
+
+</article>
+```
+
+Create CSS rules that:
+
+1. Style the `profile-card`.
+2. Change the heading color.
+3. Change the heading size.
+4. Style the `.role` paragraph.
+5. Change the normal paragraph's line height.
+6. Add spacing around the card.
+7. Add a border.
+8. Add a background.
+9. Style the link.
+
+Try writing each rule yourself before looking at a solution.
+
+<PracticeBox
+  title="Write your first CSS rules"
+  description="Create a stylesheet for the profile card and practice selectors, declarations, properties, values, spacing, colors, and borders."
+  hint="Start with .profile-card { } and then create rules for the heading, .role, paragraph, and link."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which part of a CSS declaration separates the property from its value?"
+  options={[
+    "Semicolon",
+    "Colon",
+    "Comma",
+    "Curly brace"
+  ]}
+  answer={1}
+  explanation="A colon separates the property from its value, as in color: blue."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="What does the selector identify?"
+  options={[
+    "The HTML elements that should receive the rule",
+    "The color of the page",
+    "The CSS file name",
+    "The browser being used"
+  ]}
+  answer={0}
+  explanation="A selector identifies the HTML elements that a CSS rule targets."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="Which symbol is used to define a CSS class selector?"
+  options={[
+    "#",
+    ".",
+    "@",
+    ":"
+  ]}
+  answer={1}
+  explanation="A class selector begins with a period, such as .card."
+/>
+
+---
+
+## Try it yourself
+
+Build a small **course card** using HTML and CSS.
+
+HTML:
+
+```html
+<article class="course-card">
+
+  <h2>CSS Fundamentals</h2>
+
+  <p>
+    Learn the foundations of modern CSS.
+  </p>
+
+  <a href="#">
+    Start Learning
+  </a>
+
+</article>
+```
+
+Write the CSS yourself.
+
+Your card should have:
+
+```text
+A background
+A border
+Rounded corners
+Padding
+A heading
+Readable paragraph text
+A styled link
+```
+
+Then open Developer Tools and experiment with the values.
+
+Try changing:
+
+```text
+padding
+margin
+font-size
+color
+background-color
+border
+border-radius
+```
+
+<TryIt
+  title="Build a CSS course card"
+/>
+
+---
+
+## Key takeaway
+
+CSS is built from rules.
+
+The fundamental structure is:
+
+```css
+selector {
+  property: value;
+}
+```
+
+Remember:
+
+```text
+Selector
+↓
+Chooses what to style
+
+Property
+↓
+Chooses what aspect to change
+
+Value
+↓
+Specifies how it should change
+
+Declaration
+↓
+Property + value
+
+Declaration block
+↓
+All declarations inside { }
+```
+
+For example:
+
+```css
+.card {
+  padding: 20px;
+  background-color: white;
+  border: 1px solid gray;
+}
+```
+
+You should now understand the basic language of CSS well enough to read and write simple rules.
+
+---
+
+## What you should know before continuing
+
+You should be able to:
+
+- Explain the basic structure of a CSS rule.
+- Identify a selector.
+- Identify a property.
+- Identify a value.
+- Identify a declaration.
+- Use curly braces correctly.
+- Use colons correctly.
+- Use semicolons consistently.
+- Write multiple declarations.
+- Group selectors with commas.
+- Write CSS comments.
+- Understand basic CSS units.
+- Recognize colors, numbers, strings, and functions as CSS values.
+- Understand the basic idea of custom properties.
+- Recognize CSS at-rules.
+- Connect CSS rules to HTML elements.
+- Recognize common CSS syntax errors.
+- Use Developer Tools to inspect CSS.
+- Write simple CSS rules from scratch.
+
+---
+
+## Next lesson
+
+Next, we will learn **CSS Selectors** in detail.
+
+You will learn how to target elements using:
+
+```text
+Universal selectors
+Element selectors
+Class selectors
+ID selectors
+Grouping selectors
+Attribute selectors
+Descendant selectors
+Child selectors
+Adjacent sibling selectors
+General sibling selectors
+Pseudo-classes
+Pseudo-elements
+```
+
+Selectors are the foundation for controlling exactly which HTML elements your CSS rules affect.

@@ -1,0 +1,2063 @@
+---
+title: "JavaScript Operators"
+description: "Learn how JavaScript operators perform calculations, comparisons, logical decisions, assignments, defaults, and other operations."
+---
+
+# JavaScript Operators
+
+Operators are symbols or keywords that tell JavaScript to perform an operation on values.
+
+```js
+const total = 100 + 50;
+```
+
+Here:
+
+```text
+100 and 50 → operands
++          → operator
+```
+
+The result is:
+
+```text
+150
+```
+
+Operators allow programs to:
+
+```text
+Calculate values
+Compare values
+Assign values
+Update variables
+Combine conditions
+Make decisions
+Handle optional values
+Work with objects
+```
+
+---
+
+# Operands and Operators
+
+```js
+const result = 10 * 5;
+```
+
+The operator is:
+
+```text
+*
+```
+
+The operands are:
+
+```text
+10
+5
+```
+
+The result is:
+
+```text
+50
+```
+
+Operators can broadly be:
+
+```text
+Unary   → one operand
+Binary  → two operands
+Ternary → three parts
+```
+
+Examples:
+
+```js
+const negative = -10;
+const total = 10 + 20;
+const status = age >= 18 ? "Adult" : "Minor";
+```
+
+---
+
+# Arithmetic Operators
+
+The main arithmetic operators are:
+
+```text
++   Addition
+-   Subtraction
+*   Multiplication
+/   Division
+%   Remainder
+**  Exponentiation
+```
+
+Example:
+
+```js
+const a = 20;
+const b = 6;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);
+console.log(a ** 2);
+```
+
+---
+
+# Addition
+
+```js
+const a = 10;
+const b = 20;
+
+const result = a + b;
+
+console.log(result);
+```
+
+Output:
+
+```text
+30
+```
+
+Addition is commonly used for totals, scores, counters, quantities, and measurements.
+
+---
+
+# Subtraction
+
+```js
+const balance = 5000;
+const withdrawal = 1200;
+
+const remaining = balance - withdrawal;
+
+console.log(remaining);
+```
+
+Output:
+
+```text
+3800
+```
+
+---
+
+# Multiplication
+
+```js
+const price = 799;
+const quantity = 3;
+
+const total = price * quantity;
+
+console.log(total);
+```
+
+Output:
+
+```text
+2397
+```
+
+---
+
+# Division
+
+```js
+const totalMarks = 450;
+const subjects = 5;
+
+const average = totalMarks / subjects;
+
+console.log(average);
+```
+
+Output:
+
+```text
+90
+```
+
+Division can also produce decimal values:
+
+```js
+console.log(10 / 3);
+```
+
+---
+
+# Remainder `%`
+
+The remainder operator returns what remains after division.
+
+```js
+console.log(10 % 3);
+```
+
+Result:
+
+```text
+1
+```
+
+A common practical use is checking whether a number is even:
+
+```js
+const number = 8;
+
+if (number % 2 === 0) {
+  console.log("Even");
+}
+```
+
+For odd numbers:
+
+```js
+if (number % 2 !== 0) {
+  console.log("Odd");
+}
+```
+
+---
+
+# Exponentiation `**`
+
+```js
+console.log(2 ** 3);
+```
+
+Result:
+
+```text
+8
+```
+
+Another example:
+
+```js
+const base = 10;
+const power = 2;
+
+const result = base ** power;
+
+console.log(result);
+```
+
+---
+
+# Unary Plus and Minus
+
+Unary `+` can convert a value to a number:
+
+```js
+const value = "100";
+
+console.log(+value);
+```
+
+Explicit conversion is often clearer:
+
+```js
+console.log(Number(value));
+```
+
+Unary `-` changes a number's sign:
+
+```js
+const temperature = 25;
+
+console.log(-temperature);
+```
+
+---
+
+# Increment and Decrement
+
+Increment:
+
+```js
+let count = 0;
+
+count++;
+
+console.log(count);
+```
+
+Decrement:
+
+```js
+let count = 5;
+
+count--;
+
+console.log(count);
+```
+
+These are equivalent in simple cases to:
+
+```js
+count += 1;
+count -= 1;
+```
+
+---
+
+# Prefix vs Postfix
+
+Prefix increment changes the value before the expression uses it:
+
+```js
+let x = 5;
+
+const result = ++x;
+
+console.log(result);
+console.log(x);
+```
+
+Output:
+
+```text
+6
+6
+```
+
+Postfix uses the old value first:
+
+```js
+let x = 5;
+
+const result = x++;
+
+console.log(result);
+console.log(x);
+```
+
+Output:
+
+```text
+5
+6
+```
+
+Avoid overly complicated expressions with `++` and `--` when simpler code is clearer.
+
+---
+
+# Assignment Operator
+
+The basic assignment operator is:
+
+```js
+=
+```
+
+Example:
+
+```js
+let score = 100;
+```
+
+This means:
+
+> Assign `100` to `score`.
+
+It does **not** mean "compare".
+
+Comparison uses:
+
+```js
+score === 100
+```
+
+---
+
+# Compound Assignment
+
+Instead of:
+
+```js
+let score = 10;
+
+score = score + 5;
+```
+
+you can write:
+
+```js
+let score = 10;
+
+score += 5;
+```
+
+Other forms include:
+
+```js
+score -= 2;
+score *= 3;
+score /= 2;
+score %= 4;
+```
+
+Example:
+
+```js
+let balance = 1000;
+
+balance += 500;
+balance -= 200;
+
+console.log(balance);
+```
+
+Result:
+
+```text
+1300
+```
+
+---
+
+# Comparison Operators
+
+Comparison operators produce boolean results.
+
+Common operators:
+
+```text
+===   Strict equality
+!==   Strict inequality
+>     Greater than
+<     Less than
+>=    Greater than or equal
+<=    Less than or equal
+```
+
+Example:
+
+```js
+const age = 21;
+
+console.log(age >= 18);
+```
+
+Result:
+
+```text
+true
+```
+
+---
+
+# Strict Equality `===`
+
+```js
+console.log(5 === 5);
+```
+
+Result:
+
+```text
+true
+```
+
+But:
+
+```js
+console.log(5 === "5");
+```
+
+Result:
+
+```text
+false
+```
+
+The values have different types.
+
+For most application code, strict equality is the preferred equality comparison.
+
+---
+
+# Strict Inequality `!==`
+
+```js
+console.log(5 !== 10);
+```
+
+Result:
+
+```text
+true
+```
+
+And:
+
+```js
+console.log(5 !== 5);
+```
+
+Result:
+
+```text
+false
+```
+
+Different types also make strict inequality true:
+
+```js
+console.log(5 !== "5");
+```
+
+---
+
+# Loose Equality `==`
+
+JavaScript also supports:
+
+```js
+==
+```
+
+It may perform type coercion.
+
+```js
+console.log(5 == "5");
+```
+
+Result:
+
+```text
+true
+```
+
+Strict equality:
+
+```js
+console.log(5 === "5");
+```
+
+Result:
+
+```text
+false
+```
+
+For predictable application code, prefer `===` unless loose equality is deliberately required.
+
+---
+
+# Greater and Less Than
+
+```js
+console.log(10 > 5);
+console.log(10 < 5);
+console.log(10 >= 10);
+console.log(10 <= 9);
+```
+
+Results:
+
+```text
+true
+false
+true
+false
+```
+
+These are commonly used in conditions.
+
+---
+
+# Logical AND `&&`
+
+For boolean logic, AND requires both conditions to be truthy.
+
+```js
+const age = 25;
+const hasId = true;
+
+if (age >= 18 && hasId) {
+  console.log("Access granted");
+}
+```
+
+Think:
+
+```text
+Condition A
+AND
+Condition B
+```
+
+---
+
+# Logical OR `||`
+
+OR succeeds when at least one operand is truthy.
+
+```js
+const isAdmin = false;
+const isModerator = true;
+
+if (isAdmin || isModerator) {
+  console.log("Can manage content");
+}
+```
+
+---
+
+# Logical NOT `!`
+
+NOT reverses truthiness.
+
+```js
+const isLoggedIn = true;
+
+console.log(!isLoggedIn);
+```
+
+Result:
+
+```text
+false
+```
+
+Example:
+
+```js
+const isBlocked = false;
+
+if (!isBlocked) {
+  console.log("Access allowed");
+}
+```
+
+---
+
+# Short-Circuit Evaluation
+
+Logical operators can stop evaluating when the result is already known.
+
+```js
+false && console.log("Hello");
+```
+
+The message is not printed.
+
+Similarly:
+
+```js
+true || console.log("Hello");
+```
+
+The second expression is not evaluated.
+
+This behavior is called short-circuit evaluation.
+
+---
+
+# `&&` and `||` Can Return Values
+
+Logical operators do not always return a boolean.
+
+Example:
+
+```js
+const name = "Alex";
+
+const message = name && "Welcome";
+
+console.log(message);
+```
+
+Result:
+
+```text
+Welcome
+```
+
+For OR:
+
+```js
+const username = "";
+
+const displayName = username || "Guest";
+
+console.log(displayName);
+```
+
+Result:
+
+```text
+Guest
+```
+
+This is useful, but use it only when the truthiness behavior matches your intended meaning.
+
+---
+
+# Nullish Coalescing `??`
+
+`??` provides a fallback only when the left side is:
+
+```text
+null
+undefined
+```
+
+Example:
+
+```js
+const username = null;
+
+const displayName = username ?? "Guest";
+
+console.log(displayName);
+```
+
+Result:
+
+```text
+Guest
+```
+
+But:
+
+```js
+const count = 0;
+
+console.log(count ?? 10);
+```
+
+Result:
+
+```text
+0
+```
+
+---
+
+# `||` vs `??`
+
+```js
+const count = 0;
+
+console.log(count || 10);
+console.log(count ?? 10);
+```
+
+Output:
+
+```text
+10
+0
+```
+
+Why?
+
+```text
+||  → uses the fallback for falsy values
+??  → uses the fallback only for null/undefined
+```
+
+This distinction is especially important when `0`, `false`, or `""` are valid values.
+
+---
+
+# Ternary Operator
+
+The ternary operator is a compact conditional expression:
+
+```js
+condition ? valueIfTrue : valueIfFalse
+```
+
+Example:
+
+```js
+const age = 20;
+
+const status = age >= 18 ? "Adult" : "Minor";
+
+console.log(status);
+```
+
+Use ternaries for short, readable choices.
+
+Avoid deeply nested ternaries because they quickly become difficult to read.
+
+---
+
+# Operator Precedence
+
+JavaScript follows precedence rules when multiple operators appear together.
+
+```js
+const result = 10 + 5 * 2;
+
+console.log(result);
+```
+
+Multiplication occurs before addition:
+
+```text
+5 × 2 = 10
+10 + 10 = 20
+```
+
+Result:
+
+```text
+20
+```
+
+---
+
+# Parentheses Improve Clarity
+
+Compare:
+
+```js
+const result = 10 + 5 * 2;
+```
+
+with:
+
+```js
+const result = 10 + (5 * 2);
+```
+
+The second version makes the intended grouping obvious.
+
+A different calculation:
+
+```js
+const result = (10 + 5) * 2;
+```
+
+produces:
+
+```text
+30
+```
+
+Use parentheses when they make complex expressions easier to understand.
+
+---
+
+# String Concatenation
+
+The `+` operator can combine strings:
+
+```js
+const firstName = "Alex";
+const lastName = "Sharma";
+
+const fullName = firstName + " " + lastName;
+
+console.log(fullName);
+```
+
+Result:
+
+```text
+Alex Sharma
+```
+
+This is why `+` behaves differently when strings are involved.
+
+---
+
+# Type Coercion With Operators
+
+```js
+console.log("5" + 2);
+```
+
+Result:
+
+```text
+52
+```
+
+But:
+
+```js
+console.log("5" - 2);
+```
+
+Result:
+
+```text
+3
+```
+
+Different operators have different coercion behavior.
+
+When type matters, explicit conversion is often clearer:
+
+```js
+const number = Number("5");
+
+console.log(number + 2);
+```
+
+---
+
+# Optional Chaining `?.`
+
+Optional chaining safely accesses a property when an intermediate value may be `null` or `undefined`.
+
+```js
+const user = {
+  profile: {
+    name: "Alex"
+  }
+};
+
+console.log(user.profile?.name);
+```
+
+If `profile` does not exist:
+
+```js
+const user = {};
+
+console.log(user.profile?.name);
+```
+
+the result is:
+
+```text
+undefined
+```
+
+---
+
+# Combining `?.` and `??`
+
+```js
+const user = {};
+
+const displayName =
+  user.profile?.name ?? "Guest";
+
+console.log(displayName);
+```
+
+This means:
+
+```text
+Try to access profile.name.
+If it is null or undefined,
+use "Guest".
+```
+
+This pattern is common with API data.
+
+---
+
+# `in` Operator
+
+`in` checks whether a property exists on an object or its prototype chain.
+
+```js
+const user = {
+  name: "Alex",
+  age: 21
+};
+
+console.log("name" in user);
+console.log("email" in user);
+```
+
+Results:
+
+```text
+true
+false
+```
+
+It checks property existence, not whether the property's value is non-undefined.
+
+---
+
+# `instanceof`
+
+`instanceof` checks an object's relationship to a constructor's prototype chain.
+
+```js
+const numbers = [1, 2, 3];
+
+console.log(numbers instanceof Array);
+```
+
+Result:
+
+```text
+true
+```
+
+For a direct array check, prefer:
+
+```js
+Array.isArray(numbers);
+```
+
+---
+
+# `delete`
+
+The `delete` operator can remove an object property.
+
+```js
+const user = {
+  name: "Alex",
+  age: 21
+};
+
+delete user.age;
+
+console.log(user);
+```
+
+The `age` property is removed.
+
+Use this intentionally when modifying object structure.
+
+---
+
+# `typeof`
+
+`typeof` is an operator for inspecting the type category of a value.
+
+```js
+console.log(typeof "Hello");
+console.log(typeof 42);
+console.log(typeof true);
+console.log(typeof undefined);
+```
+
+Output:
+
+```text
+string
+number
+boolean
+undefined
+```
+
+Remember:
+
+```js
+typeof null
+```
+
+returns:
+
+```text
+object
+```
+
+This is a historical JavaScript quirk; `null` is still a primitive value.
+
+---
+
+# Bitwise Operators
+
+JavaScript also supports:
+
+```text
+&    AND
+|    OR
+^    XOR
+~    NOT
+<<   Left shift
+>>   Right shift
+>>>  Zero-fill right shift
+```
+
+Example:
+
+```js
+console.log(5 & 1);
+```
+
+Bitwise operations work with numeric values using their integer representation for the operation.
+
+They are more common in specialized tasks such as:
+
+```text
+Binary data
+Flags
+Encoding
+Low-level algorithms
+```
+
+They are not necessary for most everyday frontend calculations.
+
+---
+
+# Real-World Example: Shopping Cart
+
+```js
+const price = 799;
+const quantity = 3;
+const discount = 200;
+
+const subtotal = price * quantity;
+const finalTotal = subtotal - discount;
+
+console.log(finalTotal);
+```
+
+This combines:
+
+```text
+*
+-
+=
+```
+
+---
+
+# Real-World Example: Access Control
+
+```js
+const age = 22;
+const hasVerifiedAccount = true;
+const isBlocked = false;
+
+const canAccess =
+  age >= 18 &&
+  hasVerifiedAccount &&
+  !isBlocked;
+
+console.log(canAccess);
+```
+
+This combines comparison and logical operators.
+
+---
+
+# Real-World Example: Optional Data
+
+```js
+const user = {
+  profile: {
+    name: "Alex"
+  }
+};
+
+const displayName =
+  user.profile?.name ?? "Guest";
+
+console.log(displayName);
+```
+
+This safely handles missing profile information.
+
+---
+
+# Common Mistake: `=` Instead of `===`
+
+Incorrect:
+
+```js
+if (age = 18) {
+  console.log("Adult");
+}
+```
+
+This performs assignment.
+
+If you need an exact comparison:
+
+```js
+if (age === 18) {
+  console.log("Exactly 18");
+}
+```
+
+If you need an adult check:
+
+```js
+if (age >= 18) {
+  console.log("Adult");
+}
+```
+
+Choose the operator according to the requirement.
+
+---
+
+# Common Mistake: Blind Use of `==`
+
+```js
+console.log(0 == false);
+```
+
+Loose equality can perform coercion.
+
+Prefer:
+
+```js
+console.log(0 === false);
+```
+
+when strict comparison is intended.
+
+---
+
+# Common Mistake: Wrong Default Operator
+
+```js
+const count = 0;
+
+const displayed = count || 10;
+
+console.log(displayed);
+```
+
+If `0` is valid, this is probably wrong.
+
+Use:
+
+```js
+const displayed = count ?? 10;
+```
+
+when only `null` and `undefined` should trigger the fallback.
+
+---
+
+# Common Mistake: Overusing Ternaries
+
+Hard to read:
+
+```js
+const result =
+  age >= 18
+    ? isMember
+      ? "Member Adult"
+      : "Adult"
+    : "Minor";
+```
+
+A normal conditional may be clearer:
+
+```js
+let result;
+
+if (age < 18) {
+  result = "Minor";
+} else if (isMember) {
+  result = "Member Adult";
+} else {
+  result = "Adult";
+}
+```
+
+Shorter code is not automatically better code.
+
+---
+
+# Debugging Lab 1
+
+Find the bug:
+
+```js
+const price = 100;
+const quantity = 5;
+
+const total = price + quantity;
+
+console.log(total);
+```
+
+Expected result:
+
+```text
+500
+```
+
+Which operator should be used?
+
+---
+
+# Debugging Lab 2
+
+Find the problem:
+
+```js
+const age = 20;
+
+if (age = 18) {
+  console.log("Exactly 18");
+}
+```
+
+Explain the difference between:
+
+```text
+=
+===
+```
+
+---
+
+# Debugging Lab 3
+
+Predict:
+
+```js
+const value = "10";
+
+console.log(value + 5);
+console.log(value - 5);
+```
+
+Explain why the results differ.
+
+---
+
+# Debugging Lab 4
+
+Find the issue:
+
+```js
+const count = 0;
+
+const displayedCount = count || "No count";
+
+console.log(displayedCount);
+```
+
+How can you preserve the valid value `0`?
+
+---
+
+# Debugging Lab 5
+
+Improve:
+
+```js
+const result = a ? b : c ? d : e ? f : g;
+```
+
+Do not make it even more compact. Make its meaning easier to understand.
+
+---
+
+# Practice: Arithmetic
+
+## Exercise 1
+
+Create two numbers and calculate:
+
+```text
+Sum
+Difference
+Product
+Quotient
+Remainder
+```
+
+## Exercise 2
+
+Calculate a rectangle's:
+
+```text
+Area
+Perimeter
+```
+
+## Exercise 3
+
+Calculate a circle's:
+
+```text
+Area
+Circumference
+```
+
+## Exercise 4
+
+Determine whether a number is even or odd using `%`.
+
+## Exercise 5
+
+Calculate the square and cube of a number using `**`.
+
+---
+
+# Practice: Assignment
+
+## Exercise 6
+
+Start with:
+
+```js
+let balance = 10000;
+```
+
+Apply:
+
+```text
++2500
+-1200
+-500
++3000
+```
+
+Use compound assignment operators.
+
+## Exercise 7
+
+Create a counter.
+
+Increase it ten times and decrease it three times.
+
+Print the final value.
+
+---
+
+# Practice: Comparisons
+
+## Exercise 8
+
+Given:
+
+```js
+const age = 21;
+```
+
+Determine:
+
+```text
+Is adult?
+Is exactly 21?
+Is under 30?
+Is at least 18?
+```
+
+## Exercise 9
+
+Given:
+
+```js
+const score = 75;
+```
+
+Determine:
+
+```text
+Passed?
+Excellent?
+Failed?
+```
+
+Define sensible thresholds.
+
+---
+
+# Practice: Logical Operators
+
+## Exercise 10
+
+Create:
+
+```text
+age
+hasId
+```
+
+Allow access only when the person is at least 18 and has an ID.
+
+## Exercise 11
+
+Create:
+
+```text
+isAdmin
+isModerator
+```
+
+Allow content management when either is true.
+
+## Exercise 12
+
+Create:
+
+```text
+isLoggedIn
+isBlocked
+```
+
+Allow access when the user is logged in and not blocked.
+
+---
+
+# Practice: `??` and `?.`
+
+## Exercise 13
+
+Create a username that may be `null`.
+
+Use `??` to provide:
+
+```text
+Guest
+```
+
+## Exercise 14
+
+Create a count that can be `0`.
+
+Use `??` so zero is preserved.
+
+## Exercise 15
+
+Create an object where `profile` may be missing.
+
+Use optional chaining to safely access the user's name.
+
+Then use `??` to provide a fallback.
+
+---
+
+# Practice: Ternary
+
+## Exercise 16
+
+Create a ternary expression for:
+
+```text
+Pass / Fail
+```
+
+## Exercise 17
+
+Create a ternary expression for:
+
+```text
+Adult / Minor
+```
+
+## Exercise 18
+
+Rewrite one ternary using `if/else`.
+
+Decide which version is more readable.
+
+---
+
+# Output Prediction
+
+Predict before running.
+
+## Question 1
+
+```js
+console.log(10 + 5 * 2);
+```
+
+## Question 2
+
+```js
+console.log((10 + 5) * 2);
+```
+
+## Question 3
+
+```js
+console.log(10 % 3);
+```
+
+## Question 4
+
+```js
+console.log("5" + 2);
+```
+
+## Question 5
+
+```js
+console.log("5" - 2);
+```
+
+## Question 6
+
+```js
+console.log(5 === "5");
+```
+
+## Question 7
+
+```js
+console.log(5 == "5");
+```
+
+## Question 8
+
+```js
+console.log(false || "Hello");
+```
+
+## Question 9
+
+```js
+console.log(true && "Hello");
+```
+
+## Question 10
+
+```js
+console.log(0 || 100);
+console.log(0 ?? 100);
+```
+
+## Question 11
+
+```js
+let x = 5;
+
+const y = x++;
+
+console.log(x);
+console.log(y);
+```
+
+## Question 12
+
+```js
+let x = 5;
+
+const y = ++x;
+
+console.log(x);
+console.log(y);
+```
+
+---
+
+# Coding Challenge 1 — Billing Calculator
+
+Build a billing calculator using:
+
+```text
+price
+quantity
+discount percentage
+tax percentage
+```
+
+Calculate:
+
+```text
+subtotal
+discount amount
+taxable amount
+tax
+final total
+```
+
+Test at least five combinations.
+
+---
+
+# Coding Challenge 2 — Access Control
+
+Create a program using:
+
+```text
+age
+hasIdentityDocument
+isVerified
+isBlocked
+```
+
+Use comparisons and logical operators to define access.
+
+Test:
+
+```text
+Adult verified user
+Adult unverified user
+Minor
+Blocked user
+User without ID
+```
+
+Explain every result.
+
+---
+
+# Coding Challenge 3 — Smart Defaults
+
+Create a user object where:
+
+```text
+profile may be missing
+name may be missing
+notification setting may be missing
+```
+
+Use:
+
+```text
+?.
+??
+```
+
+to safely retrieve values and provide defaults.
+
+Test at least four object shapes.
+
+---
+
+# Coding Challenge 4 — Score Evaluator
+
+Create a score evaluator that returns:
+
+```text
+Invalid
+Fail
+Pass
+Good
+Excellent
+```
+
+First use `if/else`.
+
+Then identify one small part that can reasonably use a ternary.
+
+Do not turn the entire program into nested ternaries.
+
+---
+
+# Coding Challenge 5 — Operator Debugging
+
+Create a deliberately broken shopping calculator containing at least five operator mistakes.
+
+Include examples such as:
+
+```text
+Wrong arithmetic operator
+Wrong comparison
+Assignment instead of comparison
+Incorrect fallback
+Missing parentheses
+```
+
+Debug every problem and explain the correction.
+
+---
+
+# Advanced Operator Reasoning
+
+## Challenge A
+
+Compare:
+
+```js
+const result = 2 + 3 * 4;
+```
+
+with:
+
+```js
+const result = (2 + 3) * 4;
+```
+
+Explain why the results differ.
+
+## Challenge B
+
+Why are these different?
+
+```js
+Boolean("0");
+Boolean(0);
+```
+
+## Challenge C
+
+Explain:
+
+```js
+const value = 0;
+
+console.log(value || 10);
+console.log(value ?? 10);
+```
+
+## Challenge D
+
+Explain:
+
+```js
+const a = {};
+const b = {};
+
+console.log(a === b);
+```
+
+Why are two separately created objects not strictly equal?
+
+---
+
+# Real-World Operator Guidelines
+
+Prefer:
+
+```text
+const / let
+===
+!==
+Explicit conversion when type matters
+Readable expressions
+Parentheses when useful
+?? for null/undefined fallbacks
+?. for expected optional data
+```
+
+Be cautious with:
+
+```text
+Implicit coercion
+Loose equality
+Deeply nested ternaries
+Overly clever ++/-- expressions
+Very complex logical expressions
+Unnecessary bitwise operations
+```
+
+The goal is not to avoid advanced operators.
+
+The goal is to use them intentionally.
+
+---
+
+# Operator Selection Checklist
+
+Ask:
+
+```text
+Am I calculating?
+→ arithmetic
+
+Am I assigning?
+→ assignment
+
+Am I comparing?
+→ comparison
+
+Do all conditions need to pass?
+→ &&
+
+Can either condition pass?
+→ ||
+
+Do I need to reverse truthiness?
+→ !
+
+Do I need a fallback only for null/undefined?
+→ ??
+
+Can an intermediate property be missing?
+→ ?.
+
+Is this a short conditional choice?
+→ ternary
+```
+
+---
+
+<PracticeBox
+  title="Operator mastery lab"
+  description="Build a calculator that uses arithmetic, comparison, logical, assignment, ternary, optional chaining, and nullish operators. Add validation and test edge cases."
+  hint="For every operator, explain why it is the correct operator for the job."
+/>
+
+<PracticeBox
+  title="Operator debugging lab"
+  description="Take a working program and deliberately replace five operators with incorrect ones. Use output, reasoning, and Developer Tools to diagnose every bug."
+  hint="Include arithmetic, comparison, logical, and fallback mistakes."
+/>
+
+<Quiz
+  question="Which operator is generally preferred for strict equality?"
+  options={[
+    "=",
+    "==",
+    "===",
+    "=>"
+  ]}
+  answer={2}
+  explanation="=== compares values strictly without the ordinary type coercion associated with ==."
+/>
+
+<Quiz
+  question="What does ?? do?"
+  options={[
+    "Provides a fallback for every falsy value",
+    "Provides a fallback when the left value is null or undefined",
+    "Converts a value to boolean",
+    "Compares two numbers"
+  ]}
+  answer={1}
+  explanation="Nullish coalescing uses the right-hand value only when the left-hand value is null or undefined."
+/>
+
+<Quiz
+  question="Which operator is useful for checking a number's remainder after division?"
+  options={[
+    "/",
+    "%",
+    "**",
+    "&&"
+  ]}
+  answer={1}
+  explanation="The remainder operator % returns the remainder after division."
+/>
+
+<Quiz
+  question="For boolean logic, what does && require for the overall condition to be true?"
+  options={[
+    "At least one operand is truthy",
+    "Both operands are truthy",
+    "Both operands are strings",
+    "The left operand is false"
+  ]}
+  answer={1}
+  explanation="Logical AND requires both conditions to be truthy."
+/>
+
+<Quiz
+  question="Which operator can safely access a property when an intermediate value may be null or undefined?"
+  options={[
+    "??",
+    "?.",
+    "===",
+    "%"
+  ]}
+  answer={1}
+  explanation="Optional chaining ?. safely stops property access when an intermediate value is null or undefined."
+/>
+
+<Quiz
+  question="Why can '5' + 2 produce 52 while '5' - 2 produces 3?"
+  options={[
+    "JavaScript randomly chooses the result",
+    "The plus operator can perform string concatenation while subtraction performs numeric coercion",
+    "Strings only work with subtraction",
+    "Numbers cannot be combined with strings"
+  ]}
+  answer={1}
+  explanation="Operators have different coercion behavior. + can concatenate with a string, while subtraction converts values numerically."
+/>
+
+<TryIt title="Experiment with JavaScript operators" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain operators and operands.
+- Use arithmetic operators.
+- Use `%` for remainder-based problems.
+- Use exponentiation.
+- Understand unary operators.
+- Explain prefix and postfix increment.
+- Use assignment and compound assignment.
+- Compare values with strict comparison operators.
+- Explain `==` versus `===`.
+- Use `&&`, `||`, and `!`.
+- Understand short-circuit evaluation.
+- Use `??` for nullish defaults.
+- Use `?.` for optional property access.
+- Use the ternary operator appropriately.
+- Understand basic precedence.
+- Use parentheses to make expressions clearer.
+- Recognize operator-related type coercion.
+- Understand the purpose of bitwise operators.
+- Recognize `in`, `instanceof`, `typeof`, and `delete`.
+- Debug incorrect operator usage.
+- Select operators based on intended program behavior.
+
+---
+
+# Final Challenge
+
+Build a **Mini E-Commerce Checkout Calculator**.
+
+Your program should handle:
+
+```text
+Product price
+Quantity
+Discount
+Tax
+Membership status
+```
+
+Calculate:
+
+```text
+Subtotal
+Discount amount
+Subtotal after discount
+Tax
+Final total
+```
+
+Then use logical operators to determine whether the customer qualifies for a special message.
+
+Your program should:
+
+```text
+Handle missing optional values
+Preserve valid zero values
+Validate numeric input
+Use strict comparisons
+Use meaningful variable names
+Avoid unnecessary implicit coercion
+```
+
+Test:
+
+```text
+Normal purchase
+Large purchase
+Zero discount
+Missing discount
+Zero quantity
+Invalid quantity
+Member
+Non-member
+```
+
+Finally, deliberately introduce five operator bugs and debug them.
+
+The goal is not merely to make the calculator work.
+
+The goal is to understand **why each operator is appropriate**.
+
+---
+
+# Next Lesson
+
+Continue to **Control Flow** to learn how conditions, branches, loops, and structured decisions control the execution of JavaScript programs.

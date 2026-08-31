@@ -1,0 +1,985 @@
+# HTML Attributes
+
+HTML elements can describe the structure of a webpage, but sometimes an element needs **additional information**.
+
+This additional information is provided using **HTML attributes**.
+
+For example:
+
+```html
+<a href="https://example.com">Visit Example</a>
+```
+
+Here, `href` is an attribute of the `<a>` element.
+
+Attributes make HTML elements more useful by providing information such as:
+
+- Where a link should go.
+- Which image should be displayed.
+- What text should appear when a user hovers over an element.
+- Which CSS class should be applied.
+- Which unique identifier an element should have.
+
+---
+
+## What is an HTML attribute?
+
+An HTML attribute provides **additional information about an HTML element**.
+
+A typical attribute has this structure:
+
+```html
+<element attribute="value">
+```
+
+For example:
+
+```html
+<p class="intro">Welcome to FullStack Academy.</p>
+```
+
+Here:
+
+```text
+<p>       → HTML element
+class     → attribute
+"intro"   → attribute value
+```
+
+The attribute belongs to the opening tag.
+
+---
+
+## Attribute syntax
+
+The standard form of an attribute is:
+
+```html
+attribute="value"
+```
+
+For example:
+
+```html
+<img src="profile.jpg" alt="Profile photograph">
+```
+
+This element has two attributes:
+
+```text
+src → profile.jpg
+alt → Profile photograph
+```
+
+The general pattern is:
+
+```text
+name="value"
+```
+
+The attribute name comes first, followed by an equals sign and its value.
+
+---
+
+## Attributes are written inside opening tags
+
+Attributes are placed inside the element's opening tag.
+
+Correct:
+
+```html
+<a href="https://example.com">
+  Visit Example
+</a>
+```
+
+Incorrect:
+
+```html
+<a>
+  href="https://example.com"
+  Visit Example
+</a>
+```
+
+The attribute belongs in the opening tag.
+
+---
+
+## An element can have multiple attributes
+
+An HTML element can have more than one attribute.
+
+For example:
+
+```html
+<img
+  src="profile.jpg"
+  alt="Profile photograph"
+  width="300"
+  height="300"
+>
+```
+
+This image has four attributes:
+
+```text
+src
+alt
+width
+height
+```
+
+Multiple attributes are separated by spaces.
+
+---
+
+## Attribute values usually use quotes
+
+Attribute values should normally be written inside quotation marks.
+
+Recommended:
+
+```html
+<p class="intro">Hello</p>
+```
+
+Avoid:
+
+```html
+<p class=intro>Hello</p>
+```
+
+Using quotes makes your HTML clearer and avoids problems when a value contains spaces or special characters.
+
+Both single and double quotes can be used:
+
+```html
+<p class="intro">Hello</p>
+```
+
+or:
+
+```html
+<p class='intro'>Hello</p>
+```
+
+Double quotes are commonly used in HTML examples and projects.
+
+---
+
+## The `class` attribute
+
+The `class` attribute is one of the most commonly used HTML attributes.
+
+It allows you to assign one or more classes to an element.
+
+For example:
+
+```html
+<p class="intro">
+  Welcome to FullStack Academy.
+</p>
+```
+
+Later, CSS can target the class:
+
+```css
+.intro {
+  font-size: 20px;
+}
+```
+
+The HTML describes the content.
+
+The CSS controls how the content looks.
+
+You will use `class` constantly when working with CSS and Tailwind CSS.
+
+---
+
+## Multiple classes
+
+An element can have multiple classes.
+
+Separate class names with spaces:
+
+```html
+<button class="button primary large">
+  Get Started
+</button>
+```
+
+This element has three classes:
+
+```text
+button
+primary
+large
+```
+
+Each class can represent a different styling or behavior rule.
+
+With Tailwind CSS, you will commonly see many classes together:
+
+```html
+<button class="rounded-lg bg-blue-600 px-5 py-3 text-white">
+  Get Started
+</button>
+```
+
+Don't worry if this looks unfamiliar.
+
+You will learn Tailwind CSS later in the course.
+
+---
+
+## The `id` attribute
+
+The `id` attribute provides a unique identifier for an element.
+
+For example:
+
+```html
+<h1 id="page-title">
+  My Website
+</h1>
+```
+
+The value:
+
+```text
+page-title
+```
+
+identifies this particular element.
+
+An `id` should normally be unique within a page.
+
+For example:
+
+```html
+<h1 id="page-title">My Website</h1>
+```
+
+is fine.
+
+But avoid giving two unrelated elements the same ID:
+
+```html
+<h1 id="title">My Website</h1>
+<h2 id="title">About Me</h2>
+```
+
+---
+
+## `class` vs `id`
+
+This is an important distinction.
+
+### Class
+
+A class can be shared by many elements:
+
+```html
+<p class="highlight">First paragraph</p>
+<p class="highlight">Second paragraph</p>
+<p class="highlight">Third paragraph</p>
+```
+
+### ID
+
+An ID should identify one specific element:
+
+```html
+<h1 id="main-title">My Website</h1>
+```
+
+A simple way to remember:
+
+```text
+class → reusable
+id    → unique identifier
+```
+
+---
+
+## The `title` attribute
+
+The `title` attribute can provide additional advisory information.
+
+For example:
+
+```html
+<button title="Save your changes">
+  Save
+</button>
+```
+
+A browser may display the title as a tooltip when the user hovers over the element.
+
+Another example:
+
+```html
+<p title="This is additional information">
+  Hover over this text.
+</p>
+```
+
+Don't rely on `title` as the only way to communicate important information.
+
+Important information should remain visible or be provided accessibly in another way.
+
+---
+
+## The `href` attribute
+
+The `href` attribute is commonly used with the `<a>` element.
+
+It specifies the destination of a link.
+
+For example:
+
+```html
+<a href="https://example.com">
+  Visit Example
+</a>
+```
+
+Here:
+
+```text
+href → attribute
+https://example.com → value
+```
+
+You can also link to another page in your website:
+
+```html
+<a href="/about">
+  About Us
+</a>
+```
+
+Or to a section on the current page:
+
+```html
+<a href="#contact">
+  Contact
+</a>
+```
+
+The `href` attribute is essential for creating navigation.
+
+---
+
+## The `target` attribute
+
+The `target` attribute controls where a link is opened.
+
+For example:
+
+```html
+<a
+  href="https://example.com"
+  target="_blank"
+>
+  Open Example
+</a>
+```
+
+`_blank` tells the browser to open the destination in a new browsing context, commonly a new tab.
+
+When using `_blank` for external links, it is good practice to also use:
+
+```html
+<a
+  href="https://example.com"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Open Example
+</a>
+```
+
+The `rel` attribute provides information about the relationship between the current document and the destination.
+
+---
+
+## The `src` attribute
+
+The `src` attribute specifies the source of an external resource.
+
+It is commonly used with `<img>`:
+
+```html
+<img
+  src="images/profile.jpg"
+  alt="Profile photograph"
+>
+```
+
+Here:
+
+```text
+src → tells the browser where the image is located
+```
+
+It is also used by other elements such as `<script>`:
+
+```html
+<script src="app.js"></script>
+```
+
+---
+
+## The `alt` attribute
+
+The `alt` attribute provides alternative text for an image.
+
+Example:
+
+```html
+<img
+  src="cat.jpg"
+  alt="A cat sitting near a window"
+>
+```
+
+If the image cannot be displayed, the alternative text can provide useful information.
+
+More importantly, alternative text helps make images understandable to people using screen readers.
+
+### Good alt text
+
+```html
+<img
+  src="developer.jpg"
+  alt="Developer working on a laptop"
+>
+```
+
+### Poor alt text
+
+```html
+<img
+  src="developer.jpg"
+  alt="image"
+>
+```
+
+The second example provides very little useful information.
+
+If an image is purely decorative and does not add meaningful information, an empty `alt` value may be appropriate:
+
+```html
+<img
+  src="decorative-line.svg"
+  alt=""
+>
+```
+
+---
+
+## Boolean attributes
+
+Not every attribute needs a value.
+
+Some HTML attributes are **boolean attributes**.
+
+Their presence means `true`.
+
+For example:
+
+```html
+<input type="text" disabled>
+```
+
+The `disabled` attribute tells the browser that the input should be disabled.
+
+Other examples include:
+
+```html
+<input type="checkbox" checked>
+
+<button disabled>
+  Submit
+</button>
+
+<input type="text" required>
+```
+
+The important idea is:
+
+```text
+attribute present → enabled/true
+attribute absent  → disabled/false
+```
+
+You generally do not need to write:
+
+```html
+disabled="true"
+```
+
+for a boolean HTML attribute.
+
+---
+
+## Common boolean attributes
+
+Some commonly encountered boolean attributes include:
+
+```text
+disabled
+checked
+required
+readonly
+multiple
+autofocus
+hidden
+```
+
+You will learn these in more detail when we study forms.
+
+---
+
+## Global attributes
+
+Some attributes can be used on many different HTML elements.
+
+These are commonly called **global attributes**.
+
+Examples include:
+
+```text
+class
+id
+title
+hidden
+lang
+data-*
+```
+
+For example:
+
+```html
+<p
+  id="introduction"
+  class="highlight"
+  title="Introduction paragraph"
+>
+  Welcome!
+</p>
+```
+
+These attributes are not limited to one particular element type.
+
+---
+
+## Element-specific attributes
+
+Some attributes are mainly associated with particular elements.
+
+For example, `<a>` commonly uses:
+
+```html
+<a href="/about">
+  About
+</a>
+```
+
+`href` is meaningful for links.
+
+Images commonly use:
+
+```html
+<img
+  src="photo.jpg"
+  alt="A photograph"
+>
+```
+
+`src` and `alt` are particularly important for images.
+
+Inputs use attributes such as:
+
+```html
+<input
+  type="email"
+  placeholder="Enter your email"
+  required
+>
+```
+
+You will learn these form-related attributes later.
+
+---
+
+## Data attributes
+
+HTML also allows developers to store custom data using `data-*` attributes.
+
+For example:
+
+```html
+<button data-product-id="42">
+  Add to Cart
+</button>
+```
+
+Here:
+
+```text
+data-product-id
+```
+
+is a custom data attribute.
+
+JavaScript can later read this value.
+
+For example:
+
+```javascript
+const button = document.querySelector("button");
+
+console.log(button.dataset.productId);
+```
+
+This prints:
+
+```text
+42
+```
+
+You will learn how JavaScript works with HTML elements and attributes when we study the DOM.
+
+---
+
+## Attribute order does not normally matter
+
+You can write attributes in different orders.
+
+For example:
+
+```html
+<img
+  src="photo.jpg"
+  alt="My photo"
+  width="300"
+>
+```
+
+and:
+
+```html
+<img
+  width="300"
+  alt="My photo"
+  src="photo.jpg"
+>
+```
+
+Both are valid.
+
+However, keeping your attributes organized consistently can make your HTML easier to read.
+
+---
+
+## Attribute names are generally written in lowercase
+
+HTML is generally written using lowercase element and attribute names.
+
+Recommended:
+
+```html
+<input type="text" class="username">
+```
+
+Although HTML parsing is generally case-insensitive for element and attribute names, consistent lowercase HTML is easier to read and maintain.
+
+---
+
+## Common mistakes
+
+### Mistake 1: Putting attributes outside the opening tag
+
+Incorrect:
+
+```html
+<a>
+  href="/about"
+  About Us
+</a>
+```
+
+Correct:
+
+```html
+<a href="/about">
+  About Us
+</a>
+```
+
+---
+
+### Mistake 2: Forgetting quotation marks
+
+Avoid:
+
+```html
+<img src=profile.jpg>
+```
+
+Prefer:
+
+```html
+<img src="profile.jpg">
+```
+
+---
+
+### Mistake 3: Duplicate IDs
+
+Avoid:
+
+```html
+<h1 id="title">My Website</h1>
+<p id="title">Welcome</p>
+```
+
+Use different IDs:
+
+```html
+<h1 id="page-title">My Website</h1>
+<p id="introduction">Welcome</p>
+```
+
+---
+
+### Mistake 4: Missing `alt` text
+
+Avoid:
+
+```html
+<img src="profile.jpg">
+```
+
+Prefer:
+
+```html
+<img
+  src="profile.jpg"
+  alt="Profile photograph"
+>
+```
+
+---
+
+### Mistake 5: Using an ID when a class is more appropriate
+
+If several elements need the same styling, use a class:
+
+```html
+<p class="highlight">First</p>
+<p class="highlight">Second</p>
+<p class="highlight">Third</p>
+```
+
+Don't create unnecessary unique IDs:
+
+```html
+<p id="highlight-one">First</p>
+<p id="highlight-two">Second</p>
+<p id="highlight-three">Third</p>
+```
+
+---
+
+## Putting everything together
+
+Let's create a small profile card using several attributes:
+
+```html
+<article
+  id="profile-card"
+  class="profile"
+>
+
+  <img
+    src="profile.jpg"
+    alt="Alex smiling"
+    width="200"
+    height="200"
+  >
+
+  <h2 title="Profile name">
+    Alex
+  </h2>
+
+  <p class="description">
+    I am learning web development.
+  </p>
+
+  <a
+    href="/contact"
+    title="Contact Alex"
+  >
+    Contact Me
+  </a>
+
+</article>
+```
+
+We are using several different attributes:
+
+```text
+id
+class
+src
+alt
+width
+height
+title
+href
+```
+
+Each attribute provides additional information about its element.
+
+---
+
+## Practice
+
+Create a personal profile card using HTML.
+
+Your profile should contain:
+
+1. An `<article>` element with an `id`.
+2. A `class` on the article.
+3. An image with `src` and meaningful `alt` text.
+4. A heading containing your name.
+5. A paragraph describing yourself.
+6. A link with an `href`.
+7. A `title` attribute on the link.
+
+Try creating it without copying the complete example above.
+
+<PracticeBox
+  title="Build a profile card"
+  description="Create a profile card that uses id, class, src, alt, title, and href attributes."
+  hint="Start with an article element, then add an image, heading, paragraph, and link. Add the attributes to the appropriate elements."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Where are HTML attributes normally written?"
+  options={[
+    "Inside the closing tag",
+    "Inside the opening tag",
+    "After the HTML document",
+    "Inside a CSS file"
+  ]}
+  answer={1}
+  explanation="HTML attributes are written inside an element's opening tag and provide additional information about that element."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="Which attribute specifies the destination of an anchor link?"
+  options={[
+    "src",
+    "alt",
+    "href",
+    "target"
+  ]}
+  answer={2}
+  explanation="The href attribute specifies the URL or destination that an anchor link points to."
+/>
+
+---
+
+## Try it yourself
+
+Now create an HTML profile card using the attributes you learned.
+
+<TryIt
+  title="Build a profile card with attributes"
+/>
+
+---
+
+## Key takeaway
+
+Attributes provide **additional information about HTML elements**.
+
+Remember the basic syntax:
+
+```html
+<element attribute="value">
+```
+
+Some of the most important attributes you will use are:
+
+```text
+class  → reusable classification
+id     → unique identifier
+href   → link destination
+src    → resource source
+alt    → alternative image text
+title  → additional advisory information
+target → link browsing context
+```
+
+Boolean attributes work differently:
+
+```html
+<input disabled>
+```
+
+Their presence represents a true state.
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to explain:
+
+- What an HTML attribute is.
+- Where attributes are written.
+- How attribute syntax works.
+- How to use multiple attributes.
+- The difference between `class` and `id`.
+- How `href` works.
+- How `src` and `alt` work.
+- What boolean attributes are.
+- What global attributes are.
+- What `data-*` attributes are.
+- Why meaningful attributes improve HTML quality and accessibility.
+
+If you can build the profile card exercise without copying the example, you have a solid understanding of HTML attributes.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Headings and Text**.
+
+You will learn how to structure written content using:
+
+```html
+<h1>Page Title</h1>
+<h2>Section</h2>
+<h3>Subsection</h3>
+
+<p>This is a paragraph.</p>
+<strong>Important text</strong>
+<em>Emphasized text</em>
+```
+
+We will also learn how to create readable and meaningful text structures for real webpages.

@@ -1,0 +1,1403 @@
+# Classes and IDs
+
+Classes and IDs are two of the most important tools for targeting HTML elements with CSS.
+
+They look simple:
+
+```css
+.card {
+  /* class */
+}
+
+#page-title {
+  /* ID */
+}
+```
+
+But choosing between them correctly has a major effect on how reusable, maintainable, and predictable your CSS becomes.
+
+---
+
+## Classes
+
+A class is a reusable label that can be assigned to one or more HTML elements.
+
+HTML:
+
+```html
+<div class="card">
+  Course content
+</div>
+```
+
+CSS:
+
+```css
+.card {
+  padding: 20px;
+}
+```
+
+The CSS class selector begins with:
+
+```text
+.
+```
+
+So:
+
+```css
+.card
+```
+
+targets elements whose `class` attribute contains `card`.
+
+---
+
+## Classes are reusable
+
+The biggest advantage of classes is that they can be reused.
+
+HTML:
+
+```html
+<article class="card">
+  <h2>HTML</h2>
+</article>
+
+<article class="card">
+  <h2>CSS</h2>
+</article>
+
+<article class="card">
+  <h2>JavaScript</h2>
+</article>
+```
+
+CSS:
+
+```css
+.card {
+  padding: 20px;
+  border-radius: 12px;
+}
+```
+
+All three elements can receive the same styling.
+
+This makes classes ideal for reusable components.
+
+---
+
+## One element can have multiple classes
+
+An element can contain multiple class names.
+
+For example:
+
+```html
+<button class="button primary large">
+  Start Learning
+</button>
+```
+
+The button has three classes:
+
+```text
+button
+primary
+large
+```
+
+You can style each class independently:
+
+```css
+.button {
+  padding: 10px 18px;
+}
+
+.primary {
+  background-color: blue;
+  color: white;
+}
+
+.large {
+  font-size: 1.1rem;
+}
+```
+
+The final button receives all applicable declarations.
+
+---
+
+## Combining classes
+
+You can require multiple classes on the same element.
+
+For example:
+
+```css
+.button.primary {
+  background-color: blue;
+}
+```
+
+This selector means:
+
+```text
+An element that has BOTH
+.button
+and
+.primary
+```
+
+HTML:
+
+```html
+<button class="button primary">
+  Start
+</button>
+```
+
+This matches.
+
+But:
+
+```html
+<button class="button">
+  Start
+</button>
+```
+
+does not match `.button.primary`.
+
+---
+
+## A space changes the meaning
+
+Compare:
+
+```css
+.card.featured
+```
+
+with:
+
+```css
+.card .featured
+```
+
+They are different selectors.
+
+### `.card.featured`
+
+Both classes belong to the same element:
+
+```html
+<article class="card featured">
+  Course
+</article>
+```
+
+### `.card .featured`
+
+The `.featured` element is somewhere inside `.card`:
+
+```html
+<article class="card">
+
+  <div class="featured">
+    Course
+  </div>
+
+</article>
+```
+
+This difference is extremely important.
+
+---
+
+## Class naming
+
+Good class names describe the role or purpose of an element.
+
+For example:
+
+```html
+<article class="course-card">
+  <h2 class="course-card-title">
+    CSS
+  </h2>
+</article>
+```
+
+These names communicate what the elements represent.
+
+Avoid names that describe temporary visual details when possible:
+
+```html
+<div class="red-box">
+```
+
+A better name might be:
+
+```html
+<div class="warning-card">
+```
+
+The second name describes the component's purpose rather than its current appearance.
+
+---
+
+## Classes and component variations
+
+Classes are useful for creating variations of a component.
+
+For example:
+
+```html
+<button class="button">
+  Default
+</button>
+
+<button class="button primary">
+  Primary
+</button>
+
+<button class="button danger">
+  Delete
+</button>
+```
+
+CSS:
+
+```css
+.button {
+  padding: 10px 18px;
+}
+
+.button.primary {
+  background-color: blue;
+  color: white;
+}
+
+.button.danger {
+  background-color: red;
+  color: white;
+}
+```
+
+Here:
+
+```text
+.button
+↓
+Base component
+
+.primary
+↓
+Variation
+
+.danger
+↓
+Variation
+```
+
+This is a useful pattern for scalable interfaces.
+
+---
+
+# IDs
+
+An ID identifies an individual element.
+
+HTML:
+
+```html
+<h1 id="page-title">
+  CSS Fundamentals
+</h1>
+```
+
+CSS:
+
+```css
+#page-title {
+  font-size: 2.5rem;
+}
+```
+
+An ID selector begins with:
+
+```text
+#
+```
+
+So:
+
+```css
+#page-title
+```
+
+targets the element with that ID.
+
+---
+
+## ID values
+
+An ID should identify a particular element within a document.
+
+For example:
+
+```html
+<section id="about">
+  ...
+</section>
+
+<section id="contact">
+  ...
+</section>
+```
+
+Each ID provides a unique identifier within that document.
+
+Do not create multiple elements with the same ID.
+
+Avoid:
+
+```html
+<div id="card">One</div>
+<div id="card">Two</div>
+```
+
+Instead, use a class when the same styling or identity is needed for multiple elements:
+
+```html
+<div class="card">One</div>
+<div class="card">Two</div>
+```
+
+---
+
+## Classes versus IDs
+
+A simple way to think about them is:
+
+```text
+Class
+↓
+Reusable
+
+ID
+↓
+Unique identifier
+```
+
+For example:
+
+```html
+<header id="site-header">
+  ...
+</header>
+
+<article class="course-card">
+  ...
+</article>
+
+<article class="course-card">
+  ...
+</article>
+```
+
+The header can have a unique ID, while the course cards share a reusable class.
+
+---
+
+## IDs are also used by HTML links
+
+An ID can identify a location within a page.
+
+HTML:
+
+```html
+<section id="contact">
+  <h2>Contact Us</h2>
+</section>
+```
+
+A link can point to it:
+
+```html
+<a href="#contact">
+  Contact
+</a>
+```
+
+When the link is activated, the browser can navigate to the element with that ID.
+
+This is one of the practical uses of IDs in HTML.
+
+---
+
+## Classes and JavaScript
+
+Classes are also commonly used by JavaScript to find and manipulate elements.
+
+For example:
+
+```html
+<button class="menu-button">
+  Menu
+</button>
+```
+
+JavaScript can select it:
+
+```js
+const button = document.querySelector(".menu-button");
+```
+
+Likewise, an ID can be selected:
+
+```js
+const header = document.querySelector("#site-header");
+```
+
+For reusable UI components, classes are often a natural choice.
+
+---
+
+## Classes for state
+
+Classes can represent a temporary UI state.
+
+For example:
+
+```html
+<button class="button is-active">
+  Selected
+</button>
+```
+
+CSS:
+
+```css
+.button.is-active {
+  transform: scale(1.02);
+}
+```
+
+JavaScript can add or remove the state class when the UI changes.
+
+Common state-style class names include:
+
+```text
+.is-active
+.is-open
+.is-hidden
+.is-disabled
+.is-loading
+.is-selected
+```
+
+The exact naming convention is a project decision, but consistency is important.
+
+---
+
+## Classes for responsive behavior
+
+Classes can also identify component roles without encoding screen sizes into the class name.
+
+Prefer:
+
+```html
+<div class="sidebar">
+```
+
+rather than:
+
+```html
+<div class="desktop-sidebar">
+```
+
+Responsive behavior should normally be controlled with CSS media queries rather than creating separate classes for every screen size.
+
+---
+
+## Avoid presentation-heavy class names
+
+Consider:
+
+```html
+<div class="big-red-text">
+  Warning
+</div>
+```
+
+This name describes the current appearance.
+
+If the design changes later, the class name becomes misleading.
+
+A more meaningful name is:
+
+```html
+<div class="warning-message">
+  Warning
+</div>
+```
+
+Then CSS controls its appearance:
+
+```css
+.warning-message {
+  color: red;
+  font-size: 1.5rem;
+}
+```
+
+If the design changes, the class name can remain useful.
+
+---
+
+## Naming classes based on purpose
+
+Consider a course interface:
+
+```html
+<article class="course-card">
+
+  <h2 class="course-title">
+    CSS
+  </h2>
+
+  <p class="course-description">
+    Learn modern CSS.
+  </p>
+
+</article>
+```
+
+These names describe the role of each element.
+
+Compare this with:
+
+```html
+<div class="blue-box">
+  <div class="large-text">
+    CSS
+  </div>
+</div>
+```
+
+The second approach couples the HTML to visual details.
+
+---
+
+# BEM-style naming
+
+One popular naming approach is BEM.
+
+BEM stands for:
+
+```text
+Block
+Element
+Modifier
+```
+
+A component might be named:
+
+```text
+course-card
+```
+
+An element inside it:
+
+```text
+course-card__title
+```
+
+A variation:
+
+```text
+course-card--featured
+```
+
+Example:
+
+```html
+<article class="course-card course-card--featured">
+
+  <h2 class="course-card__title">
+    CSS
+  </h2>
+
+  <p class="course-card__description">
+    Learn modern CSS.
+  </p>
+
+</article>
+```
+
+CSS:
+
+```css
+.course-card {
+  padding: 24px;
+}
+
+.course-card__title {
+  margin-bottom: 8px;
+}
+
+.course-card--featured {
+  border: 2px solid orange;
+}
+```
+
+BEM is not required for every project, but understanding the concept helps when working with larger codebases.
+
+---
+
+## Class naming should be consistent
+
+Do not mix many unrelated naming systems:
+
+```text
+course-card
+course_title
+CourseButton
+btn-primary-style
+```
+
+Choose a convention and apply it consistently.
+
+For example:
+
+```text
+course-card
+course-card__title
+course-card__description
+course-card__button
+```
+
+Consistency makes CSS easier to understand.
+
+---
+
+# ID specificity
+
+IDs have high CSS specificity.
+
+Consider:
+
+```css
+p {
+  color: blue;
+}
+
+.note {
+  color: green;
+}
+
+#important-note {
+  color: red;
+}
+```
+
+HTML:
+
+```html
+<p
+  id="important-note"
+  class="note"
+>
+  Important message.
+</p>
+```
+
+All three selectors match.
+
+The ID selector has greater specificity, so the text becomes red.
+
+---
+
+## Why high ID specificity can become a problem
+
+Suppose you write:
+
+```css
+#page-title {
+  color: red;
+}
+```
+
+Later you try:
+
+```css
+.page-title {
+  color: blue;
+}
+```
+
+The class selector does not automatically override the ID selector.
+
+You might then start adding increasingly specific selectors:
+
+```css
+main .page-title {
+  color: blue;
+}
+```
+
+or even:
+
+```css
+#page-title.page-title {
+  color: blue;
+}
+```
+
+This can make CSS harder to maintain.
+
+For reusable styling, classes generally provide a more manageable specificity level.
+
+---
+
+# Avoid using IDs as your main styling system
+
+You could write an entire page like this:
+
+```css
+#header {
+  ...
+}
+
+#hero {
+  ...
+}
+
+#courses {
+  ...
+}
+
+#footer {
+  ...
+}
+```
+
+It may work, but reusable components become harder to share.
+
+A class-based approach is usually more flexible:
+
+```css
+.header {
+  ...
+}
+
+.hero {
+  ...
+}
+
+.course-section {
+  ...
+}
+
+.footer {
+  ...
+}
+```
+
+IDs can still be used when a unique identifier is genuinely useful.
+
+---
+
+# Utility classes
+
+Another common approach is to create small reusable utility classes.
+
+For example:
+
+```html
+<div class="text-center">
+  Centered content
+</div>
+```
+
+CSS:
+
+```css
+.text-center {
+  text-align: center;
+}
+```
+
+Another:
+
+```css
+.mt-large {
+  margin-top: 3rem;
+}
+```
+
+Then:
+
+```html
+<section class="text-center mt-large">
+  Content
+</section>
+```
+
+Utility-first systems can use many small classes to construct an interface.
+
+The exact approach depends on the project's architecture.
+
+---
+
+# Classes and accessibility
+
+A class does not provide semantic meaning to assistive technologies by itself.
+
+For example:
+
+```html
+<div class="button">
+  Submit
+</div>
+```
+
+The class name `button` does not make the `<div>` a real button.
+
+If the element is a button, use:
+
+```html
+<button class="button">
+  Submit
+</button>
+```
+
+The HTML element provides the semantic meaning.
+
+CSS classes should control presentation and reusable styling, while HTML should provide appropriate structure and semantics.
+
+---
+
+# Classes and JavaScript state
+
+Consider a mobile navigation menu.
+
+HTML:
+
+```html
+<nav class="mobile-menu">
+  ...
+</nav>
+```
+
+When the menu opens, JavaScript might add:
+
+```text
+is-open
+```
+
+Result:
+
+```html
+<nav class="mobile-menu is-open">
+  ...
+</nav>
+```
+
+CSS:
+
+```css
+.mobile-menu {
+  display: none;
+}
+
+.mobile-menu.is-open {
+  display: block;
+}
+```
+
+This creates a clear separation:
+
+```text
+mobile-menu
+↓
+What the component is
+
+is-open
+↓
+Current state
+```
+
+This pattern is common in interactive interfaces.
+
+---
+
+# When should you use a class?
+
+Use a class when:
+
+- The style should be reusable.
+- Multiple elements share the same styling.
+- A component has variations.
+- You need a styling hook for JavaScript.
+- You need to represent a UI state.
+- You want manageable CSS specificity.
+
+Examples:
+
+```html
+.card
+.button
+.navbar
+.course-card
+.is-active
+.is-open
+```
+
+---
+
+# When should you use an ID?
+
+Use an ID when a unique identifier is actually useful.
+
+Common examples include:
+
+- Identifying a unique page section.
+- Creating an in-page anchor target.
+- Associating certain HTML elements through attributes.
+- Working with APIs that specifically require an ID.
+
+Example:
+
+```html
+<section id="contact">
+  ...
+</section>
+```
+
+Then:
+
+```html
+<a href="#contact">
+  Contact
+</a>
+```
+
+---
+
+# Quick comparison
+
+| Feature | Class | ID |
+|---|---|---|
+| Syntax | `.name` | `#name` |
+| Reusable | Yes | Should identify one element |
+| Multiple elements | Yes | Avoid duplicate IDs |
+| Multiple on one element | Yes | One `id` value per element |
+| CSS specificity | Lower | Higher |
+| Good for reusable styling | Yes | Usually not |
+| Good for in-page anchors | Not directly | Yes |
+| Common JavaScript hook | Yes | Yes |
+| Can represent UI state | Yes | Usually unnecessary |
+
+---
+
+# A practical component example
+
+HTML:
+
+```html
+<article
+  class="course-card course-card--featured"
+  id="css-course"
+>
+
+  <h2 class="course-card__title">
+    CSS
+  </h2>
+
+  <p class="course-card__description">
+    Learn modern CSS from fundamentals to advanced concepts.
+  </p>
+
+  <a
+    class="course-card__link"
+    href="/courses/css"
+  >
+    Start Learning
+  </a>
+
+</article>
+```
+
+Here:
+
+```text
+id="css-course"
+↓
+Unique identity / anchor target
+
+course-card
+↓
+Reusable component
+
+course-card--featured
+↓
+Component variation
+
+course-card__title
+↓
+Component element
+
+course-card__description
+↓
+Component element
+
+course-card__link
+↓
+Component element
+```
+
+This demonstrates how IDs and classes can coexist without competing for the same job.
+
+---
+
+# Common mistakes
+
+## Mistake 1: Reusing the same ID
+
+Avoid:
+
+```html
+<div id="card"></div>
+<div id="card"></div>
+```
+
+Use:
+
+```html
+<div class="card"></div>
+<div class="card"></div>
+```
+
+---
+
+## Mistake 2: Using an ID for reusable styling
+
+Avoid:
+
+```css
+#card {
+  padding: 20px;
+}
+```
+
+if many cards need the same style.
+
+Prefer:
+
+```css
+.card {
+  padding: 20px;
+}
+```
+
+---
+
+## Mistake 3: Confusing `.card.featured` and `.card .featured`
+
+Remember:
+
+```css
+.card.featured
+```
+
+means both classes are on the same element.
+
+While:
+
+```css
+.card .featured
+```
+
+means `.featured` is a descendant of `.card`.
+
+---
+
+## Mistake 4: Naming classes after colors
+
+Avoid:
+
+```css
+.red-button
+```
+
+Prefer:
+
+```css
+.danger-button
+```
+
+The second name communicates purpose rather than appearance.
+
+---
+
+## Mistake 5: Making selectors unnecessarily specific
+
+Avoid:
+
+```css
+main .container .content .course-card .course-title {
+  color: blue;
+}
+```
+
+when this is enough:
+
+```css
+.course-title {
+  color: blue;
+}
+```
+
+Simpler selectors are generally easier to maintain.
+
+---
+
+# Practice
+
+Use this HTML:
+
+```html
+<section class="course-section" id="css-courses">
+
+  <article class="course-card">
+    <h2 class="course-card__title">
+      CSS Fundamentals
+    </h2>
+
+    <p class="course-card__description">
+      Learn the foundations of CSS.
+    </p>
+
+    <a class="course-card__link" href="#">
+      Start Learning
+    </a>
+  </article>
+
+  <article class="course-card course-card--featured">
+    <h2 class="course-card__title">
+      Advanced CSS
+    </h2>
+
+    <p class="course-card__description">
+      Build modern layouts and interfaces.
+    </p>
+
+    <a class="course-card__link" href="#">
+      Start Learning
+    </a>
+  </article>
+
+</section>
+```
+
+Try to write CSS that:
+
+1. Styles every course card.
+2. Styles the featured course differently.
+3. Styles all course titles.
+4. Styles all course descriptions.
+5. Styles all course links.
+6. Adds a hover effect to the cards.
+7. Adds a different style to the featured card.
+8. Uses the `#css-courses` ID to style the section.
+9. Does not create unnecessary ID selectors for the cards.
+10. Keeps the selectors simple.
+
+<PracticeBox
+  title="Practice classes and IDs"
+  description="Build reusable component styles while keeping unique page identifiers separate from reusable classes."
+  hint="Use classes for reusable styling and the ID for the unique course section."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which selector targets elements with the class card?"
+  options={[
+    "#card",
+    ".card",
+    "card",
+    "*card"
+  ]}
+  answer={1}
+  explanation="Class selectors begin with a period, so .card targets elements with the card class."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which selector requires the same element to have both card and featured classes?"
+  options={[
+    ".card .featured",
+    ".card + .featured",
+    ".card.featured",
+    "#card.featured"
+  ]}
+  answer={2}
+  explanation="Without a space, .card.featured requires both classes on the same element."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Why are classes generally preferred for reusable CSS?"
+  options={[
+    "Classes have higher specificity than IDs",
+    "Classes can be reused across multiple elements",
+    "Classes can only be used once",
+    "Classes automatically create semantic HTML"
+  ]}
+  answer={1}
+  explanation="Classes are designed to be reusable, making them well suited for component and shared styling."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which is a valid use for an ID?"
+  options={[
+    "Styling every card on a page",
+    "Creating a reusable button style",
+    "Identifying a unique section for an in-page link",
+    "Replacing all HTML semantics"
+  ]}
+  answer={2}
+  explanation="IDs are useful for unique identifiers, including targets for in-page links."
+/>
+
+---
+
+# Try it yourself
+
+Create a small course-card component using:
+
+```text
+course-card
+course-card__title
+course-card__description
+course-card__link
+course-card--featured
+```
+
+Then add a unique ID to the course section:
+
+```html
+<section id="css-courses">
+```
+
+Experiment with:
+
+```css
+.course-card
+.course-card--featured
+.course-card__title
+.course-card__description
+.course-card__link
+.course-card__link:hover
+```
+
+Then compare the result with an ID-based styling approach.
+
+<TryIt
+  title="Build a reusable course card"
+/>
+
+---
+
+# Key takeaway
+
+Classes and IDs have different jobs.
+
+Classes are generally used for:
+
+```text
+Reusable styling
+Components
+Variations
+States
+JavaScript hooks
+```
+
+IDs are generally used for:
+
+```text
+Unique identification
+In-page anchors
+Specific relationships
+```
+
+The most important distinction is:
+
+```css
+.card
+```
+
+means:
+
+> Find elements with the `card` class.
+
+While:
+
+```css
+#card
+```
+
+means:
+
+> Find the element with the `card` ID.
+
+For reusable CSS, prefer classes and keep selectors as simple as practical.
+
+---
+
+# What you should know before continuing
+
+You should be able to:
+
+- Explain the difference between classes and IDs.
+- Write class selectors.
+- Write ID selectors.
+- Reuse classes across multiple elements.
+- Apply multiple classes to one element.
+- Combine multiple classes.
+- Explain the difference between `.card.featured` and `.card .featured`.
+- Use classes for component variations.
+- Use classes for UI states.
+- Understand why IDs have higher specificity.
+- Explain why excessive ID-based styling can make CSS harder to maintain.
+- Choose meaningful class names.
+- Understand the basic idea behind BEM naming.
+- Use IDs for unique page targets and in-page links.
+- Keep HTML semantics separate from CSS class names.
+- Build reusable component styles with classes.
+
+---
+
+# Next lesson
+
+Next, we will learn about **CSS Properties and Values**.
+
+You will learn how declarations work, how CSS properties control different aspects of an element, how values are written, and how different value types such as lengths, colors, percentages, keywords, and functions work.

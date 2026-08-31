@@ -1,0 +1,93 @@
+---
+title: "Grid Alignment"
+description: "Master Grid item, track, and container alignment plus named areas, placement, spanning, and responsive application layouts."
+---
+
+# Grid Alignment
+
+Grid alignment operates at several different levels.
+
+## 1. Item alignment
+
+`justify-items` and `align-items` align items within their grid areas.
+
+```css
+.grid {
+  justify-items: center;
+  align-items: center;
+}
+```
+
+## 2. Grid alignment
+
+`justify-content` and `align-content` distribute the entire grid inside its container when there is extra space.
+
+Do not confuse them with item alignment.
+
+## 3. Shorthands
+
+```css
+.grid {
+  place-items: center;
+}
+```
+
+This is a shorthand for `align-items` and `justify-items` when the same value is appropriate.
+
+## 4. Named areas
+
+Named areas make application shells readable:
+
+```css
+.layout {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  grid-template-areas:
+    "sidebar main";
+}
+
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+```
+
+## 5. Responsive areas
+
+At a narrower width, the same named regions can be rearranged:
+
+```css
+.layout {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "main"
+    "sidebar";
+}
+```
+
+## 6. Spanning and alignment
+
+A professional Grid layout requires knowing whether you are aligning the item, its content, the grid tracks, or the grid itself. Inspect the Grid overlay in Developer Tools when these levels become confusing.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Grid Alignment**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

@@ -1,0 +1,78 @@
+---
+title: "Flexbox Alignment"
+description: "Develop a precise mental model for main-axis and cross-axis alignment, distribution, wrapping, item alignment, and real interface patterns."
+---
+
+# Flexbox Alignment
+
+Flexbox alignment becomes predictable when you identify the axes.
+
+## 1. Main axis
+
+`justify-content` distributes items along the main axis.
+
+For:
+
+```css
+flex-direction: row;
+```
+
+the main axis is horizontal.
+
+## 2. Cross axis
+
+`align-items` aligns flex items along the cross axis:
+
+```css
+.toolbar {
+  display: flex;
+  align-items: center;
+}
+```
+
+## 3. Distribution
+
+Useful `justify-content` values include `start`, `center`, `end`, `space-between`, `space-around`, and `space-evenly`. Choose based on the desired distribution rather than memorizing a single centering recipe.
+
+## 4. Individual items
+
+`align-self` lets one item override the container's cross-axis alignment.
+
+```css
+.special {
+  align-self: flex-end;
+}
+```
+
+## 5. Wrapped lines
+
+When a flex container wraps, `align-content` controls the distribution of flex lines. It is different from `align-items`, which aligns items within each line.
+
+## 6. Debugging
+
+In browser Developer Tools, use the Flexbox inspector to identify axes, gaps, and alignment. When alignment looks wrong, first ask which axis and which alignment level you are actually controlling.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Flexbox Alignment**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

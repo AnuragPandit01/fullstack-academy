@@ -1,0 +1,1126 @@
+# HTML Lists
+
+Lists are used to organize related pieces of information.
+
+You see lists everywhere on websites:
+
+- Navigation menus
+- Course topics
+- Product features
+- Instructions
+- Rankings
+- Ingredients
+- Search results
+- Frequently asked questions
+
+HTML provides several elements for creating lists.
+
+The three main types are:
+
+```text
+<ul> → unordered list
+<ol> → ordered list
+<dl> → description list
+```
+
+List items are represented using:
+
+```html
+<li>
+```
+
+---
+
+## Unordered lists
+
+An unordered list represents a collection of items where the order is not important.
+
+Use the `<ul>` element.
+
+For example:
+
+```html
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+```
+
+The browser normally displays these items with bullet markers.
+
+The structure is:
+
+```text
+<ul>
+  ├── <li>
+  ├── <li>
+  └── <li>
+</ul>
+```
+
+---
+
+## The `<li>` element
+
+`<li>` represents an individual list item.
+
+For example:
+
+```html
+<ul>
+  <li>Learn HTML</li>
+  <li>Learn CSS</li>
+  <li>Learn JavaScript</li>
+</ul>
+```
+
+Each `<li>` belongs to a list.
+
+An `<li>` is normally used inside:
+
+```text
+<ul>
+<ol>
+```
+
+and can also be used in other appropriate list structures.
+
+---
+
+## Ordered lists
+
+An ordered list represents items where sequence or order matters.
+
+Use the `<ol>` element.
+
+For example:
+
+```html
+<ol>
+  <li>Open the editor</li>
+  <li>Create an HTML file</li>
+  <li>Write your code</li>
+  <li>Open the page in a browser</li>
+</ol>
+```
+
+The browser normally displays numbered items.
+
+---
+
+## When should you use `<ol>`?
+
+Use an ordered list when changing the order changes the meaning.
+
+For example, instructions:
+
+```html
+<ol>
+  <li>Install Node.js.</li>
+  <li>Create the project.</li>
+  <li>Install dependencies.</li>
+  <li>Start the development server.</li>
+</ol>
+```
+
+The sequence matters.
+
+If someone performs step 4 before step 1, the instructions may not work correctly.
+
+---
+
+## When should you use `<ul>`?
+
+Use an unordered list when the order does not matter.
+
+For example:
+
+```html
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+```
+
+The technologies could be listed in a different order without changing the basic meaning.
+
+A simple rule is:
+
+```text
+Order matters    → <ol>
+Order doesn't matter → <ul>
+```
+
+---
+
+## Lists are about meaning, not appearance
+
+Do not choose `<ol>` simply because you want numbers.
+
+For example, if you have a list of skills:
+
+```html
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+```
+
+the fact that the browser displays bullets is not the main reason for choosing `<ul>`.
+
+The meaning is that these are related items without a required sequence.
+
+CSS can change how list markers look.
+
+---
+
+## Nested lists
+
+A list can contain another list.
+
+This is called a nested list.
+
+For example:
+
+```html
+<ul>
+  <li>
+    Frontend
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+  </li>
+
+  <li>
+    Backend
+    <ul>
+      <li>PHP</li>
+      <li>MySQL</li>
+    </ul>
+  </li>
+</ul>
+```
+
+The structure represents:
+
+```text
+Frontend
+├── HTML
+├── CSS
+└── JavaScript
+
+Backend
+├── PHP
+└── MySQL
+```
+
+---
+
+## Where should a nested list go?
+
+A nested list belongs inside the relevant list item.
+
+Correct:
+
+```html
+<ul>
+  <li>
+    Frontend
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </li>
+</ul>
+```
+
+Avoid placing the nested list directly beside the `<li>` without making it part of the parent item.
+
+The nested list describes the content of that parent list item.
+
+---
+
+## Nested ordered lists
+
+Ordered lists can also contain nested ordered lists.
+
+```html
+<ol>
+  <li>
+    Learn HTML
+    <ol>
+      <li>Elements</li>
+      <li>Attributes</li>
+      <li>Forms</li>
+    </ol>
+  </li>
+
+  <li>
+    Learn CSS
+    <ol>
+      <li>Selectors</li>
+      <li>Layout</li>
+      <li>Responsive Design</li>
+    </ol>
+  </li>
+</ol>
+```
+
+This is useful when information has multiple levels of sequence.
+
+---
+
+## Mixing ordered and unordered lists
+
+Different list types can be nested when the meaning requires it.
+
+For example:
+
+```html
+<ol>
+  <li>
+    Frontend
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </li>
+
+  <li>
+    Backend
+    <ul>
+      <li>PHP</li>
+      <li>MySQL</li>
+    </ul>
+  </li>
+</ol>
+```
+
+The outer list represents an ordered structure, while each nested list contains unordered related technologies.
+
+---
+
+## Ordered list attributes
+
+The `<ol>` element provides attributes that can change how numbering works.
+
+For example:
+
+```html
+<ol start="5">
+  <li>Fifth item</li>
+  <li>Sixth item</li>
+  <li>Seventh item</li>
+</ol>
+```
+
+The numbering begins at 5.
+
+---
+
+## The `reversed` attribute
+
+The `reversed` attribute makes an ordered list count downward.
+
+For example:
+
+```html
+<ol reversed>
+  <li>Third</li>
+  <li>Second</li>
+  <li>First</li>
+</ol>
+```
+
+The browser can display:
+
+```text
+3. Third
+2. Second
+1. First
+```
+
+The attribute is boolean, so its presence is enough:
+
+```html
+reversed
+```
+
+---
+
+## The `type` attribute
+
+The `type` attribute can specify the marker style of an ordered list.
+
+For example:
+
+```html
+<ol type="A">
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ol>
+```
+
+This can produce:
+
+```text
+A. HTML
+B. CSS
+C. JavaScript
+```
+
+Other traditional values include:
+
+```text
+1 → decimal numbers
+A → uppercase letters
+a → lowercase letters
+I → uppercase Roman numerals
+i → lowercase Roman numerals
+```
+
+In many modern designs, CSS is preferred for visual marker styling.
+
+---
+
+## Combining `start` and `type`
+
+You can combine ordered-list attributes.
+
+For example:
+
+```html
+<ol type="A" start="3">
+  <li>Third item</li>
+  <li>Fourth item</li>
+  <li>Fifth item</li>
+</ol>
+```
+
+The numbering can begin at the specified position.
+
+Use these attributes when the numbering itself has meaning.
+
+---
+
+## Description lists
+
+HTML also provides description lists.
+
+Use:
+
+```text
+<dl>
+<dt>
+<dd>
+```
+
+A description list is useful for groups of terms and their descriptions.
+
+For example:
+
+```html
+<dl>
+  <dt>HTML</dt>
+  <dd>The language used to structure web content.</dd>
+
+  <dt>CSS</dt>
+  <dd>The language used to style web content.</dd>
+
+  <dt>JavaScript</dt>
+  <dd>The language used to add behavior and interactivity.</dd>
+</dl>
+```
+
+---
+
+## The `<dt>` element
+
+`<dt>` represents a term or name in a description list.
+
+For example:
+
+```html
+<dt>HTML</dt>
+```
+
+It identifies what is being described.
+
+---
+
+## The `<dd>` element
+
+`<dd>` provides the description or value associated with a `<dt>`.
+
+For example:
+
+```html
+<dt>HTML</dt>
+<dd>The language used to structure web content.</dd>
+```
+
+The relationship is:
+
+```text
+<dt> → term
+<dd> → description
+```
+
+---
+
+## Multiple descriptions
+
+A term can have multiple descriptions.
+
+For example:
+
+```html
+<dl>
+  <dt>HTML</dt>
+  <dd>HyperText Markup Language.</dd>
+  <dd>A language for structuring web content.</dd>
+</dl>
+```
+
+This can be useful when one term has multiple related values or descriptions.
+
+---
+
+## Multiple terms for one description
+
+A description can also relate to multiple terms.
+
+For example:
+
+```html
+<dl>
+  <dt>HTML</dt>
+  <dt>HyperText Markup Language</dt>
+  <dd>The standard markup language used to structure web content.</dd>
+</dl>
+```
+
+The exact structure should reflect the relationship between the terms and their description.
+
+---
+
+## Lists in navigation
+
+Lists are commonly used to structure navigation menus.
+
+For example:
+
+```html
+<nav aria-label="Main navigation">
+  <ul>
+    <li>
+      <a href="/">Home</a>
+    </li>
+
+    <li>
+      <a href="/courses">Courses</a>
+    </li>
+
+    <li>
+      <a href="/about">About</a>
+    </li>
+
+    <li>
+      <a href="/contact">Contact</a>
+    </li>
+  </ul>
+</nav>
+```
+
+The `<ul>` represents a group of navigation items.
+
+The `<a>` elements provide the navigation.
+
+---
+
+## Lists in course content
+
+Lists are useful for displaying course topics.
+
+For example:
+
+```html
+<h2>What you'll learn</h2>
+
+<ul>
+  <li>HTML fundamentals</li>
+  <li>CSS fundamentals</li>
+  <li>JavaScript fundamentals</li>
+  <li>Responsive design</li>
+</ul>
+```
+
+Because the topics do not have to be completed in the displayed order, an unordered list makes sense.
+
+---
+
+## Lists for instructions
+
+When steps must be followed in sequence, use an ordered list.
+
+```html
+<h2>How to create a webpage</h2>
+
+<ol>
+  <li>Create an HTML file.</li>
+  <li>Add the document structure.</li>
+  <li>Add your content.</li>
+  <li>Open the page in a browser.</li>
+</ol>
+```
+
+The order is meaningful.
+
+---
+
+## Lists for features
+
+Product and service features often work well as unordered lists.
+
+```html
+<ul>
+  <li>Responsive design</li>
+  <li>Dark mode</li>
+  <li>Fast performance</li>
+  <li>Accessible interface</li>
+</ul>
+```
+
+There is no required sequence.
+
+---
+
+## Lists and CSS
+
+HTML provides the list structure.
+
+CSS can control:
+
+- Bullet appearance
+- Number appearance
+- Spacing
+- Indentation
+- Layout
+- Colors
+- Typography
+- Horizontal navigation
+
+For example:
+
+```css
+ul {
+  list-style-type: square;
+}
+```
+
+You can also remove default markers:
+
+```css
+ul {
+  list-style: none;
+}
+```
+
+CSS should be used when you want to change the visual appearance of a correctly structured list.
+
+---
+
+## Custom list layouts
+
+A list can be displayed horizontally using CSS.
+
+HTML:
+
+```html
+<ul class="navigation">
+  <li><a href="/">Home</a></li>
+  <li><a href="/courses">Courses</a></li>
+  <li><a href="/about">About</a></li>
+</ul>
+```
+
+CSS:
+
+```css
+.navigation {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+```
+
+The HTML still communicates that these are list items.
+
+CSS changes their visual layout.
+
+---
+
+## Lists and accessibility
+
+Semantic lists help assistive technologies understand groups of related items.
+
+For example:
+
+```html
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+```
+
+A screen reader can recognize that this is a list.
+
+Avoid creating a fake list with unrelated `<div>` elements:
+
+```html
+<div>HTML</div>
+<div>CSS</div>
+<div>JavaScript</div>
+```
+
+If the content is actually a list, use the semantic list elements.
+
+---
+
+## Do not use lists only for indentation
+
+A common beginner technique is using a list simply because the browser provides indentation.
+
+For example:
+
+```html
+<ul>
+  <li>This is just a paragraph.</li>
+</ul>
+```
+
+If the content is not actually a list item, a paragraph is more appropriate:
+
+```html
+<p>
+  This is a paragraph.
+</p>
+```
+
+Choose HTML elements according to meaning.
+
+---
+
+## Lists can contain rich content
+
+List items can contain more than a single line of text.
+
+For example:
+
+```html
+<ul>
+  <li>
+    <strong>HTML</strong>
+    <p>Learn how webpages are structured.</p>
+  </li>
+
+  <li>
+    <strong>CSS</strong>
+    <p>Learn how webpages are styled.</p>
+  </li>
+</ul>
+```
+
+The content inside each list item can be structured when necessary.
+
+---
+
+## A real-world skills section
+
+A developer portfolio might use:
+
+```html
+<section>
+
+  <h2>Technical Skills</h2>
+
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+    <li>PHP</li>
+    <li>MySQL</li>
+  </ul>
+
+</section>
+```
+
+This is a simple and semantic way to present a collection of skills.
+
+---
+
+## A real-world process section
+
+A development process might use:
+
+```html
+<section>
+
+  <h2>Development Process</h2>
+
+  <ol>
+    <li>Understand the requirements.</li>
+    <li>Design the interface.</li>
+    <li>Build the application.</li>
+    <li>Test the application.</li>
+    <li>Deploy the application.</li>
+  </ol>
+
+</section>
+```
+
+An ordered list clearly communicates that these are sequential steps.
+
+---
+
+## A glossary with a description list
+
+A glossary is a good use case for `<dl>`.
+
+```html
+<dl>
+
+  <dt>Element</dt>
+  <dd>A building block of an HTML document.</dd>
+
+  <dt>Attribute</dt>
+  <dd>Additional information provided on an HTML element.</dd>
+
+  <dt>Semantic HTML</dt>
+  <dd>HTML that communicates the meaning of content and structure.</dd>
+
+</dl>
+```
+
+This structure communicates the relationship between each term and its definition.
+
+---
+
+## Practice
+
+Create a course overview page containing:
+
+1. An unordered list of technologies.
+2. An ordered list of learning steps.
+3. A nested list showing frontend and backend topics.
+4. A description list containing three HTML terms and their definitions.
+5. A navigation list containing at least four links.
+
+<PracticeBox
+  title="Build a course overview"
+  description="Create a page that uses unordered, ordered, nested, and description lists in meaningful situations."
+  hint="Use ul when order does not matter, ol when sequence matters, and dl for terms with descriptions."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which element creates an unordered list?"
+  options={[
+    "<ol>",
+    "<list>",
+    "<ul>",
+    "<li>"
+  ]}
+  answer={2}
+  explanation="The ul element represents an unordered list."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="Which list type should you use when the order of items matters?"
+  options={[
+    "Unordered list",
+    "Description list",
+    "Ordered list",
+    "Navigation list"
+  ]}
+  answer={2}
+  explanation="An ordered list uses ol and is appropriate when the sequence of items is meaningful."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="Which element represents a term in a description list?"
+  options={[
+    "<term>",
+    "<dt>",
+    "<dd>",
+    "<desc>"
+  ]}
+  answer={1}
+  explanation="The dt element represents a term or name in a description list."
+/>
+
+---
+
+## Try it yourself
+
+Create a "Full-Stack Development Roadmap" using nested lists.
+
+Your structure could look like:
+
+```text
+Full-Stack Development
+├── Frontend
+│   ├── HTML
+│   ├── CSS
+│   └── JavaScript
+├── Backend
+│   ├── PHP
+│   └── APIs
+└── Database
+    └── MySQL
+```
+
+Then create an ordered list showing the sequence you would follow to learn these technologies.
+
+<TryIt
+  title="Build a development roadmap"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Using `<li>` without a list
+
+Avoid:
+
+```html
+<li>HTML</li>
+<li>CSS</li>
+```
+
+Prefer:
+
+```html
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>
+```
+
+---
+
+### Mistake 2: Using `<ol>` when order does not matter
+
+Avoid using an ordered list simply because you want numbered styling.
+
+If the items are simply related:
+
+```html
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+```
+
+Use `<ol>` when the sequence has meaning.
+
+---
+
+### Mistake 3: Using `<ul>` for sequential instructions
+
+If the steps must be performed in order:
+
+```html
+<ol>
+  <li>Install the software.</li>
+  <li>Create the project.</li>
+  <li>Run the application.</li>
+</ol>
+```
+
+An ordered list communicates the sequence.
+
+---
+
+### Mistake 4: Incorrectly nesting lists
+
+Avoid:
+
+```html
+<ul>
+  <li>Frontend</li>
+
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+  </ul>
+</ul>
+```
+
+Prefer:
+
+```html
+<ul>
+  <li>
+    Frontend
+
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </li>
+</ul>
+```
+
+The nested list belongs inside the parent list item.
+
+---
+
+### Mistake 5: Using lists only for visual spacing
+
+Do not use a list simply to get indentation.
+
+Use the element that matches the meaning of the content.
+
+---
+
+### Mistake 6: Building navigation with unrelated `<div>` elements
+
+Avoid:
+
+```html
+<div>Home</div>
+<div>Courses</div>
+<div>About</div>
+```
+
+Prefer semantic navigation:
+
+```html
+<nav>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/courses">Courses</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+```
+
+---
+
+## Key takeaway
+
+HTML provides several semantic list structures.
+
+```text
+<ul>  → unordered list
+<ol>  → ordered list
+<li>  → list item
+<dl>  → description list
+<dt>  → description-list term
+<dd>  → description-list description
+```
+
+Remember:
+
+```text
+Order matters       → <ol>
+Order doesn't matter → <ul>
+Term + description  → <dl>
+```
+
+Lists can also be nested:
+
+```html
+<ul>
+  <li>
+    Frontend
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </li>
+</ul>
+```
+
+Use semantic list elements because they communicate the structure and meaning of your content.
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Create unordered lists with `<ul>`.
+- Create ordered lists with `<ol>`.
+- Create list items with `<li>`.
+- Explain when to use `<ul>` versus `<ol>`.
+- Create nested lists.
+- Mix ordered and unordered lists when appropriate.
+- Use `start`, `reversed`, and `type` on ordered lists.
+- Create description lists with `<dl>`.
+- Use `<dt>` and `<dd>`.
+- Build navigation using lists.
+- Use lists for course topics and instructions.
+- Explain why semantic lists improve accessibility.
+- Avoid using lists only for visual indentation.
+- Style lists with CSS without destroying their semantic structure.
+
+If you can build a course overview using multiple meaningful list types, you are ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Tables**.
+
+You will learn how to organize structured tabular data using:
+
+```html
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Course</th>
+  </tr>
+
+  <tr>
+    <td>Alex</td>
+    <td>HTML</td>
+  </tr>
+</table>
+```
+
+We will explore:
+
+- Tables
+- Rows
+- Header cells
+- Data cells
+- Table captions
+- `<thead>`, `<tbody>`, and `<tfoot>`
+- Row and column relationships
+- Accessible tables
+- `colspan` and `rowspan`
+- Common table mistakes
+- Practical examples

@@ -1,0 +1,1207 @@
+# CSS Colors
+
+Colors are one of the most important parts of visual design with CSS.
+
+CSS allows you to control the color of:
+
+- Text
+- Backgrounds
+- Borders
+- Shadows
+- Gradients
+- Other visual effects
+
+Understanding color values gives you the foundation for building consistent and accessible interfaces.
+
+---
+
+## The `color` property
+
+The `color` property controls the foreground color of an element, most commonly its text.
+
+```css
+p {
+  color: blue;
+}
+```
+
+HTML:
+
+```html
+<p>
+  Welcome to CSS.
+</p>
+```
+
+The paragraph text is displayed in blue.
+
+---
+
+## Named colors
+
+CSS provides predefined color names.
+
+For example:
+
+```css
+.title {
+  color: red;
+}
+
+.description {
+  color: gray;
+}
+
+.link {
+  color: blue;
+}
+```
+
+Named colors are easy to read and useful for learning.
+
+However, real projects commonly use more precise color systems.
+
+---
+
+## Hexadecimal colors
+
+Hexadecimal colors begin with `#`.
+
+A common six-digit format is:
+
+```css
+color: #3366ff;
+```
+
+The structure is:
+
+```text
+#RRGGBB
+```
+
+where:
+
+```text
+RR
+↓
+Red
+
+GG
+↓
+Green
+
+BB
+↓
+Blue
+```
+
+For example:
+
+```css
+color: #ff0000;
+```
+
+represents red.
+
+---
+
+## Short hexadecimal colors
+
+Some hexadecimal colors can be shortened.
+
+For example:
+
+```css
+#ffffff
+```
+
+can be written as:
+
+```css
+#fff
+```
+
+And:
+
+```css
+#000000
+```
+
+can be written as:
+
+```css
+#000
+```
+
+Short notation works when each pair of hexadecimal digits contains the same character.
+
+---
+
+## RGB colors
+
+RGB represents:
+
+```text
+Red
+Green
+Blue
+```
+
+For example:
+
+```css
+color: rgb(51 102 255);
+```
+
+Each component contributes to the final color.
+
+RGB can also include an alpha value:
+
+```css
+color: rgb(51 102 255 / 50%);
+```
+
+The alpha component controls transparency.
+
+---
+
+## HSL colors
+
+HSL represents:
+
+```text
+Hue
+Saturation
+Lightness
+```
+
+For example:
+
+```css
+color: hsl(220 100% 60%);
+```
+
+HSL can make it easier to reason about variations of a color by changing its saturation or lightness.
+
+---
+
+## Hue
+
+Hue represents the basic color family.
+
+Examples include:
+
+```text
+Red
+Orange
+Yellow
+Green
+Blue
+Purple
+```
+
+In HSL, hue is represented using an angle.
+
+For example:
+
+```css
+color: hsl(0 100% 50%);
+```
+
+and:
+
+```css
+color: hsl(240 100% 50%);
+```
+
+represent different positions on the color wheel.
+
+---
+
+## Saturation
+
+Saturation controls how intense or muted a color is.
+
+For example:
+
+```css
+hsl(220 100% 50%)
+```
+
+uses high saturation.
+
+A lower saturation:
+
+```css
+hsl(220 30% 50%)
+```
+
+produces a more muted color.
+
+---
+
+## Lightness
+
+Lightness controls how light or dark a color is.
+
+For example:
+
+```css
+hsl(220 100% 20%)
+```
+
+is much darker than:
+
+```css
+hsl(220 100% 80%)
+```
+
+This makes HSL useful when creating lighter and darker variations of the same hue.
+
+---
+
+# Alpha and transparency
+
+Many modern CSS color syntaxes allow an alpha component.
+
+For example:
+
+```css
+background-color: rgb(0 0 0 / 50%);
+```
+
+The color is black with 50% transparency.
+
+Another example:
+
+```css
+border-color: hsl(220 100% 50% / 40%);
+```
+
+Transparency is useful for overlays, subtle borders, and layered designs.
+
+---
+
+# The `opacity` property
+
+The `opacity` property controls the opacity of an entire element.
+
+For example:
+
+```css
+.card {
+  opacity: 0.8;
+}
+```
+
+This affects the element and its rendered contents.
+
+This is different from making only the background transparent.
+
+Compare:
+
+```css
+.card {
+  opacity: 0.8;
+}
+```
+
+with:
+
+```css
+.card {
+  background-color: rgb(255 255 255 / 80%);
+}
+```
+
+The second approach controls the background color's alpha without making the entire card transparent.
+
+---
+
+# Transparent backgrounds
+
+A transparent background is useful when content needs to remain visible over another layer.
+
+For example:
+
+```css
+.overlay {
+  background-color: rgb(0 0 0 / 40%);
+}
+```
+
+HTML:
+
+```html
+<div class="overlay">
+  <h2>Learn CSS</h2>
+</div>
+```
+
+The background is partially transparent while the content remains normally rendered.
+
+---
+
+# CSS color keywords
+
+CSS also provides special color keywords such as:
+
+```css
+transparent
+currentColor
+```
+
+For example:
+
+```css
+border-color: currentColor;
+```
+
+`currentColor` uses the element's current `color` value.
+
+This can be useful when an icon, border, or other visual element should automatically follow the text color.
+
+---
+
+# Using `currentColor`
+
+Consider:
+
+```css
+.icon {
+  color: blue;
+  border: 2px solid currentColor;
+}
+```
+
+The border automatically uses the same color as the element's `color`.
+
+If you later change:
+
+```css
+color: purple;
+```
+
+the border follows it.
+
+This is useful for reusable components.
+
+---
+
+# Background colors
+
+The `background-color` property controls an element's background color.
+
+For example:
+
+```css
+body {
+  background-color: #f8fafc;
+}
+
+.card {
+  background-color: white;
+}
+```
+
+Unlike `color`, which usually controls foreground text, `background-color` paints the element's background.
+
+---
+
+# Border colors
+
+Colors can also be applied to borders.
+
+For example:
+
+```css
+.card {
+  border: 1px solid #d1d5db;
+}
+```
+
+You can also specify the border color separately:
+
+```css
+.card {
+  border-color: #d1d5db;
+}
+```
+
+---
+
+# Colors and CSS custom properties
+
+Repeated colors should usually be centralized in a design system.
+
+For example:
+
+```css
+:root {
+  --color-primary: #3366ff;
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --color-surface: #ffffff;
+  --color-background: #f8fafc;
+}
+```
+
+Then:
+
+```css
+body {
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+.card {
+  background-color: var(--color-surface);
+}
+
+.button {
+  background-color: var(--color-primary);
+}
+```
+
+This makes colors easier to maintain.
+
+---
+
+# Fallback values
+
+CSS custom properties can include fallback values.
+
+For example:
+
+```css
+color: var(--text-color, #111827);
+```
+
+If `--text-color` is unavailable, the fallback can be used.
+
+This is useful when building reusable styles.
+
+---
+
+# Color roles
+
+Instead of thinking only in terms of individual colors, production interfaces often assign colors to roles.
+
+For example:
+
+```text
+Primary
+Secondary
+Success
+Warning
+Danger
+Text
+Muted text
+Surface
+Background
+Border
+```
+
+A design system might define:
+
+```css
+:root {
+  --color-primary: #3366ff;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --color-surface: #ffffff;
+  --color-background: #f8fafc;
+  --color-border: #e5e7eb;
+}
+```
+
+This approach makes the purpose of a color clear.
+
+---
+
+# Light and dark themes
+
+CSS custom properties can also help create themes.
+
+For example:
+
+```css
+:root {
+  --color-background: white;
+  --color-text: #111827;
+}
+
+.dark {
+  --color-background: #111827;
+  --color-text: white;
+}
+```
+
+Then:
+
+```css
+body {
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+```
+
+The component can use the same CSS while the variables change.
+
+Theme architecture will be explored further later.
+
+---
+
+# Color contrast
+
+Text must have enough contrast against its background to remain readable.
+
+For example:
+
+```css
+.card {
+  background-color: white;
+  color: #111827;
+}
+```
+
+This creates a strong contrast relationship.
+
+Avoid relying on very light text against a light background.
+
+---
+
+# Do not communicate meaning with color alone
+
+Color should not be the only way users understand important information.
+
+For example:
+
+```text
+Green = correct
+Red = incorrect
+```
+
+may not be sufficient by itself.
+
+A stronger interface can combine:
+
+```text
+Color
++
+Icon
++
+Text
+```
+
+For example:
+
+```html
+<p class="error">
+  <strong>Error:</strong>
+  Please enter a valid email address.
+</p>
+```
+
+The text communicates the meaning even without the color.
+
+---
+
+# Color inheritance
+
+The `color` property is normally inherited.
+
+For example:
+
+```css
+body {
+  color: #222;
+}
+```
+
+Child elements can inherit that text color unless they specify another value.
+
+HTML:
+
+```html
+<body>
+
+  <article>
+    <h2>CSS Colors</h2>
+
+    <p>
+      Learn how color works.
+    </p>
+  </article>
+
+</body>
+```
+
+Both the heading and paragraph can inherit the body's color.
+
+Inheritance will be studied in more detail later.
+
+---
+
+# The `currentColor` keyword and inheritance
+
+Consider:
+
+```css
+body {
+  color: #3366ff;
+}
+
+.icon {
+  border: 2px solid currentColor;
+}
+```
+
+The icon's border uses its current text color.
+
+If the icon inherits blue, the border becomes blue as well.
+
+This can reduce repeated color declarations.
+
+---
+
+# Colors in gradients
+
+CSS colors can be used inside gradients.
+
+For example:
+
+```css
+.hero {
+  background:
+    linear-gradient(
+      135deg,
+      #3366ff,
+      #8b5cf6
+    );
+}
+```
+
+You can also use RGB or HSL:
+
+```css
+.hero {
+  background:
+    linear-gradient(
+      135deg,
+      rgb(51 102 255),
+      hsl(270 80% 60%)
+    );
+}
+```
+
+Gradients are covered more deeply in a later lesson.
+
+---
+
+# Modern color spaces
+
+Modern CSS supports additional color functions and color spaces beyond traditional RGB and HSL.
+
+Examples include:
+
+```text
+lab()
+lch()
+oklab()
+oklch()
+color()
+```
+
+For example:
+
+```css
+color: oklch(65% 0.18 250);
+```
+
+These newer systems can be useful for modern color workflows and more predictable color manipulation.
+
+You do not need to memorize every color function at the beginning.
+
+Focus first on:
+
+```text
+Named colors
+Hex
+RGB
+HSL
+Alpha
+CSS custom properties
+```
+
+Then learn modern color spaces as your CSS knowledge advances.
+
+---
+
+# Choosing a color format
+
+Different formats are useful in different situations.
+
+### Named colors
+
+Good for:
+
+```text
+Simple examples
+Quick prototypes
+Teaching
+```
+
+Example:
+
+```css
+color: blue;
+```
+
+### Hex
+
+Good for:
+
+```text
+Design systems
+Fixed brand colors
+Common UI colors
+```
+
+Example:
+
+```css
+color: #3366ff;
+```
+
+### RGB
+
+Good for:
+
+```text
+Colors with alpha
+Programmatic color values
+Red/green/blue-based workflows
+```
+
+Example:
+
+```css
+color: rgb(51 102 255 / 80%);
+```
+
+### HSL
+
+Good for:
+
+```text
+Adjusting hue
+Changing saturation
+Creating lighter/darker variations
+```
+
+Example:
+
+```css
+color: hsl(220 100% 60%);
+```
+
+### Modern color functions
+
+Good for:
+
+```text
+Advanced color systems
+Modern design workflows
+Wider color-space control
+```
+
+---
+
+# Common mistakes
+
+## Mistake 1: Using `opacity` for a transparent background
+
+Avoid:
+
+```css
+.card {
+  opacity: 0.5;
+}
+```
+
+when only the background should be transparent.
+
+Prefer:
+
+```css
+.card {
+  background-color: rgb(255 255 255 / 50%);
+}
+```
+
+---
+
+## Mistake 2: Poor contrast
+
+Avoid:
+
+```css
+color: #d1d5db;
+background-color: #f8fafc;
+```
+
+when the resulting text is difficult to read.
+
+Choose colors with sufficient contrast.
+
+---
+
+## Mistake 3: Using too many unrelated colors
+
+A page can become visually inconsistent if every component uses a different color.
+
+Prefer a small, intentional color system:
+
+```css
+:root {
+  --color-primary: ...;
+  --color-text: ...;
+  --color-background: ...;
+  --color-border: ...;
+}
+```
+
+---
+
+## Mistake 4: Hard-coding repeated colors everywhere
+
+Instead of:
+
+```css
+.header {
+  color: #111827;
+}
+
+.card {
+  color: #111827;
+}
+
+.footer {
+  color: #111827;
+}
+```
+
+consider:
+
+```css
+:root {
+  --color-text: #111827;
+}
+```
+
+Then:
+
+```css
+.header {
+  color: var(--color-text);
+}
+
+.card {
+  color: var(--color-text);
+}
+
+.footer {
+  color: var(--color-text);
+}
+```
+
+---
+
+# Practice
+
+Create this HTML:
+
+```html
+<section class="course-card">
+
+  <p class="course-card__label">
+    CSS
+  </p>
+
+  <h2 class="course-card__title">
+    Learn CSS Colors
+  </h2>
+
+  <p class="course-card__description">
+    Understand color values, transparency,
+    contrast, and reusable color systems.
+  </p>
+
+  <a class="course-card__link" href="#">
+    Start Learning
+  </a>
+
+</section>
+```
+
+Create CSS that:
+
+1. Sets a page background color.
+2. Sets a readable text color.
+3. Gives the card a surface color.
+4. Creates a primary color variable.
+5. Uses the variable for the label.
+6. Gives the link a different color.
+7. Adds a border color.
+8. Uses an alpha color somewhere.
+9. Creates a hover color change.
+10. Keeps the text readable against its background.
+
+<PracticeBox
+  title="Practice CSS colors"
+  description="Build a small color system and use it consistently across a course card."
+  hint="Start by creating CSS custom properties for primary, text, background, surface, and border colors."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which CSS property controls the text color of an element?"
+  options={[
+    "background-color",
+    "font-color",
+    "color",
+    "text-color"
+  ]}
+  answer={2}
+  explanation="The color property controls the foreground text color."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="Which hexadecimal value represents black?"
+  options={[
+    "#ffffff",
+    "#ff0000",
+    "#000000",
+    "#00ff00"
+  ]}
+  answer={2}
+  explanation="#000000 represents black because the red, green, and blue components are all zero."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="What does the alpha component of a color control?"
+  options={[
+    "The hue",
+    "The font size",
+    "The transparency",
+    "The border width"
+  ]}
+  answer={2}
+  explanation="The alpha component controls how transparent or opaque a color is."
+/>
+
+---
+
+# Quick check
+
+<Quiz
+  question="What does currentColor represent?"
+  options={[
+    "The browser's default color",
+    "The element's current color value",
+    "The background color",
+    "A random CSS color"
+  ]}
+  answer={1}
+  explanation="currentColor refers to the element's computed color value."
+/>
+
+---
+
+# Try it yourself
+
+Create a modern course card using a small CSS color system.
+
+Start with:
+
+```css
+:root {
+  --primary: #3366ff;
+  --text: #111827;
+  --muted: #6b7280;
+  --surface: #ffffff;
+  --background: #f8fafc;
+  --border: #e5e7eb;
+}
+```
+
+Then build:
+
+```html
+<article class="course-card">
+
+  <span class="course-card__label">
+    CSS
+  </span>
+
+  <h2 class="course-card__title">
+    CSS Colors
+  </h2>
+
+  <p class="course-card__description">
+    Learn how professional interfaces
+    use color consistently.
+  </p>
+
+  <a class="course-card__link" href="#">
+    Continue
+  </a>
+
+</article>
+```
+
+Experiment with:
+
+```css
+.course-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.course-card__label {
+  color: var(--primary);
+}
+
+.course-card__description {
+  color: var(--muted);
+}
+
+.course-card__link {
+  color: var(--primary);
+}
+```
+
+Then try creating:
+
+- A darker version of the primary color.
+- A transparent primary color.
+- A hover state.
+- A dark-theme version.
+- A gradient using your color variables.
+
+<TryIt
+  title="Build a CSS color system"
+/>
+
+---
+
+# Key takeaway
+
+CSS provides many ways to define colors.
+
+The most important formats to know are:
+
+```css
+red
+```
+
+Named color.
+
+```css
+#3366ff
+```
+
+Hexadecimal.
+
+```css
+rgb(51 102 255)
+```
+
+RGB.
+
+```css
+hsl(220 100% 60%)
+```
+
+HSL.
+
+And colors can include transparency:
+
+```css
+rgb(51 102 255 / 50%)
+```
+
+For reusable interfaces, CSS custom properties are especially useful:
+
+```css
+:root {
+  --primary: #3366ff;
+}
+```
+
+Then:
+
+```css
+.button {
+  background-color: var(--primary);
+}
+```
+
+Good color systems should prioritize:
+
+```text
+Consistency
+Readability
+Contrast
+Accessibility
+Maintainability
+```
+
+---
+
+# What you should know before continuing
+
+You should be able to:
+
+- Use the `color` property.
+- Use `background-color`.
+- Use named colors.
+- Use hexadecimal colors.
+- Understand short hexadecimal notation.
+- Use RGB colors.
+- Use HSL colors.
+- Understand hue, saturation, and lightness.
+- Add alpha transparency.
+- Explain the difference between alpha transparency and `opacity`.
+- Use `currentColor`.
+- Use CSS custom properties for colors.
+- Create basic color roles.
+- Understand the importance of color contrast.
+- Avoid communicating important information through color alone.
+- Choose appropriate color formats for common situations.
+- Recognize modern CSS color functions.
+- Build a basic reusable color system.
+
+---
+
+# Next lesson
+
+Next, we will learn about **CSS Units**.
+
+You will learn absolute and relative units, including `px`, `%`, `em`, `rem`, `vw`, `vh`, and other modern viewport units, and when each unit is appropriate.

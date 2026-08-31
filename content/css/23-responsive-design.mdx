@@ -1,0 +1,164 @@
+---
+title: "Responsive Design"
+description: "Learn responsive design as a complete system based on fluid sizing, flexible layout, content-driven breakpoints, accessibility, and progressive enhancement."
+---
+
+# Responsive Design
+
+## 1. Responsive design is more than breakpoints
+
+Responsive design means the interface adapts to changing conditions:
+
+```text
+Viewport size
+Content length
+Text size
+Input method
+Orientation
+Writing direction
+Motion preference
+Color preference
+```
+
+A responsive system should remain usable when these conditions change.
+
+## 2. Start with fluid foundations
+
+A reusable container:
+
+```css
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+```
+
+A flexible card grid:
+
+```css
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+```
+
+## 3. Content-driven breakpoints
+
+Do not choose breakpoints only because a device has a particular screen size.
+
+Instead ask:
+
+> At what width does this component stop communicating clearly?
+
+For example, if a navigation row wraps awkwardly at 58rem, that may be the meaningful breakpoint.
+
+## 4. Progressive enhancement
+
+Start with a valid small layout:
+
+```css
+.card {
+  display: block;
+}
+```
+
+Enhance when there is room:
+
+```css
+@media (min-width: 50rem) {
+  .card {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+  }
+}
+```
+
+## 5. Responsive does not mean shrinking
+
+A desktop sidebar may become:
+
+```text
+desktop → visible sidebar
+mobile → compact navigation control
+```
+
+A table may become:
+
+```text
+desktop → full table
+mobile → horizontal scroll or alternate presentation
+```
+
+Good responsive design sometimes changes composition rather than simply scaling dimensions.
+
+## 6. Test intermediate widths
+
+Do not test only:
+
+```text
+mobile screenshot
+desktop screenshot
+```
+
+Test the widths between them. Many responsive failures occur in the intermediate range where content barely fits.
+
+## 7. Accessibility is responsive too
+
+Test:
+
+- Browser zoom
+- Large text
+- Keyboard navigation
+- Reduced motion
+- Touch interaction
+- Long labels
+- Localization
+
+A layout that works visually at 1440px but breaks at 200% zoom is not robust.
+
+<PracticeBox
+  title="Perform a responsive audit"
+  description="Choose a real page and test it at narrow, intermediate, and wide widths. Record each failure and solve it with fluid CSS before adding a breakpoint."
+  hint="Let the component tell you when a breakpoint is necessary."
+/>
+
+<Quiz
+  question="What is a strong reason to introduce a responsive breakpoint?"
+  options={[
+    "The component's content no longer fits or remains usable",
+    "A specific phone model exists",
+    "Every project must have exactly three breakpoints",
+    "A designer prefers more media queries"
+  ]}
+  answer={0}
+  explanation="Breakpoints should respond to actual content and layout needs."
+/>
+
+<TryIt title="Build a content-driven responsive interface" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Responsive Design**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

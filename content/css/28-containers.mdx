@@ -1,0 +1,134 @@
+---
+title: "Responsive Containers"
+description: "Build full-width sections, constrained containers, readable prose widths, responsive gutters, and reusable page shells."
+---
+
+# Responsive Containers
+
+## 1. Full-width section versus constrained content
+
+A common page structure is:
+
+```html
+<section class="section">
+  <div class="container">
+    Content
+  </div>
+</section>
+```
+
+The section can span the viewport while the inner container controls readable content width.
+
+## 2. A robust container
+
+```css
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+```
+
+This gives:
+
+```text
+fluid width
++
+consistent side gutter
++
+maximum readable width
+```
+
+## 3. Different content needs different widths
+
+A dashboard shell may be wide:
+
+```css
+.page-container {
+  max-width: 75rem;
+}
+```
+
+Long-form prose can be narrower:
+
+```css
+.prose {
+  max-width: 65ch;
+}
+```
+
+Do not force articles, tables, dashboards, and navigation into one universal width.
+
+## 4. Container padding
+
+You can centralize page gutters:
+
+```css
+:root {
+  --page-gutter: 1rem;
+}
+
+.container {
+  width: min(
+    calc(100% - 2 * var(--page-gutter)),
+    75rem
+  );
+  margin-inline: auto;
+}
+```
+
+A token makes the gutter a design decision instead of a scattered magic number.
+
+## 5. Nested containers
+
+Nested containers can be useful when they have different responsibilities, but unnecessary nesting makes the layout difficult to reason about.
+
+Ask what each wrapper contributes.
+
+## 6. Wide screens
+
+A maximum width protects readability and visual hierarchy. Unlimited paragraphs across an ultrawide monitor are usually uncomfortable to read.
+
+<PracticeBox
+  title="Build a page container system"
+  description="Create a full-width hero, a standard site container, and a narrower article column. Resize the viewport and verify that gutters and reading measure remain sensible."
+  hint="Separate page width from prose width."
+/>
+
+<Quiz
+  question="Why is max-width useful for large screens?"
+  options={[
+    "It prevents content from becoming unnecessarily wide",
+    "It disables responsive behavior",
+    "It forces every screen to be the same width",
+    "It removes the need for margins"
+  ]}
+  answer={0}
+  explanation="A maximum width keeps layouts visually balanced and long-form content readable on large screens."
+/>
+
+<TryIt title="Build reusable responsive containers" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Responsive Containers**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

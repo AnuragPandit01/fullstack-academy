@@ -1,0 +1,139 @@
+---
+title: "Pseudo-classes"
+description: "Master interactive, structural, form, relational, and state pseudo-classes and use them accessibly."
+---
+
+# Pseudo-classes
+
+## 1. What pseudo-classes represent
+
+Pseudo-classes represent a state, condition, or relationship without requiring an extra HTML element.
+
+```css
+.button:hover {
+  ...
+}
+```
+
+## 2. Interaction states
+
+Important states include:
+
+```css
+:hover
+:focus
+:focus-visible
+:active
+```
+
+Prefer visible keyboard focus:
+
+```css
+.button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+```
+
+Do not make functionality dependent on hover.
+
+## 3. Structural selectors
+
+```css
+li:first-child { }
+li:last-child { }
+li:nth-child(2) { }
+```
+
+`:nth-child()` counts siblings. This is different from selectors that filter by element type.
+
+## 4. Form states
+
+```css
+input:required { }
+input:disabled { }
+input:checked { }
+input:valid { }
+input:invalid { }
+```
+
+These can express presentation based on native form state without unnecessary JavaScript.
+
+## 5. `:not()`
+
+```css
+.button:not(.primary) {
+  ...
+}
+```
+
+This can exclude a known class from a shared rule.
+
+## 6. `:is()` and `:where()`
+
+```css
+:is(h1, h2, h3) {
+  line-height: 1.1;
+}
+```
+
+`:where()` is useful for low-specificity defaults:
+
+```css
+:where(.card h2) {
+  margin: 0;
+}
+```
+
+## 7. Accessibility
+
+Always test states with:
+
+```text
+mouse
+keyboard
+touch
+screen-reader-relevant semantics
+```
+
+A `:hover` style is not an accessibility state by itself.
+
+<PracticeBox
+  title="Build a complete interactive state system"
+  description="Create a button and form field with hover, focus-visible, active, disabled, checked, valid, and invalid states. Test entirely with a keyboard."
+  hint="Make sure state is communicated without color alone."
+/>
+
+<Quiz
+  question="Which pseudo-class is especially useful for visible keyboard focus?"
+  options={[":hover", ":focus-visible", ":active", ":checked"]}
+  answer={1}
+  explanation=":focus-visible is designed for focus indication when a visible focus treatment is appropriate."
+/>
+
+<TryIt title="Build accessible CSS states" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Pseudo-classes**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

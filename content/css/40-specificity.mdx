@@ -1,0 +1,142 @@
+---
+title: "CSS Specificity"
+description: "Understand selector specificity, specificity conflicts, selector functions, inline styles, and strategies for preventing specificity escalation."
+---
+
+# CSS Specificity
+
+## 1. What specificity is
+
+When multiple matching declarations compete for a property, specificity helps determine which selector has priority.
+
+```css
+p {
+  color: black;
+}
+
+.card p {
+  color: blue;
+}
+```
+
+The second selector is more specific.
+
+## 2. A useful mental model
+
+Think in categories:
+
+```text
+ID selectors
+↓
+class / attribute / pseudo-class selectors
+↓
+element / pseudo-element selectors
+```
+
+Inline styles have their own role in the cascade.
+
+## 3. Classes as an architectural foundation
+
+Prefer:
+
+```css
+.course-card__title {
+  color: var(--text);
+}
+```
+
+over:
+
+```css
+main .content section article h2 {
+  color: var(--text);
+}
+```
+
+The second selector couples presentation to DOM structure.
+
+## 4. Specificity is not the whole cascade
+
+A selector's specificity is considered only after earlier cascade decisions. Origin, importance, and cascade layers can affect which declaration reaches the specificity comparison.
+
+## 5. Specificity escalation
+
+A dangerous pattern is:
+
+```css
+.card .title { }
+.page .card .title { }
+main .page .card .title { }
+```
+
+Each fix makes future overrides harder.
+
+Instead:
+
+```text
+identify ownership
+↓
+simplify selectors
+↓
+use layers where appropriate
+↓
+use component states/variants
+```
+
+## 6. `:where()` and `:is()`
+
+`:where()` contributes zero specificity:
+
+```css
+:where(.card h2) {
+  margin: 0;
+}
+```
+
+`:is()` takes the specificity of its most specific argument.
+
+These tools can help create reusable low-priority defaults.
+
+## 7. Debugging
+
+In Developer Tools, inspect matched rules and crossed-out declarations. Do not guess which selector wins; verify it.
+
+<PracticeBox
+  title="Solve specificity conflicts"
+  description="Create competing selectors with different specificity, layers, and source order. Predict the winner before checking Developer Tools."
+  hint="Change one cascade factor at a time."
+/>
+
+<Quiz
+  question="Which generally has the greatest selector specificity?"
+  options={["*", "p", ".card", "#app"]}
+  answer={3}
+  explanation="An ID selector generally contributes more specificity than a class or element selector."
+/>
+
+<TryIt title="Debug selector specificity" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Specificity**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

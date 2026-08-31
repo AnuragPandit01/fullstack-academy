@@ -1,0 +1,77 @@
+---
+title: "Padding"
+description: "Master internal spacing, shorthand and logical padding, box-model interactions, and component spacing patterns."
+---
+
+# Padding
+
+Padding creates space between content and the border.
+
+## 1. Box-model role
+
+Padding is part of the element's box. A background normally paints through the padding area.
+
+```css
+.card {
+  padding: 1.5rem;
+  background: var(--surface);
+}
+```
+
+## 2. Shorthand and logical padding
+
+```css
+.card { padding: 1rem 1.5rem; }
+.card { padding-block: 1.5rem; padding-inline: 1rem; }
+```
+
+Logical properties describe the layout relationship rather than assuming physical left and right.
+
+## 3. Padding and sizing
+
+Padding affects the size of an element under `content-box`. With `border-box`, declared width and height include padding and border.
+
+```css
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+```
+
+## 4. Component patterns
+
+Buttons, inputs, cards, navigation links, and badges often use padding as their primary internal spacing mechanism.
+
+```css
+.button {
+  padding: 0.7rem 1rem;
+}
+```
+
+Avoid adding arbitrary internal margins to compensate for insufficient padding.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Padding**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

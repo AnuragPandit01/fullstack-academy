@@ -1,0 +1,145 @@
+---
+title: "Responsive Images"
+description: "Build responsive and efficient image systems using sizing, object-fit, srcset, sizes, picture, art direction, and accessible alternatives."
+---
+
+# Responsive Images
+
+## 1. Images have two separate problems
+
+Responsive images involve:
+
+```text
+Layout size
++
+Resource selection
+```
+
+Making an image `max-width: 100%` solves only part of the problem.
+
+## 2. Flexible image sizing
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+
+This prevents ordinary images from exceeding their containing block.
+
+## 3. Cropped media
+
+```css
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+```
+
+`cover` fills the box and may crop the image. `contain` preserves the complete image and may leave empty space.
+
+## 4. Responsive resource selection
+
+HTML can provide multiple sources:
+
+```html
+<img
+  src="/images/photo-800.jpg"
+  srcset="
+    /images/photo-400.jpg 400w,
+    /images/photo-800.jpg 800w,
+    /images/photo-1200.jpg 1200w
+  "
+  sizes="(max-width: 700px) 100vw, 50vw"
+  alt="Developer working at a desk"
+/>
+```
+
+The browser can choose an appropriate resource based on the available display size and source candidates.
+
+## 5. Art direction
+
+When the crop itself needs to change:
+
+```html
+<picture>
+  <source
+    media="(max-width: 700px)"
+    srcset="/images/portrait-mobile.jpg"
+  />
+  <img
+    src="/images/landscape-desktop.jpg"
+    alt="..."
+  />
+</picture>
+```
+
+This is different from simply serving a smaller version of the same crop.
+
+## 6. Accessibility
+
+Informative images need meaningful alternative text. Decorative images can use:
+
+```html
+<img src="/images/decoration.svg" alt="" />
+```
+
+Do not put meaningful information only in a CSS background.
+
+## 7. Performance
+
+Responsive images can reduce unnecessary downloads. Also consider:
+
+- Appropriate image dimensions
+- Modern formats where supported
+- Lazy loading for below-the-fold content
+- Avoiding unnecessarily huge source images
+
+Do not lazy-load the most important above-the-fold image without considering its role in initial rendering.
+
+<PracticeBox
+  title="Build a responsive image system"
+  description="Create a card image using aspect-ratio and object-fit, then add srcset and sizes for resource selection. Test it at multiple widths."
+  hint="Separate the problem of image display size from the problem of which image resource should be downloaded."
+/>
+
+<Quiz
+  question="What is the purpose of srcset and sizes?"
+  options={[
+    "Help the browser choose an appropriate image resource",
+    "Change an image's alt text",
+    "Create a CSS Grid",
+    "Force every image to be the same size"
+  ]}
+  answer={0}
+  explanation="srcset supplies candidates and sizes describes the expected display size so the browser can choose appropriately."
+/>
+
+<TryIt title="Build a responsive image component" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Responsive Images**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

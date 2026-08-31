@@ -1,0 +1,112 @@
+---
+title: "CSS Nesting"
+description: "Use native CSS nesting safely, understand the parent selector, specificity implications, supported syntax, and maintainable nesting boundaries."
+---
+
+# CSS Nesting
+
+## 1. Native CSS nesting
+
+Modern CSS supports nested rules:
+
+```css
+.card {
+  padding: 1.5rem;
+
+  .title {
+    font-size: 1.5rem;
+  }
+}
+```
+
+## 2. Parent selector
+
+Use `&` for parent-related states:
+
+```css
+.button {
+  transition: transform 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+```
+
+This can keep closely related component states together.
+
+## 3. Shallow nesting
+
+Prefer:
+
+```css
+.card {
+  .title { }
+  &:hover { }
+}
+```
+
+Avoid encoding an entire DOM tree:
+
+```text
+.page
+  .content
+    .section
+      .card
+        .header
+          .title
+```
+
+Deep nesting creates fragile selectors and can increase specificity.
+
+## 4. Component boundaries
+
+Nest rules when they genuinely belong to the same component or state. Do not use nesting as a reason to couple a component to its page's entire structure.
+
+## 5. Specificity considerations
+
+Nested selectors can produce selectors that are more specific than expected. Understand the generated selector relationship before using nesting extensively.
+
+## 6. Browser and tooling support
+
+Before standardizing native nesting, verify the browser support required by the project and whether the build pipeline transforms or validates the syntax.
+
+<PracticeBox
+  title="Refactor to shallow nesting"
+  description="Take a component stylesheet containing repeated selectors and refactor it into shallow native nesting while keeping component ownership clear."
+  hint="Nest states and closely related descendants, not the entire page hierarchy."
+/>
+
+<Quiz
+  question="Which symbol represents the parent selector in nested CSS?"
+  options={["&", "$", "@", "%"]}
+  answer={0}
+  explanation="The ampersand represents the parent selector."
+/>
+
+<TryIt title="Practice maintainable CSS nesting" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Nesting**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

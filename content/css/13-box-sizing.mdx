@@ -1,0 +1,79 @@
+---
+title: "Box Sizing"
+description: "Understand content-box and border-box and learn how box sizing affects predictable component dimensions."
+---
+
+# Box Sizing
+
+Box sizing determines how declared dimensions relate to padding and borders.
+
+## 1. content-box
+
+With the default `content-box` model, declared width applies to content. Padding and border are added outside the content dimension.
+
+```css
+.box {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid;
+}
+```
+
+## 2. border-box
+
+With:
+
+```css
+.box {
+  box-sizing: border-box;
+}
+```
+
+the declared width includes content, padding, and border.
+
+## 3. Global strategy
+
+A common project baseline is:
+
+```css
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+```
+
+This makes sizing behavior easier to predict across components and pseudo-elements.
+
+## 4. Limits
+
+`border-box` does not prevent all overflow. Content can still exceed a box because of long words, fixed-size descendants, intrinsic minimums, or layout constraints. Use it as a predictable sizing foundation, not an overflow cure.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Box Sizing**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

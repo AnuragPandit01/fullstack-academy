@@ -1,0 +1,292 @@
+---
+title: "CSS Values"
+description: "Understand the different kinds of values CSS accepts, how units are resolved, how functions calculate values, and how to choose robust values in real interfaces."
+---
+
+# CSS Values
+
+## 1. What is a CSS value?
+
+A CSS declaration has a property and a value:
+
+```css
+.card {
+  padding: 1rem;
+  color: #1f2937;
+  display: grid;
+}
+```
+
+The property tells the browser **what aspect** to change. The value tells it **how** that property should behave.
+
+CSS properties do not accept arbitrary values. Each property defines the kinds of values it understands. Learning those value types is one of the fastest ways to stop treating CSS as a collection of magic strings.
+
+### The main value families
+
+You will repeatedly encounter:
+
+- Keywords
+- Numbers
+- Dimensions
+- Percentages
+- Colors
+- Strings
+- URLs
+- Functions
+- Custom properties
+
+## 2. Numbers
+
+Some properties accept unitless numbers:
+
+```css
+.card {
+  opacity: 0.8;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+```
+
+A number is not automatically a length. This is invalid:
+
+```css
+.card {
+  width: 400;
+}
+```
+
+For a length, the browser normally needs a unit unless the property's grammar specifically permits a unitless value.
+
+## 3. Lengths and dimensions
+
+A dimension combines a number with a unit:
+
+```css
+width: 320px;
+padding: 1rem;
+font-size: 1.125rem;
+height: 50vh;
+```
+
+Common units include:
+
+### Absolute length
+
+```css
+width: 320px;
+```
+
+Pixels are useful for precise interface details, but a page should not be constructed entirely from fixed pixel dimensions.
+
+### Relative to font size
+
+```css
+padding: 1em;
+padding: 1rem;
+```
+
+`em` and `rem` are not interchangeable.
+
+- `em` is relative to the relevant font size.
+- `rem` is relative to the root element's font size.
+
+### Relative to the viewport
+
+```css
+width: 50vw;
+height: 50vh;
+```
+
+Modern CSS also includes viewport-related units such as `svh`, `lvh`, and `dvh`, which can be useful when mobile browser UI changes the available viewport.
+
+## 4. Percentages
+
+Percentages are contextual:
+
+```css
+.container {
+  width: 50%;
+}
+```
+
+The meaning of `50%` depends on the property and its containing context. Do not assume that every percentage means 50% of the viewport.
+
+This distinction becomes important with:
+
+```css
+width
+height
+padding
+margin
+font-size
+```
+
+because their percentage reference rules are not identical.
+
+## 5. Keywords
+
+CSS keywords communicate predefined behavior:
+
+```css
+display: flex;
+position: relative;
+overflow: auto;
+font-weight: bold;
+```
+
+Some keywords have special roles:
+
+```css
+width: auto;
+width: min-content;
+width: max-content;
+width: fit-content;
+```
+
+Learning these keywords often produces simpler CSS than trying to reproduce the same behavior with calculations.
+
+## 6. Colors
+
+CSS supports multiple color representations:
+
+```css
+color: red;
+color: #2563eb;
+color: rgb(37 99 235);
+color: hsl(217 91% 60%);
+```
+
+Alpha can be expressed directly:
+
+```css
+background: rgb(0 0 0 / 40%);
+```
+
+This is often preferable to setting `opacity` on a whole component.
+
+## 7. Functions
+
+Functions calculate or construct values:
+
+```css
+width: calc(100% - 2rem);
+width: min(100%, 75rem);
+font-size: clamp(1.75rem, 4vw, 3.5rem);
+```
+
+A function can also read a custom property:
+
+```css
+padding: var(--space-md);
+```
+
+## 8. Validity and invalid declarations
+
+If a declaration is invalid for its property, the browser does not partially apply it.
+
+```css
+.card {
+  width: banana;
+}
+```
+
+The browser cannot use `banana` as a valid width, so that declaration is ignored.
+
+Developer Tools are extremely useful here. If a declaration appears crossed out or missing from computed styles, inspect whether another declaration wins or whether the value itself is invalid.
+
+## 9. Computed, used, and actual values
+
+The browser performs several stages of value processing.
+
+A practical mental model is:
+
+```text
+Specified value
+↓
+Cascaded value
+↓
+Computed value
+↓
+Used value
+↓
+Actual rendered value
+```
+
+You do not need to memorize every specification detail to benefit from this model. It explains why the value you write is not always the final physical size you see.
+
+## 10. Choosing values professionally
+
+Prefer values that express design intent.
+
+Instead of:
+
+```css
+margin-left: 37px;
+```
+
+consider whether the design really means:
+
+```css
+margin-inline: auto;
+```
+
+or:
+
+```css
+gap: 2rem;
+```
+
+Good CSS values communicate relationships rather than only reproducing a screenshot.
+
+<PracticeBox
+  title="Classify and explain CSS values"
+  description="Take 20 CSS declarations and classify each value as a keyword, number, dimension, percentage, color, string, URL, function, or custom property. Then explain why that value type fits the property."
+  hint="Do not only name the type. Ask what reference or calculation the browser needs."
+/>
+
+<Quiz
+  question="Why can’t every CSS property accept every CSS value?"
+  options={[
+    "Each property has its own defined value syntax",
+    "Browsers choose values randomly",
+    "Only colors are valid in CSS",
+    "All values are converted into pixels"
+  ]}
+  answer={0}
+  explanation="Every CSS property defines which types and combinations of values are valid."
+/>
+
+<TryIt title="Experiment with CSS value types" />
+
+## Key takeaways
+
+- CSS values have different types and meanings.
+- Relative units express relationships and are often more resilient than fixed dimensions.
+- Percentages depend on context and property-specific rules.
+- Functions allow CSS to express calculations and constraints.
+- Developer Tools can reveal how written values become computed styles.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Values**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

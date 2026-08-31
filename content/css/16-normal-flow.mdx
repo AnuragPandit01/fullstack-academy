@@ -1,0 +1,53 @@
+---
+title: "Normal Flow"
+description: "Understand the browser's default layout model, block and inline flow, formatting contexts, and why normal flow is the foundation of responsive CSS."
+---
+
+# Normal Flow
+
+Normal flow is the browser's default document layout.
+
+## 1. Block flow
+
+Block-level boxes generally stack in the block direction. Their size and position are influenced by content, margins, padding, borders, and the containing block.
+
+## 2. Inline flow
+
+Text and inline elements participate in line boxes. When the available width changes, text can wrap naturally. This is one reason normal flow is resilient.
+
+## 3. Formatting contexts
+
+Different formatting contexts change how descendants participate in layout. Flexbox, Grid, and block formatting contexts provide controlled alternatives to normal block/inline flow.
+
+## 4. Why flow matters
+
+A layout that remains in flow can naturally respond when content grows. Excessive absolute positioning often breaks when text, localization, or viewport dimensions change.
+
+## 5. Practical decision
+
+Before positioning an element, ask whether normal flow, margin, gap, Flexbox, or Grid can express the relationship. Use positioning when the element genuinely needs to be anchored or layered.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Normal Flow**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

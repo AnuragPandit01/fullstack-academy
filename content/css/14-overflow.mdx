@@ -1,0 +1,93 @@
+---
+title: "Overflow"
+description: "Control overflowing content, scrolling, clipping, text overflow, long strings, and page-level horizontal overflow."
+---
+
+# Overflow
+
+Overflow occurs when content extends beyond its available box.
+
+## 1. Overflow modes
+
+```css
+.panel { overflow: auto; }
+```
+
+Common values:
+
+```text
+visible
+hidden
+clip
+scroll
+auto
+```
+
+Use the least restrictive behavior that satisfies the design.
+
+## 2. Axis control
+
+Wide content such as code and tables often needs:
+
+```css
+.code {
+  overflow-x: auto;
+}
+```
+
+Do not put page-wide `overflow-x: hidden` everywhere merely to hide a layout bug. Find the element causing the overflow first.
+
+## 3. Text overflow
+
+A common one-line truncation pattern is:
+
+```css
+.title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+```
+
+Truncation should be used only when hiding part of the text is acceptable.
+
+## 4. Long tokens
+
+Unbroken URLs or identifiers can cause overflow:
+
+```css
+.article {
+  overflow-wrap: anywhere;
+}
+```
+
+Test this carefully with code, URLs, and user-generated content.
+
+## 5. Accessibility
+
+Clipping can hide information. Ask whether the content should instead wrap, scroll, expand, or remain fully visible. Never use overflow solely to hide meaningful content.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Overflow**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

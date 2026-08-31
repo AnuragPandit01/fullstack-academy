@@ -1,0 +1,1348 @@
+# HTML Tables
+
+Tables are used to present **structured data** in rows and columns.
+
+Examples of information that can be represented using tables include:
+
+- Student records
+- Course schedules
+- Product comparisons
+- Prices
+- Exam results
+- Invoices
+- Financial information
+- Statistics
+
+HTML provides several elements that describe the structure and meaning of tabular data.
+
+A basic table looks like this:
+
+```html
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Course</th>
+  </tr>
+
+  <tr>
+    <td>Alex</td>
+    <td>HTML</td>
+  </tr>
+</table>
+```
+
+---
+
+## The `<table>` element
+
+The `<table>` element represents tabular data.
+
+For example:
+
+```html
+<table>
+  ...
+</table>
+```
+
+Everything that belongs to the table is placed inside the `<table>` element.
+
+A table is made up of rows and cells.
+
+```text
+<table>
+    ↓
+  rows
+    ↓
+  cells
+```
+
+---
+
+## The `<tr>` element
+
+The `<tr>` element represents a table row.
+
+For example:
+
+```html
+<tr>
+  <td>Alex</td>
+  <td>HTML</td>
+</tr>
+```
+
+The two cells belong to the same row.
+
+A table can contain many rows:
+
+```html
+<table>
+
+  <tr>
+    <td>Alex</td>
+    <td>HTML</td>
+  </tr>
+
+  <tr>
+    <td>Sam</td>
+    <td>CSS</td>
+  </tr>
+
+</table>
+```
+
+---
+
+## The `<td>` element
+
+The `<td>` element represents a normal table data cell.
+
+For example:
+
+```html
+<td>Alex</td>
+```
+
+A row can contain multiple data cells:
+
+```html
+<tr>
+  <td>Alex</td>
+  <td>HTML</td>
+  <td>Beginner</td>
+</tr>
+```
+
+Each `<td>` represents one piece of data.
+
+---
+
+## The `<th>` element
+
+The `<th>` element represents a table header cell.
+
+For example:
+
+```html
+<th>Name</th>
+<th>Course</th>
+<th>Level</th>
+```
+
+Header cells tell users what the corresponding data represents.
+
+A simple table can therefore look like:
+
+```html
+<table>
+
+  <tr>
+    <th>Name</th>
+    <th>Course</th>
+    <th>Level</th>
+  </tr>
+
+  <tr>
+    <td>Alex</td>
+    <td>HTML</td>
+    <td>Beginner</td>
+  </tr>
+
+</table>
+```
+
+---
+
+## Header cells and data cells
+
+A useful way to think about the two types is:
+
+```text
+<th> → What does this column or row represent?
+<td> → What is the actual data?
+```
+
+For example:
+
+```html
+<tr>
+  <th>Name</th>
+  <th>Score</th>
+</tr>
+
+<tr>
+  <td>Alex</td>
+  <td>92</td>
+</tr>
+```
+
+The header tells us that:
+
+```text
+Alex → Name
+92   → Score
+```
+
+---
+
+## A complete basic table
+
+Here is a student table:
+
+```html
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Course</th>
+    <th>Score</th>
+  </tr>
+
+  <tr>
+    <td>Alex</td>
+    <td>HTML</td>
+    <td>92</td>
+  </tr>
+
+  <tr>
+    <td>Sam</td>
+    <td>CSS</td>
+    <td>88</td>
+  </tr>
+
+  <tr>
+    <td>Jordan</td>
+    <td>JavaScript</td>
+    <td>95</td>
+  </tr>
+</table>
+```
+
+This represents structured information rather than a visual layout.
+
+---
+
+## Tables are for data, not page layout
+
+One of the most important rules is:
+
+> **Do not use HTML tables to create the layout of a webpage.**
+
+Avoid using tables like this:
+
+```html
+<table>
+  <tr>
+    <td>Logo</td>
+    <td>Navigation</td>
+  </tr>
+
+  <tr>
+    <td>Sidebar</td>
+    <td>Main Content</td>
+  </tr>
+</table>
+```
+
+Modern webpages should use semantic HTML and CSS layout systems such as:
+
+```text
+Flexbox
+Grid
+```
+
+Tables should be used when the information itself is naturally represented as rows and columns.
+
+---
+
+## Table captions
+
+The `<caption>` element provides a title or description for a table.
+
+For example:
+
+```html
+<table>
+
+  <caption>
+    Student Course Results
+  </caption>
+
+  <tr>
+    <th>Name</th>
+    <th>Course</th>
+    <th>Score</th>
+  </tr>
+
+  <tr>
+    <td>Alex</td>
+    <td>HTML</td>
+    <td>92</td>
+  </tr>
+
+</table>
+```
+
+A caption helps users understand what the table represents.
+
+---
+
+## Where should `<caption>` go?
+
+The `<caption>` element should be placed directly inside the `<table>`.
+
+For example:
+
+```html
+<table>
+
+  <caption>
+    Course Schedule
+  </caption>
+
+  ...
+
+</table>
+```
+
+Do not place the caption outside the table if it is intended to be the table's caption.
+
+---
+
+## The `<thead>` element
+
+The `<thead>` element groups the header rows of a table.
+
+For example:
+
+```html
+<table>
+
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Course</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+
+</table>
+```
+
+This gives the table a clearer semantic structure.
+
+---
+
+## The `<tbody>` element
+
+The `<tbody>` element groups the main body rows of a table.
+
+For example:
+
+```html
+<table>
+
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Course</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Alex</td>
+      <td>HTML</td>
+    </tr>
+
+    <tr>
+      <td>Sam</td>
+      <td>CSS</td>
+    </tr>
+  </tbody>
+
+</table>
+```
+
+The data rows belong inside `<tbody>`.
+
+---
+
+## The `<tfoot>` element
+
+The `<tfoot>` element groups footer rows of a table.
+
+For example:
+
+```html
+<table>
+
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>HTML Course</td>
+      <td>₹999</td>
+    </tr>
+
+    <tr>
+      <td>CSS Course</td>
+      <td>₹799</td>
+    </tr>
+  </tbody>
+
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <td>₹1798</td>
+    </tr>
+  </tfoot>
+
+</table>
+```
+
+The footer can contain totals or other summary information.
+
+---
+
+## A properly structured table
+
+A complete table can therefore have:
+
+```text
+<table>
+  <caption>
+
+  <thead>
+    <tr>
+      <th>
+      <th>
+
+  <tbody>
+    <tr>
+      <td>
+      <td>
+
+  <tfoot>
+    <tr>
+      <th>
+      <td>
+</table>
+```
+
+This structure makes the purpose of different rows clearer.
+
+---
+
+## The `scope` attribute
+
+The `scope` attribute can describe what a header cell applies to.
+
+For a column header:
+
+```html
+<th scope="col">
+  Name
+</th>
+```
+
+For a row header:
+
+```html
+<th scope="row">
+  Alex
+</th>
+```
+
+Common values include:
+
+```text
+col
+row
+colgroup
+rowgroup
+```
+
+For simple tables, `scope="col"` and `scope="row"` are often enough.
+
+---
+
+## Column headers
+
+Suppose a table contains:
+
+```text
+Name | Course | Score
+```
+
+The headers describe columns.
+
+You can write:
+
+```html
+<tr>
+  <th scope="col">Name</th>
+  <th scope="col">Course</th>
+  <th scope="col">Score</th>
+</tr>
+```
+
+This makes the column relationships explicit.
+
+---
+
+## Row headers
+
+Sometimes the first cell of each row identifies what the row represents.
+
+For example:
+
+```html
+<table>
+
+  <tr>
+    <th scope="col">Course</th>
+    <th scope="col">Score</th>
+  </tr>
+
+  <tr>
+    <th scope="row">HTML</th>
+    <td>92</td>
+  </tr>
+
+  <tr>
+    <th scope="row">CSS</th>
+    <td>88</td>
+  </tr>
+
+</table>
+```
+
+Here:
+
+```text
+HTML → row header
+92   → value associated with HTML
+```
+
+---
+
+## `colspan`
+
+The `colspan` attribute allows a cell to span multiple columns.
+
+For example:
+
+```html
+<table>
+
+  <tr>
+    <th colspan="3">
+      Student Information
+    </th>
+  </tr>
+
+  <tr>
+    <th>Name</th>
+    <th>Course</th>
+    <th>Score</th>
+  </tr>
+
+</table>
+```
+
+The first header cell spans three columns.
+
+---
+
+## `rowspan`
+
+The `rowspan` attribute allows a cell to span multiple rows.
+
+For example:
+
+```html
+<table>
+
+  <tr>
+    <th rowspan="2">
+      Frontend
+    </th>
+    <td>HTML</td>
+  </tr>
+
+  <tr>
+    <td>CSS</td>
+  </tr>
+
+</table>
+```
+
+The `Frontend` cell occupies two rows.
+
+---
+
+## Using `colspan` and `rowspan together
+
+More complex tables can use both.
+
+For example:
+
+```html
+<table>
+
+  <tr>
+    <th rowspan="2">Course</th>
+    <th colspan="2">Results</th>
+  </tr>
+
+  <tr>
+    <th>Score</th>
+    <th>Status</th>
+  </tr>
+
+  <tr>
+    <th>HTML</th>
+    <td>92</td>
+    <td>Passed</td>
+  </tr>
+
+</table>
+```
+
+These features are useful when the data has a genuine multi-level structure.
+
+Do not use them simply to create visual layouts.
+
+---
+
+## Tables with numbers
+
+Tables are particularly useful for structured numerical information.
+
+For example:
+
+```html
+<table>
+
+  <caption>
+    Monthly Sales
+  </caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Month</th>
+      <th scope="col">Sales</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">January</th>
+      <td>₹50,000</td>
+    </tr>
+
+    <tr>
+      <th scope="row">February</th>
+      <td>₹65,000</td>
+    </tr>
+
+    <tr>
+      <th scope="row">March</th>
+      <td>₹72,000</td>
+    </tr>
+  </tbody>
+
+</table>
+```
+
+Each value has a clear relationship with its month.
+
+---
+
+## Tables for comparison
+
+Tables can be useful for comparing products or plans.
+
+For example:
+
+```html
+<table>
+
+  <caption>
+    Course Plans
+  </caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Feature</th>
+      <th scope="col">Basic</th>
+      <th scope="col">Pro</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">HTML Course</th>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Projects</th>
+      <td>3</td>
+      <td>10</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Certificates</th>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+
+</table>
+```
+
+This is a good use of a table because the information is inherently comparative and tabular.
+
+---
+
+## Tables for schedules
+
+Schedules are another common use case.
+
+```html
+<table>
+
+  <caption>
+    Weekly Class Schedule
+  </caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Day</th>
+      <th scope="col">Topic</th>
+      <th scope="col">Time</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">Monday</th>
+      <td>HTML</td>
+      <td>10:00 AM</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Wednesday</th>
+      <td>CSS</td>
+      <td>10:00 AM</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Friday</th>
+      <td>JavaScript</td>
+      <td>10:00 AM</td>
+    </tr>
+  </tbody>
+
+</table>
+```
+
+The relationship between days, topics, and times is naturally represented as a table.
+
+---
+
+## Tables and accessibility
+
+Table accessibility becomes important when users need to understand relationships between headers and data.
+
+A simple accessible table should generally have:
+
+- A meaningful caption when appropriate.
+- Correct `<th>` elements.
+- Correct `<td>` elements.
+- Logical rows and columns.
+- Appropriate `scope` values when useful.
+
+For example:
+
+```html
+<table>
+
+  <caption>
+    Student Results
+  </caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Student</th>
+      <th scope="col">Score</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">Alex</th>
+      <td>92</td>
+    </tr>
+  </tbody>
+
+</table>
+```
+
+This structure communicates the relationships between the data.
+
+---
+
+## Styling tables with CSS
+
+HTML provides the structure.
+
+CSS can control:
+
+- Borders
+- Spacing
+- Alignment
+- Font sizes
+- Colors
+- Row appearance
+- Responsive presentation
+
+For example:
+
+```css
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  text-align: left;
+}
+```
+
+The HTML remains responsible for structure.
+
+CSS handles the visual presentation.
+
+---
+
+## Responsive tables
+
+Large tables can be difficult to display on small screens.
+
+One common approach is allowing the table to scroll horizontally.
+
+HTML:
+
+```html
+<div class="table-wrapper">
+
+  <table>
+    ...
+  </table>
+
+</div>
+```
+
+CSS:
+
+```css
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  min-width: 600px;
+}
+```
+
+This lets the user scroll horizontally when the table is wider than the available screen.
+
+---
+
+## Do not destroy table semantics for mobile layouts
+
+A table should remain a table when the data is genuinely tabular.
+
+Avoid replacing every table with unrelated `<div>` elements simply to make it responsive.
+
+Instead, use CSS and an appropriate responsive presentation.
+
+The structure and meaning of the data should remain clear.
+
+---
+
+## Table borders are not semantic
+
+A table does not need visible borders to be semantically a table.
+
+For example:
+
+```html
+<table>
+  ...
+</table>
+```
+
+is still a table even if CSS removes all borders.
+
+Likewise, adding borders to a collection of `<div>` elements does not make those elements a semantic table.
+
+HTML semantics come from the elements themselves.
+
+---
+
+## Empty cells
+
+Sometimes a table legitimately contains an empty value.
+
+For example:
+
+```html
+<table>
+
+  <tr>
+    <th scope="col">Name</th>
+    <th scope="col">Certificate</th>
+  </tr>
+
+  <tr>
+    <th scope="row">Alex</th>
+    <td></td>
+  </tr>
+
+</table>
+```
+
+However, make sure the absence of content has a meaningful interpretation.
+
+Sometimes it is better to write:
+
+```html
+<td>Not available</td>
+```
+
+or:
+
+```html
+<td>Not applicable</td>
+```
+
+depending on what the empty value means.
+
+---
+
+## Do not use tables for forms
+
+Forms and tables have different purposes.
+
+Avoid creating a form layout using:
+
+```html
+<table>
+  ...
+</table>
+```
+
+Use form elements and CSS layout instead.
+
+For example:
+
+```html
+<form>
+  <label for="name">Name</label>
+  <input id="name" type="text">
+</form>
+```
+
+You will learn forms in a later lesson.
+
+---
+
+## A complete practical table
+
+Here is a well-structured course-results table:
+
+```html
+<table>
+
+  <caption>
+    HTML Course Results
+  </caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Student</th>
+      <th scope="col">Assignments</th>
+      <th scope="col">Final Score</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr>
+      <th scope="row">Alex</th>
+      <td>9 / 10</td>
+      <td>92%</td>
+      <td>Passed</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Sam</th>
+      <td>8 / 10</td>
+      <td>84%</td>
+      <td>Passed</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Jordan</th>
+      <td>10 / 10</td>
+      <td>97%</td>
+      <td>Passed</td>
+    </tr>
+
+  </tbody>
+
+</table>
+```
+
+This table has a clear relationship between every row and column.
+
+---
+
+## Practice
+
+Create a table showing information about three courses.
+
+Your table should contain:
+
+1. A `<caption>`.
+2. A `<thead>`.
+3. A `<tbody>`.
+4. At least three column headers.
+5. At least three data rows.
+6. Appropriate `<th>` and `<td>` elements.
+7. `scope` attributes for the headers.
+8. At least one meaningful row header.
+9. CSS that makes the table readable.
+
+Then create a second table showing a weekly course schedule.
+
+<PracticeBox
+  title="Build a course data table"
+  description="Create an accessible HTML table containing course information, headers, data rows, and a caption."
+  hint="Start with table and caption. Add thead for column headers and tbody for the course records."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which element represents a normal table data cell?"
+  options={[
+    "<tr>",
+    "<th>",
+    "<td>",
+    "<data>"
+  ]}
+  answer={2}
+  explanation="The td element represents a standard data cell in an HTML table."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="Which element represents a table row?"
+  options={[
+    "<row>",
+    "<tr>",
+    "<td>",
+    "<table-row>"
+  ]}
+  answer={1}
+  explanation="The tr element represents a table row."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="What should HTML tables primarily be used for?"
+  options={[
+    "Creating webpage layouts",
+    "Creating navigation bars",
+    "Displaying structured tabular data",
+    "Replacing CSS"
+  ]}
+  answer={2}
+  explanation="HTML tables are intended for structured data arranged in rows and columns, not for general webpage layout."
+/>
+
+---
+
+## Try it yourself
+
+Build a student results table.
+
+Include:
+
+- Student name
+- HTML score
+- CSS score
+- JavaScript score
+- Total
+- Result status
+
+Use:
+
+```text
+<table>
+<caption>
+<thead>
+<tbody>
+<tr>
+<th>
+<td>
+```
+
+Add appropriate `scope` values and style the table using CSS.
+
+<TryIt
+  title="Build a student results table"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Using tables for webpage layout
+
+Avoid:
+
+```html
+<table>
+  <tr>
+    <td>Header</td>
+    <td>Navigation</td>
+  </tr>
+</table>
+```
+
+Use semantic HTML and CSS layout systems instead.
+
+---
+
+### Mistake 2: Using `<td>` for headers
+
+Avoid:
+
+```html
+<tr>
+  <td>Name</td>
+  <td>Score</td>
+</tr>
+```
+
+when these cells are actually column headers.
+
+Prefer:
+
+```html
+<tr>
+  <th scope="col">Name</th>
+  <th scope="col">Score</th>
+</tr>
+```
+
+---
+
+### Mistake 3: Forgetting table rows
+
+Table cells belong to rows.
+
+Avoid:
+
+```html
+<table>
+  <td>Alex</td>
+  <td>92</td>
+</table>
+```
+
+Prefer:
+
+```html
+<table>
+  <tr>
+    <td>Alex</td>
+    <td>92</td>
+  </tr>
+</table>
+```
+
+---
+
+### Mistake 4: Using tables only because they look aligned
+
+A group of visually aligned items is not automatically tabular data.
+
+Ask:
+
+> Do these values have meaningful row and column relationships?
+
+If not, use another HTML structure.
+
+---
+
+### Mistake 5: Creating complicated tables unnecessarily
+
+Avoid using `rowspan` and `colspan` when a simple table communicates the data clearly.
+
+Start with a simple structure:
+
+```html
+<table>
+  <thead>
+    ...
+  </thead>
+
+  <tbody>
+    ...
+  </tbody>
+</table>
+```
+
+Add complexity only when the data actually requires it.
+
+---
+
+### Mistake 6: Ignoring small screens
+
+A wide table can overflow a mobile viewport.
+
+Consider a horizontally scrollable wrapper:
+
+```css
+.table-wrapper {
+  overflow-x: auto;
+}
+```
+
+---
+
+## Key takeaway
+
+HTML tables represent structured data in rows and columns.
+
+Important elements include:
+
+```text
+<table>      → table
+<caption>    → table title/caption
+<tr>         → table row
+<th>         → header cell
+<td>         → data cell
+<thead>      → table header group
+<tbody>      → table body group
+<tfoot>      → table footer group
+```
+
+Important attributes include:
+
+```text
+scope       → identifies header relationships
+colspan     → spans multiple columns
+rowspan     → spans multiple rows
+```
+
+Remember:
+
+```text
+Table → structured tabular data
+CSS   → table appearance and layout
+```
+
+Do not use tables to create the overall layout of a webpage.
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Explain what an HTML table is.
+- Create tables with `<table>`.
+- Create rows with `<tr>`.
+- Create data cells with `<td>`.
+- Create header cells with `<th>`.
+- Add captions with `<caption>`.
+- Organize tables using `<thead>`, `<tbody>`, and `<tfoot>`.
+- Understand column and row headers.
+- Use `scope`.
+- Understand `colspan`.
+- Understand `rowspan`.
+- Build comparison tables.
+- Build schedules.
+- Build student-result tables.
+- Make tables easier to use on small screens.
+- Explain why tables should not be used for page layout.
+- Understand the importance of semantic table structure.
+
+If you can build an accessible student-results table with clear headers and meaningful row/column relationships, you are ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Forms**.
+
+Forms allow users to enter and submit information.
+
+You will learn elements such as:
+
+```html
+<form>
+  <label for="name">Name</label>
+
+  <input
+    id="name"
+    type="text"
+  >
+
+  <button type="submit">
+    Submit
+  </button>
+</form>
+```
+
+We will explore:
+
+- `<form>`
+- `<label>`
+- `<input>`
+- Input types
+- `<textarea>`
+- `<select>`
+- `<option>`
+- `<button>`
+- Form attributes
+- Required fields
+- Basic validation
+- Accessible forms
+- Common form mistakes

@@ -1,0 +1,126 @@
+---
+title: "CSS Transforms"
+description: "Master translate, rotate, scale, skew, transform origin, composition, stacking implications, and efficient interface motion."
+---
+
+# CSS Transforms
+
+## 1. Transform basics
+
+Transforms visually change an element without changing its normal-flow position in the same way a margin or width change would.
+
+```css
+.card:hover {
+  transform: translateY(-4px);
+}
+```
+
+## 2. Translation
+
+```css
+transform: translateX(1rem);
+transform: translateY(-4px);
+transform: translate(1rem, -4px);
+```
+
+## 3. Scale
+
+```css
+transform: scale(1.03);
+```
+
+Small scaling can create a subtle emphasis effect. Large scaling can cause content to overlap or become visually uncomfortable.
+
+## 4. Rotate and skew
+
+```css
+transform: rotate(5deg);
+transform: skewX(10deg);
+```
+
+These are useful for decorative elements and specific visual effects, but should not be used to compensate for incorrect layout.
+
+## 5. Transform origin
+
+```css
+transform-origin: center;
+transform-origin: top left;
+```
+
+The origin changes the point around which rotation and scaling occur.
+
+## 6. Multiple transforms
+
+```css
+transform:
+  translateY(-4px)
+  rotate(1deg)
+  scale(1.01);
+```
+
+The order of functions matters because transformations are composed.
+
+## 7. Stacking and rendering
+
+Transforms can affect stacking behavior and create a new stacking context in relevant cases. This can explain why a transformed element appears above or below another element unexpectedly.
+
+## 8. Motion
+
+Combine transforms with transitions:
+
+```css
+.card {
+  transition: transform 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+```
+
+Respect reduced-motion preferences for animated transforms.
+
+<PracticeBox
+  title="Build transform interactions"
+  description="Create a card lift, icon rotation, and subtle image scale. Keep motion restrained and provide a reduced-motion behavior."
+  hint="Use transform for visual motion rather than changing margins or layout dimensions."
+/>
+
+<Quiz
+  question="What does transform-origin control?"
+  options={[
+    "The point around which transforms are applied",
+    "The element's HTML parent",
+    "The CSS cascade layer",
+    "The element's font family"
+  ]}
+  answer={0}
+  explanation="transform-origin changes the reference point for transformations such as rotation and scaling."
+/>
+
+<TryIt title="Experiment with transform composition" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Transforms**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

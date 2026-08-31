@@ -1,0 +1,62 @@
+---
+title: "Display"
+description: "Understand block, inline, inline-block, none, flow-root, flex, grid, and formatting-context behavior."
+---
+
+# Display
+
+The display property determines how an element participates in layout.
+
+## 1. Block and inline
+
+Block and inline are fundamental normal-flow behaviors.
+
+```css
+section { display: block; }
+strong { display: inline; }
+```
+
+Inline content participates in line layout; block boxes normally begin a new block-level sequence.
+
+## 2. inline-block
+
+`inline-block` allows an element to participate inline while accepting box dimensions and padding in a way that differs from a normal inline box.
+
+## 3. none and visibility
+
+`display: none` removes the element from layout. It is different from `visibility: hidden` and `opacity: 0`.
+
+These choices have different implications for layout, interaction, and accessibility, so they should not be treated as interchangeable.
+
+## 4. Formatting contexts
+
+`display: flex` establishes a Flexbox formatting context; `display: grid` establishes Grid. `display: flow-root` establishes a new block formatting context and can isolate layout behavior.
+
+## 5. Choosing display
+
+Choose the display value based on the layout relationship you need. Do not use absolute positioning to compensate for choosing the wrong layout model.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Display**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

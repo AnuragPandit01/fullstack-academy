@@ -1,0 +1,1984 @@
+---
+title: "Variables in JavaScript"
+description: "Learn how JavaScript stores values using variables, understand let, const, and var, and practice naming, reassignment, scope, and common mistakes."
+---
+
+# Variables in JavaScript
+
+Programs need a way to remember information while they run.
+
+A shopping application needs to remember a product price.
+
+A game needs to remember a player's score.
+
+A banking application needs to work with an account balance.
+
+A form needs to work with the user's name and email address.
+
+JavaScript uses **variables** to give names to values so that programs can use those values later.
+
+A simple mental model is:
+
+```text
+Variable
+   ↓
+Name
+   ↓
+Value
+```
+
+For example:
+
+```js
+const age = 21;
+```
+
+Here:
+
+```text
+age   → variable name
+21    → value
+```
+
+---
+
+# Why Do We Need Variables?
+
+Imagine calculating the total price of three products.
+
+Without variables, you might write:
+
+```js
+console.log(499 * 2);
+console.log(799 * 3);
+console.log(299 * 1);
+```
+
+This works, but the values have no meaningful names.
+
+Using variables makes the program easier to understand:
+
+```js
+const keyboardPrice = 499;
+const keyboardQuantity = 2;
+
+const total = keyboardPrice * keyboardQuantity;
+
+console.log(total);
+```
+
+Now the program communicates its intention.
+
+Variables allow us to:
+
+```text
+Store information
+Reuse information
+Update information
+Pass information to functions
+Make decisions using information
+Process data
+Build larger programs
+```
+
+---
+
+# Creating a Variable
+
+Modern JavaScript primarily uses:
+
+```js
+let
+const
+```
+
+You may also encounter:
+
+```js
+var
+```
+
+The basic syntax is:
+
+```js
+const name = value;
+```
+
+Example:
+
+```js
+const username = "Alex";
+```
+
+Another example:
+
+```js
+let score = 0;
+```
+
+The variable declaration introduces a name that the program can use.
+
+---
+
+# `const`
+
+Use `const` when the variable binding should not be reassigned.
+
+```js
+const name = "Alex";
+const age = 21;
+const country = "India";
+```
+
+You can read these values:
+
+```js
+console.log(name);
+console.log(age);
+console.log(country);
+```
+
+A `const` variable cannot later be reassigned:
+
+```js
+const age = 21;
+
+age = 22;
+```
+
+This causes an error because the binding created by `const` cannot be reassigned.
+
+Think:
+
+```text
+const
+↓
+This variable name should continue referring
+to the same value/binding.
+```
+
+---
+
+# `let`
+
+Use `let` when a variable needs to be reassigned.
+
+```js
+let score = 0;
+
+score = 10;
+score = 25;
+score = 50;
+
+console.log(score);
+```
+
+The value associated with `score` changes during the program.
+
+Another example:
+
+```js
+let status = "offline";
+
+status = "online";
+
+console.log(status);
+```
+
+The final value is:
+
+```text
+online
+```
+
+---
+
+# `const` vs `let`
+
+A useful beginner rule is:
+
+```text
+Does the variable need reassignment?
+
+No  → const
+Yes → let
+```
+
+Example:
+
+```js
+const birthYear = 2000;
+let currentYear = 2026;
+```
+
+If `currentYear` changes:
+
+```js
+currentYear = 2027;
+```
+
+then `let` is appropriate.
+
+Prefer `const` by default when reassignment is not required.
+
+This makes the intended behavior of the program clearer.
+
+---
+
+# Declaring Without Assigning
+
+A `let` variable can be declared without immediately giving it a value:
+
+```js
+let score;
+
+console.log(score);
+```
+
+The result is:
+
+```text
+undefined
+```
+
+Later, it can receive a value:
+
+```js
+score = 100;
+
+console.log(score);
+```
+
+This works because `let` allows later assignment.
+
+With `const`, an initializer is required:
+
+```js
+const score;
+```
+
+This is invalid JavaScript.
+
+A `const` declaration must receive its initial value immediately:
+
+```js
+const score = 100;
+```
+
+---
+
+# Assignment
+
+Assignment means giving or changing the value associated with a variable.
+
+```js
+let score = 10;
+```
+
+The initial assignment gives `score` the value `10`.
+
+Later:
+
+```js
+score = 20;
+```
+
+changes the value.
+
+You can also assign the result of an expression:
+
+```js
+let price = 100;
+let quantity = 3;
+
+let total = price * quantity;
+```
+
+Here JavaScript evaluates:
+
+```text
+100 × 3
+```
+
+and assigns:
+
+```text
+300
+```
+
+to `total`.
+
+---
+
+# Reassignment
+
+Reassignment is changing the value of a variable declared with `let`.
+
+```js
+let count = 1;
+
+count = 2;
+count = 3;
+count = 4;
+
+console.log(count);
+```
+
+Output:
+
+```text
+4
+```
+
+Each assignment replaces the previous value.
+
+---
+
+# Reassignment With the Existing Value
+
+A variable can be updated using its current value.
+
+```js
+let score = 10;
+
+score = score + 5;
+
+console.log(score);
+```
+
+The calculation is:
+
+```text
+score = 10 + 5
+score = 15
+```
+
+Another example:
+
+```js
+let balance = 1000;
+
+balance = balance - 250;
+
+console.log(balance);
+```
+
+Result:
+
+```text
+750
+```
+
+This pattern appears constantly in real applications.
+
+---
+
+# Compound Assignment Operators
+
+JavaScript provides shorter forms for common updates.
+
+Instead of:
+
+```js
+let score = 10;
+
+score = score + 5;
+```
+
+you can write:
+
+```js
+let score = 10;
+
+score += 5;
+```
+
+Similarly:
+
+```js
+score -= 2;
+score *= 3;
+score /= 4;
+```
+
+Example:
+
+```js
+let balance = 1000;
+
+balance += 500;
+balance -= 200;
+
+console.log(balance);
+```
+
+The final balance is:
+
+```text
+1300
+```
+
+You will learn operators in more depth in a later lesson.
+
+---
+
+# Naming Variables
+
+A variable name should communicate what the value represents.
+
+Good:
+
+```js
+const userName = "Alex";
+const productPrice = 500;
+const maximumAttempts = 3;
+const accountBalance = 10000;
+```
+
+Poor:
+
+```js
+const x = "Alex";
+const a = 500;
+const n = 3;
+const z = 10000;
+```
+
+Short names can be appropriate in very small contexts, but meaningful names are generally easier to maintain.
+
+---
+
+# JavaScript Naming Rules
+
+Variable identifiers have rules.
+
+Valid examples:
+
+```js
+const name = "Alex";
+const userName = "Alex";
+const user_name = "Alex";
+const $price = 100;
+const price2 = 200;
+```
+
+An identifier can contain letters, digits, `_`, and `$`, subject to JavaScript's identifier rules.
+
+However, a name cannot begin with a digit:
+
+```js
+const 2price = 100;
+```
+
+This is invalid.
+
+Use:
+
+```js
+const price2 = 100;
+```
+
+instead.
+
+---
+
+# Reserved Words
+
+JavaScript has keywords that have special meanings.
+
+For example:
+
+```text
+const
+let
+if
+else
+for
+function
+return
+class
+import
+export
+```
+
+Do not attempt to use these as ordinary variable names.
+
+For example:
+
+```js
+const class = "JavaScript";
+```
+
+is invalid.
+
+Choose another identifier:
+
+```js
+const className = "JavaScript";
+```
+
+---
+
+# Naming Convention: camelCase
+
+JavaScript projects commonly use **camelCase** for variable names.
+
+Examples:
+
+```js
+const firstName = "Alex";
+const lastName = "Sharma";
+const accountBalance = 50000;
+const shoppingCartTotal = 2500;
+```
+
+Notice:
+
+```text
+firstName
+accountBalance
+shoppingCartTotal
+```
+
+The first word starts lowercase and subsequent words begin with uppercase letters.
+
+---
+
+# Constants and Naming
+
+You may see uppercase names for values intended to represent application-wide constants:
+
+```js
+const MAX_LOGIN_ATTEMPTS = 5;
+const API_TIMEOUT = 5000;
+```
+
+This is a convention rather than a special JavaScript feature.
+
+It communicates:
+
+> Treat this value as a fixed configuration constant.
+
+Normal local variables commonly use camelCase:
+
+```js
+const userName = "Alex";
+```
+
+---
+
+# Variables Can Store Different Types of Values
+
+A variable is not restricted to one kind of value.
+
+For example:
+
+```js
+const name = "Alex";
+const age = 21;
+const isStudent = true;
+const score = null;
+```
+
+These represent different kinds of data.
+
+You can also store arrays:
+
+```js
+const languages = ["HTML", "CSS", "JavaScript"];
+```
+
+and objects:
+
+```js
+const user = {
+  name: "Alex",
+  age: 21
+};
+```
+
+Data types will be covered systematically in the next lessons.
+
+For now, focus on the idea that variables provide names for values.
+
+---
+
+# Variables and Expressions
+
+The value assigned to a variable can come from an expression.
+
+```js
+const price = 500;
+const quantity = 3;
+
+const total = price * quantity;
+```
+
+Or:
+
+```js
+const firstName = "Alex";
+const lastName = "Sharma";
+
+const fullName = firstName + " " + lastName;
+```
+
+Or:
+
+```js
+const width = 10;
+const height = 5;
+
+const area = width * height;
+```
+
+Expressions allow programs to calculate new values from existing values.
+
+---
+
+# Example: Shopping Cart
+
+```js
+const productPrice = 1200;
+const quantity = 3;
+
+const subtotal = productPrice * quantity;
+
+console.log(subtotal);
+```
+
+Output:
+
+```text
+3600
+```
+
+Now add a discount:
+
+```js
+const productPrice = 1200;
+const quantity = 3;
+
+const subtotal = productPrice * quantity;
+const discount = 200;
+const finalTotal = subtotal - discount;
+
+console.log(finalTotal);
+```
+
+Output:
+
+```text
+3400
+```
+
+The variables make each step visible.
+
+---
+
+# Example: Student Marks
+
+```js
+const math = 80;
+const science = 75;
+const english = 90;
+
+const total = math + science + english;
+const average = total / 3;
+
+console.log("Total:", total);
+console.log("Average:", average);
+```
+
+This is easier to understand than putting every calculation into one giant expression.
+
+---
+
+# Example: Temperature Conversion
+
+```js
+const celsius = 30;
+
+const fahrenheit = (celsius * 9 / 5) + 32;
+
+console.log(fahrenheit);
+```
+
+Output:
+
+```text
+86
+```
+
+The intermediate value is clearly named.
+
+---
+
+# Example: User Profile
+
+```js
+const firstName = "Alex";
+const lastName = "Sharma";
+const age = 25;
+
+const fullName = firstName + " " + lastName;
+
+console.log("Name:", fullName);
+console.log("Age:", age);
+```
+
+Variables can represent both raw information and values derived from other information.
+
+---
+
+# Example: Updating a Score
+
+```js
+let score = 0;
+
+score += 10;
+score += 20;
+score += 15;
+
+console.log(score);
+```
+
+Output:
+
+```text
+45
+```
+
+This is useful for things such as:
+
+```text
+Game scores
+Counters
+Cart quantities
+Progress
+Balances
+Statistics
+```
+
+---
+
+# Example: Bank Balance
+
+```js
+let balance = 5000;
+
+balance += 2000;
+balance -= 1000;
+
+console.log(balance);
+```
+
+Final result:
+
+```text
+6000
+```
+
+Notice why `let` is used: the variable is intentionally reassigned.
+
+For an individual transaction amount, `const` could still be appropriate:
+
+```js
+const deposit = 2000;
+const withdrawal = 1000;
+
+let balance = 5000;
+
+balance += deposit;
+balance -= withdrawal;
+```
+
+This is often clearer because the transaction values themselves do not need reassignment.
+
+---
+
+# `const` Does Not Mean "Everything Is Immutable"
+
+This is an important distinction.
+
+Consider an object:
+
+```js
+const user = {
+  name: "Alex"
+};
+```
+
+You cannot reassign the variable:
+
+```js
+user = {};
+```
+
+But you can change a property:
+
+```js
+user.name = "Sam";
+
+console.log(user.name);
+```
+
+The output is:
+
+```text
+Sam
+```
+
+Why?
+
+Because `const` prevents reassignment of the variable binding. It does not automatically make every object or array deeply immutable.
+
+The same idea applies to arrays:
+
+```js
+const numbers = [1, 2, 3];
+
+numbers.push(4);
+
+console.log(numbers);
+```
+
+Result:
+
+```text
+[1, 2, 3, 4]
+```
+
+This distinction becomes important when working with objects, arrays, and application state.
+
+---
+
+# Scope
+
+Scope determines where a variable can be accessed.
+
+Consider:
+
+```js
+{
+  let message = "Hello";
+
+  console.log(message);
+}
+```
+
+The variable is available inside that block.
+
+Outside:
+
+```js
+{
+  let message = "Hello";
+}
+
+console.log(message);
+```
+
+`message` is not available there.
+
+Variables declared with `let` and `const` are **block-scoped**.
+
+This means their accessibility is limited to the block in which they are declared.
+
+---
+
+# Block Scope Example
+
+```js
+let outside = "I am outside";
+
+{
+  let inside = "I am inside";
+
+  console.log(outside);
+  console.log(inside);
+}
+
+console.log(outside);
+```
+
+This works because `outside` was declared outside the block and is accessible there and within the nested block.
+
+But `inside` cannot be accessed outside its block.
+
+This concept becomes extremely important when writing functions, loops, and conditional statements.
+
+---
+
+# Scope and `if`
+
+```js
+if (true) {
+  const message = "Condition is true";
+
+  console.log(message);
+}
+```
+
+Inside the block:
+
+```text
+message exists
+```
+
+Outside:
+
+```js
+if (true) {
+  const message = "Condition is true";
+}
+
+console.log(message);
+```
+
+The variable is not accessible.
+
+---
+
+# Scope and Loops
+
+Consider:
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+```
+
+The `i` variable is scoped to the loop.
+
+Trying to access it afterward:
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+
+console.log(i);
+```
+
+causes an error.
+
+This is one reason block scoping is useful: temporary variables stay within the part of the program where they are needed.
+
+---
+
+# `var`
+
+Older JavaScript code often uses:
+
+```js
+var
+```
+
+Example:
+
+```js
+var name = "Alex";
+```
+
+It can be reassigned:
+
+```js
+var name = "Alex";
+
+name = "Sam";
+```
+
+It can also be redeclared:
+
+```js
+var name = "Alex";
+var name = "Sam";
+```
+
+Modern JavaScript generally prefers `let` and `const`.
+
+You should understand `var` because you will encounter it in:
+
+```text
+Older projects
+Legacy code
+Tutorials
+Libraries
+Interview questions
+Existing codebases
+```
+
+But for new code, prefer:
+
+```text
+const → when reassignment isn't needed
+let   → when reassignment is needed
+```
+
+---
+
+# Why Modern JavaScript Prefers `let` and `const`
+
+One reason is clearer scope behavior.
+
+Consider:
+
+```js
+if (true) {
+  var message = "Hello";
+}
+
+console.log(message);
+```
+
+With `var`, the variable is not block-scoped in the same way as `let` and `const`.
+
+With:
+
+```js
+if (true) {
+  let message = "Hello";
+}
+
+console.log(message);
+```
+
+the variable is limited to the block.
+
+Understanding this difference will save you from many confusing bugs in older JavaScript code.
+
+---
+
+# Temporal Dead Zone
+
+There is another important difference between `var`, `let`, and `const`.
+
+Consider:
+
+```js
+console.log(name);
+
+let name = "Alex";
+```
+
+This does not work.
+
+The variable exists in the block's lexical environment, but it cannot be accessed before its declaration is initialized.
+
+This period is commonly called the **Temporal Dead Zone (TDZ)**.
+
+You do not need to memorize the implementation details yet.
+
+The practical rule is:
+
+> Declare variables before using them.
+
+Prefer:
+
+```js
+const name = "Alex";
+
+console.log(name);
+```
+
+rather than relying on confusing declaration behavior.
+
+---
+
+# Shadowing
+
+A nested scope can declare a variable with the same name as one in an outer scope.
+
+```js
+const name = "Outer";
+
+{
+  const name = "Inner";
+
+  console.log(name);
+}
+
+console.log(name);
+```
+
+Output:
+
+```text
+Inner
+Outer
+```
+
+The inner declaration shadows the outer declaration inside that block.
+
+Although shadowing can be valid, excessive use can make code harder to understand.
+
+Choose clear names when multiple values represent different things.
+
+---
+
+# Variable Lifetime
+
+A variable's lifetime is related to how long its binding remains relevant and accessible within the program's execution context.
+
+At beginner level, think of scope as answering:
+
+> "Where can I use this variable?"
+
+As you progress into functions, closures, and execution contexts, you will learn much more about how variables are created, retained, and eventually become eligible for garbage collection.
+
+For now, focus on writing variables in the smallest useful scope.
+
+---
+
+# Prefer the Smallest Useful Scope
+
+Instead of:
+
+```js
+let result;
+
+if (isValid) {
+  result = "Success";
+}
+
+console.log(result);
+```
+
+sometimes you can structure code so the variable only exists where it is needed.
+
+Smaller scopes can reduce accidental dependencies.
+
+As applications become larger, controlling scope becomes an important part of maintainable code.
+
+---
+
+# Avoid Unnecessary Reassignment
+
+Instead of:
+
+```js
+let name = "Alex";
+name = "Alex";
+```
+
+there is no reason to use `let`.
+
+Use:
+
+```js
+const name = "Alex";
+```
+
+If a value genuinely changes:
+
+```js
+let score = 0;
+
+score += 10;
+```
+
+then `let` is appropriate.
+
+A good question to ask is:
+
+> "Will this binding actually be reassigned?"
+
+If not, prefer `const`.
+
+---
+
+# Example: Order Summary
+
+```js
+const productName = "Laptop";
+const price = 60000;
+const quantity = 1;
+
+const subtotal = price * quantity;
+const shipping = 500;
+const total = subtotal + shipping;
+
+console.log("Product:", productName);
+console.log("Subtotal:", subtotal);
+console.log("Shipping:", shipping);
+console.log("Total:", total);
+```
+
+Every value has a meaningful name.
+
+This style scales much better than writing one large expression.
+
+---
+
+# Example: Updating Application State
+
+Imagine a simple score tracker:
+
+```js
+let score = 0;
+
+score += 10;
+
+console.log("Score:", score);
+
+score += 25;
+
+console.log("Score:", score);
+
+score -= 5;
+
+console.log("Score:", score);
+```
+
+This demonstrates a variable whose value changes over time.
+
+Real applications use similar ideas for:
+
+```text
+Counters
+Progress
+Selected items
+Quantities
+Application state
+Temporary calculations
+```
+
+---
+
+# Common Mistake: Reassigning `const`
+
+Incorrect:
+
+```js
+const score = 10;
+
+score = 20;
+```
+
+If the value needs reassignment, use:
+
+```js
+let score = 10;
+
+score = 20;
+```
+
+---
+
+# Common Mistake: Using `let` for Everything
+
+This works:
+
+```js
+let name = "Alex";
+let country = "India";
+let birthYear = 2000;
+```
+
+But if none of these values will be reassigned, `const` communicates your intention better:
+
+```js
+const name = "Alex";
+const country = "India";
+const birthYear = 2000;
+```
+
+---
+
+# Common Mistake: Poor Variable Names
+
+Avoid:
+
+```js
+const x = 50000;
+```
+
+when the value represents:
+
+```js
+const accountBalance = 50000;
+```
+
+Good names reduce the amount of explanation required elsewhere in the program.
+
+---
+
+# Common Mistake: Using a Variable Before Declaration
+
+Avoid:
+
+```js
+console.log(total);
+
+const total = 500;
+```
+
+Declare first:
+
+```js
+const total = 500;
+
+console.log(total);
+```
+
+---
+
+# Common Mistake: Confusing Assignment and Equality
+
+Assignment:
+
+```js
+let age = 20;
+```
+
+This gives `age` a value.
+
+Comparison:
+
+```js
+age === 20
+```
+
+asks whether the value is strictly equal to `20`.
+
+You will study operators in detail later, but keep this distinction in mind.
+
+---
+
+# Debugging Challenge 1
+
+Find the problem:
+
+```js
+const price = 100;
+price = 150;
+
+console.log(price);
+```
+
+Ask:
+
+```text
+Should price change?
+If yes, which declaration is appropriate?
+```
+
+---
+
+# Debugging Challenge 2
+
+Find the problem:
+
+```js
+let username = "Alex";
+
+console.log(userName);
+```
+
+Remember that JavaScript is case-sensitive.
+
+---
+
+# Debugging Challenge 3
+
+Find the problem:
+
+```js
+const score;
+
+score = 100;
+
+console.log(score);
+```
+
+How could you correctly declare this variable?
+
+---
+
+# Debugging Challenge 4
+
+What is wrong with this approach?
+
+```js
+let productPrice = 1000;
+let quantity = 2;
+
+let total = productPrice * quantity;
+
+total = total;
+
+console.log(total);
+```
+
+The code may execute, but identify the unnecessary statement.
+
+---
+
+# Practice: Basic Variables
+
+## Exercise 1
+
+Create variables for:
+
+```text
+first name
+last name
+age
+city
+```
+
+Print each value.
+
+---
+
+## Exercise 2
+
+Create variables for:
+
+```text
+length
+width
+```
+
+Calculate the area of a rectangle.
+
+---
+
+## Exercise 3
+
+Create:
+
+```text
+price
+quantity
+```
+
+Calculate the total price.
+
+---
+
+## Exercise 4
+
+Create:
+
+```text
+marks in five subjects
+```
+
+Calculate:
+
+```text
+total
+average
+```
+
+---
+
+## Exercise 5
+
+Create:
+
+```text
+distance
+time
+```
+
+Calculate average speed:
+
+```text
+speed = distance / time
+```
+
+---
+
+# Practice: Reassignment
+
+## Exercise 6 — Counter
+
+Start with:
+
+```js
+let count = 0;
+```
+
+Increase it five times.
+
+Print the final result.
+
+---
+
+## Exercise 7 — Score
+
+Start with:
+
+```text
+score = 100
+```
+
+Then:
+
+```text
+add 25
+subtract 10
+add 50
+```
+
+Print the final score.
+
+---
+
+## Exercise 8 — Bank Balance
+
+Start with a balance of your choice.
+
+Perform:
+
+```text
+deposit
+withdrawal
+deposit
+```
+
+Print the final balance.
+
+Use `let` because the balance changes.
+
+---
+
+# Practice: Choosing `let` or `const`
+
+For each variable, decide whether `let` or `const` is more appropriate.
+
+### Exercise 9
+
+```js
+const? / let? username = "Alex";
+```
+
+The username never changes.
+
+---
+
+### Exercise 10
+
+```js
+const? / let? score = 0;
+```
+
+The score increases throughout a game.
+
+---
+
+### Exercise 11
+
+```js
+const? / let? birthYear = 2001;
+```
+
+The birth year does not change.
+
+---
+
+### Exercise 12
+
+```js
+const? / let? currentPage = 1;
+```
+
+The page number changes when the user navigates.
+
+---
+
+# Practice: Scope
+
+## Exercise 13
+
+Predict whether each `console.log()` works:
+
+```js
+const name = "Alex";
+
+{
+  const city = "Delhi";
+
+  console.log(name);
+  console.log(city);
+}
+
+console.log(name);
+```
+
+What happens?
+
+---
+
+## Exercise 14
+
+What happens here?
+
+```js
+{
+  const message = "Hello";
+}
+
+console.log(message);
+```
+
+Explain why.
+
+---
+
+## Exercise 15
+
+What happens here?
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+
+console.log(i);
+```
+
+Do not run it immediately. Predict first.
+
+---
+
+# Output Prediction
+
+## Question 1
+
+```js
+let score = 10;
+
+score += 5;
+
+console.log(score);
+```
+
+---
+
+## Question 2
+
+```js
+const price = 100;
+const quantity = 3;
+
+const total = price * quantity;
+
+console.log(total);
+```
+
+---
+
+## Question 3
+
+```js
+let value = 10;
+
+value *= 2;
+value -= 5;
+
+console.log(value);
+```
+
+---
+
+## Question 4
+
+```js
+const name = "Alex";
+
+{
+  const name = "Sam";
+
+  console.log(name);
+}
+
+console.log(name);
+```
+
+---
+
+## Question 5
+
+```js
+let count = 1;
+
+count += 2;
+count += 3;
+
+console.log(count);
+```
+
+---
+
+# Coding Challenge 1 — Student Profile
+
+Create a program containing:
+
+```text
+name
+age
+course
+city
+```
+
+Print a readable profile.
+
+Then create a second version where one value changes during execution.
+
+Decide carefully which variables should use `const` and which should use `let`.
+
+---
+
+# Coding Challenge 2 — Shopping Cart
+
+Create:
+
+```text
+productName
+productPrice
+quantity
+discount
+shipping
+```
+
+Calculate:
+
+```text
+subtotal
+discountAmount
+finalTotal
+```
+
+Use meaningful variable names.
+
+Then change the quantity and verify that the total changes correctly.
+
+---
+
+# Coding Challenge 3 — Salary Calculator
+
+Create variables for:
+
+```text
+basic salary
+allowance
+bonus
+deduction
+```
+
+Calculate:
+
+```text
+gross salary
+net salary
+```
+
+Then modify the bonus and observe how the final result changes.
+
+Use `const` for values that do not need reassignment and `let` only where necessary.
+
+---
+
+# Coding Challenge 4 — Game Score
+
+Build a score calculation:
+
+```text
+Starting score
+Points from level 1
+Points from level 2
+Penalty
+Bonus
+Final score
+```
+
+Use reassignment to update the score.
+
+Then rewrite the program using compound assignment operators.
+
+---
+
+# Coding Challenge 5 — Debug This Program
+
+The following program contains several problems:
+
+```js
+const studentName = "Alex";
+
+let marks = 80;
+marks = 90;
+
+const total;
+total = marks + 10;
+
+console.log(studentname);
+console.log(total);
+```
+
+Find every problem.
+
+Do not simply rewrite the program immediately.
+
+First make a list:
+
+```text
+Problem 1:
+Problem 2:
+Problem 3:
+...
+```
+
+Then correct it.
+
+---
+
+# Real-World Thinking
+
+When writing production code, variable declarations are not just syntax decisions.
+
+They communicate intent.
+
+Compare:
+
+```js
+let taxRate = 0.18;
+```
+
+with:
+
+```js
+const taxRate = 0.18;
+```
+
+The second version tells another developer:
+
+> This binding is not expected to be reassigned.
+
+That small signal becomes valuable when a codebase contains thousands of variables.
+
+Good variable practices improve:
+
+```text
+Readability
+Maintainability
+Debugging
+Refactoring
+Team collaboration
+Code review
+```
+
+---
+
+# Practice Checklist
+
+Before continuing, make sure you can do these without copying examples:
+
+```text
+[ ] Declare a variable
+[ ] Use const
+[ ] Use let
+[ ] Explain reassignment
+[ ] Choose between let and const
+[ ] Create meaningful variable names
+[ ] Calculate values using variables
+[ ] Update a variable
+[ ] Use compound assignment
+[ ] Explain block scope
+[ ] Recognize a const reassignment error
+[ ] Recognize a naming/case error
+[ ] Debug an undeclared/unavailable variable
+```
+
+<PracticeBox
+  title="Variable declaration challenge"
+  description="Create a small application that uses at least ten variables, performs several calculations, updates at least two values, and uses both const and let appropriately."
+  hint="Do not decide between let and const based on habit. For every variable, ask whether the binding actually needs reassignment."
+/>
+
+<PracticeBox
+  title="Variable debugging lab"
+  description="Take one of your previous programs and intentionally introduce three variable-related bugs. Use the console and error messages to find and fix them."
+  hint="Change a variable name, misuse const, and create a scope-related problem. Fix each one independently."
+/>
+
+<Quiz
+  question="When should const generally be preferred over let?"
+  options={[
+    "Whenever the variable is a number",
+    "Whenever the variable needs to be reassigned",
+    "When the variable binding does not need reassignment",
+    "Only when storing strings"
+  ]}
+  answer={2}
+  explanation="const is generally preferred when a variable binding does not need to be reassigned."
+/>
+
+<Quiz
+  question="Which declaration is appropriate when a score changes during a game?"
+  options={[
+    "const score = 0",
+    "let score = 0",
+    "fixed score = 0",
+    "static score = 0"
+  ]}
+  answer={1}
+  explanation="let allows the variable binding to be reassigned as the score changes."
+/>
+
+<Quiz
+  question="What is the result of using a const variable in an assignment after it has been initialized?"
+  options={[
+    "The variable is silently renamed",
+    "The assignment always works",
+    "It causes an error because the binding cannot be reassigned",
+    "The value becomes undefined"
+  ]}
+  answer={2}
+  explanation="A const binding cannot be reassigned after initialization."
+/>
+
+<Quiz
+  question="What does block scope mean for let and const?"
+  options={[
+    "They can only store numbers",
+    "They are available throughout every JavaScript file",
+    "Their accessibility is limited to the block in which they are declared",
+    "They cannot be used inside functions"
+  ]}
+  answer={2}
+  explanation="let and const are block-scoped, so their bindings are limited to the relevant block and its nested scopes."
+/>
+
+<TryIt title="Experiment with let, const, reassignment, and scope" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain why variables are needed.
+- Declare variables using `let` and `const`.
+- Explain when to use `let` and when to use `const`.
+- Understand reassignment.
+- Understand initialization.
+- Create meaningful variable names.
+- Follow JavaScript identifier rules.
+- Understand basic block scope.
+- Explain why modern JavaScript generally prefers `let` and `const` over `var`.
+- Recognize the basic idea behind the Temporal Dead Zone.
+- Understand that `const` prevents reassignment but does not make objects or arrays deeply immutable.
+- Debug common variable errors.
+- Build small programs using multiple variables.
+- Choose variable declarations based on program behavior rather than habit.
+
+---
+
+# Next Lesson
+
+Continue to **Data Types** to learn what kinds of values JavaScript can store, how JavaScript classifies those values, and why understanding types is essential for writing predictable programs.

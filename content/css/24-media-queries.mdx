@@ -1,0 +1,146 @@
+---
+title: "Media Queries"
+description: "Use media queries for viewport size, interaction, orientation, color scheme, motion preference, and other environmental conditions."
+---
+
+# Media Queries
+
+## 1. What media queries do
+
+Media queries apply CSS conditionally:
+
+```css
+@media (min-width: 48rem) {
+  .navigation {
+    display: flex;
+  }
+}
+```
+
+The condition is evaluated against the current environment.
+
+## 2. Mobile-first queries
+
+```css
+.navigation {
+  display: block;
+}
+
+@media (min-width: 48rem) {
+  .navigation {
+    display: flex;
+  }
+}
+```
+
+This makes the base CSS useful without assuming a large viewport.
+
+## 3. Range thinking
+
+Modern media-query syntax can express ranges more directly:
+
+```css
+@media (48rem <= width < 80rem) {
+  ...
+}
+```
+
+Whether you use this syntax depends on your project's browser and tooling requirements. Understand the target environment before standardizing it.
+
+## 4. Interaction queries
+
+CSS can respond to interaction capabilities:
+
+```css
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+  }
+}
+```
+
+This avoids assuming that every device supports meaningful hover interaction.
+
+## 5. Reduced motion
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    animation: none;
+    transition: none;
+  }
+}
+```
+
+The exact strategy should preserve useful state communication.
+
+## 6. Color scheme
+
+```css
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #111827;
+    --text: #f9fafb;
+  }
+}
+```
+
+A theme system may also use an explicit application-level setting rather than relying only on the operating-system preference.
+
+## 7. Avoid media-query sprawl
+
+If every small visual difference requires a breakpoint, the underlying layout may be too rigid.
+
+Prefer:
+
+```text
+fluid widths
+flexible tracks
+clamp()
+min()
+max()
+auto-fit
+normal flow
+```
+
+before adding another breakpoint.
+
+<PracticeBox
+  title="Create environment-aware CSS"
+  description="Build a component that adapts to viewport width, hover capability, and reduced-motion preference. Test every condition."
+  hint="Each media query should solve a clearly stated problem."
+/>
+
+<Quiz
+  question="Which feature represents a user's reduced-motion preference?"
+  options={["prefers-reduced-motion", "device-width-name", "hover-only", "screen-brand"]}
+  answer={0}
+  explanation="prefers-reduced-motion is a media feature for the user's motion preference."
+/>
+
+<TryIt title="Build conditional CSS enhancements" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Media Queries**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

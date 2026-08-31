@@ -1,0 +1,127 @@
+---
+title: "CSS Cascade Layers"
+description: "Use cascade layers to establish explicit style priority, organize large stylesheets, integrate third-party CSS, and reduce specificity wars."
+---
+
+# CSS Cascade Layers
+
+## 1. Why cascade layers exist
+
+Large projects often contain:
+
+```text
+reset
+base
+components
+utilities
+third-party CSS
+```
+
+Without a priority strategy, developers may keep increasing specificity.
+
+Cascade layers give the stylesheet an explicit priority structure.
+
+## 2. Declaring layers
+
+```css
+@layer reset, base, components, utilities;
+```
+
+Then:
+
+```css
+@layer base {
+  body {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .card {
+    padding: 1.5rem;
+  }
+}
+```
+
+## 3. Layer architecture
+
+A possible system:
+
+```text
+reset
+↓
+browser normalization
+
+base
+↓
+element defaults and tokens
+
+components
+↓
+reusable UI
+
+utilities
+↓
+small intentional overrides
+```
+
+The correct order is an architectural decision.
+
+## 4. Layers and specificity
+
+A lower-specificity selector in a later appropriate layer can beat a higher-specificity selector in an earlier layer, depending on the cascade rules.
+
+This lets you solve some conflicts without selector escalation.
+
+## 5. Third-party CSS
+
+Layers can be particularly useful when external CSS must coexist with application styles. Place external styles into a deliberately controlled layer where appropriate rather than fighting them with increasingly specific selectors.
+
+## 6. Unlayered styles
+
+Be deliberate when mixing layered and unlayered author styles. The priority rules are not simply 'unlayered means last'.
+
+<PracticeBox
+  title="Create a cascade-layer architecture"
+  description="Build reset, base, components, and utilities layers. Add competing rules and document which layer should win and why."
+  hint="Treat layer order as part of the project's API."
+/>
+
+<Quiz
+  question="What is a major benefit of cascade layers?"
+  options={[
+    "They provide explicit organization of cascade priority",
+    "They remove all CSS specificity",
+    "They replace HTML",
+    "They automatically compress CSS"
+  ]}
+  answer={0}
+  explanation="Cascade layers provide a deliberate priority structure for author styles."
+/>
+
+<TryIt title="Build a layered stylesheet" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Cascade Layers**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

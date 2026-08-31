@@ -1,0 +1,78 @@
+---
+title: "Position"
+description: "Master static, relative, absolute, fixed, and sticky positioning, containing blocks, offsets, stacking, and responsible use of positioning."
+---
+
+# Position
+
+Positioning lets elements be placed relative to a containing context.
+
+## 1. Static and relative
+
+`static` is the default. `relative` keeps the element in normal flow while allowing offsets and commonly establishing a containing block for absolute descendants.
+
+## 2. Absolute
+
+```css
+.card { position: relative; }
+
+.badge {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+}
+```
+
+The badge is removed from normal flow and positioned using its containing block.
+
+## 3. Fixed
+
+```css
+.help {
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+}
+```
+
+Fixed positioning is commonly used for viewport-anchored controls. Be aware that certain ancestors and containing-block behavior can affect fixed positioning.
+
+## 4. Sticky
+
+```css
+.sidebar {
+  position: sticky;
+  top: 1rem;
+}
+```
+
+Sticky positioning participates in normal flow and can stick within its scroll context when the threshold is reached.
+
+## 5. Positioning mistakes
+
+Common problems include an unexpected containing block, clipping from overflow, stacking-context interactions, and using absolute coordinates for an entire page layout. Use Grid/Flexbox for relationships and positioning for exceptions.
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Position**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

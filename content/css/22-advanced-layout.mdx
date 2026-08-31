@@ -1,0 +1,164 @@
+---
+title: "Advanced CSS Layout"
+description: "Combine Grid, Flexbox, intrinsic sizing, aspect ratios, containment concepts, positioning, and modern layout patterns into robust interfaces."
+---
+
+# Advanced CSS Layout
+
+## 1. Real interfaces use multiple layout systems
+
+A professional page rarely uses only Grid or only Flexbox.
+
+A common hierarchy is:
+
+```text
+Normal flow
+↓
+Page structure with Grid
+↓
+Component alignment with Flexbox
+↓
+Special overlays with positioning
+↓
+Intrinsic constraints with min(), max(), minmax(), clamp()
+```
+
+The goal is not to choose one technology. The goal is to give each technology a clear responsibility.
+
+## 2. Intrinsic sizing
+
+CSS can let content influence preferred size:
+
+```css
+width: max-content;
+width: min-content;
+width: fit-content;
+```
+
+Intrinsic sizing becomes particularly important in navigation, buttons, tables, and flexible columns.
+
+## 3. `minmax()`
+
+```css
+.dashboard {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(18rem, 1fr));
+}
+```
+
+This creates flexible tracks with a meaningful minimum.
+
+## 4. The flexible-item minimum
+
+A common source of unexpected overflow is an item inside Grid or Flexbox refusing to shrink because of its content's intrinsic minimum.
+
+```css
+.content {
+  min-width: 0;
+}
+```
+
+This is especially useful for:
+
+- Long code
+- URLs
+- Data tables
+- Flexible application columns
+
+## 5. Aspect ratio
+
+```css
+.media {
+  aspect-ratio: 16 / 9;
+}
+```
+
+It establishes a predictable relationship between dimensions without manually calculating height.
+
+## 6. Layout containment and responsibility
+
+Keep layout decisions close to the component that owns them. Avoid making a child depend on a specific chain of page ancestors.
+
+A reusable card should work inside:
+
+```text
+Grid
+Flexbox
+article
+sidebar
+modal
+```
+
+without requiring unrelated parent selectors.
+
+## 7. When positioning enters the system
+
+Use positioning for:
+
+```text
+badges
+tooltips
+overlays
+floating controls
+anchored decorative layers
+```
+
+Do not use absolute coordinates for ordinary page layout.
+
+## 8. Advanced debugging
+
+When a layout fails, inspect:
+
+1. The containing block.
+2. The formatting context.
+3. Intrinsic minimum sizes.
+4. Width constraints.
+5. Overflow.
+6. Grid track sizing or flex sizing.
+7. Positioning and stacking contexts.
+
+<PracticeBox
+  title="Build a multi-system dashboard"
+  description="Create a responsive dashboard using Grid for the page shell, Flexbox for toolbars, minmax for columns, aspect-ratio for media, and positioning for a badge."
+  hint="Give every layout mechanism one clear responsibility."
+/>
+
+<Quiz
+  question="Why is min-width: 0 often useful on a flexible content column?"
+  options={[
+    "It allows the item to shrink instead of being constrained by an intrinsic minimum",
+    "It creates a new Grid",
+    "It disables overflow everywhere",
+    "It increases the column's minimum width"
+  ]}
+  answer={0}
+  explanation="Flexible Grid and Flexbox items can have intrinsic minimum sizing that prevents expected shrinking."
+/>
+
+<TryIt title="Combine modern CSS layout systems" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Advanced CSS Layout**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

@@ -1,0 +1,1712 @@
+# HTML Document Structure
+
+Every HTML webpage follows a document structure.
+
+Understanding that structure is important because it gives the browser a clear idea of:
+
+- What type of document it is
+- What language the document uses
+- Which information belongs to the document metadata
+- Which content should be displayed to the user
+- How different parts of the page relate to one another
+
+A complete HTML document commonly looks like this:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Webpage</title>
+  </head>
+
+  <body>
+
+    <h1>Hello World</h1>
+
+    <p>
+      Welcome to my webpage.
+    </p>
+
+  </body>
+
+</html>
+```
+
+Let's understand every part.
+
+---
+
+## The HTML document hierarchy
+
+A basic HTML document can be understood as:
+
+```text
+Document
+│
+└── html
+    │
+    ├── head
+    │   ├── meta
+    │   ├── title
+    │   └── other metadata
+    │
+    └── body
+        ├── headings
+        ├── paragraphs
+        ├── images
+        ├── links
+        └── other visible content
+```
+
+The browser uses this structure to interpret the document.
+
+---
+
+## `<!DOCTYPE html>`
+
+The first line of a modern HTML document is:
+
+```html
+<!DOCTYPE html>
+```
+
+This is called the **DOCTYPE declaration**.
+
+It tells the browser to use the modern HTML standard mode.
+
+It is not an HTML element.
+
+For modern HTML documents, use:
+
+```html
+<!DOCTYPE html>
+```
+
+You do not need to write a version number such as:
+
+```html
+<!DOCTYPE html 5>
+```
+
+That is not the correct modern syntax.
+
+---
+
+## The `<html>` element
+
+The `<html>` element is the root element of the document.
+
+For example:
+
+```html
+<html lang="en">
+  ...
+</html>
+```
+
+Everything except the DOCTYPE declaration belongs inside the `<html>` element.
+
+The document has two major parts:
+
+```text
+<head>
+<body>
+```
+
+---
+
+## The `lang` attribute
+
+The `lang` attribute identifies the primary language of the document.
+
+For example:
+
+```html
+<html lang="en">
+```
+
+For a Hindi document:
+
+```html
+<html lang="hi">
+```
+
+For a French document:
+
+```html
+<html lang="fr">
+```
+
+Using the correct language helps browsers, search engines, and assistive technologies interpret the document more accurately.
+
+---
+
+## The `<head>` element
+
+The `<head>` contains metadata and other information about the document.
+
+For example:
+
+```html
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>My Webpage</title>
+
+</head>
+```
+
+Most content inside `<head>` is not directly displayed as page content.
+
+The head can contain:
+
+- Character encoding
+- Page title
+- Viewport settings
+- Stylesheets
+- Metadata
+- Icons
+- Other document information
+
+---
+
+## The `<body>` element
+
+The `<body>` contains the document's main content.
+
+For example:
+
+```html
+<body>
+
+  <h1>Welcome</h1>
+
+  <p>
+    This content is displayed on the webpage.
+  </p>
+
+</body>
+```
+
+Visible page content generally belongs inside `<body>`.
+
+Examples include:
+
+```text
+Headings
+Paragraphs
+Links
+Images
+Lists
+Tables
+Forms
+Buttons
+Articles
+Sections
+Navigation
+```
+
+---
+
+## `<head>` vs `<body>`
+
+A simple way to remember the difference is:
+
+```text
+<head> → information about the document
+<body> → content of the document
+```
+
+For example:
+
+```html
+<head>
+  <title>HTML Course</title>
+</head>
+
+<body>
+  <h1>HTML Fundamentals</h1>
+  <p>Learn HTML step by step.</p>
+</body>
+```
+
+The title describes the document.
+
+The heading and paragraph are page content.
+
+---
+
+## Character encoding
+
+A common metadata element is:
+
+```html
+<meta charset="UTF-8">
+```
+
+UTF-8 is a widely used character encoding that supports a very large range of characters.
+
+For example, it allows documents to contain:
+
+```text
+English
+हिन्दी
+中文
+日本語
+العربية
+é
+€
+©
+```
+
+Place the character encoding declaration near the beginning of `<head>`.
+
+---
+
+## Why character encoding matters
+
+Without the appropriate character encoding, some characters may be interpreted incorrectly.
+
+For example, text containing:
+
+```text
+₹
+é
+©
+हिन्दी
+```
+
+may not display correctly if the document is interpreted using an incompatible encoding.
+
+A common modern HTML document therefore includes:
+
+```html
+<meta charset="UTF-8">
+```
+
+---
+
+## The `<title>` element
+
+The `<title>` element defines the document title.
+
+For example:
+
+```html
+<title>HTML Fundamentals</title>
+```
+
+The title can appear in places such as:
+
+- Browser tabs
+- Bookmarks
+- Browser history
+- Search-engine results
+
+It is different from the visible page heading.
+
+---
+
+## `<title>` vs `<h1>`
+
+These elements have different purposes.
+
+```html
+<title>
+  HTML Fundamentals
+</title>
+```
+
+describes the document title.
+
+While:
+
+```html
+<h1>
+  Learn HTML Fundamentals
+</h1>
+```
+
+is a visible heading in the page content.
+
+They can have similar wording, but they are not interchangeable.
+
+---
+
+## The viewport meta tag
+
+A modern responsive webpage commonly includes:
+
+```html
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+```
+
+This provides instructions about the viewport used by the page.
+
+The common configuration:
+
+```text
+width=device-width
+```
+
+means the viewport width should correspond to the device's width.
+
+And:
+
+```text
+initial-scale=1.0
+```
+
+sets the initial zoom scale.
+
+---
+
+## Why the viewport matters
+
+Without an appropriate viewport configuration, mobile browsers may render pages in a way that makes responsive layouts behave unexpectedly.
+
+A common modern HTML document therefore includes:
+
+```html
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+```
+
+You will learn how CSS media queries and responsive layouts work in the CSS section.
+
+---
+
+## Linking a CSS file
+
+External CSS can be connected using the `<link>` element.
+
+For example:
+
+```html
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>My Website</title>
+
+  <link
+    rel="stylesheet"
+    href="styles.css"
+  >
+
+</head>
+```
+
+The `rel="stylesheet"` attribute describes the relationship between the document and the linked resource.
+
+---
+
+## Linking JavaScript
+
+JavaScript can be included using the `<script>` element.
+
+For example:
+
+```html
+<script src="app.js"></script>
+```
+
+A common modern approach is:
+
+```html
+<script
+  src="app.js"
+  defer
+></script>
+```
+
+The `defer` attribute tells the browser to defer execution of the external script until after the document has been parsed.
+
+You will learn JavaScript in much more detail later.
+
+---
+
+## CSS and JavaScript together
+
+A typical document might look like:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Website</title>
+
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    >
+
+    <script
+      src="app.js"
+      defer
+    ></script>
+
+  </head>
+
+  <body>
+
+    <h1>Hello World</h1>
+
+    <p>
+      Welcome to my website.
+    </p>
+
+  </body>
+
+</html>
+```
+
+The responsibilities are:
+
+```text
+HTML       → structure
+CSS        → presentation
+JavaScript → behavior
+```
+
+---
+
+## The `<meta>` element
+
+The `<meta>` element provides metadata about the document.
+
+Examples include:
+
+```html
+<meta charset="UTF-8">
+```
+
+and:
+
+```html
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+```
+
+Meta elements are placed inside `<head>`.
+
+They do not normally create visible page content.
+
+---
+
+## Description metadata
+
+A page can provide a description using:
+
+```html
+<meta
+  name="description"
+  content="Learn HTML fundamentals through practical lessons and exercises."
+>
+```
+
+This provides metadata describing the page.
+
+Search engines may use such information in search-result presentation, although they decide how search results are ultimately displayed.
+
+---
+
+## Author metadata
+
+A document can also contain author metadata:
+
+```html
+<meta
+  name="author"
+  content="FullStack Academy"
+>
+```
+
+This identifies the author or organization associated with the document.
+
+It is metadata rather than visible page content.
+
+---
+
+## Robots metadata
+
+A page can provide instructions to search-engine crawlers using a robots meta tag.
+
+For example:
+
+```html
+<meta
+  name="robots"
+  content="index, follow"
+>
+```
+
+The exact behavior depends on the directives and the crawler.
+
+Search-engine control is an advanced topic and should be used carefully.
+
+---
+
+## The `<link>` element
+
+The `<link>` element connects the document to an external resource.
+
+For example:
+
+```html
+<link
+  rel="stylesheet"
+  href="styles.css"
+>
+```
+
+It is commonly used for:
+
+- Stylesheets
+- Favicons
+- Other related external resources
+
+---
+
+## Favicons
+
+A favicon is a small icon associated with a webpage.
+
+For example:
+
+```html
+<link
+  rel="icon"
+  href="/favicon.ico"
+>
+```
+
+The exact icon format and path depend on your project.
+
+Favicons are often visible in browser tabs and bookmarks.
+
+---
+
+## External resources and paths
+
+The path in:
+
+```html
+<link
+  rel="stylesheet"
+  href="styles.css"
+>
+```
+
+must point to the actual CSS file.
+
+For example:
+
+```text
+project/
+├── index.html
+└── styles.css
+```
+
+works with:
+
+```html
+href="styles.css"
+```
+
+But if the CSS file is inside a folder:
+
+```text
+project/
+├── index.html
+└── css/
+    └── styles.css
+```
+
+then use:
+
+```html
+href="css/styles.css"
+```
+
+Paths must match your actual project structure.
+
+---
+
+## HTML comments
+
+HTML comments can be written like this:
+
+```html
+<!-- This is a comment -->
+```
+
+Comments are not normally displayed as page content.
+
+They can be used to:
+
+- Explain code
+- Mark sections
+- Leave notes for developers
+- Temporarily disable small pieces of markup during development
+
+For example:
+
+```html
+<!-- Main navigation -->
+
+<nav>
+  ...
+</nav>
+```
+
+---
+
+## Comments are still sent to the browser
+
+HTML comments are not visible in the rendered page, but they are generally included in the downloaded HTML source.
+
+Do not put sensitive information inside comments.
+
+Avoid:
+
+```html
+<!-- Database password: secret123 -->
+```
+
+Never place passwords, API secrets, private keys, or other sensitive information in frontend HTML.
+
+---
+
+## Whitespace and indentation
+
+HTML ignores many spaces and line breaks when rendering normal text.
+
+For example:
+
+```html
+<p>Hello World</p>
+```
+
+and:
+
+```html
+<p>
+  Hello World
+</p>
+```
+
+represent the same paragraph content in normal circumstances.
+
+However, indentation is extremely useful for developers.
+
+Prefer:
+
+```html
+<main>
+
+  <section>
+
+    <h2>Courses</h2>
+
+    <p>
+      Learn web development.
+    </p>
+
+  </section>
+
+</main>
+```
+
+because the structure is easier to read.
+
+---
+
+## Formatting HTML consistently
+
+Use a consistent indentation style.
+
+For example:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>HTML Course</title>
+  </head>
+
+  <body>
+
+    <header>
+      <h1>HTML Course</h1>
+    </header>
+
+    <main>
+      <p>
+        Learn HTML step by step.
+      </p>
+    </main>
+
+  </body>
+
+</html>
+```
+
+Consistent formatting makes nested structures easier to understand.
+
+---
+
+## Document language and text direction
+
+The `lang` attribute identifies the document language.
+
+Some languages also require right-to-left text direction.
+
+For example:
+
+```html
+<html
+  lang="ar"
+  dir="rtl"
+>
+```
+
+For a typical English document:
+
+```html
+<html
+  lang="en"
+  dir="ltr"
+>
+```
+
+The `dir` attribute can be useful when the text direction needs to be explicitly specified.
+
+---
+
+## The `<base>` element
+
+The `<base>` element can define a base URL for relative URLs in a document.
+
+For example:
+
+```html
+<head>
+
+  <base href="https://example.com/">
+
+</head>
+```
+
+Then:
+
+```html
+<a href="courses">
+  Courses
+</a>
+```
+
+is resolved relative to the base URL.
+
+The `<base>` element affects relative URLs throughout the document, so use it carefully.
+
+---
+
+## Metadata and visible content
+
+Remember that not everything in `<head>` is visible.
+
+For example:
+
+```html
+<head>
+
+  <title>HTML Fundamentals</title>
+
+  <meta
+    name="description"
+    content="Learn HTML fundamentals."
+  >
+
+</head>
+```
+
+These describe the document.
+
+The user-facing content belongs in:
+
+```html
+<body>
+```
+
+For example:
+
+```html
+<body>
+
+  <h1>HTML Fundamentals</h1>
+
+  <p>
+    Start learning HTML.
+  </p>
+
+</body>
+```
+
+---
+
+## A complete modern HTML document
+
+Here is a practical starting template:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+      name="description"
+      content="Learn HTML through practical lessons."
+    >
+
+    <title>HTML Fundamentals</title>
+
+    <link
+      rel="stylesheet"
+      href="css/styles.css"
+    >
+
+    <script
+      src="js/app.js"
+      defer
+    ></script>
+
+  </head>
+
+  <body>
+
+    <header>
+
+      <h1>
+        HTML Fundamentals
+      </h1>
+
+      <nav aria-label="Main navigation">
+
+        <a href="/">
+          Home
+        </a>
+
+        <a href="/courses">
+          Courses
+        </a>
+
+      </nav>
+
+    </header>
+
+    <main>
+
+      <section>
+
+        <h2>
+          Start Learning
+        </h2>
+
+        <p>
+          Learn HTML structure and semantics.
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer>
+
+      <p>
+        © 2026 FullStack Academy
+      </p>
+
+    </footer>
+
+  </body>
+
+</html>
+```
+
+This template combines many concepts from the previous lessons.
+
+---
+
+## Building a document step by step
+
+When creating a new HTML page, you can follow this sequence.
+
+### Step 1: Add the DOCTYPE
+
+```html
+<!DOCTYPE html>
+```
+
+### Step 2: Create the root element
+
+```html
+<html lang="en">
+```
+
+### Step 3: Create the head
+
+```html
+<head>
+</head>
+```
+
+### Step 4: Add essential metadata
+
+```html
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+```
+
+### Step 5: Add the page title
+
+```html
+<title>My Webpage</title>
+```
+
+### Step 6: Create the body
+
+```html
+<body>
+</body>
+```
+
+### Step 7: Add semantic content
+
+```html
+<header>
+</header>
+
+<main>
+</main>
+
+<footer>
+</footer>
+```
+
+This creates a strong foundation for the page.
+
+---
+
+## HTML document validation
+
+Writing valid HTML is important.
+
+Common problems include:
+
+```text
+Missing closing tags
+Incorrect nesting
+Duplicate ids
+Invalid attributes
+Broken paths
+Incorrect element relationships
+```
+
+Modern browsers are often forgiving, but you should not rely on browser error recovery.
+
+Write valid, meaningful HTML from the beginning.
+
+---
+
+## Correct nesting
+
+HTML elements should be nested logically.
+
+Correct:
+
+```html
+<p>
+  This is <strong>important</strong>.
+</p>
+```
+
+Incorrect:
+
+```html
+<p>
+  This is <strong>important.
+</p>
+</strong>
+```
+
+The elements should close in the correct order.
+
+Think of nested elements like boxes:
+
+```text
+Outer box
+└── Inner box
+```
+
+The inner element should close before the outer element.
+
+---
+
+## Unique IDs
+
+An `id` should identify a unique element within the document.
+
+For example:
+
+```html
+<label for="email">
+  Email
+</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+>
+```
+
+Avoid using the same `id` for multiple unrelated elements.
+
+Incorrect:
+
+```html
+<input id="email">
+<input id="email">
+```
+
+Use unique IDs.
+
+---
+
+## HTML entities
+
+Some characters have special meaning in HTML.
+
+For example:
+
+```html
+&lt;
+&gt;
+&amp;
+&quot;
+```
+
+These represent:
+
+```text
+<   → &lt;
+>   → &gt;
+&   → &amp;
+"   → &quot;
+```
+
+For example:
+
+```html
+<p>
+  Use &lt;h1&gt; for the main heading.
+</p>
+```
+
+The browser displays:
+
+```text
+Use <h1> for the main heading.
+```
+
+You will encounter entities when displaying reserved characters or special symbols.
+
+---
+
+## Special characters and Unicode
+
+HTML documents using UTF-8 can directly contain many Unicode characters.
+
+For example:
+
+```html
+<p>
+  Price: ₹999
+</p>
+```
+
+or:
+
+```html
+<p>
+  Welcome to FullStack Academy — सीखें और बनाएं।
+</p>
+```
+
+Using:
+
+```html
+<meta charset="UTF-8">
+```
+
+helps the browser interpret the document correctly.
+
+---
+
+## Browser developer tools
+
+Your browser provides developer tools that can help you inspect HTML.
+
+You can usually open them using:
+
+```text
+F12
+```
+
+or:
+
+```text
+Ctrl + Shift + I
+```
+
+The Elements panel can show the document structure created by the browser.
+
+Developer tools are extremely useful for debugging HTML and CSS.
+
+---
+
+## View page source vs inspect element
+
+These two features are related but different.
+
+**View Page Source** shows the HTML source sent by the server.
+
+**Inspect Element** shows the current DOM representation after the browser has parsed the document and potentially after JavaScript has modified it.
+
+This distinction becomes increasingly important when you start working with JavaScript.
+
+---
+
+## Browser parsing
+
+The browser reads HTML and constructs a representation of the document called the **DOM**, or Document Object Model.
+
+For example:
+
+```html
+<h1>Hello</h1>
+<p>Welcome.</p>
+```
+
+is parsed into a document structure that JavaScript can later access and modify.
+
+You will study the DOM more deeply in JavaScript.
+
+---
+
+## A simple mental model
+
+Think of an HTML document as a building.
+
+```text
+DOCTYPE
+   ↓
+Building blueprint type
+
+html
+   ↓
+Entire building
+
+head
+   ↓
+Information about the building
+
+body
+   ↓
+Rooms and visible content
+```
+
+Then semantic elements describe the rooms:
+
+```text
+header
+nav
+main
+section
+article
+aside
+footer
+```
+
+This mental model can make document structure easier to understand.
+
+---
+
+## Practice
+
+Create a complete HTML document for a fictional FullStack Academy course page.
+
+Your document should contain:
+
+1. `<!DOCTYPE html>`.
+2. `<html lang="en">`.
+3. A `<head>`.
+4. UTF-8 character encoding.
+5. A viewport meta tag.
+6. A meaningful `<title>`.
+7. A meta description.
+8. A linked CSS file.
+9. A deferred JavaScript file.
+10. A `<header>`.
+11. A `<nav>`.
+12. A `<main>`.
+13. At least two `<section>` elements.
+14. An `<article>`.
+15. An `<aside>`.
+16. A `<footer>`.
+17. A logical heading hierarchy.
+18. An HTML comment.
+19. Correct nesting and indentation.
+
+<PracticeBox
+  title="Build a complete HTML document"
+  description="Create a complete, well-structured HTML page using the document structure and semantic elements from this lesson."
+  hint="Start with DOCTYPE, html, head, and body. Add metadata first, then build the visible page using semantic HTML."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which element contains the main visible content of an HTML document?"
+  options={[
+    "<head>",
+    "<meta>",
+    "<body>",
+    "<html>"
+  ]}
+  answer={2}
+  explanation="The body element contains the document's main visible page content."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="What is the purpose of <!DOCTYPE html>?"
+  options={[
+    "It creates the page title",
+    "It declares the document type and enables standards mode",
+    "It creates the body",
+    "It loads CSS"
+  ]}
+  answer={1}
+  explanation="The DOCTYPE declaration tells the browser to interpret the document using the modern HTML standards mode."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="Which element defines the title shown in a browser tab?"
+  options={[
+    "<h1>",
+    "<header>",
+    "<title>",
+    "<name>"
+  ]}
+  answer={2}
+  explanation="The title element defines the document title, which browsers commonly display in the tab."
+/>
+
+---
+
+## Try it yourself
+
+Create your own HTML starter template from memory.
+
+Your final document should contain:
+
+```text
+DOCTYPE
+html
+├── head
+│   ├── charset
+│   ├── viewport
+│   ├── description
+│   └── title
+│
+└── body
+    ├── header
+    │   └── nav
+    ├── main
+    │   ├── section
+    │   ├── article
+    │   └── aside
+    └── footer
+```
+
+Then connect:
+
+```text
+styles.css
+app.js
+```
+
+Use `defer` for the external JavaScript file.
+
+Finally, open the page in your browser and inspect the document using Developer Tools.
+
+<TryIt
+  title="Build your HTML starter template"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Forgetting the DOCTYPE
+
+Avoid starting a new document without:
+
+```html
+<!DOCTYPE html>
+```
+
+Use it as the first line.
+
+---
+
+### Mistake 2: Putting visible content inside `<head>`
+
+Avoid:
+
+```html
+<head>
+
+  <h1>Welcome</h1>
+
+</head>
+```
+
+Visible page content belongs in `<body>`.
+
+---
+
+### Mistake 3: Forgetting the viewport metadata
+
+For responsive webpages, include:
+
+```html
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+```
+
+---
+
+### Mistake 4: Confusing `<title>` with `<h1>`
+
+These are different:
+
+```html
+<title>
+  HTML Fundamentals
+</title>
+```
+
+and:
+
+```html
+<h1>
+  Learn HTML Fundamentals
+</h1>
+```
+
+The first describes the document.
+
+The second is a visible page heading.
+
+---
+
+### Mistake 5: Incorrectly nesting elements
+
+Avoid:
+
+```html
+<p>
+  <strong>Hello</p>
+</strong>
+```
+
+Prefer:
+
+```html
+<p>
+  <strong>Hello</strong>
+</p>
+```
+
+Close nested elements in the correct order.
+
+---
+
+### Mistake 6: Duplicate IDs
+
+Avoid:
+
+```html
+<input id="username">
+<input id="username">
+```
+
+IDs should be unique within the document.
+
+---
+
+### Mistake 7: Putting secrets in HTML comments
+
+Avoid:
+
+```html
+<!-- API key: abc123 -->
+```
+
+Frontend source and comments should never contain private credentials.
+
+---
+
+### Mistake 8: Using `<div>` for every structural area
+
+Avoid creating the entire page with:
+
+```html
+<div class="header">
+<div class="nav">
+<div class="main">
+<div class="footer">
+```
+
+when semantic elements accurately describe those areas.
+
+Prefer:
+
+```html
+<header>
+<nav>
+<main>
+<footer>
+```
+
+when appropriate.
+
+---
+
+### Mistake 9: Broken resource paths
+
+If your project contains:
+
+```text
+project/
+├── index.html
+├── css/
+│   └── styles.css
+└── js/
+    └── app.js
+```
+
+then use:
+
+```html
+<link
+  rel="stylesheet"
+  href="css/styles.css"
+>
+
+<script
+  src="js/app.js"
+  defer
+></script>
+```
+
+The path must match the actual project structure.
+
+---
+
+## Key takeaway
+
+A modern HTML document has a clear structure:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+    ...
+  </head>
+
+  <body>
+    ...
+  </body>
+
+</html>
+```
+
+Remember:
+
+```text
+DOCTYPE → declares the document type
+html     → root element
+head     → document metadata
+body     → visible page content
+```
+
+Important document metadata includes:
+
+```html
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Page Title</title>
+```
+
+And a well-structured body can use:
+
+```text
+header
+nav
+main
+section
+article
+aside
+footer
+```
+
+The most important principle is:
+
+> **Build the document structure according to meaning, then use CSS and JavaScript to control presentation and behavior.**
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Create a complete HTML document from scratch.
+- Explain `<!DOCTYPE html>`.
+- Explain the `<html>` root element.
+- Use the `lang` attribute.
+- Understand `<head>` and `<body>`.
+- Add UTF-8 character encoding.
+- Add viewport metadata.
+- Use `<title>`.
+- Understand `<title>` vs `<h1>`.
+- Add meta descriptions.
+- Link external CSS.
+- Link external JavaScript.
+- Understand `defer`.
+- Add favicons.
+- Write HTML comments safely.
+- Understand whitespace and indentation.
+- Use `lang` and `dir` appropriately.
+- Understand the purpose of `<base>`.
+- Use semantic page structure.
+- Avoid duplicate IDs.
+- Nest elements correctly.
+- Understand HTML entities.
+- Understand the basic idea of the DOM.
+- Use browser Developer Tools to inspect HTML.
+- Recognize the difference between page source and the inspected DOM.
+
+If you can create a complete HTML document with correct metadata, semantic structure, external CSS and JavaScript, and properly nested elements, you have a strong foundation for building real webpages.
+
+---
+
+## Next lesson
+
+You have now covered the core foundations of HTML.
+
+In the next stage, we will begin connecting HTML with **CSS** and learn how to turn structured HTML into polished, responsive interfaces.
+
+You will learn:
+
+```text
+CSS syntax
+Selectors
+Colors
+Fonts
+Spacing
+Box model
+Display
+Positioning
+Flexbox
+Grid
+Responsive design
+```
+
+HTML provides the structure.
+
+CSS will give that structure its visual design.

@@ -1,0 +1,621 @@
+# HTML Headings
+
+HTML headings are used to create a **clear hierarchy for the content of a webpage**.
+
+HTML provides six heading levels:
+
+```html
+<h1>Main Heading</h1>
+<h2>Section Heading</h2>
+<h3>Subsection Heading</h3>
+<h4>Level Four Heading</h4>
+<h5>Level Five Heading</h5>
+<h6>Level Six Heading</h6>
+```
+
+The headings range from `<h1>` to `<h6>`.
+
+`<h1>` represents the highest-level heading, while `<h6>` represents the lowest-level heading.
+
+---
+
+## Why headings matter
+
+Headings are not simply large pieces of text.
+
+They describe the **structure and hierarchy of your content**.
+
+For example:
+
+```html
+<h1>My Portfolio</h1>
+
+<h2>About Me</h2>
+
+<h2>My Projects</h2>
+
+<h3>Project One</h3>
+
+<h3>Project Two</h3>
+
+<h2>Contact</h2>
+```
+
+This creates a structure like:
+
+```text
+My Portfolio
+├── About Me
+├── My Projects
+│   ├── Project One
+│   └── Project Two
+└── Contact
+```
+
+This structure makes the page easier for people and browsers to understand.
+
+---
+
+## The `<h1>` element
+
+`<h1>` represents the highest-level heading.
+
+For example:
+
+```html
+<h1>Learn Web Development</h1>
+```
+
+It can represent the main heading of a page.
+
+A course page might use:
+
+```html
+<h1>HTML Course</h1>
+```
+
+A portfolio page might use:
+
+```html
+<h1>Alex's Portfolio</h1>
+```
+
+The exact content depends on what the page represents.
+
+---
+
+## The `<h2>` element
+
+`<h2>` is commonly used for major sections underneath the main heading.
+
+For example:
+
+```html
+<h1>My Portfolio</h1>
+
+<h2>About Me</h2>
+
+<h2>Projects</h2>
+
+<h2>Contact</h2>
+```
+
+Each `<h2>` represents a major section of the page.
+
+---
+
+## The `<h3>` element
+
+`<h3>` can be used for subsections inside an `<h2>` section.
+
+For example:
+
+```html
+<h1>My Portfolio</h1>
+
+<h2>Projects</h2>
+
+<h3>Website Project</h3>
+
+<h3>Mobile App Project</h3>
+
+<h2>Contact</h2>
+```
+
+The structure is:
+
+```text
+h1
+│
+├── h2
+│   ├── h3
+│   └── h3
+│
+└── h2
+```
+
+---
+
+## The `<h4>`, `<h5>`, and `<h6>` elements
+
+The remaining heading levels are useful when content has deeper levels of hierarchy.
+
+For example:
+
+```html
+<h2>JavaScript</h2>
+
+<h3>Functions</h3>
+
+<h4>Function Parameters</h4>
+
+<h5>Default Parameters</h5>
+
+<h6>Advanced Examples</h6>
+```
+
+You do not need to use all six heading levels on every page.
+
+Use them when your content actually requires that level of organization.
+
+---
+
+## Heading hierarchy
+
+A good heading hierarchy should represent the relationships between sections.
+
+For example:
+
+```html
+<h1>Web Development</h1>
+
+<h2>Frontend Development</h2>
+
+<h3>HTML</h3>
+
+<h3>CSS</h3>
+
+<h3>JavaScript</h3>
+
+<h2>Backend Development</h2>
+
+<h3>Node.js</h3>
+
+<h3>Databases</h3>
+```
+
+The hierarchy is:
+
+```text
+Web Development
+├── Frontend Development
+│   ├── HTML
+│   ├── CSS
+│   └── JavaScript
+└── Backend Development
+    ├── Node.js
+    └── Databases
+```
+
+This is much clearer than choosing heading levels randomly.
+
+---
+
+## Do not choose headings based only on size
+
+A common beginner mistake is choosing a heading because it looks large or small.
+
+For example:
+
+```html
+<h1>This looks large</h1>
+```
+
+You should not use `<h1>` simply because you want large text.
+
+The purpose of a heading is to communicate **content hierarchy**.
+
+If you need to change its visual size, use CSS.
+
+For example:
+
+```css
+h2 {
+  font-size: 2rem;
+}
+```
+
+HTML describes meaning.
+
+CSS controls presentation.
+
+---
+
+## Headings and accessibility
+
+Headings are important for accessibility.
+
+People using screen readers can use headings to understand and navigate the structure of a webpage.
+
+For example:
+
+```text
+h1 → Main topic
+  h2 → Major section
+    h3 → Subsection
+  h2 → Another major section
+```
+
+A logical heading structure helps users understand where they are within the page.
+
+---
+
+## Heading hierarchy is not just visual
+
+Consider:
+
+```html
+<h1>HTML Course</h1>
+
+<h2>Elements</h2>
+
+<h2>Attributes</h2>
+
+<h2>Links</h2>
+```
+
+This communicates that all three topics are major sections of the HTML course.
+
+Compare that with:
+
+```html
+<h1>HTML Course</h1>
+
+<h4>Elements</h4>
+
+<h2>Attributes</h2>
+
+<h6>Links</h6>
+```
+
+The second structure does not clearly communicate the intended hierarchy.
+
+Choose heading levels based on **meaning**, not appearance.
+
+---
+
+## Can you have more than one `<h1>`?
+
+HTML allows multiple `<h1>` elements in some contexts, and modern HTML does not impose the old rule that a document can contain only one `<h1>`.
+
+However, for a simple webpage or beginner project, using a clear primary `<h1>` is usually the easiest and most understandable approach.
+
+For example:
+
+```html
+<h1>My Portfolio</h1>
+
+<h2>About Me</h2>
+<h2>Projects</h2>
+<h2>Contact</h2>
+```
+
+This provides a simple and predictable hierarchy.
+
+---
+
+## Headings inside sections
+
+Headings can be used to introduce sections of content.
+
+For example:
+
+```html
+<section>
+  <h2>About Me</h2>
+</section>
+
+<section>
+  <h2>My Projects</h2>
+</section>
+```
+
+The section provides grouping, while the heading describes the section.
+
+This becomes especially useful when building semantic HTML layouts.
+
+---
+
+## A real webpage example
+
+Imagine a developer portfolio.
+
+```html
+<h1>Alex — Full-Stack Developer</h1>
+
+<h2>About Me</h2>
+
+<h2>Skills</h2>
+
+<h3>Frontend</h3>
+
+<h3>Backend</h3>
+
+<h3>Databases</h3>
+
+<h2>Projects</h2>
+
+<h3>Learning Platform</h3>
+
+<h3>E-Commerce Website</h3>
+
+<h2>Contact</h2>
+```
+
+The hierarchy clearly communicates the organization of the portfolio.
+
+---
+
+## Headings with other elements
+
+Headings normally introduce other content.
+
+For example:
+
+```html
+<h1>HTML Course</h1>
+
+<h2>HTML Elements</h2>
+
+<p>
+  HTML elements are the building blocks of webpages.
+</p>
+
+<h2>HTML Attributes</h2>
+
+<p>
+  Attributes provide additional information about elements.
+</p>
+```
+
+The paragraphs belong conceptually to the sections introduced by the headings.
+
+The `<p>` element itself will be covered in the next lesson.
+
+---
+
+## Practice
+
+Create a heading hierarchy for a personal portfolio.
+
+Your structure should contain:
+
+1. One main `<h1>` for your portfolio.
+2. At least three `<h2>` sections.
+3. At least two `<h3>` subsections under one `<h2>`.
+4. A logical relationship between every heading level.
+
+For example, you might create:
+
+```text
+Portfolio
+├── About Me
+├── Skills
+│   ├── Frontend
+│   └── Backend
+└── Projects
+```
+
+Try writing the HTML yourself before looking at the examples above.
+
+<PracticeBox
+  title="Build a heading hierarchy"
+  description="Create a logical heading structure for your own portfolio using h1, h2, and h3."
+  hint="Start with one h1. Use h2 for major sections and h3 for subsections inside an h2 section."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which element represents the highest-level HTML heading?"
+  options={[
+    "<h6>",
+    "<heading>",
+    "<h1>",
+    "<head>"
+  ]}
+  answer={2}
+  explanation="HTML provides six heading levels from h1 through h6. h1 represents the highest-level heading."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="What should determine which heading level you use?"
+  options={[
+    "How large you want the text to look",
+    "The content hierarchy and meaning",
+    "The color of the text",
+    "The length of the heading"
+  ]}
+  answer={1}
+  explanation="Heading levels should communicate the hierarchy and relationship between sections. CSS should be used to control visual appearance."
+/>
+
+---
+
+## Try it yourself
+
+Create the heading structure for your own personal website.
+
+Think about the relationship between:
+
+```text
+Main page topic
+    ↓
+Major sections
+    ↓
+Subsections
+```
+
+Then implement that hierarchy using `<h1>`, `<h2>`, and `<h3>`.
+
+<TryIt
+  title="Build a heading hierarchy"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Using headings only because they look large
+
+Avoid:
+
+```html
+<h1>Small piece of text</h1>
+```
+
+just because you want large text.
+
+Use CSS when you need to control the visual size.
+
+---
+
+### Mistake 2: Randomly jumping between heading levels
+
+Avoid:
+
+```html
+<h1>Portfolio</h1>
+<h4>Projects</h4>
+<h2>Contact</h2>
+```
+
+Prefer:
+
+```html
+<h1>Portfolio</h1>
+<h2>Projects</h2>
+<h2>Contact</h2>
+```
+
+Use `<h3>` when a section actually contains a subsection.
+
+---
+
+### Mistake 3: Using `<h1>` for every section
+
+Avoid:
+
+```html
+<h1>About Me</h1>
+<h1>Skills</h1>
+<h1>Projects</h1>
+```
+
+A clearer simple structure is:
+
+```html
+<h1>My Portfolio</h1>
+
+<h2>About Me</h2>
+<h2>Skills</h2>
+<h2>Projects</h2>
+```
+
+---
+
+### Mistake 4: Using CSS instead of meaningful HTML
+
+Avoid creating visual headings using only a generic element:
+
+```html
+<div class="large-title">
+  My Portfolio
+</div>
+```
+
+When the content is actually a heading, use a heading element:
+
+```html
+<h1>My Portfolio</h1>
+```
+
+Then style it with CSS.
+
+---
+
+## Key takeaway
+
+HTML provides six heading levels:
+
+```text
+<h1> → highest-level heading
+<h2> → major section
+<h3> → subsection
+<h4> → deeper subsection
+<h5> → deeper level
+<h6> → lowest heading level
+```
+
+The most important rule is:
+
+> **Choose a heading based on its meaning and place in the content hierarchy, not simply because of how it looks.**
+
+Remember:
+
+```text
+HTML → structure and meaning
+CSS  → visual appearance
+```
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Explain what HTML headings are.
+- Identify all six heading levels.
+- Use `<h1>` for the primary heading.
+- Use `<h2>` for major sections.
+- Use `<h3>` for subsections.
+- Understand deeper heading levels.
+- Build a logical heading hierarchy.
+- Explain why heading structure matters for accessibility.
+- Understand why CSS should control visual heading size.
+- Avoid using heading elements randomly.
+
+If you can create a logical heading hierarchy for a real webpage, you're ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Paragraphs**.
+
+You will learn how to create and structure written content using:
+
+```html
+<p>
+  This is a paragraph.
+</p>
+```
+
+We will explore:
+
+- Paragraph structure
+- Paragraph spacing
+- Line breaks
+- The `<br>` element
+- The `<hr>` element
+- Text flow
+- Whitespace
+- Special characters
+- Readable text structure
+- Common paragraph mistakes

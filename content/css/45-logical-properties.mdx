@@ -1,0 +1,133 @@
+---
+title: "Logical Properties"
+description: "Build writing-mode-aware interfaces using logical dimensions, spacing, borders, positioning, and internationalization-friendly CSS."
+---
+
+# Logical Properties
+
+## 1. Physical versus logical directions
+
+Physical properties assume screen sides:
+
+```css
+margin-left: 1rem;
+padding-right: 1rem;
+```
+
+Logical properties describe relationships to writing directions:
+
+```css
+margin-inline-start: 1rem;
+padding-inline-end: 1rem;
+```
+
+## 2. Block and inline axes
+
+A useful mental model:
+
+```text
+block axis → direction blocks stack
+inline axis → direction text flows
+```
+
+Then:
+
+```css
+.card {
+  padding-block: 1.5rem;
+  padding-inline: 1rem;
+}
+```
+
+## 3. Logical borders
+
+```css
+.card {
+  border-inline-start: 3px solid currentColor;
+}
+```
+
+This expresses a start-side accent without hard-coding left.
+
+## 4. Logical sizing
+
+Properties such as:
+
+```css
+inline-size
+block-size
+min-inline-size
+max-inline-size
+```
+
+can express dimensions in terms of writing axes.
+
+## 5. Logical positioning
+
+```css
+.badge {
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+}
+```
+
+This is useful for reusable components that may appear in different writing directions.
+
+## 6. Why internationalization matters
+
+A component built entirely around left/right assumptions may require many overrides in a right-to-left interface.
+
+Logical properties reduce those assumptions.
+
+## 7. Migration strategy
+
+Start with reusable components and directional declarations:
+
+```text
+margin-left/right
+padding-left/right
+border-left/right
+left/right
+```
+
+Replace them with logical properties where the design intent is directional rather than physically fixed.
+
+<PracticeBox
+  title="Convert a component to logical CSS"
+  description="Rewrite a navigation and card component using logical spacing, borders, dimensions, and positioning. Then test with a right-to-left writing direction."
+  hint="Think in start/end and block/inline relationships."
+/>
+
+<Quiz
+  question="Which property is a logical counterpart to margin-left?"
+  options={["margin-inline-start", "margin-horizontal", "margin-start-left", "margin-side-left"]}
+  answer={0}
+  explanation="margin-inline-start describes the start side of the inline axis."
+/>
+
+<TryIt title="Build direction-aware CSS" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Logical Properties**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

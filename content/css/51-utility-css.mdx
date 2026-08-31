@@ -1,0 +1,152 @@
+---
+title: "Utility CSS"
+description: "Understand utility-first and custom utility approaches, composition, trade-offs, naming, layers, and hybrid component architectures."
+---
+
+# Utility CSS
+
+## 1. What utility CSS is
+
+A utility class performs a focused styling responsibility:
+
+```css
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.gap-md {
+  gap: 1rem;
+}
+```
+
+Utilities can be composed in markup.
+
+## 2. Benefits
+
+Utilities can provide:
+
+- Consistent values
+- Fast composition
+- Small focused rules
+- Reusable design decisions
+
+## 3. Trade-offs
+
+This:
+
+```html
+<div class="p-6 rounded-2xl shadow-lg">
+```
+
+may be fast to write but can become difficult to understand when a component requires dozens of utility classes.
+
+A semantic component:
+
+```html
+<div class="course-card">
+```
+
+communicates purpose more clearly.
+
+## 4. Hybrid architecture
+
+A real project can combine:
+
+```text
+Base
++
+Components
++
+Utilities
+```
+
+For example, a component owns its structure while a utility handles text alignment or a one-off layout adjustment.
+
+## 5. Custom utilities
+
+If you create your own utility layer, use a controlled vocabulary:
+
+```css
+.container { }
+.text-center { }
+.sr-only { }
+.gap-md { }
+```
+
+Do not generate utilities for every possible CSS property without a design-system reason.
+
+## 6. Layers
+
+Utilities can have deliberate cascade priority:
+
+```css
+@layer utilities {
+  .text-center {
+    text-align: center;
+  }
+}
+```
+
+## 7. Choosing component versus utility
+
+Ask:
+
+```text
+Is this a reusable semantic component?
+→ component class
+
+Is this a small reusable styling operation?
+→ utility
+
+Is this a global element default?
+→ base
+```
+
+<PracticeBox
+  title="Design a utility layer"
+  description="Create utilities for text alignment, spacing, display, and gaps, then combine them with a semantic course-card component."
+  hint="Keep each utility focused and predictable."
+/>
+
+<Quiz
+  question="What is a utility class?"
+  options={[
+    "A small reusable styling rule with a focused responsibility",
+    "An entire page component",
+    "A JavaScript module",
+    "A database record"
+  ]}
+  answer={0}
+  explanation="Utility classes generally provide one focused styling behavior."
+/>
+
+<TryIt title="Compose utilities with components" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Utility CSS**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

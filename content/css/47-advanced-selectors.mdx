@@ -1,0 +1,136 @@
+---
+title: "Advanced CSS Selectors"
+description: "Master attribute selectors, :is, :where, :has, combinators, relational selection, specificity, and selector architecture."
+---
+
+# Advanced CSS Selectors
+
+## 1. Attribute selectors
+
+```css
+input[type="email"] {
+  ...
+}
+```
+
+Attribute selectors can express meaningful relationships between an element and its attributes.
+
+## 2. Combinators
+
+Important relationships include:
+
+```css
+.card > .title { }
+.card .title { }
+.card + .card { }
+.card ~ .card { }
+```
+
+Understand whether you need a direct child, descendant, adjacent sibling, or general sibling.
+
+## 3. `:is()`
+
+Group related selectors:
+
+```css
+:is(h1, h2, h3) {
+  line-height: 1.1;
+}
+```
+
+This reduces repetition.
+
+## 4. `:where()`
+
+```css
+:where(.card h2) {
+  margin: 0;
+}
+```
+
+`:where()` intentionally has zero specificity, making it useful for low-priority defaults.
+
+## 5. `:has()`
+
+Relational selection:
+
+```css
+.card:has(img) {
+  padding-top: 0;
+}
+```
+
+Or form state:
+
+```css
+.field:has(input:invalid) {
+  ...
+}
+```
+
+This can allow CSS to respond to descendants without JavaScript used solely for presentation.
+
+## 6. Selector architecture
+
+Powerful selectors should not become an excuse for deep coupling.
+
+Prefer:
+
+```css
+.course-card__title
+```
+
+when a semantic component class expresses the same relationship.
+
+## 7. Specificity
+
+Remember that `:is()` and `:has()` have specificity behavior based on their arguments, while `:where()` contributes zero specificity.
+
+## 8. Debugging
+
+Advanced selectors can be difficult to reason about. Use Developer Tools to confirm:
+
+- Which element matches
+- Which selector wins
+- Which declaration is crossed out
+- Which layer contains the rule
+
+<PracticeBox
+  title="Practice advanced selectors"
+  description="Build a component set using attribute selectors, :is(), :where(), and :has(). For every advanced selector, explain why it is clearer than a JavaScript class toggle or deeply nested selector."
+  hint="Use advanced selectors only when they express a real relationship."
+/>
+
+<Quiz
+  question="Which pseudo-class can select an element based on a matching relative selector?"
+  options={[":has()", ":empty()", ":root()", ":target()"]}
+  answer={0}
+  explanation=":has() provides relational selection based on a relative selector."
+/>
+
+<TryIt title="Explore relational CSS selectors" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Advanced CSS Selectors**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

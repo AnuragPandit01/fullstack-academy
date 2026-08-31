@@ -1,0 +1,143 @@
+---
+title: "Mobile-First Design"
+description: "Build constrained layouts first, then progressively enhance them for larger screens while preserving accessibility and maintainability."
+---
+
+# Mobile-First Design
+
+## 1. What mobile-first means
+
+Mobile-first means the base stylesheet starts with the constrained layout and larger layouts progressively add available-space enhancements.
+
+```css
+.card {
+  display: block;
+  padding: 1rem;
+}
+
+@media (min-width: 50rem) {
+  .card {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+  }
+}
+```
+
+It does not mean:
+
+> Only design for phones.
+
+## 2. Why constrained layouts are useful
+
+Limited width forces decisions about:
+
+- Content hierarchy
+- Essential actions
+- Navigation
+- Touch targets
+- Text measure
+- Spacing
+
+These decisions often produce a cleaner desktop layout too.
+
+## 3. Mobile-first does not mean fixed mobile sizes
+
+Avoid:
+
+```css
+.container {
+  width: 390px;
+}
+```
+
+Prefer:
+
+```css
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+```
+
+## 4. Progressive enhancement
+
+A good progression can be:
+
+```text
+normal flow
+↓
+fluid width
+↓
+Flexbox/Grid
+↓
+larger-screen composition
+↓
+optional visual enhancement
+```
+
+This keeps the basic experience functional.
+
+## 5. Touch and keyboard interaction
+
+Do not make controls tiny merely because the screen is small. Consider usable target sizes, visible focus, and enough separation between interactive controls.
+
+## 6. Testing
+
+Test:
+
+```text
+small viewport
+intermediate viewport
+large viewport
+zoom
+large text
+keyboard
+touch
+reduced motion
+long content
+```
+
+<PracticeBox
+  title="Build a mobile-first course card"
+  description="Create a card that stacks on small screens and becomes a two-column layout only when there is enough room. Test it with long titles and descriptions."
+  hint="Write the narrow layout first and add only the enhancements you actually need."
+/>
+
+<Quiz
+  question="What does mobile-first describe?"
+  options={[
+    "Starting with a constrained layout and progressively enhancing larger layouts",
+    "Supporting only phones",
+    "Using only pixel units",
+    "Avoiding responsive CSS"
+  ]}
+  answer={0}
+  explanation="Mobile-first starts with the constrained experience and enhances it as more space becomes available."
+/>
+
+<TryIt title="Build a mobile-first component" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Mobile-First Design**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

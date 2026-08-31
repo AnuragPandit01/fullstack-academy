@@ -1,0 +1,1161 @@
+# HTML Images
+
+Images are an important part of modern websites.
+
+They can help users understand information, recognize products, explore places, follow instructions, and connect with visual content.
+
+HTML provides the `<img>` element for displaying images.
+
+In this lesson, you will learn how to add images to webpages, use image paths correctly, write useful alternative text, control image dimensions, and make images meaningful and accessible.
+
+---
+
+## The `<img>` element
+
+A basic image looks like this:
+
+```html
+<img
+  src="photo.jpg"
+  alt="A photograph of a mountain"
+>
+```
+
+The `<img>` element displays an image.
+
+Two attributes are especially important:
+
+```text
+src → tells the browser where the image is
+alt → provides alternative text
+```
+
+---
+
+## The `src` attribute
+
+The `src` attribute specifies the location of the image.
+
+For example:
+
+```html
+<img
+  src="profile.jpg"
+  alt="Profile photograph"
+>
+```
+
+The browser looks for:
+
+```text
+profile.jpg
+```
+
+at the location specified by the `src` value.
+
+The source can point to a local file or another URL.
+
+---
+
+## Using an image from a folder
+
+Suppose your project looks like this:
+
+```text
+project/
+├── index.html
+└── images/
+    └── profile.jpg
+```
+
+The image can be displayed with:
+
+```html
+<img
+  src="images/profile.jpg"
+  alt="Profile photograph"
+>
+```
+
+The path is relative to the HTML document.
+
+---
+
+## Using a root-relative path
+
+On a website, you may also use a root-relative path:
+
+```html
+<img
+  src="/images/profile.jpg"
+  alt="Profile photograph"
+>
+```
+
+The leading `/` means that the path starts from the website root.
+
+The exact path structure depends on how your website is organized.
+
+---
+
+## Using an external image URL
+
+An image can also come from another URL:
+
+```html
+<img
+  src="https://example.com/images/photo.jpg"
+  alt="Example photograph"
+>
+```
+
+However, external images depend on the availability and permissions of the external resource.
+
+For projects you control, keeping important assets within your own project or trusted asset storage is usually easier to manage.
+
+---
+
+## The `alt` attribute
+
+The `alt` attribute provides alternative text for an image.
+
+Example:
+
+```html
+<img
+  src="developer.jpg"
+  alt="Developer working on a laptop"
+>
+```
+
+Alternative text is important because not every user can see the image.
+
+It can be used when:
+
+- The image fails to load.
+- A screen reader is being used.
+- Images are disabled.
+- The visual information needs a textual alternative.
+
+---
+
+## Writing good alt text
+
+Good alt text should communicate the useful meaning of the image.
+
+For example:
+
+```html
+<img
+  src="team.jpg"
+  alt="Four developers discussing a project around a table"
+>
+```
+
+This is more useful than:
+
+```html
+<img
+  src="team.jpg"
+  alt="image"
+>
+```
+
+The goal is not to describe every tiny visual detail.
+
+Describe the information that matters in the context of the page.
+
+---
+
+## Do not start alt text with "Image of"
+
+You usually don't need to write:
+
+```html
+alt="Image of a developer working"
+```
+
+Prefer:
+
+```html
+alt="Developer working on a laptop"
+```
+
+Screen readers already identify the element as an image in many contexts.
+
+Keep the alternative text concise and meaningful.
+
+---
+
+## Decorative images
+
+Some images are purely decorative and do not provide useful information.
+
+For example:
+
+```html
+<img
+  src="decorative-line.svg"
+  alt=""
+>
+```
+
+An empty `alt` value tells assistive technology that the image does not need to be announced as meaningful content.
+
+Do not omit `alt` completely for an ordinary `<img>`.
+
+Compare:
+
+```html
+<img src="decorative-line.svg">
+```
+
+with:
+
+```html
+<img
+  src="decorative-line.svg"
+  alt=""
+>
+```
+
+The second clearly communicates that the image is intentionally decorative.
+
+---
+
+## Images used as links
+
+An image can be placed inside an anchor element.
+
+For example:
+
+```html
+<a href="/profile">
+  <img
+    src="profile.jpg"
+    alt="View Alex's profile"
+  >
+</a>
+```
+
+In this case, the alternative text should communicate the purpose of the link.
+
+The image is not just a photograph; it is also the interactive content of the link.
+
+---
+
+## Image dimensions
+
+You can specify image dimensions using `width` and `height`.
+
+For example:
+
+```html
+<img
+  src="photo.jpg"
+  alt="Mountain landscape"
+  width="800"
+  height="500"
+>
+```
+
+These values describe the intended rendered dimensions.
+
+Providing dimensions can also help the browser reserve space for the image before it finishes loading.
+
+---
+
+## Width and height do not replace responsive design
+
+A fixed width does not automatically make an image responsive.
+
+CSS is commonly used to make images fit within their containers.
+
+For example:
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+
+This allows the image to shrink when the available space is smaller than the image.
+
+You will learn more about responsive images and CSS later.
+
+---
+
+## Preserving the image's proportions
+
+When changing image dimensions, avoid accidentally stretching the image.
+
+For example:
+
+```css
+img {
+  width: 100%;
+  height: auto;
+}
+```
+
+The browser can maintain the image's natural aspect ratio.
+
+If you intentionally want a fixed visual area, CSS properties such as `object-fit` can be used.
+
+Example:
+
+```css
+img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+}
+```
+
+CSS controls the visual presentation.
+
+---
+
+## The `<figure>` element
+
+The `<figure>` element represents self-contained content, such as an image, illustration, diagram, or code example.
+
+For example:
+
+```html
+<figure>
+  <img
+    src="mountain.jpg"
+    alt="Snow-covered mountain at sunrise"
+  >
+</figure>
+```
+
+A figure is useful when the image is treated as an independent piece of content.
+
+---
+
+## The `<figcaption>` element
+
+The `<figcaption>` element provides a caption for a `<figure>`.
+
+Example:
+
+```html
+<figure>
+
+  <img
+    src="mountain.jpg"
+    alt="Snow-covered mountain at sunrise"
+  >
+
+  <figcaption>
+    A mountain landscape photographed at sunrise.
+  </figcaption>
+
+</figure>
+```
+
+The caption can provide information that belongs specifically to the figure.
+
+---
+
+## `alt` text and captions are different
+
+A caption and alternative text serve different purposes.
+
+For example:
+
+```html
+<figure>
+
+  <img
+    src="team.jpg"
+    alt="Four developers discussing a project"
+  >
+
+  <figcaption>
+    The development team during the 2026 planning session.
+  </figcaption>
+
+</figure>
+```
+
+The `alt` text provides an alternative for the image.
+
+The caption provides visible contextual information about the figure.
+
+Do not automatically copy the caption into the `alt` attribute.
+
+Choose each based on its purpose.
+
+---
+
+## Image file formats
+
+Different image formats are useful for different situations.
+
+Common formats include:
+
+```text
+JPEG / JPG → photographs
+PNG        → transparency and lossless graphics
+GIF        → simple animations and legacy graphics
+SVG        → scalable vector graphics
+WebP       → efficient modern web images
+AVIF       → highly efficient modern image format
+```
+
+The best format depends on the type of image and browser/project requirements.
+
+---
+
+## Raster vs vector images
+
+There are two broad categories of digital images.
+
+### Raster images
+
+Raster images are made from pixels.
+
+Common examples:
+
+```text
+JPEG
+PNG
+WebP
+AVIF
+GIF
+```
+
+If a raster image is enlarged too much, it can become blurry or pixelated.
+
+### Vector images
+
+Vector images are represented using mathematical shapes.
+
+SVG is a common vector format:
+
+```text
+SVG
+```
+
+Vector graphics can scale to different sizes without the same pixelation problem associated with raster images.
+
+SVG is especially useful for:
+
+- Logos
+- Icons
+- Simple illustrations
+- Diagrams
+
+---
+
+## Choosing the right image size
+
+Avoid using a huge image when a much smaller image is sufficient.
+
+For example, if a card displays an image at roughly:
+
+```text
+400 × 300
+```
+
+there may be little benefit in loading an unnecessarily huge source image.
+
+Large images can increase:
+
+- Page weight
+- Download time
+- Data usage
+- Rendering work
+
+Optimizing images is an important part of web performance.
+
+---
+
+## Image paths and case sensitivity
+
+Be careful with filenames and paths.
+
+For example:
+
+```html
+<img src="images/Profile.jpg" alt="Profile">
+```
+
+is not necessarily the same resource as:
+
+```html
+<img src="images/profile.jpg" alt="Profile">
+```
+
+Many production environments use case-sensitive filesystems.
+
+Keep filenames and paths consistent.
+
+---
+
+## Spaces in filenames
+
+Avoid unnecessarily complicated image filenames.
+
+Prefer:
+
+```text
+profile-photo.jpg
+course-banner.webp
+developer-working.png
+```
+
+over:
+
+```text
+my profile photo final version 2.jpg
+```
+
+Simple filenames are easier to reference and maintain.
+
+---
+
+## Images that fail to load
+
+If the `src` path is incorrect:
+
+```html
+<img
+  src="wrong-folder/photo.jpg"
+  alt="Mountain landscape"
+>
+```
+
+the browser cannot load the intended image.
+
+The `alt` text can still communicate something useful to users.
+
+This is another reason why meaningful alternative text matters.
+
+---
+
+## Image loading
+
+The browser needs to download an image before it can display it.
+
+For images that are below the initial viewport, the `loading` attribute can request lazy loading:
+
+```html
+<img
+  src="gallery/photo.jpg"
+  alt="Mountain landscape"
+  loading="lazy"
+>
+```
+
+Lazy loading can help avoid downloading off-screen images immediately.
+
+Do not blindly lazy-load every image.
+
+Images that are important to the initial page view may need different treatment.
+
+---
+
+## The `decoding` attribute
+
+The `decoding` attribute provides a hint about how the browser should decode the image.
+
+For example:
+
+```html
+<img
+  src="photo.jpg"
+  alt="Mountain landscape"
+  decoding="async"
+>
+```
+
+This can be useful as part of image performance optimization, although browsers are free to make their own decisions.
+
+---
+
+## The `loading` attribute values
+
+Common values include:
+
+```text
+lazy  → request lazy loading
+eager → request immediate loading
+```
+
+For example:
+
+```html
+<img
+  src="hero.jpg"
+  alt="Learning platform dashboard"
+  loading="eager"
+>
+```
+
+and:
+
+```html
+<img
+  src="gallery.jpg"
+  alt="Course project"
+  loading="lazy"
+>
+```
+
+The appropriate choice depends on where and how the image is used.
+
+---
+
+## Responsive images with `srcset`
+
+For more advanced responsive image delivery, HTML provides `srcset`.
+
+For example:
+
+```html
+<img
+  src="small.jpg"
+  srcset="
+    small.jpg 480w,
+    medium.jpg 800w,
+    large.jpg 1200w
+  "
+  alt="Mountain landscape"
+>
+```
+
+The browser can use the available information to choose an appropriate image resource.
+
+This can reduce unnecessary downloads on devices that do not need a very large image.
+
+---
+
+## The `sizes` attribute
+
+When using width-based `srcset` values, `sizes` can provide information about how much space the image is expected to occupy.
+
+Example:
+
+```html
+<img
+  src="medium.jpg"
+  srcset="
+    small.jpg 480w,
+    medium.jpg 800w,
+    large.jpg 1200w
+  "
+  sizes="(max-width: 600px) 100vw, 50vw"
+  alt="Mountain landscape"
+>
+```
+
+This is more advanced responsive-image functionality.
+
+You will encounter it more often when optimizing production websites.
+
+---
+
+## Art direction with `<picture>`
+
+The `<picture>` element can provide different image resources for different situations.
+
+For example:
+
+```html
+<picture>
+
+  <source
+    media="(max-width: 600px)"
+    srcset="portrait.jpg"
+  >
+
+  <img
+    src="landscape.jpg"
+    alt="Developer working at a desk"
+  >
+
+</picture>
+```
+
+The browser can use the source that matches the conditions.
+
+The `<img>` element inside `<picture>` remains important because it provides the fallback image and the alternative text.
+
+---
+
+## Modern image formats with `<picture>`
+
+You can also use `<picture>` to provide modern formats with a fallback.
+
+For example:
+
+```html
+<picture>
+
+  <source
+    srcset="photo.avif"
+    type="image/avif"
+  >
+
+  <source
+    srcset="photo.webp"
+    type="image/webp"
+  >
+
+  <img
+    src="photo.jpg"
+    alt="Mountain landscape"
+  >
+
+</picture>
+```
+
+The browser can choose a supported source and fall back to the `<img>` resource when necessary.
+
+---
+
+## Images and accessibility
+
+Images should always be considered in the context of the content.
+
+Ask:
+
+```text
+Does this image communicate information?
+```
+
+If yes, provide meaningful `alt` text.
+
+If it is purely decorative:
+
+```html
+alt=""
+```
+
+If the image is a link:
+
+```html
+<a href="/profile">
+  <img
+    src="profile.jpg"
+    alt="View Alex's profile"
+  >
+</a>
+```
+
+Make sure the alternative text communicates the link's purpose.
+
+---
+
+## A complete image example
+
+Here is a practical example:
+
+```html
+<figure>
+
+  <img
+    src="images/web-development.jpg"
+    alt="Developer writing code on a laptop"
+    width="1200"
+    height="800"
+    loading="lazy"
+  >
+
+  <figcaption>
+    Practicing web development with HTML, CSS, and JavaScript.
+  </figcaption>
+
+</figure>
+```
+
+This example combines:
+
+```text
+src
+alt
+width
+height
+loading
+figure
+figcaption
+```
+
+---
+
+## Images in a course card
+
+Images are commonly used in cards.
+
+For example:
+
+```html
+<article>
+
+  <img
+    src="images/html-course.jpg"
+    alt="HTML course illustration"
+    width="600"
+    height="400"
+  >
+
+  <h2>HTML Fundamentals</h2>
+
+  <p>
+    Learn the structure of modern webpages.
+  </p>
+
+  <a href="/courses/html">
+    Start HTML Course
+  </a>
+
+</article>
+```
+
+The image supports the content of the card.
+
+The heading and link provide the primary information and action.
+
+---
+
+## Practice
+
+Create an image section for a personal portfolio.
+
+Your section should contain:
+
+1. An image using `<img>`.
+2. A correct relative image path.
+3. Meaningful `alt` text.
+4. `width` and `height`.
+5. `loading="lazy"` for a non-hero image.
+6. A `<figure>`.
+7. A `<figcaption>`.
+8. An image that links to another page.
+
+Try building it yourself before looking at the complete example.
+
+<PracticeBox
+  title="Build an accessible image section"
+  description="Create a figure containing an image, meaningful alternative text, dimensions, a caption, and a link."
+  hint="Start with figure and img. Add src, alt, width, and height first, then add the caption and link."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which attribute specifies the location of an image?"
+  options={[
+    "href",
+    "src",
+    "path",
+    "url"
+  ]}
+  answer={1}
+  explanation="The src attribute specifies the source or location of an image resource."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="What is the main purpose of the alt attribute on an image?"
+  options={[
+    "To make the image larger",
+    "To change the image color",
+    "To provide alternative text for the image",
+    "To create an animation"
+  ]}
+  answer={2}
+  explanation="The alt attribute provides a textual alternative that can communicate the useful meaning of an image."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="Which element is used to provide a caption for a figure?"
+  options={[
+    "<caption>",
+    "<description>",
+    "<figcaption>",
+    "<label>"
+  ]}
+  answer={2}
+  explanation="The figcaption element provides a caption for a figure element."
+/>
+
+---
+
+## Try it yourself
+
+Create a small course card for an HTML course.
+
+Include:
+
+- A course image
+- Meaningful alt text
+- Width and height
+- A course title
+- A short description
+- A link to the course
+
+Then convert the image section into a `<figure>` with a caption.
+
+<TryIt
+  title="Build an accessible course card"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Forgetting `alt`
+
+Avoid:
+
+```html
+<img src="profile.jpg">
+```
+
+Prefer:
+
+```html
+<img
+  src="profile.jpg"
+  alt="Profile photograph"
+>
+```
+
+For decorative images, use:
+
+```html
+<img
+  src="decoration.svg"
+  alt=""
+>
+```
+
+---
+
+### Mistake 2: Using meaningless alt text
+
+Avoid:
+
+```html
+<img
+  src="developer.jpg"
+  alt="image"
+>
+```
+
+Prefer:
+
+```html
+<img
+  src="developer.jpg"
+  alt="Developer working on a laptop"
+>
+```
+
+---
+
+### Mistake 3: Repeating "image of"
+
+Avoid:
+
+```html
+alt="Image of a developer working"
+```
+
+Prefer:
+
+```html
+alt="Developer working on a laptop"
+```
+
+Keep the alternative text concise.
+
+---
+
+### Mistake 4: Using huge images unnecessarily
+
+Avoid loading a very large image when the page only needs a small version.
+
+Choose appropriately sized and optimized assets.
+
+---
+
+### Mistake 5: Stretching images
+
+Avoid forcing unrelated dimensions that distort the image:
+
+```css
+img {
+  width: 500px;
+  height: 100px;
+}
+```
+
+Prefer preserving the aspect ratio:
+
+```css
+img {
+  width: 100%;
+  height: auto;
+}
+```
+
+---
+
+### Mistake 6: Using `<img>` for decorative design elements
+
+If something is purely decorative, consider whether it should be an HTML image at all.
+
+Sometimes CSS backgrounds or other styling techniques are more appropriate.
+
+If a decorative image is still represented with `<img>`, use:
+
+```html
+alt=""
+```
+
+---
+
+### Mistake 7: Confusing `alt` text with a caption
+
+These are different:
+
+```html
+<img
+  src="team.jpg"
+  alt="Four developers discussing a project"
+>
+```
+
+and:
+
+```html
+<figcaption>
+  Development team during the planning session.
+</figcaption>
+```
+
+The first provides an alternative for the image.
+
+The second provides visible contextual information.
+
+---
+
+## Key takeaway
+
+The `<img>` element displays images:
+
+```html
+<img
+  src="photo.jpg"
+  alt="Description of the image"
+>
+```
+
+Important image concepts include:
+
+```text
+src         → image source
+alt         → alternative text
+width       → intended width
+height      → intended height
+loading     → loading behavior
+srcset      → responsive image sources
+sizes       → expected rendered size
+figure      → self-contained visual content
+figcaption  → figure caption
+picture     → multiple image sources
+```
+
+Remember:
+
+```text
+Meaningful image → useful alt text
+Decorative image → alt=""
+```
+
+And for responsive presentation:
+
+```text
+HTML → image structure and meaning
+CSS  → visual sizing and layout
+```
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Create images with `<img>`.
+- Explain the purpose of `src`.
+- Write meaningful `alt` text.
+- Identify decorative images.
+- Use `alt=""` for decorative images.
+- Use relative image paths.
+- Understand absolute image URLs.
+- Use `width` and `height`.
+- Understand basic responsive image styling.
+- Use `<figure>` and `<figcaption>`.
+- Explain the difference between alt text and captions.
+- Understand common image formats.
+- Distinguish raster and vector images.
+- Understand `loading="lazy"`.
+- Recognize the purpose of `srcset` and `sizes`.
+- Understand the basic purpose of `<picture>`.
+- Build accessible image content.
+
+If you can create an accessible image section with a figure, caption, meaningful alternative text, and a sensible image path, you're ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Lists**.
+
+You will learn how to organize related information using:
+
+```html
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+```
+
+and:
+
+```html
+<ol>
+  <li>Plan</li>
+  <li>Build</li>
+  <li>Test</li>
+</ol>
+```
+
+We will explore:
+
+- Unordered lists
+- Ordered lists
+- List items
+- Nested lists
+- Description lists
+- Navigation lists
+- When to use each list type
+- Common list mistakes
+- Practical examples

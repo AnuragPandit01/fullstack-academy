@@ -1,0 +1,1414 @@
+---
+title: "Introduction to JavaScript"
+description: "Understand what JavaScript is, why it exists, where it runs, and how it became a core part of modern web development."
+---
+
+# Introduction to JavaScript
+
+JavaScript is a programming language used to add behavior, logic, and interactivity to software.
+
+If HTML gives a webpage its structure and CSS controls its presentation, JavaScript allows the page to **respond, calculate, decide, communicate, and change**.
+
+A simple way to think about the three technologies is:
+
+```text
+HTML       → Structure
+CSS        → Presentation
+JavaScript → Behavior and Logic
+```
+
+But JavaScript is much more than a language for making buttons work. Modern JavaScript is used in browsers, servers, command-line tools, desktop applications, mobile applications, automation, testing, and many other environments.
+
+---
+
+# What Is JavaScript?
+
+JavaScript is a high-level, dynamically typed programming language with first-class functions and support for multiple programming styles.
+
+For a beginner, the most useful definition is simpler:
+
+> JavaScript is a language that lets you write instructions that a JavaScript runtime can execute.
+
+For example:
+
+```js
+console.log("Hello, JavaScript!");
+```
+
+This tells the runtime to call `console.log()` and display a message.
+
+JavaScript can also perform calculations:
+
+```js
+const price = 100;
+const quantity = 3;
+
+const total = price * quantity;
+
+console.log(total);
+```
+
+The result is:
+
+```text
+300
+```
+
+The important idea is that JavaScript does not merely display information. It can **process information and make decisions**.
+
+---
+
+# Why Was JavaScript Created?
+
+The early web was largely document-oriented. HTML could describe content and links, but webpages needed a way to respond dynamically to user actions.
+
+JavaScript was created to provide programming capabilities in the browser.
+
+Over time, JavaScript evolved from a relatively small browser scripting language into a general-purpose language supported by many runtimes.
+
+Today, JavaScript can power:
+
+```text
+Interactive webpages
+Web applications
+Browser extensions
+Servers
+Command-line tools
+Build tools
+Testing tools
+Automation
+Desktop applications
+Mobile applications
+```
+
+The language itself is standardized through ECMAScript, while different environments provide additional APIs and capabilities.
+
+---
+
+# JavaScript Is Not the Same Thing as the Browser
+
+This distinction is extremely important.
+
+JavaScript is the **programming language**.
+
+The browser is an **environment that can execute JavaScript and provide additional APIs**.
+
+For example:
+
+```js
+const message = "Hello";
+
+console.log(message);
+```
+
+`console.log()` is provided by the runtime environment.
+
+In a browser, JavaScript can also interact with browser APIs such as:
+
+```text
+document
+window
+localStorage
+fetch
+setTimeout
+Web APIs
+```
+
+These are not all part of the core JavaScript language itself.
+
+A useful mental model is:
+
+```text
+JavaScript language
+        +
+Runtime environment
+        +
+Environment APIs
+        =
+What your application can do
+```
+
+---
+
+# JavaScript in a Browser
+
+A browser can load JavaScript from an HTML document.
+
+For example:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Example</title>
+</head>
+<body>
+
+  <h1>Hello</h1>
+
+  <script>
+    console.log("JavaScript is running!");
+  </script>
+
+</body>
+</html>
+```
+
+The browser parses the HTML and encounters the `<script>` element.
+
+It can then execute the JavaScript code.
+
+Open the browser's Developer Tools and look at the Console. You should see:
+
+```text
+JavaScript is running!
+```
+
+---
+
+# External JavaScript Files
+
+As applications become larger, JavaScript should normally be placed in separate files.
+
+HTML:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Page</title>
+</head>
+<body>
+
+  <h1>My Website</h1>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+JavaScript:
+
+```js
+console.log("External JavaScript is running!");
+```
+
+This separation gives us:
+
+```text
+HTML       → Structure
+CSS        → Styling
+JavaScript → Behavior
+```
+
+It also makes larger projects easier to organize and maintain.
+
+---
+
+# Your First JavaScript Program
+
+Let's begin with a very small program.
+
+```js
+console.log("Hello, world!");
+```
+
+The string:
+
+```js
+"Hello, world!"
+```
+
+is the data we want to display.
+
+The function call:
+
+```js
+console.log(...)
+```
+
+asks the runtime to write the value to the console.
+
+This is one of the first tools you should become comfortable with because the console is extremely useful when learning and debugging JavaScript.
+
+Try changing the message:
+
+```js
+console.log("I am learning JavaScript.");
+console.log("I can write programs.");
+console.log("Practice makes progress.");
+```
+
+---
+
+# JavaScript Can Store Information
+
+Programs need to remember values.
+
+JavaScript allows us to create variables.
+
+```js
+let name = "Anurag";
+let age = 20;
+
+console.log(name);
+console.log(age);
+```
+
+Here:
+
+```text
+name → "Anurag"
+age  → 20
+```
+
+Variables will be studied in much greater detail in the next lesson.
+
+For now, understand the basic idea:
+
+> A variable gives a value a name so that the program can use that value later.
+
+---
+
+# JavaScript Can Make Decisions
+
+Programs often need to choose what to do.
+
+For example:
+
+```js
+const age = 20;
+
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+```
+
+The program evaluates a condition and chooses one branch.
+
+This is the foundation of conditional logic.
+
+Later, you will learn how to build much more complex decision-making systems.
+
+---
+
+# JavaScript Can Repeat Work
+
+Instead of writing the same instruction repeatedly:
+
+```js
+console.log(1);
+console.log(2);
+console.log(3);
+console.log(4);
+console.log(5);
+```
+
+we can use a loop:
+
+```js
+for (let number = 1; number <= 5; number++) {
+  console.log(number);
+}
+```
+
+The loop lets JavaScript repeat an operation according to a rule.
+
+Loops are essential when working with collections of data.
+
+---
+
+# JavaScript Can Create Reusable Logic
+
+Functions allow us to group instructions into reusable units.
+
+```js
+function greet() {
+  console.log("Hello!");
+}
+
+greet();
+greet();
+greet();
+```
+
+Instead of rewriting the instructions three times, we define them once and call the function whenever we need them.
+
+Functions become one of the most important concepts in the entire JavaScript curriculum.
+
+---
+
+# JavaScript Can Work With Data
+
+Consider a shopping cart:
+
+```js
+const prices = [499, 799, 299];
+
+const total = prices[0] + prices[1] + prices[2];
+
+console.log(total);
+```
+
+JavaScript can work with collections such as arrays and structured data such as objects.
+
+For example:
+
+```js
+const product = {
+  name: "Laptop",
+  price: 50000,
+  inStock: true
+};
+
+console.log(product.name);
+console.log(product.price);
+```
+
+These concepts become fundamental when building real applications.
+
+---
+
+# JavaScript Can Respond to Users
+
+Suppose a webpage contains a button:
+
+```html
+<button id="helloButton">Say Hello</button>
+```
+
+JavaScript can respond when the user clicks it:
+
+```js
+const button = document.querySelector("#helloButton");
+
+button.addEventListener("click", function () {
+  console.log("Button clicked!");
+});
+```
+
+Now JavaScript is interacting with the webpage and responding to user input.
+
+This is where JavaScript becomes particularly powerful in frontend development.
+
+---
+
+# JavaScript Can Change a Webpage
+
+Consider:
+
+```html
+<h1 id="title">Original Title</h1>
+```
+
+JavaScript can change it:
+
+```js
+const title = document.querySelector("#title");
+
+title.textContent = "New Title";
+```
+
+The page changes without requiring a complete page reload.
+
+This ability comes from JavaScript interacting with the DOM, which we will study extensively later.
+
+---
+
+# JavaScript Can Communicate With Servers
+
+Modern applications frequently communicate with backend services.
+
+For example:
+
+```js
+fetch("/api/products")
+  .then(response => response.json())
+  .then(products => {
+    console.log(products);
+  });
+```
+
+The program can request data from a server and process the response.
+
+This is how frontend applications can work with:
+
+```text
+Users
+Products
+Orders
+Payments
+Messages
+Profiles
+Search results
+Application data
+```
+
+Fetching data and asynchronous programming will be covered later in the course.
+
+---
+
+# Where JavaScript Runs
+
+JavaScript requires a runtime environment.
+
+Common environments include:
+
+## Browsers
+
+Examples include browsers that provide JavaScript engines and Web APIs.
+
+A browser can execute JavaScript associated with a webpage.
+
+## Server environments
+
+JavaScript can also run outside the browser using JavaScript runtimes.
+
+This makes it possible to build server-side applications with JavaScript.
+
+## Other environments
+
+JavaScript runtimes can also be embedded into different tools and applications.
+
+The important distinction is:
+
+```text
+JavaScript = language
+Runtime     = environment that executes JavaScript
+APIs        = additional capabilities supplied by environment
+```
+
+---
+
+# JavaScript Engines
+
+A JavaScript engine is software that parses and executes JavaScript.
+
+Different environments can use different engines.
+
+For example, modern browsers use highly optimized JavaScript engines.
+
+You do not need to understand engine implementation details to begin programming, but it is useful to know that your source code is processed by an engine rather than being executed directly by the computer as raw JavaScript text.
+
+A simplified model is:
+
+```text
+JavaScript source
+       ↓
+Parsing
+       ↓
+Internal representation
+       ↓
+Execution / optimization
+       ↓
+Program behavior
+```
+
+Actual engine implementations are considerably more sophisticated.
+
+---
+
+# JavaScript and ECMAScript
+
+You will encounter two related terms:
+
+```text
+JavaScript
+ECMAScript
+```
+
+ECMAScript is the standardized language specification.
+
+JavaScript is an implementation and ecosystem built around that language specification.
+
+When people say:
+
+> "Modern JavaScript"
+
+they commonly mean the language features and practices supported by current JavaScript environments.
+
+You will eventually encounter features such as:
+
+```js
+const
+let
+arrow functions
+template literals
+destructuring
+modules
+optional chaining
+nullish coalescing
+async / await
+classes
+```
+
+We will learn these progressively rather than trying to memorize everything at once.
+
+---
+
+# JavaScript Is Dynamically Typed
+
+JavaScript is dynamically typed.
+
+That means a variable can hold a value of one type and later hold a value of another type.
+
+For example:
+
+```js
+let value = 100;
+
+console.log(value);
+
+value = "Hello";
+
+console.log(value);
+```
+
+The variable now contains a string instead of a number.
+
+This flexibility is useful, but it also means developers must understand JavaScript's type behavior carefully.
+
+We will study data types and type conversion in depth later.
+
+---
+
+# JavaScript Is Case-Sensitive
+
+JavaScript distinguishes between uppercase and lowercase letters.
+
+These are different identifiers:
+
+```js
+const name = "A";
+const Name = "B";
+const NAME = "C";
+```
+
+Therefore:
+
+```js
+console.log(name);
+console.log(Name);
+console.log(NAME);
+```
+
+prints different values.
+
+This is a small detail that causes many beginner mistakes.
+
+---
+
+# Whitespace and Formatting
+
+JavaScript generally does not require indentation to determine blocks in the same way that Python does.
+
+For example:
+
+```js
+if (true) {
+  console.log("Hello");
+}
+```
+
+Formatting the code clearly makes it easier to understand.
+
+Prefer readable code:
+
+```js
+const total = price * quantity;
+```
+
+rather than unnecessarily compressed code:
+
+```js
+const total=price*quantity;
+```
+
+Both can represent valid JavaScript, but the first is easier to read and maintain.
+
+---
+
+# Comments
+
+Comments allow developers to leave notes in source code.
+
+Single-line comment:
+
+```js
+// Calculate the total price
+const total = price * quantity;
+```
+
+Multi-line comment:
+
+```js
+/*
+  Calculate the total price
+  using the product price
+  and quantity.
+*/
+const total = price * quantity;
+```
+
+Comments should explain useful intent when necessary.
+
+Do not comment every obvious line:
+
+```js
+// Create a variable called name
+const name = "Alex";
+```
+
+The code already communicates that.
+
+---
+
+# Statements and Expressions
+
+Two terms you will encounter frequently are **statement** and **expression**.
+
+An expression produces a value.
+
+```js
+10 + 20
+```
+
+produces:
+
+```text
+30
+```
+
+A variable declaration is a statement:
+
+```js
+const total = 30;
+```
+
+You do not need to master the distinction immediately, but understanding these terms becomes increasingly useful as JavaScript becomes more advanced.
+
+---
+
+# A Small Complete Example
+
+Let's combine several beginner concepts.
+
+```js
+const productName = "Keyboard";
+const price = 1500;
+const quantity = 2;
+
+const total = price * quantity;
+
+console.log("Product:", productName);
+console.log("Quantity:", quantity);
+console.log("Total:", total);
+
+if (total >= 2000) {
+  console.log("Large order");
+} else {
+  console.log("Regular order");
+}
+```
+
+The program:
+
+1. Stores product information.
+2. Calculates a total.
+3. Displays the information.
+4. Makes a decision based on the total.
+
+This small example already demonstrates the basic nature of programming:
+
+```text
+Input / Data
+     ↓
+Processing
+     ↓
+Decision
+     ↓
+Output
+```
+
+---
+
+# Another Example: Simple Grade Checker
+
+```js
+const marks = 82;
+
+if (marks >= 90) {
+  console.log("Grade A+");
+} else if (marks >= 80) {
+  console.log("Grade A");
+} else if (marks >= 70) {
+  console.log("Grade B");
+} else if (marks >= 60) {
+  console.log("Grade C");
+} else {
+  console.log("Needs improvement");
+}
+```
+
+Notice how the program converts a numeric value into a meaningful result.
+
+Later, we can turn this logic into a reusable function:
+
+```js
+function getGrade(marks) {
+  if (marks >= 90) {
+    return "A+";
+  }
+
+  if (marks >= 80) {
+    return "A";
+  }
+
+  if (marks >= 70) {
+    return "B";
+  }
+
+  return "Needs improvement";
+}
+
+console.log(getGrade(82));
+```
+
+This is an example of how JavaScript concepts build on each other.
+
+---
+
+# Debugging Your First Program
+
+Consider this code:
+
+```js
+const name = "Alex";
+
+console.log(nam);
+```
+
+What happens?
+
+The program attempts to use:
+
+```js
+nam
+```
+
+but the declared variable is:
+
+```js
+name
+```
+
+This produces an error because the names do not match.
+
+A beginner debugging process should be:
+
+```text
+1. Read the error message.
+2. Find the referenced line.
+3. Check the spelling.
+4. Check variable names.
+5. Check the surrounding code.
+6. Run the program again.
+```
+
+Do not be afraid of errors.
+
+Errors are information that help you locate problems.
+
+---
+
+# Example: Finding a Logic Error
+
+Not every bug produces an error message.
+
+Consider:
+
+```js
+const price = 500;
+const quantity = 3;
+
+const total = price + quantity;
+
+console.log(total);
+```
+
+The program can execute, but the result is:
+
+```text
+503
+```
+
+The intended calculation was probably:
+
+```text
+500 × 3 = 1500
+```
+
+The correct code is:
+
+```js
+const total = price * quantity;
+```
+
+This is a **logic error**.
+
+A program can therefore be:
+
+```text
+Syntactically valid
+        +
+Executable
+        +
+Still wrong
+```
+
+Learning to identify logic errors is a major part of becoming a good programmer.
+
+---
+
+# JavaScript Development Workflow
+
+A simple beginner workflow is:
+
+```text
+Write code
+   ↓
+Run code
+   ↓
+Observe result
+   ↓
+Find problems
+   ↓
+Fix code
+   ↓
+Run again
+```
+
+For browser development:
+
+```text
+Write HTML/CSS/JS
+        ↓
+Open in browser
+        ↓
+Use Developer Tools
+        ↓
+Inspect Console
+        ↓
+Test interaction
+        ↓
+Fix problems
+        ↓
+Repeat
+```
+
+Programming is iterative.
+
+You should expect to write code, test it, discover problems, and improve it.
+
+---
+
+# Practice: Your First JavaScript Programs
+
+## Practice 1 — Introduction message
+
+Write JavaScript that prints:
+
+```text
+I am learning JavaScript.
+```
+
+Then print two more messages of your choice.
+
+---
+
+## Practice 2 — Personal information
+
+Create variables for:
+
+```text
+name
+age
+city
+```
+
+Print all three values.
+
+Example output:
+
+```text
+Name: Alex
+Age: 21
+City: Delhi
+```
+
+---
+
+## Practice 3 — Basic calculation
+
+Create variables for:
+
+```text
+price
+quantity
+```
+
+Calculate and print the total.
+
+Try changing the values and run the program again.
+
+---
+
+## Practice 4 — Rectangle
+
+Create:
+
+```text
+length
+width
+```
+
+Calculate:
+
+```text
+area
+```
+
+Use:
+
+```text
+area = length × width
+```
+
+Then print the result.
+
+---
+
+## Practice 5 — Temperature
+
+Create a Celsius temperature:
+
+```js
+const celsius = 30;
+```
+
+Convert it to Fahrenheit using:
+
+```text
+F = (C × 9 / 5) + 32
+```
+
+Print the result.
+
+---
+
+# Practice: Decision Making
+
+## Practice 6 — Adult checker
+
+Create an `age` variable.
+
+Print:
+
+```text
+Adult
+```
+
+when the age is 18 or greater.
+
+Otherwise print:
+
+```text
+Minor
+```
+
+---
+
+## Practice 7 — Positive or negative
+
+Create a number.
+
+Determine whether it is:
+
+```text
+Positive
+Negative
+Zero
+```
+
+---
+
+## Practice 8 — Even or odd
+
+Create a number and determine whether it is:
+
+```text
+Even
+Odd
+```
+
+Do not hard-code the answer.
+
+---
+
+# Practice: Debugging
+
+Find and fix the mistakes.
+
+## Debugging Challenge 1
+
+```js
+const price = 100;
+const quantity = 5;
+
+const total = price + quantity;
+
+console.log(total);
+```
+
+The expected result is:
+
+```text
+500
+```
+
+What should change?
+
+---
+
+## Debugging Challenge 2
+
+```js
+const userName = "Alex";
+
+console.log(username);
+```
+
+Find the problem.
+
+---
+
+## Debugging Challenge 3
+
+```js
+const age = 20;
+
+if (age >= 18) {
+console.log("Adult");
+```
+
+Find the syntax problem.
+
+---
+
+# Output Prediction
+
+Before running each example, predict the output.
+
+## Question 1
+
+```js
+const x = 10;
+const y = 20;
+
+console.log(x + y);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+const name = "Java";
+console.log(name + "Script");
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+const price = 100;
+const quantity = 2;
+
+console.log(price * quantity);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+const age = 17;
+
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+```
+
+What is printed?
+
+---
+
+# Mini Challenge — Student Result
+
+Create a small JavaScript program that stores:
+
+```text
+student name
+marks in three subjects
+```
+
+Calculate:
+
+```text
+total marks
+average marks
+```
+
+Then display:
+
+```text
+Student name
+Total
+Average
+```
+
+Finally, decide whether the student passed.
+
+For this first challenge, define passing as an average of at least `40`.
+
+Do not copy a complete solution. Build it yourself using the concepts introduced in this lesson.
+
+---
+
+# Mini Challenge — Shopping Bill
+
+Create a program for a simple shopping bill.
+
+Store:
+
+```text
+Product name
+Price
+Quantity
+```
+
+Calculate the total.
+
+Then apply a discount:
+
+```text
+If total >= 5000
+→ 10% discount
+
+Otherwise
+→ no discount
+```
+
+Display:
+
+```text
+Product
+Quantity
+Original total
+Discount
+Final total
+```
+
+Try the program with at least three different combinations of values.
+
+---
+
+# Common Beginner Mistakes
+
+### 1. Confusing `=` with comparison
+
+Assignment:
+
+```js
+let age = 20;
+```
+
+Comparison:
+
+```js
+age === 20;
+```
+
+These are different operations.
+
+---
+
+### 2. Misspelling variable names
+
+```js
+const username = "Alex";
+
+console.log(userName);
+```
+
+JavaScript is case-sensitive, so these names are different.
+
+---
+
+### 3. Assuming every bug creates an error
+
+This code runs:
+
+```js
+const total = price + quantity;
+```
+
+but it may still represent incorrect logic.
+
+Always ask:
+
+> Does the program produce the result I actually intended?
+
+---
+
+### 4. Trying to memorize everything
+
+Do not attempt to memorize the entire language.
+
+Instead:
+
+```text
+Understand
+→ Practice
+→ Build
+→ Make mistakes
+→ Debug
+→ Repeat
+```
+
+Programming ability comes from using concepts repeatedly.
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain what JavaScript is.
+- Explain the difference between JavaScript, a runtime, and environment APIs.
+- Recognize how JavaScript is used in web development.
+- Run a basic JavaScript program.
+- Use `console.log()`.
+- Understand the basic idea of variables.
+- Understand that JavaScript can calculate, make decisions, repeat work, and respond to users.
+- Recognize basic syntax and logic errors.
+- Use browser Developer Tools at a basic level.
+- Write small JavaScript programs independently.
+- Explain why practice and debugging are part of programming.
+
+---
+
+# Knowledge Check
+
+<Quiz
+  question="What is JavaScript primarily used for?"
+  options={[
+    "Only defining the structure of a webpage",
+    "Only changing the colors of a webpage",
+    "Writing program logic and behavior",
+    "Only storing images"
+  ]}
+  answer={2}
+  explanation="JavaScript is a programming language used to create logic, behavior, interaction, data processing, and much more."
+/>
+
+<Quiz
+  question="Which statement best describes the relationship between JavaScript and a browser?"
+  options={[
+    "JavaScript and the browser are exactly the same thing",
+    "The browser can provide an environment in which JavaScript executes",
+    "JavaScript is a browser extension",
+    "Browsers cannot execute JavaScript"
+  ]}
+  answer={1}
+  explanation="A browser provides a runtime environment for JavaScript and also exposes browser-specific APIs."
+/>
+
+<Quiz
+  question="Which code prints a message to the console?"
+  options={[
+    'print("Hello")',
+    'console.log("Hello")',
+    'echo("Hello")',
+    'message("Hello")'
+  ]}
+  answer={1}
+  explanation="console.log() is commonly used to write values and messages to the JavaScript console."
+/>
+
+<Quiz
+  question="A program runs without a syntax error but calculates the wrong total. What kind of problem can this be?"
+  options={[
+    "Logic error",
+    "HTML error",
+    "Network cable error",
+    "CSS selector error"
+  ]}
+  answer={0}
+  explanation="A logic error occurs when a program executes but does not produce the intended result."
+/>
+
+<PracticeBox
+  title="Build your first JavaScript program"
+  description="Create a small program that stores personal information, performs a calculation, makes one decision, and prints the results."
+  hint="Write the program yourself first. Use the examples in this lesson only as references. Then change the values and test multiple cases."
+/>
+
+<TryIt title="Experiment with your first JavaScript code" />
+
+---
+
+# Final Challenge
+
+Without copying a complete solution, create a **Student Performance Calculator**.
+
+Your program should:
+
+1. Store a student's name.
+2. Store marks for at least three subjects.
+3. Calculate the total.
+4. Calculate the average.
+5. Determine pass or fail.
+6. Print a readable report.
+7. Test the program with at least three different students or sets of marks.
+
+Then deliberately introduce one bug and practice finding it using the console and your own reasoning.
+
+This is your first opportunity to practice the complete programming cycle:
+
+```text
+Plan
+→ Write
+→ Run
+→ Observe
+→ Debug
+→ Improve
+→ Test again
+```
+
+---
+
+# Next Lesson
+
+Continue to **Variables** to learn how JavaScript stores, names, changes, and manages values inside programs.

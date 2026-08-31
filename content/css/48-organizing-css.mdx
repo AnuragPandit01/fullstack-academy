@@ -1,0 +1,149 @@
+---
+title: "Organizing CSS"
+description: "Design maintainable CSS architecture using layers, tokens, base styles, layouts, components, utilities, and controlled overrides."
+---
+
+# Organizing CSS
+
+## 1. CSS architecture is about ownership
+
+A stylesheet becomes difficult when nobody knows which rule owns a visual decision.
+
+A practical architecture might contain:
+
+```text
+Reset
+Tokens
+Base
+Layout
+Components
+Utilities
+Overrides
+```
+
+The exact structure should match the project.
+
+## 2. Base styles
+
+Base styles define sensible element defaults:
+
+```css
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+```
+
+Keep these rules intentionally broad and predictable.
+
+## 3. Layout styles
+
+Layout rules describe page-level relationships:
+
+```css
+.page {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+}
+```
+
+Avoid putting component-specific decoration into a global layout layer.
+
+## 4. Components
+
+Component styles describe reusable UI:
+
+```css
+.course-card { }
+.course-card__title { }
+.course-card__actions { }
+```
+
+A component should not require a specific page ancestor to work.
+
+## 5. Utilities
+
+Utilities are small focused rules:
+
+```css
+.text-center { text-align: center; }
+.sr-only { ... }
+```
+
+Use them intentionally rather than generating endless one-property classes without a design reason.
+
+## 6. Layers
+
+Cascade layers can make the architecture explicit:
+
+```css
+@layer reset, base, components, utilities;
+```
+
+## 7. Refactoring process
+
+When CSS becomes messy:
+
+1. Identify duplicated values.
+2. Identify broad selectors.
+3. Identify component ownership.
+4. Extract meaningful tokens.
+5. Reduce specificity.
+6. Introduce layers where useful.
+7. Delete obsolete overrides.
+8. Test every affected state.
+
+## 8. Architecture is a team tool
+
+The best architecture is one another developer can understand quickly. A theoretically clever system that requires constant explanation is often worse than a simpler one with clear conventions.
+
+<PracticeBox
+  title="Refactor a messy stylesheet"
+  description="Take a stylesheet containing duplicated colors, deeply nested selectors, scattered media queries, and overrides. Reorganize it into a clear layered architecture."
+  hint="Fix ownership and priority before adding new rules."
+/>
+
+<Quiz
+  question="What is a primary goal of CSS architecture?"
+  options={[
+    "Make ownership, priority, and maintenance clearer",
+    "Use as many selectors as possible",
+    "Eliminate all components",
+    "Avoid responsive CSS"
+  ]}
+  answer={0}
+  explanation="Good CSS architecture makes styles predictable and maintainable."
+/>
+
+<TryIt title="Design a maintainable CSS architecture" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Organizing CSS**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

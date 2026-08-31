@@ -1,0 +1,172 @@
+---
+title: "CSS Design Tokens"
+description: "Build semantic token systems for color, spacing, typography, radius, shadows, states, themes, and scalable design systems."
+---
+
+# CSS Design Tokens
+
+## 1. What a design token is
+
+A design token names a reusable design decision:
+
+```css
+:root {
+  --color-primary: #2563eb;
+  --space-md: 1rem;
+  --radius-md: 0.75rem;
+}
+```
+
+Tokens centralize decisions that appear across the interface.
+
+## 2. Raw versus semantic tokens
+
+A raw palette value:
+
+```css
+--blue-600: #2563eb;
+```
+
+can feed a semantic role:
+
+```css
+--color-primary: var(--blue-600);
+```
+
+Components should ideally consume the semantic role:
+
+```css
+.button {
+  background: var(--color-primary);
+}
+```
+
+This lets the underlying palette change without rewriting components.
+
+## 3. Spacing tokens
+
+```css
+:root {
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+}
+```
+
+A consistent scale reduces arbitrary values.
+
+## 4. Typography tokens
+
+```css
+:root {
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+}
+```
+
+Typography tokens can later evolve into a richer type system.
+
+## 5. Radius and elevation
+
+```css
+:root {
+  --radius-sm: 0.5rem;
+  --radius-lg: 1rem;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);
+}
+```
+
+## 6. Semantic states
+
+Instead of every component inventing its own danger color:
+
+```css
+:root {
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+}
+```
+
+Components consume the semantic role.
+
+## 7. Themes
+
+```css
+:root {
+  --surface: #ffffff;
+  --text: #111827;
+}
+
+[data-theme="dark"] {
+  --surface: #111827;
+  --text: #f9fafb;
+}
+```
+
+Components continue using:
+
+```css
+background: var(--surface);
+color: var(--text);
+```
+
+## 8. Do not tokenize meaningless values
+
+A token is useful when a value:
+
+- Repeats
+- Represents a design decision
+- Needs coordinated changes
+- Is part of a public component API
+- Participates in a theme
+
+Do not create a variable for every one-off value merely to increase the variable count.
+
+<PracticeBox
+  title="Build a semantic token system"
+  description="Create tokens for colors, spacing, typography, radii, shadows, and interactive states. Use them across three components and create a dark theme."
+  hint="Start with semantic roles and only add raw palette tokens where they provide real value."
+/>
+
+<Quiz
+  question="Why are semantic design tokens valuable?"
+  options={[
+    "They centralize reusable design decisions and make coordinated changes easier",
+    "They eliminate CSS",
+    "They replace HTML semantics",
+    "They force every component to have identical styling"
+  ]}
+  answer={0}
+  explanation="Semantic tokens allow components to consume shared design roles consistently."
+/>
+
+<TryIt title="Build a scalable design-token foundation" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Design Tokens**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

@@ -1,0 +1,120 @@
+---
+title: "The CSS Cascade"
+description: "Understand the complete mental model of cascade priority, origins, importance, layers, specificity, inheritance, and source order."
+---
+
+# The CSS Cascade
+
+## 1. The cascade is more than 'last rule wins'
+
+The browser resolves competing declarations through multiple stages.
+
+A useful high-level model is:
+
+```text
+Origin and importance
+↓
+Cascade layers
+↓
+Specificity
+↓
+Source order
+```
+
+This is simplified, but far more accurate than saying that the last rule always wins.
+
+## 2. Source order
+
+If competing declarations have otherwise equal priority:
+
+```css
+.card {
+  color: blue;
+}
+
+.card {
+  color: purple;
+}
+```
+
+the later declaration wins.
+
+## 3. Importance
+
+`!important` changes the importance stage of the cascade.
+
+It can be necessary in specific architecture or integration situations, but using it as a routine conflict-resolution tool usually makes future maintenance harder.
+
+## 4. Layers
+
+```css
+@layer reset, base, components, utilities;
+```
+
+Layers provide explicit ordering for author styles.
+
+## 5. Inheritance
+
+If an element has no directly winning declaration for an inheritable property, its value may come from its parent. This means the cascade and inheritance often interact during debugging.
+
+## 6. Debugging method
+
+When a declaration does not work:
+
+1. Confirm the selector matches.
+2. Confirm the value is valid.
+3. Check whether the declaration is crossed out.
+4. Inspect layer.
+5. Inspect specificity.
+6. Inspect source order.
+7. Inspect inherited values.
+8. Check inline styles or `!important`.
+
+## 7. Architecture reduces cascade problems
+
+Good CSS makes priority intentional. If every new feature requires an override, the problem may be the architecture rather than the individual declaration.
+
+<PracticeBox
+  title="Trace the cascade"
+  description="Build a stylesheet with reset, base, component, and utility rules. Create conflicts and explain exactly why the winning declaration wins."
+  hint="Use Developer Tools as evidence rather than relying on memory."
+/>
+
+<Quiz
+  question="Which statement is accurate?"
+  options={[
+    "The last declaration always wins",
+    "The cascade considers multiple priority stages including layers, specificity, and source order",
+    "Only ID selectors matter",
+    "Inheritance always beats directly matched rules"
+  ]}
+  answer={1}
+  explanation="The cascade resolves competing declarations through multiple priority mechanisms."
+/>
+
+<TryIt title="Experiment with the CSS cascade" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **The CSS Cascade**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

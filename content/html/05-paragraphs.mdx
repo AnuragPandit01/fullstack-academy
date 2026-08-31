@@ -1,0 +1,1171 @@
+# HTML Paragraphs and Text
+
+Text is one of the most important types of content on a webpage.
+
+HTML provides elements that help us organize, emphasize, highlight, and communicate text in a meaningful way.
+
+In this lesson, we will focus on paragraphs and common text-related elements.
+
+You will learn how to create readable paragraphs, control meaningful line breaks, emphasize important words, represent quotations, display code, and work with special characters.
+
+---
+
+## The `<p>` element
+
+The `<p>` element represents a paragraph.
+
+A basic paragraph looks like this:
+
+```html
+<p>Hello, welcome to my website.</p>
+```
+
+The opening tag is:
+
+```html
+<p>
+```
+
+The content is:
+
+```text
+Hello, welcome to my website.
+```
+
+The closing tag is:
+
+```html
+</p>
+```
+
+Together, they form a paragraph element.
+
+---
+
+## Creating multiple paragraphs
+
+When you have separate ideas, use separate paragraph elements.
+
+```html
+<p>
+  HTML provides the structure of a webpage.
+</p>
+
+<p>
+  CSS controls how the webpage looks.
+</p>
+
+<p>
+  JavaScript adds behavior and interactivity.
+</p>
+```
+
+Each paragraph represents a separate block of content.
+
+This makes the page easier to read and understand.
+
+---
+
+## Paragraphs should represent complete ideas
+
+A paragraph should normally contain related text that communicates one idea or group of closely related ideas.
+
+For example:
+
+```html
+<p>
+  HTML is used to structure content on the web.
+  It provides elements for headings, paragraphs,
+  links, images, forms, and many other types of content.
+</p>
+```
+
+This is a good use of a paragraph because the sentences are related.
+
+Avoid putting unrelated sections of content into one enormous paragraph.
+
+---
+
+## Paragraphs and readability
+
+Good paragraph structure makes content easier to scan.
+
+Compare:
+
+```html
+<p>
+  HTML is used to structure webpages. CSS controls
+  presentation. JavaScript adds behavior. Databases
+  store information. Servers process requests.
+  Developers use many technologies to build modern
+  applications.
+</p>
+```
+
+with:
+
+```html
+<p>
+  HTML is used to structure webpages.
+</p>
+
+<p>
+  CSS controls presentation.
+</p>
+
+<p>
+  JavaScript adds behavior.
+</p>
+
+<p>
+  Databases store information.
+</p>
+
+<p>
+  Servers process requests.
+</p>
+```
+
+The second example is easier to read when each idea is intentionally separated.
+
+---
+
+## Whitespace in HTML
+
+HTML generally collapses consecutive spaces and line breaks in normal text.
+
+For example:
+
+```html
+<p>
+  Hello        World
+</p>
+```
+
+will normally appear as:
+
+```text
+Hello World
+```
+
+Similarly:
+
+```html
+<p>
+  Hello
+  World
+</p>
+```
+
+will normally appear on the same line:
+
+```text
+Hello World
+```
+
+HTML whitespace does not work like whitespace in a plain text editor.
+
+---
+
+## Do not use spaces for layout
+
+Avoid trying to create visual alignment using many spaces:
+
+```html
+<p>
+  Name:        Alex
+</p>
+```
+
+The browser will collapse the spaces.
+
+If you need a particular visual layout, use CSS.
+
+HTML should describe the content and its structure.
+
+---
+
+## The `<br>` element
+
+The `<br>` element creates a meaningful line break.
+
+Example:
+
+```html
+<p>
+  FullStack Academy<br>
+  Learn. Practice. Build.
+</p>
+```
+
+The text is displayed on separate lines.
+
+`<br>` is a void element, so it does not need a closing tag.
+
+Correct:
+
+```html
+<br>
+```
+
+Incorrect:
+
+```html
+<br></br>
+```
+
+---
+
+## When should you use `<br>`?
+
+Use `<br>` when the line break is part of the content itself.
+
+For example, an address can use line breaks:
+
+```html
+<p>
+  FullStack Academy<br>
+  New Delhi<br>
+  India
+</p>
+```
+
+A poem or other content where line breaks have meaning can also use `<br>`.
+
+---
+
+## Do not use `<br>` for spacing
+
+A common beginner mistake is using multiple `<br>` elements to create empty space.
+
+Avoid:
+
+```html
+<h2>About Me</h2>
+
+<br>
+<br>
+<br>
+
+<p>Hello, I am Alex.</p>
+```
+
+Use CSS for spacing instead.
+
+For example:
+
+```css
+h2 {
+  margin-bottom: 2rem;
+}
+```
+
+The rule is simple:
+
+```text
+HTML → content and structure
+CSS  → presentation and spacing
+```
+
+---
+
+## The `<hr>` element
+
+The `<hr>` element represents a thematic break between sections of content.
+
+For example:
+
+```html
+<p>
+  This section explains HTML.
+</p>
+
+<hr>
+
+<p>
+  This section explains CSS.
+</p>
+```
+
+The browser normally displays a horizontal line, but its meaning is more important than its default appearance.
+
+`<hr>` is a void element.
+
+Correct:
+
+```html
+<hr>
+```
+
+---
+
+## When should you use `<hr>`?
+
+Use `<hr>` when the content changes topic or represents a thematic separation.
+
+For example:
+
+```html
+<h2>Course Information</h2>
+
+<p>
+  Learn HTML, CSS, and JavaScript.
+</p>
+
+<hr>
+
+<h2>Enrollment</h2>
+
+<p>
+  Start learning today.
+</p>
+```
+
+Do not use `<hr>` simply because you want a decorative line.
+
+CSS can create decorative borders when that is the actual purpose.
+
+---
+
+## Strong importance with `<strong>`
+
+The `<strong>` element indicates strong importance.
+
+For example:
+
+```html
+<p>
+  <strong>Important:</strong>
+  Save your work before closing the application.
+</p>
+```
+
+The browser commonly displays `<strong>` text in bold.
+
+However, its semantic meaning is more important than its default appearance.
+
+---
+
+## Emphasis with `<em>`
+
+The `<em>` element represents emphasis.
+
+For example:
+
+```html
+<p>
+  You should <em>always</em> back up your project.
+</p>
+```
+
+Browsers commonly display emphasized text in italics.
+
+Again, the important part is the meaning.
+
+---
+
+## `<b>` for attention
+
+The `<b>` element can be used to draw attention to text without adding strong importance.
+
+For example:
+
+```html
+<p>
+  The workshop starts at <b>10:00 AM</b>.
+</p>
+```
+
+If the content is genuinely important or urgent, prefer `<strong>`:
+
+```html
+<p>
+  <strong>Warning:</strong>
+  This action cannot be undone.
+</p>
+```
+
+---
+
+## `<i>` for alternate voice or convention
+
+The `<i>` element represents text in an alternate voice or mood, or text that is conventionally presented differently.
+
+For example:
+
+```html
+<p>
+  The phrase <i>in vitro</i> is commonly used in biology.
+</p>
+```
+
+If you specifically want to communicate emphasis, use `<em>` instead:
+
+```html
+<p>
+  This is <em>very</em> important.
+</p>
+```
+
+---
+
+## Highlighting text with `<mark>`
+
+The `<mark>` element represents text that is highlighted or marked because it is relevant.
+
+Example:
+
+```html
+<p>
+  Remember the <mark>important concepts</mark>
+  before starting the project.
+</p>
+```
+
+Browsers commonly display marked text with a highlighted background.
+
+---
+
+## Small print with `<small>`
+
+The `<small>` element can represent side comments, disclaimers, or small print.
+
+Example:
+
+```html
+<p>
+  Course price: ₹999
+  <small>Taxes may apply.</small>
+</p>
+```
+
+Use it when the meaning of the content fits.
+
+Do not use `<small>` everywhere simply because you want smaller text.
+
+---
+
+## Deleted text with `<del>`
+
+The `<del>` element represents content that has been deleted.
+
+Example:
+
+```html
+<p>
+  Original price:
+  <del>₹1999</del>
+  ₹999
+</p>
+```
+
+The browser commonly displays the deleted text with a line through it.
+
+---
+
+## Inserted text with `<ins>`
+
+The `<ins>` element represents content that has been inserted into a document.
+
+Example:
+
+```html
+<p>
+  Course duration:
+  <del>4 weeks</del>
+  <ins>6 weeks</ins>
+</p>
+```
+
+This can be useful when showing revisions or changes.
+
+---
+
+## Subscript with `<sub>`
+
+The `<sub>` element displays text below the normal baseline.
+
+A common example is a chemical formula:
+
+```html
+<p>
+  H<sub>2</sub>O
+</p>
+```
+
+The `2` is displayed as a subscript.
+
+---
+
+## Superscript with `<sup>`
+
+The `<sup>` element displays text above the normal baseline.
+
+For example:
+
+```html
+<p>
+  x<sup>2</sup>
+</p>
+```
+
+Another example:
+
+```html
+<p>
+  1<sup>st</sup> place
+</p>
+```
+
+---
+
+## Quotations with `<blockquote>`
+
+The `<blockquote>` element represents a longer quotation.
+
+For example:
+
+```html
+<blockquote>
+  The best way to learn programming is to practice
+  building things.
+</blockquote>
+```
+
+You can provide the source of a quotation with the `cite` attribute:
+
+```html
+<blockquote cite="https://example.com/article">
+  Learning comes through practice.
+</blockquote>
+```
+
+The `cite` attribute identifies the source.
+
+---
+
+## Short quotations with `<q>`
+
+The `<q>` element is intended for a short inline quotation.
+
+Example:
+
+```html
+<p>
+  My teacher always says,
+  <q>Practice makes progress.</q>
+</p>
+```
+
+Browsers may automatically add quotation marks around `<q>` content.
+
+---
+
+## Citing a work with `<cite>`
+
+The `<cite>` element can identify the title of a creative work, such as a book, movie, song, or article.
+
+Example:
+
+```html
+<p>
+  I am currently reading
+  <cite>The Pragmatic Programmer</cite>.
+</p>
+```
+
+The exact visual appearance can be controlled with CSS.
+
+---
+
+## Code-related text
+
+HTML also provides elements for representing computer code.
+
+The `<code>` element represents a short piece of code.
+
+For example:
+
+```html
+<p>
+  Use <code>console.log()</code> to print a value in JavaScript.
+</p>
+```
+
+For multiple lines of code, `<pre>` is commonly used with `<code>`:
+
+```html
+<pre><code>
+const name = "Alex";
+console.log(name);
+</code></pre>
+```
+
+The `<pre>` element preserves whitespace and line breaks.
+
+---
+
+## Keyboard input with `<kbd>`
+
+The `<kbd>` element represents user input, commonly keyboard input.
+
+Example:
+
+```html
+<p>
+  Press <kbd>Ctrl</kbd> + <kbd>S</kbd>
+  to save your file.
+</p>
+```
+
+This communicates that the text represents a key or user input.
+
+---
+
+## Sample output with `<samp>`
+
+The `<samp>` element represents sample output from a computer program.
+
+Example:
+
+```html
+<p>
+  The program returned:
+  <samp>Hello World</samp>
+</p>
+```
+
+This is particularly useful in technical documentation.
+
+---
+
+## Variables with `<var>`
+
+The `<var>` element represents a variable.
+
+For example:
+
+```html
+<p>
+  The area of a square is
+  <var>width</var> × <var>height</var>.
+</p>
+```
+
+This gives the text semantic meaning.
+
+---
+
+## Abbreviations with `<abbr>`
+
+The `<abbr>` element represents an abbreviation.
+
+Example:
+
+```html
+<p>
+  <abbr title="HyperText Markup Language">HTML</abbr>
+  is used to structure webpages.
+</p>
+```
+
+The `title` attribute provides the expanded form.
+
+---
+
+## Contact information with `<address>`
+
+The `<address>` element represents contact information for a person, organization, or relevant article.
+
+For example:
+
+```html
+<address>
+  FullStack Academy<br>
+  New Delhi, India<br>
+  Email: hello@example.com
+</address>
+```
+
+It should be used for contact information, not as a generic way to style an address.
+
+---
+
+## Text direction with `<bdi>` and `<bdo>`
+
+Some websites contain text written in different languages or scripts.
+
+The `<bdi>` element can isolate text whose direction may be different from surrounding content.
+
+For example:
+
+```html
+<p>
+  User: <bdi>علي</bdi>
+</p>
+```
+
+The `<bdo>` element can explicitly override text direction.
+
+For example:
+
+```html
+<p>
+  <bdo dir="rtl">Hello</bdo>
+</p>
+```
+
+These elements are useful when working with bidirectional text.
+
+You will encounter them less frequently in basic websites, but they are useful to know.
+
+---
+
+## Combining text elements
+
+Text elements can be nested when their meanings require it.
+
+For example:
+
+```html
+<p>
+  <strong>Important:</strong>
+  You should <em>always</em>
+  back up your project.
+</p>
+```
+
+Another example:
+
+```html
+<p>
+  Learn <strong>HTML</strong>,
+  practice <em>regularly</em>,
+  and review the
+  <mark>important concepts</mark>.
+</p>
+```
+
+Always keep nested elements correctly ordered.
+
+---
+
+## Correct nesting
+
+Correct:
+
+```html
+<p>
+  This is <strong>very <em>important</em></strong>.
+</p>
+```
+
+Incorrect:
+
+```html
+<p>
+  This is <strong>very <em>important</strong></em>.
+</p>
+```
+
+The element opened last should normally be closed first.
+
+Think of nested elements like a stack:
+
+```text
+Open A
+  Open B
+  Close B
+Close A
+```
+
+---
+
+## Special characters in HTML
+
+Some characters have special meanings in HTML.
+
+For example:
+
+```text
+<   >   &
+```
+
+are used by HTML itself.
+
+If you want to display these characters as normal text, use character references.
+
+For example:
+
+```html
+<p>
+  Use &lt;h1&gt; for a main heading.
+</p>
+```
+
+The browser displays:
+
+```text
+Use <h1> for a main heading.
+```
+
+Some common character references are:
+
+```text
+&lt;  → <
+&gt;  → >
+&amp; → &
+&quot; → "
+&apos; → '
+```
+
+---
+
+## Non-breaking spaces
+
+HTML also provides `&nbsp;`, which represents a non-breaking space.
+
+For example:
+
+```html
+<p>
+  FullStack&nbsp;Academy
+</p>
+```
+
+A non-breaking space prevents the browser from breaking the line at that space.
+
+Use it when there is a real reason to keep words together.
+
+Do not use many `&nbsp;` entities to create layout spacing.
+
+CSS is better for layout.
+
+---
+
+## A complete text example
+
+Let's combine several text-related elements.
+
+```html
+<article>
+
+  <h1>Learning Web Development</h1>
+
+  <p>
+    Learning web development requires
+    <strong>practice</strong> and
+    <em>consistent effort</em>.
+  </p>
+
+  <p>
+    One of the most important concepts is
+    <mark>understanding HTML structure</mark>.
+  </p>
+
+  <hr>
+
+  <p>
+    Remember:
+    <q>Practice makes progress.</q>
+  </p>
+
+  <p>
+    A simple JavaScript statement is
+    <code>console.log("Hello");</code>
+  </p>
+
+  <p>
+    Water is represented as H<sub>2</sub>O,
+    while a squared value can be written as
+    x<sup>2</sup>.
+  </p>
+
+</article>
+```
+
+Notice how each element communicates something different.
+
+---
+
+## Practice
+
+Create a short "About Me" section using HTML.
+
+Your content should include:
+
+1. At least two paragraphs.
+2. One `<strong>` element.
+3. One `<em>` element.
+4. One `<mark>` element.
+5. One meaningful `<br>` line break.
+6. One `<hr>` between two thematic sections.
+7. One `<q>` quotation.
+8. One piece of inline code using `<code>`.
+9. One subscript or superscript example.
+
+Try to build the page yourself before looking back at the examples.
+
+<PracticeBox
+  title="Build a text-rich profile"
+  description="Create an About Me page using paragraphs and several semantic text elements."
+  hint="Start with an h1 and separate your ideas into p elements. Add strong, em, mark, q, code, br, and hr where their meanings fit."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which HTML element represents a paragraph?"
+  options={[
+    "<text>",
+    "<paragraph>",
+    "<p>",
+    "<para>"
+  ]}
+  answer={2}
+  explanation="The p element represents a paragraph of text."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="When should you use the br element?"
+  options={[
+    "To create large vertical spacing",
+    "Whenever you want text to look smaller",
+    "When a meaningful line break is part of the content",
+    "To create a new HTML document"
+  ]}
+  answer={2}
+  explanation="The br element should be used when a line break is meaningful to the content, not simply to create visual spacing."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="Which element communicates strong importance?"
+  options={[
+    "<b>",
+    "<strong>",
+    "<important>",
+    "<bold>"
+  ]}
+  answer={1}
+  explanation="The strong element communicates strong importance, seriousness, or urgency."
+/>
+
+---
+
+## Try it yourself
+
+Build a small article about your favorite technology.
+
+Use:
+
+- Paragraphs
+- Strong importance
+- Emphasis
+- Highlighting
+- A quotation
+- Inline code
+- A thematic break
+
+<TryIt
+  title="Write a technology article"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Using `<br>` for spacing
+
+Avoid:
+
+```html
+<p>Hello</p>
+<br>
+<br>
+<br>
+<p>World</p>
+```
+
+Use CSS to create visual spacing.
+
+---
+
+### Mistake 2: Using multiple spaces for alignment
+
+Avoid:
+
+```html
+<p>
+  Name:        Alex
+</p>
+```
+
+HTML collapses consecutive spaces in normal text.
+
+Use CSS for layout.
+
+---
+
+### Mistake 3: Using `<b>` when strong importance is intended
+
+If the content is important:
+
+```html
+<strong>Warning: Save your work.</strong>
+```
+
+is more meaningful than:
+
+```html
+<b>Warning: Save your work.</b>
+```
+
+---
+
+### Mistake 4: Using `<em>` only because you want italic text
+
+Use `<em>` when the text is actually emphasized.
+
+If the goal is purely visual styling, CSS is usually more appropriate.
+
+---
+
+### Mistake 5: Creating huge paragraphs
+
+Avoid putting an entire article into one enormous paragraph.
+
+Break related ideas into readable paragraphs:
+
+```html
+<p>First idea...</p>
+
+<p>Second idea...</p>
+
+<p>Third idea...</p>
+```
+
+---
+
+### Mistake 6: Using `<br>` instead of separate paragraphs
+
+Avoid:
+
+```html
+<p>
+  First idea.<br><br>
+  Second idea.<br><br>
+  Third idea.
+</p>
+```
+
+Prefer:
+
+```html
+<p>First idea.</p>
+
+<p>Second idea.</p>
+
+<p>Third idea.</p>
+```
+
+---
+
+## Key takeaway
+
+Paragraphs and text elements help HTML communicate the meaning of written content.
+
+Important elements from this lesson include:
+
+```text
+<p>         → paragraph
+<br>        → meaningful line break
+<hr>        → thematic break
+<strong>    → strong importance
+<em>        → emphasis
+<b>         → attention without strong importance
+<i>         → alternate voice or convention
+<mark>      → highlighted relevance
+<small>     → side comments or small print
+<del>       → deleted content
+<ins>       → inserted content
+<sub>       → subscript
+<sup>       → superscript
+<blockquote>→ longer quotation
+<q>         → short inline quotation
+<cite>      → title of a creative work
+<code>      → code
+<pre>       → preformatted text
+<kbd>       → user keyboard input
+<samp>      → program output
+<var>       → variable
+<abbr>      → abbreviation
+<address>   → contact information
+```
+
+Remember:
+
+```text
+HTML → meaning and structure
+CSS  → visual presentation and layout
+```
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Create paragraphs using `<p>`.
+- Separate different ideas into appropriate paragraphs.
+- Explain how whitespace behaves in normal HTML text.
+- Use `<br>` only when a meaningful line break is required.
+- Use `<hr>` for a thematic break.
+- Distinguish semantic text elements from purely visual styling.
+- Use `<strong>` and `<em>` appropriately.
+- Use `<mark>`, `<small>`, `<del>`, and `<ins>`.
+- Use `<sub>` and `<sup>`.
+- Represent quotations with `<blockquote>` and `<q>`.
+- Display inline code with `<code>`.
+- Understand `<pre>` for preformatted text.
+- Use HTML character references for special characters.
+- Keep text content readable and logically structured.
+
+If you can create the text-rich profile or article exercise without copying the examples, you are ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Links**.
+
+You will learn how to connect webpages and resources using the `<a>` element:
+
+```html
+<a href="/about">
+  About Us
+</a>
+```
+
+We will explore:
+
+- Absolute URLs
+- Relative URLs
+- Internal links
+- External links
+- Links to page sections
+- Email links
+- Telephone links
+- New-tab links
+- Safe external links
+- Download links
+- Navigation best practices

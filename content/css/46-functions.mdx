@@ -1,0 +1,146 @@
+---
+title: "CSS Functions"
+description: "Master calc, min, max, clamp, var, color functions, nested calculations, and functional CSS for responsive design."
+---
+
+# CSS Functions
+
+## 1. Why functions matter
+
+CSS functions let values express relationships and calculations.
+
+## 2. `calc()`
+
+```css
+.container {
+  width: calc(100% - 2rem);
+}
+```
+
+Use it when the relationship between values matters.
+
+## 3. `min()`
+
+```css
+.container {
+  width: min(100% - 2rem, 75rem);
+}
+```
+
+The browser chooses the smaller result.
+
+## 4. `max()`
+
+```css
+.section {
+  padding-inline: max(1rem, 4vw);
+}
+```
+
+This creates a lower bound.
+
+## 5. `clamp()`
+
+```css
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+```
+
+Think:
+
+```text
+minimum
+preferred
+maximum
+```
+
+## 6. `var()`
+
+```css
+color: var(--text, #111827);
+```
+
+Custom properties let functions become configurable through inheritance and runtime changes.
+
+## 7. Color functions
+
+Modern CSS supports functional color notation:
+
+```css
+color: rgb(37 99 235);
+color: hsl(217 91% 60%);
+```
+
+## 8. Combining functions
+
+```css
+.container {
+  width:
+    min(
+      calc(100% - 2rem),
+      75rem
+    );
+}
+```
+
+The syntax is powerful, but readability matters. If a function becomes difficult to understand, consider whether a simpler layout structure communicates the intent better.
+
+## 9. Choosing the right function
+
+```text
+calc()
+→ explicit relationship
+
+min()
+→ upper constraint
+
+max()
+→ lower constraint
+
+clamp()
+→ bounded fluid value
+
+var()
+→ reusable runtime value
+```
+
+<PracticeBox
+  title="Build functional responsive CSS"
+  description="Create a constrained page container with min() and calc(), a minimum section padding with max(), and a fluid heading with clamp(). Explain the design intent of every function."
+  hint="Write the relationship in plain English before writing the CSS."
+/>
+
+<Quiz
+  question="Which function accepts a minimum, preferred, and maximum value?"
+  options={["calc()", "clamp()", "var()", "rgb()"]}
+  answer={1}
+  explanation="clamp() accepts a minimum, preferred, and maximum value."
+/>
+
+<TryIt title="Compose CSS functions" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Functions**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

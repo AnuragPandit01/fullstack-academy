@@ -1,0 +1,1134 @@
+# HTML Links
+
+Links are one of the most important parts of the web.
+
+They allow users to move:
+
+- From one page to another.
+- From one website to another.
+- From one section of a page to another.
+- To an email address.
+- To a telephone number.
+- To downloadable resources.
+
+HTML creates links using the **anchor element**, written as `<a>`.
+
+---
+
+## The `<a>` element
+
+A basic link looks like this:
+
+```html
+<a href="https://example.com">
+  Visit Example
+</a>
+```
+
+Here:
+
+```text
+<a>                    → anchor element
+href                    → destination
+https://example.com     → destination value
+Visit Example           → visible link text
+```
+
+The browser makes the text inside the `<a>` element clickable.
+
+---
+
+## The `href` attribute
+
+The `href` attribute specifies where the link should go.
+
+For example:
+
+```html
+<a href="https://example.com">
+  Visit Example
+</a>
+```
+
+The value of `href` is:
+
+```text
+https://example.com
+```
+
+When the user activates the link, the browser navigates to that destination.
+
+Without a meaningful `href`, an anchor does not provide a normal navigational link.
+
+---
+
+## Link text
+
+The text inside the anchor is the text users see and activate.
+
+For example:
+
+```html
+<a href="/about">
+  About Us
+</a>
+```
+
+The visible link text is:
+
+```text
+About Us
+```
+
+Good link text should tell users where the link will take them.
+
+Prefer:
+
+```html
+<a href="/courses">
+  Browse Courses
+</a>
+```
+
+over:
+
+```html
+<a href="/courses">
+  Click here
+</a>
+```
+
+Descriptive link text is better for usability and accessibility.
+
+---
+
+## Absolute URLs
+
+An absolute URL contains the complete web address.
+
+For example:
+
+```html
+<a href="https://www.example.com">
+  Example Website
+</a>
+```
+
+Absolute URLs are commonly used when linking to another website.
+
+Another example:
+
+```html
+<a href="https://developer.mozilla.org/">
+  MDN Web Docs
+</a>
+```
+
+The browser knows exactly which website and resource to open.
+
+---
+
+## Relative URLs
+
+A relative URL points to a resource based on the current website's location.
+
+For example:
+
+```html
+<a href="/about.html">
+  About
+</a>
+```
+
+This points to:
+
+```text
+/about.html
+```
+
+on the current website.
+
+Relative URLs are commonly used for internal navigation.
+
+---
+
+## Linking to another page
+
+Suppose your project contains:
+
+```text
+index.html
+about.html
+contact.html
+```
+
+You can connect them like this:
+
+```html
+<a href="about.html">
+  About
+</a>
+
+<a href="contact.html">
+  Contact
+</a>
+```
+
+The user can move from the homepage to the other pages.
+
+---
+
+## Root-relative paths
+
+A path beginning with `/` starts from the website's root.
+
+For example:
+
+```html
+<a href="/about">
+  About
+</a>
+```
+
+This is different from:
+
+```html
+<a href="about">
+  About
+</a>
+```
+
+The exact behavior of relative paths depends on the current URL and project structure.
+
+Understanding paths becomes especially important when your project contains nested folders.
+
+---
+
+## Parent directory links
+
+The `..` notation represents the parent directory in a relative path.
+
+For example:
+
+```html
+<a href="../index.html">
+  Home
+</a>
+```
+
+This can be useful in traditional multi-page websites.
+
+Modern frameworks such as Next.js often use application routes instead of manually navigating filesystem paths.
+
+---
+
+## Internal links
+
+Internal links connect pages within the same website.
+
+For example:
+
+```html
+<a href="/about">
+  About Us
+</a>
+
+<a href="/courses">
+  Courses
+</a>
+
+<a href="/contact">
+  Contact
+</a>
+```
+
+A website's navigation commonly consists of internal links.
+
+---
+
+## External links
+
+External links point to another website.
+
+For example:
+
+```html
+<a href="https://example.com">
+  Visit Example
+</a>
+```
+
+Another example:
+
+```html
+<a href="https://developer.mozilla.org/">
+  Learn on MDN
+</a>
+```
+
+Make the destination clear from the link text.
+
+---
+
+## Links to sections of the same page
+
+You can link directly to a section of the current page using an element's `id`.
+
+First, give the destination an ID:
+
+```html
+<h2 id="contact">
+  Contact
+</h2>
+```
+
+Then create the link:
+
+```html
+<a href="#contact">
+  Go to Contact
+</a>
+```
+
+When the user activates the link, the browser moves to the element with:
+
+```text
+id="contact"
+```
+
+---
+
+## Building a table of contents
+
+Same-page links are useful for creating a table of contents.
+
+For example:
+
+```html
+<nav>
+  <a href="#introduction">Introduction</a>
+  <a href="#html">HTML</a>
+  <a href="#css">CSS</a>
+  <a href="#javascript">JavaScript</a>
+</nav>
+
+<h2 id="introduction">Introduction</h2>
+
+<h2 id="html">HTML</h2>
+
+<h2 id="css">CSS</h2>
+
+<h2 id="javascript">JavaScript</h2>
+```
+
+This allows users to jump directly to different sections.
+
+---
+
+## The `id` must match the link
+
+If the destination is:
+
+```html
+<h2 id="projects">
+  Projects
+</h2>
+```
+
+the link should be:
+
+```html
+<a href="#projects">
+  View Projects
+</a>
+```
+
+The value after `#` must match the destination element's `id`.
+
+For example, this will not work as intended:
+
+```html
+<h2 id="projects">
+  Projects
+</h2>
+
+<a href="#portfolio">
+  View Projects
+</a>
+```
+
+because there is no element with:
+
+```text
+id="portfolio"
+```
+
+---
+
+## Linking to a section on another page
+
+You can combine a page path with a fragment identifier.
+
+For example:
+
+```html
+<a href="/about#team">
+  Meet the Team
+</a>
+```
+
+If the About page contains:
+
+```html
+<h2 id="team">
+  Our Team
+</h2>
+```
+
+the browser opens the About page and moves to the Team section.
+
+---
+
+## Opening a link in a new tab
+
+The `target` attribute controls where a link is opened.
+
+For example:
+
+```html
+<a
+  href="https://example.com"
+  target="_blank"
+>
+  Open Example
+</a>
+```
+
+`_blank` requests a new browsing context, commonly a new tab.
+
+---
+
+## Using `rel` with `_blank`
+
+When using:
+
+```html
+target="_blank"
+```
+
+it is good practice to use:
+
+```html
+rel="noopener noreferrer"
+```
+
+For example:
+
+```html
+<a
+  href="https://example.com"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Open Example
+</a>
+```
+
+`noopener` helps prevent the newly opened page from gaining access to the opener through `window.opener`.
+
+`noreferrer` also prevents the browser from sending the referring page URL in the HTTP Referer header.
+
+---
+
+## Should every link open in a new tab?
+
+No.
+
+Opening every link in a new tab can make navigation confusing.
+
+For normal internal navigation:
+
+```html
+<a href="/about">
+  About
+</a>
+```
+
+is usually better.
+
+A new tab can make sense when:
+
+- The user is leaving your website.
+- A reference should remain open while the user continues reading.
+- The user has been clearly informed that the destination opens separately.
+
+Use new tabs intentionally rather than automatically.
+
+---
+
+## Email links
+
+You can create an email link using the `mailto:` scheme.
+
+For example:
+
+```html
+<a href="mailto:hello@example.com">
+  Email Us
+</a>
+```
+
+Activating the link can open the user's configured email application.
+
+You can also provide a subject:
+
+```html
+<a href="mailto:hello@example.com?subject=Course%20Question">
+  Ask a Question
+</a>
+```
+
+The exact behavior depends on the user's device and email configuration.
+
+---
+
+## Telephone links
+
+Use the `tel:` scheme for telephone links.
+
+For example:
+
+```html
+<a href="tel:+911234567890">
+  Call Us
+</a>
+```
+
+On supported devices, activating the link can open the phone application.
+
+Telephone links are particularly useful on mobile websites.
+
+---
+
+## Download links
+
+The `download` attribute can indicate that a linked resource is intended to be downloaded.
+
+For example:
+
+```html
+<a href="/files/course-notes.pdf" download>
+  Download Course Notes
+</a>
+```
+
+You can also suggest a filename:
+
+```html
+<a
+  href="/files/course-notes.pdf"
+  download="html-course-notes.pdf"
+>
+  Download Notes
+</a>
+```
+
+Whether the browser honors the download behavior can depend on the resource, origin, response headers, and browser.
+
+---
+
+## Navigation with `<nav>`
+
+The `<nav>` element represents a section containing navigation links.
+
+For example:
+
+```html
+<nav>
+  <a href="/">Home</a>
+  <a href="/courses">Courses</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+</nav>
+```
+
+The links provide navigation.
+
+The `<nav>` element provides semantic meaning to the navigation section.
+
+---
+
+## A simple website navigation
+
+A common website structure might look like:
+
+```html
+<header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/courses">Courses</a>
+    <a href="/projects">Projects</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+```
+
+Each link points to a different part of the website.
+
+---
+
+## Lists and navigation
+
+Navigation links are often placed inside a list.
+
+For example:
+
+```html
+<nav>
+  <ul>
+    <li>
+      <a href="/">Home</a>
+    </li>
+    <li>
+      <a href="/courses">Courses</a>
+    </li>
+    <li>
+      <a href="/about">About</a>
+    </li>
+    <li>
+      <a href="/contact">Contact</a>
+    </li>
+  </ul>
+</nav>
+```
+
+CSS can later remove the default list styling and create a horizontal navigation bar.
+
+HTML provides the structure.
+
+CSS controls the appearance.
+
+---
+
+## Link accessibility
+
+Links should be understandable without requiring users to guess their destination.
+
+Good:
+
+```html
+<a href="/html-course">
+  Start the HTML Course
+</a>
+```
+
+Less helpful:
+
+```html
+<a href="/html-course">
+  Click here
+</a>
+```
+
+Descriptive text helps:
+
+- Screen reader users.
+- Keyboard users.
+- People scanning the page.
+- Users who rely on browser link previews.
+
+---
+
+## Avoid empty links
+
+Avoid:
+
+```html
+<a href="/about"></a>
+```
+
+A link should normally have meaningful accessible content.
+
+Prefer:
+
+```html
+<a href="/about">
+  About Us
+</a>
+```
+
+If an icon is used as a link, make sure an accessible name is provided.
+
+---
+
+## Links and keyboard navigation
+
+Users should be able to reach and activate normal links using the keyboard.
+
+A native anchor with a valid `href` provides built-in browser behavior.
+
+For example:
+
+```html
+<a href="/courses">
+  Courses
+</a>
+```
+
+Avoid replacing normal links with clickable `<div>` elements:
+
+```html
+<div onclick="openCourses()">
+  Courses
+</div>
+```
+
+A `<div>` does not automatically provide the same semantic and keyboard behavior as a real link.
+
+Use `<a>` for navigation.
+
+---
+
+## Link vs button
+
+This distinction is important.
+
+Use a link when the user is **going somewhere**:
+
+```html
+<a href="/profile">
+  View Profile
+</a>
+```
+
+Use a button when the user is **performing an action**:
+
+```html
+<button type="button">
+  Save Changes
+</button>
+```
+
+A simple rule:
+
+```text
+Link   → navigation
+Button → action
+```
+
+This distinction improves accessibility and user experience.
+
+---
+
+## Styling links with CSS
+
+HTML provides the link structure.
+
+CSS can control its appearance.
+
+For example:
+
+```css
+a {
+  color: blue;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+```
+
+You can also style different states:
+
+```css
+a:link {
+  color: blue;
+}
+
+a:visited {
+  color: purple;
+}
+
+a:hover {
+  color: darkblue;
+}
+
+a:focus {
+  outline: 2px solid black;
+}
+
+a:active {
+  color: red;
+}
+```
+
+You will learn CSS selectors and pseudo-classes in the CSS section of the course.
+
+---
+
+## A complete navigation example
+
+Here is a simple accessible navigation structure:
+
+```html
+<header>
+
+  <h1>FullStack Academy</h1>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li>
+        <a href="/">Home</a>
+      </li>
+
+      <li>
+        <a href="/courses">Courses</a>
+      </li>
+
+      <li>
+        <a href="/projects">Projects</a>
+      </li>
+
+      <li>
+        <a href="/about">About</a>
+      </li>
+
+      <li>
+        <a href="/contact">Contact</a>
+      </li>
+    </ul>
+  </nav>
+
+</header>
+```
+
+The HTML clearly communicates that the links form a navigation section.
+
+---
+
+## Practice
+
+Create a navigation menu for a fictional learning website.
+
+Your navigation should contain:
+
+1. A `<nav>` element.
+2. A link to the homepage.
+3. A link to a courses page.
+4. A link to an about page.
+5. A link to a contact page.
+6. One external link.
+7. One link that jumps to a section on the same page.
+8. Meaningful link text.
+9. A new-tab external link using `target="_blank"` and `rel="noopener noreferrer"`.
+
+<PracticeBox
+  title="Build a navigation menu"
+  description="Create a semantic navigation menu containing internal, external, and same-page links."
+  hint="Start with nav and a list. Use href for every destination and give each link descriptive text."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="Which attribute specifies where an anchor link should navigate?"
+  options={[
+    "src",
+    "href",
+    "link",
+    "target"
+  ]}
+  answer={1}
+  explanation="The href attribute specifies the destination of an anchor element."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="How do you link to an element with id='contact' on the current page?"
+  options={[
+    "href='contact'",
+    "href='/contact'",
+    "href='#contact'",
+    "href='@contact'"
+  ]}
+  answer={2}
+  explanation="A fragment identifier beginning with # points to an element whose id matches the value."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="Which element should normally be used for navigation to another page?"
+  options={[
+    "<div>",
+    "<button>",
+    "<a>",
+    "<span>"
+  ]}
+  answer={2}
+  explanation="The anchor element is the semantic HTML element for navigation between URLs and resources."
+/>
+
+---
+
+## Try it yourself
+
+Build a small website navigation.
+
+Include:
+
+- Home
+- Courses
+- About
+- Contact
+- An external resource
+- A same-page section link
+
+Then add a second section lower on the page and connect it using an `id`.
+
+<TryIt
+  title="Build your first navigation"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Forgetting `href`
+
+Avoid:
+
+```html
+<a>
+  About
+</a>
+```
+
+For normal navigation, provide a destination:
+
+```html
+<a href="/about">
+  About
+</a>
+```
+
+---
+
+### Mistake 2: Using vague link text
+
+Avoid:
+
+```html
+<a href="/courses">
+  Click here
+</a>
+```
+
+Prefer:
+
+```html
+<a href="/courses">
+  Browse Courses
+</a>
+```
+
+---
+
+### Mistake 3: Using `<div>` instead of `<a>`
+
+Avoid:
+
+```html
+<div onclick="goToAbout()">
+  About
+</div>
+```
+
+Prefer:
+
+```html
+<a href="/about">
+  About
+</a>
+```
+
+Use semantic elements for their intended purposes.
+
+---
+
+### Mistake 4: Using buttons for navigation
+
+Avoid:
+
+```html
+<button type="button">
+  Go to About
+</button>
+```
+
+when the purpose is simply to navigate.
+
+Prefer:
+
+```html
+<a href="/about">
+  About
+</a>
+```
+
+Use a button when the user is performing an action.
+
+---
+
+### Mistake 5: Incorrect fragment links
+
+If your destination is:
+
+```html
+<h2 id="contact">
+  Contact
+</h2>
+```
+
+the link must be:
+
+```html
+<a href="#contact">
+  Contact
+</a>
+```
+
+Not:
+
+```html
+<a href="#contacts">
+  Contact
+</a>
+```
+
+---
+
+### Mistake 6: Opening every link in a new tab
+
+Avoid adding:
+
+```html
+target="_blank"
+```
+
+to every link.
+
+Use it intentionally when a separate browsing context is useful.
+
+---
+
+### Mistake 7: Forgetting `rel` with `_blank`
+
+Prefer:
+
+```html
+<a
+  href="https://example.com"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  External Resource
+</a>
+```
+
+---
+
+## Key takeaway
+
+HTML links connect webpages, resources, and sections of content.
+
+The most important syntax is:
+
+```html
+<a href="destination">
+  Link Text
+</a>
+```
+
+Remember:
+
+```text
+href                    → destination
+target="_blank"         → new browsing context
+rel="noopener noreferrer" → safer external new-tab link
+#id                     → page section
+mailto:                 → email link
+tel:                    → telephone link
+download                → download intent
+```
+
+And remember the fundamental distinction:
+
+```text
+<a>      → navigation
+<button> → action
+```
+
+Good links should have **meaningful destinations and descriptive link text**.
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Create links using `<a>`.
+- Explain what `href` does.
+- Use absolute URLs.
+- Use relative URLs.
+- Create internal links.
+- Create external links.
+- Link to sections using fragment identifiers.
+- Link to a section on another page.
+- Create email links.
+- Create telephone links.
+- Understand `target="_blank"`.
+- Understand `rel="noopener noreferrer"`.
+- Create download links.
+- Use `<nav>` for navigation sections.
+- Write descriptive link text.
+- Explain the difference between links and buttons.
+- Build keyboard-friendly native navigation.
+
+If you can create a small navigation menu with internal, external, and same-page links, you're ready for the next lesson.
+
+---
+
+## Next lesson
+
+In the next lesson, we will learn about **HTML Images**.
+
+You will learn how to display images using:
+
+```html
+<img
+  src="photo.jpg"
+  alt="A description of the image"
+>
+```
+
+We will explore:
+
+- `src`
+- `alt`
+- Image paths
+- Width and height
+- Responsive images
+- `<figure>` and `<figcaption>`
+- Image accessibility
+- Image formats
+- Common image mistakes
+- Practical image examples

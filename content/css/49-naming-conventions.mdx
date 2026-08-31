@@ -1,0 +1,143 @@
+---
+title: "CSS Naming Conventions"
+description: "Create resilient semantic class names, component names, modifiers, states, and naming systems that survive visual redesigns."
+---
+
+# CSS Naming Conventions
+
+## 1. Names should describe purpose
+
+Avoid names tied to temporary appearance:
+
+```css
+.blue-box { }
+.big-text { }
+.left-panel { }
+```
+
+Prefer:
+
+```css
+.course-card { }
+.course-card__title { }
+.course-card__actions { }
+```
+
+If the color or position changes, the semantic name remains useful.
+
+## 2. BEM-style thinking
+
+A common naming model is:
+
+```text
+Block
+Element
+Modifier
+```
+
+Example:
+
+```css
+.card { }
+.card__title { }
+.card--featured { }
+```
+
+You do not have to use BEM exactly. The important idea is predictable component ownership.
+
+## 3. States
+
+States can use names such as:
+
+```css
+.is-active
+.is-open
+.is-loading
+.has-error
+```
+
+A variant and a state are different concepts:
+
+```text
+variant → configured appearance or behavior
+state   → current condition
+```
+
+## 4. Avoid location names
+
+This is fragile:
+
+```css
+.right-panel
+```
+
+because responsive layout may move it.
+
+This is more resilient:
+
+```css
+.filters
+```
+
+## 5. Names and markup
+
+A semantic component:
+
+```html
+<article class="course-card course-card--featured">
+  <h2 class="course-card__title">CSS</h2>
+</article>
+```
+
+is easier to understand than a collection of presentation-only names.
+
+## 6. Naming is part of API design
+
+Class names are read by:
+
+- Developers
+- Test tools
+- Accessibility/debugging workflows
+- Future maintainers
+
+Choose names that remain meaningful after redesigns.
+
+<PracticeBox
+  title="Refactor CSS names"
+  description="Take ten presentation-based class names and rename them according to component purpose, element ownership, variant, or state."
+  hint="Ask what the element represents, not where it currently appears or what color it currently has."
+/>
+
+<Quiz
+  question="Which class name is most resilient to a visual redesign?"
+  options={["blue-box", "left-panel", "course-card", "big-white-rounded"]}
+  answer={2}
+  explanation="course-card describes the component's purpose rather than temporary presentation."
+/>
+
+<TryIt title="Create a semantic CSS naming system" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Naming Conventions**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

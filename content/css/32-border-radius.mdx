@@ -1,0 +1,122 @@
+---
+title: "Border Radius"
+description: "Master rounded corners, pills, circles, asymmetric radii, tokens, clipping behavior, and component design patterns."
+---
+
+# Border Radius
+
+## 1. Basic radius
+
+```css
+.card {
+  border-radius: 1rem;
+}
+```
+
+The radius rounds the corners of the border box.
+
+## 2. Individual corners
+
+```css
+.card {
+  border-start-start-radius: 1.5rem;
+  border-end-end-radius: 1.5rem;
+}
+```
+
+Logical corner properties can be useful for direction-aware designs.
+
+## 3. Pills
+
+```css
+.badge {
+  border-radius: 999px;
+}
+```
+
+The large value allows sufficiently short components to form rounded ends.
+
+## 4. Circles
+
+```css
+.avatar {
+  width: 4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+```
+
+The square aspect ratio is important if a true circle is required.
+
+## 5. Radius tokens
+
+```css
+:root {
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+}
+```
+
+Tokens create visual consistency.
+
+## 6. Radius and overflow
+
+A rounded parent does not automatically mean every descendant's visual content will behave exactly as expected. Images, backgrounds, and positioned layers should be tested.
+
+When clipping is intentionally required, a component may use:
+
+```css
+.card {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+```
+
+But remember that overflow also affects descendants and scrolling.
+
+<PracticeBox
+  title="Create a radius system"
+  description="Design a card, badge, button, avatar, and media container using a consistent radius scale. Test images and focus outlines around rounded components."
+  hint="Separate the visual radius from unrelated clipping behavior."
+/>
+
+<Quiz
+  question="What combination is commonly used to create a circular avatar?"
+  options={[
+    "Equal dimensions, aspect-ratio: 1, and border-radius: 50%",
+    "Only width: 100%",
+    "margin: auto and border: none",
+    "display: circle"
+  ]}
+  answer={0}
+  explanation="A square box with equal dimensions and a 50% radius produces a circle."
+/>
+
+<TryIt title="Build a consistent radius system" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **Border Radius**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

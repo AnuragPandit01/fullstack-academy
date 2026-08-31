@@ -1,0 +1,141 @@
+---
+title: "CSS Backgrounds"
+description: "Master background layers, colors, images, positioning, sizing, repetition, overlays, and appropriate use of decorative versus semantic images."
+---
+
+# CSS Backgrounds
+
+## 1. Backgrounds versus content images
+
+Use CSS backgrounds primarily for decorative or compositional visuals:
+
+```css
+.hero {
+  background-image: url("/images/hero.webp");
+}
+```
+
+If an image communicates information, semantic HTML such as `<img>` is usually more appropriate.
+
+## 2. Background size
+
+```css
+.hero {
+  background-size: cover;
+}
+```
+
+`cover` fills the background positioning area and may crop.
+
+```css
+.hero {
+  background-size: contain;
+}
+```
+
+`contain` keeps the full image visible and may leave unused space.
+
+## 3. Position
+
+```css
+background-position: center;
+background-position: center top;
+```
+
+The correct position depends on which part of the image must remain visible during cropping.
+
+## 4. Repetition
+
+Patterns can use:
+
+```css
+background-repeat: repeat;
+background-repeat: no-repeat;
+background-repeat: repeat-x;
+```
+
+## 5. Multiple layers
+
+A common hero:
+
+```css
+.hero {
+  background:
+    linear-gradient(
+      rgb(0 0 0 / 45%),
+      rgb(0 0 0 / 10%)
+    ),
+    url("/images/hero.webp")
+    center / cover
+    no-repeat;
+}
+```
+
+The first background layer is painted above the second.
+
+## 6. Background attachment
+
+`background-attachment` can create fixed-like effects, but such effects can have performance and mobile behavior implications. Do not use them simply because they look impressive in one browser.
+
+## 7. Responsive background composition
+
+The focal point may need to change at different sizes:
+
+```css
+.hero {
+  background-position: center;
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    background-position: 65% center;
+  }
+}
+```
+
+Use this when cropping changes the visual meaning of the image.
+
+<PracticeBox
+  title="Build a layered hero background"
+  description="Create a hero with a photographic background, readable gradient overlay, responsive position, and a sensible fallback background color."
+  hint="Decide first which visual information must remain visible when the image is cropped."
+/>
+
+<Quiz
+  question="What does background-size: cover generally do?"
+  options={[
+    "Fills the background area and may crop the image",
+    "Always shows the complete image",
+    "Removes the background",
+    "Repeats the image in both directions"
+  ]}
+  answer={0}
+  explanation="cover scales the image until the background area is covered, which can crop part of the image."
+/>
+
+<TryIt title="Compose responsive background layers" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Backgrounds**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.

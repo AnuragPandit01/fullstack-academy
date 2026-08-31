@@ -1,0 +1,1610 @@
+# What Is CSS?
+
+CSS stands for **Cascading Style Sheets**.
+
+CSS is the language used to control the **presentation and visual appearance of HTML content**.
+
+HTML provides the structure of a webpage.
+
+CSS controls how that structure looks.
+
+For example, HTML can create a heading:
+
+```html
+<h1>Welcome to FullStack Academy</h1>
+```
+
+CSS can change its appearance:
+
+```css
+h1 {
+  color: blue;
+  font-size: 40px;
+}
+```
+
+The result is a heading that is larger and blue.
+
+---
+
+## HTML, CSS, and JavaScript
+
+Modern webpages commonly use three core technologies:
+
+```text
+HTML
+↓
+Structure and meaning
+
+CSS
+↓
+Presentation and appearance
+
+JavaScript
+↓
+Behavior and interactivity
+```
+
+For example:
+
+```html
+<button>
+  Start Learning
+</button>
+```
+
+HTML creates the button.
+
+CSS can make the button attractive:
+
+```css
+button {
+  background: blue;
+  color: white;
+  padding: 12px 20px;
+}
+```
+
+JavaScript can make the button perform an action:
+
+```javascript
+button.addEventListener("click", function () {
+  alert("Welcome to FullStack Academy!");
+});
+```
+
+Each technology has a different responsibility.
+
+---
+
+## Why do we need CSS?
+
+Without CSS, webpages would still contain their content, but they would have very limited presentation.
+
+Consider:
+
+```html
+<h1>FullStack Academy</h1>
+
+<p>
+  Learn web development from beginner to advanced.
+</p>
+
+<a href="/courses">
+  View Courses
+</a>
+```
+
+CSS allows us to control:
+
+- Colors
+- Fonts
+- Font sizes
+- Spacing
+- Borders
+- Backgrounds
+- Widths
+- Heights
+- Layout
+- Alignment
+- Responsive behavior
+- Transitions
+- Animations
+
+CSS is what allows us to turn structured HTML into polished interfaces.
+
+---
+
+## What does "Cascading Style Sheets" mean?
+
+The name has three important parts.
+
+### Cascading
+
+The **cascade** is the system browsers use to determine which CSS rules should apply when multiple rules target the same element.
+
+You will study the cascade in detail later.
+
+### Style
+
+CSS describes how elements should be presented.
+
+For example:
+
+```css
+p {
+  color: gray;
+}
+```
+
+### Sheets
+
+CSS rules can be stored in separate stylesheet files.
+
+For example:
+
+```text
+styles.css
+```
+
+---
+
+## Your first CSS rule
+
+A basic CSS rule looks like this:
+
+```css
+h1 {
+  color: blue;
+}
+```
+
+It contains:
+
+```text
+h1
+↓
+Selector
+
+color
+↓
+Property
+
+blue
+↓
+Value
+```
+
+Together:
+
+```text
+selector
+   ↓
+h1 {
+  color: blue;
+}
+          ↑
+       declaration
+```
+
+---
+
+## CSS syntax
+
+The basic syntax is:
+
+```css
+selector {
+  property: value;
+}
+```
+
+For example:
+
+```css
+p {
+  color: green;
+}
+```
+
+Here:
+
+```text
+p        → selector
+color    → property
+green    → value
+```
+
+The complete line:
+
+```css
+color: green;
+```
+
+is called a **declaration**.
+
+---
+
+## CSS declarations
+
+A CSS declaration consists of a property and a value:
+
+```css
+color: red;
+```
+
+Multiple declarations can be placed inside a rule:
+
+```css
+h1 {
+  color: blue;
+  font-size: 40px;
+  text-align: center;
+}
+```
+
+This rule changes several aspects of the heading.
+
+---
+
+## Properties
+
+A CSS property describes the aspect of an element that you want to change.
+
+Examples:
+
+```css
+color
+background-color
+font-size
+width
+height
+margin
+padding
+border
+```
+
+For example:
+
+```css
+p {
+  color: gray;
+}
+```
+
+The property is:
+
+```text
+color
+```
+
+---
+
+## Values
+
+A value tells CSS what the property should use.
+
+For example:
+
+```css
+p {
+  color: red;
+}
+```
+
+Here:
+
+```text
+Property → color
+Value    → red
+```
+
+Another example:
+
+```css
+p {
+  font-size: 20px;
+}
+```
+
+Here:
+
+```text
+Property → font-size
+Value    → 20px
+```
+
+Different properties accept different kinds of values.
+
+---
+
+## Multiple CSS declarations
+
+You can combine several declarations:
+
+```css
+.card {
+  width: 300px;
+  padding: 20px;
+  border: 1px solid gray;
+  background-color: white;
+}
+```
+
+Each declaration ends with a semicolon:
+
+```css
+width: 300px;
+padding: 20px;
+border: 1px solid gray;
+background-color: white;
+```
+
+Using semicolons consistently makes CSS easier to maintain.
+
+---
+
+## CSS comments
+
+CSS comments are written using:
+
+```css
+/* This is a CSS comment */
+```
+
+For example:
+
+```css
+/* Main heading styles */
+
+h1 {
+  color: blue;
+}
+```
+
+Comments can help explain sections of a stylesheet.
+
+Do not place sensitive information inside comments.
+
+---
+
+## Inline CSS
+
+CSS can be written directly on an HTML element using the `style` attribute.
+
+For example:
+
+```html
+<h1 style="color: blue;">
+  Hello World
+</h1>
+```
+
+This is called **inline CSS**.
+
+It can be useful for small examples or special cases, but it is generally not the preferred approach for maintaining larger websites.
+
+---
+
+## Internal CSS
+
+CSS can also be written inside a `<style>` element in the HTML document.
+
+For example:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <title>My Page</title>
+
+    <style>
+      h1 {
+        color: blue;
+      }
+
+      p {
+        color: gray;
+      }
+    </style>
+
+  </head>
+
+  <body>
+
+    <h1>Hello World</h1>
+
+    <p>
+      Welcome to my webpage.
+    </p>
+
+  </body>
+
+</html>
+```
+
+This is called **internal CSS**.
+
+---
+
+## External CSS
+
+For real projects, CSS is commonly placed in a separate stylesheet.
+
+For example:
+
+```text
+project/
+├── index.html
+└── styles.css
+```
+
+The CSS file can contain:
+
+```css
+h1 {
+  color: blue;
+}
+
+p {
+  color: gray;
+}
+```
+
+The HTML document connects the stylesheet using:
+
+```html
+<link
+  rel="stylesheet"
+  href="styles.css"
+>
+```
+
+---
+
+## Why external CSS is commonly preferred
+
+External stylesheets provide several advantages.
+
+They allow you to:
+
+- Keep HTML cleaner
+- Reuse styles across multiple pages
+- Organize CSS separately
+- Maintain larger projects more easily
+- Keep presentation separate from document structure
+
+For example:
+
+```text
+index.html
+about.html
+courses.html
+```
+
+can all use:
+
+```text
+styles.css
+```
+
+---
+
+## Linking an external stylesheet
+
+A complete example:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My First CSS Page</title>
+
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    >
+
+  </head>
+
+  <body>
+
+    <h1>Welcome to CSS</h1>
+
+    <p>
+      CSS controls the presentation of HTML.
+    </p>
+
+  </body>
+
+</html>
+```
+
+And:
+
+```css
+h1 {
+  color: blue;
+}
+
+p {
+  color: gray;
+}
+```
+
+---
+
+## CSS selectors
+
+A selector tells CSS which HTML elements should receive a rule.
+
+For example:
+
+```css
+p {
+  color: gray;
+}
+```
+
+The selector is:
+
+```text
+p
+```
+
+This targets paragraph elements.
+
+You can also select elements by class:
+
+```css
+.card {
+  padding: 20px;
+}
+```
+
+And by ID:
+
+```css
+#main-title {
+  color: blue;
+}
+```
+
+Selectors will be covered in much greater detail in the next lessons.
+
+---
+
+## Styling multiple elements
+
+A selector can target all elements of a particular type.
+
+For example:
+
+```css
+p {
+  line-height: 1.6;
+}
+```
+
+Every paragraph matching the selector receives the rule.
+
+You can also target multiple selectors:
+
+```css
+h1,
+h2,
+h3 {
+  font-family: Arial, sans-serif;
+}
+```
+
+This applies the declaration to all three heading levels.
+
+---
+
+## CSS and classes
+
+Classes are commonly used to apply reusable styles.
+
+HTML:
+
+```html
+<p class="highlight">
+  Learn CSS step by step.
+</p>
+```
+
+CSS:
+
+```css
+.highlight {
+  background-color: yellow;
+}
+```
+
+The same class can be used on multiple elements when appropriate.
+
+For example:
+
+```html
+<p class="highlight">
+  First message.
+</p>
+
+<p class="highlight">
+  Second message.
+</p>
+```
+
+Both paragraphs can receive the same styling.
+
+---
+
+## CSS and IDs
+
+An ID selector begins with `#`.
+
+HTML:
+
+```html
+<h1 id="page-title">
+  CSS Fundamentals
+</h1>
+```
+
+CSS:
+
+```css
+#page-title {
+  color: blue;
+}
+```
+
+IDs are intended to identify a unique element within a document.
+
+For reusable styling, classes are generally more appropriate.
+
+---
+
+## Basic colors
+
+CSS provides several ways to represent colors.
+
+A named color:
+
+```css
+color: red;
+```
+
+A hexadecimal color:
+
+```css
+color: #ff0000;
+```
+
+An RGB color:
+
+```css
+color: rgb(255, 0, 0);
+```
+
+An HSL color:
+
+```css
+color: hsl(0, 100%, 50%);
+```
+
+You will study CSS color systems in a dedicated lesson.
+
+---
+
+## Background colors
+
+The `background-color` property changes an element's background color.
+
+For example:
+
+```css
+body {
+  background-color: #f5f5f5;
+}
+```
+
+Or:
+
+```css
+.card {
+  background-color: white;
+}
+```
+
+CSS provides many additional background features that we will study later.
+
+---
+
+## Text color
+
+The `color` property controls the foreground text color.
+
+For example:
+
+```css
+p {
+  color: #333333;
+}
+```
+
+It can apply to text inside the selected element.
+
+---
+
+## Font size
+
+The `font-size` property controls the size of text.
+
+For example:
+
+```css
+h1 {
+  font-size: 40px;
+}
+
+p {
+  font-size: 18px;
+}
+```
+
+CSS supports many different units for sizing.
+
+You will learn about units such as:
+
+```text
+px
+rem
+em
+%
+vw
+vh
+```
+
+later.
+
+---
+
+## Text alignment
+
+The `text-align` property controls horizontal text alignment.
+
+For example:
+
+```css
+h1 {
+  text-align: center;
+}
+```
+
+Other common values include:
+
+```css
+text-align: left;
+text-align: right;
+text-align: center;
+```
+
+Text alignment is different from layout alignment in Flexbox and Grid.
+
+---
+
+## Width and height
+
+CSS can control dimensions.
+
+For example:
+
+```css
+.card {
+  width: 300px;
+  height: 200px;
+}
+```
+
+However, fixed dimensions are not always appropriate for responsive interfaces.
+
+Later you will learn how to build layouts that adapt to different screen sizes.
+
+---
+
+## Margin and padding
+
+CSS provides spacing properties.
+
+`margin` creates space outside an element:
+
+```css
+.card {
+  margin: 20px;
+}
+```
+
+`padding` creates space inside an element:
+
+```css
+.card {
+  padding: 20px;
+}
+```
+
+These properties are part of the CSS box model, which will be covered in detail later.
+
+---
+
+## Borders
+
+The `border` property adds a border around an element.
+
+For example:
+
+```css
+.card {
+  border: 1px solid #cccccc;
+}
+```
+
+A border commonly contains:
+
+```text
+width
+style
+color
+```
+
+For example:
+
+```css
+border: 2px solid black;
+```
+
+---
+
+## A small card example
+
+HTML:
+
+```html
+<article class="card">
+
+  <h2>Learn CSS</h2>
+
+  <p>
+    Build beautiful and responsive webpages.
+  </p>
+
+  <a href="/courses/css">
+    Start learning
+  </a>
+
+</article>
+```
+
+CSS:
+
+```css
+.card {
+  max-width: 400px;
+  padding: 24px;
+  border: 1px solid #dddddd;
+  border-radius: 16px;
+  background-color: white;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #222222;
+}
+
+.card p {
+  color: #555555;
+  line-height: 1.6;
+}
+```
+
+This demonstrates how CSS can transform basic HTML into a visual component.
+
+---
+
+## Browser default styles
+
+Browsers apply default styles to many HTML elements.
+
+For example:
+
+```html
+<h1>Hello</h1>
+<p>Hello</p>
+<a href="/">Home</a>
+```
+
+will already have some visual styling even if you have not written CSS.
+
+These are called **user-agent styles** or browser default styles.
+
+CSS allows you to override or build upon them.
+
+---
+
+## Inspecting CSS with Developer Tools
+
+Your browser's Developer Tools are extremely useful when learning CSS.
+
+You can usually open them with:
+
+```text
+F12
+```
+
+or:
+
+```text
+Ctrl + Shift + I
+```
+
+Then select an element in the Elements panel.
+
+The Styles panel can show:
+
+- Applied CSS rules
+- Overridden declarations
+- Computed styles
+- Inherited styles
+- CSS file locations
+
+This will become one of your most important debugging tools.
+
+---
+
+## Experimenting with styles
+
+Developer Tools allow you to temporarily change CSS.
+
+For example, you can select:
+
+```html
+<h1>Welcome</h1>
+```
+
+and try:
+
+```css
+color: red;
+font-size: 50px;
+```
+
+These changes are temporary.
+
+They help you understand how CSS affects the page before you make permanent changes to your stylesheet.
+
+---
+
+## The cascade
+
+Suppose you have:
+
+```css
+p {
+  color: blue;
+}
+
+p {
+  color: red;
+}
+```
+
+Both rules target paragraphs.
+
+The cascade determines which declaration wins.
+
+In this simple example, the later declaration can win when the rules have otherwise equal precedence.
+
+The cascade is more complex than source order alone.
+
+Factors include:
+
+```text
+Origin
+Importance
+Specificity
+Source order
+```
+
+We will study these concepts carefully in upcoming lessons.
+
+---
+
+## Inheritance
+
+Some CSS properties can be inherited by child elements.
+
+For example:
+
+```css
+body {
+  color: #333333;
+}
+```
+
+Text inside the body can inherit that color unless another rule overrides it.
+
+HTML:
+
+```html
+<body>
+
+  <p>
+    This paragraph can inherit the body color.
+  </p>
+
+</body>
+```
+
+Not every CSS property is inherited.
+
+Inheritance will be covered in detail later.
+
+---
+
+## CSS does not replace HTML
+
+CSS cannot replace the semantic structure of HTML.
+
+Avoid using CSS to make an element behave visually like another element when the HTML meaning is different.
+
+For example, do not use:
+
+```html
+<div class="fake-button">
+  Submit
+</div>
+```
+
+when the content is actually a button.
+
+Prefer:
+
+```html
+<button type="button">
+  Submit
+</button>
+```
+
+and style it with CSS.
+
+HTML should communicate meaning.
+
+CSS should control presentation.
+
+---
+
+## CSS is not programming logic
+
+CSS is a styling language.
+
+It does not replace JavaScript for application behavior.
+
+For example, CSS can create a hover effect:
+
+```css
+button:hover {
+  transform: translateY(-2px);
+}
+```
+
+But JavaScript may be needed when an application must:
+
+- Fetch data
+- Process user input
+- Change application state
+- Communicate with APIs
+- Perform complex calculations
+
+Knowing the difference between structure, presentation, and behavior is fundamental to web development.
+
+---
+
+## A complete first CSS example
+
+HTML:
+
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My First CSS Page</title>
+
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    >
+
+  </head>
+
+  <body>
+
+    <main class="container">
+
+      <h1>
+        Welcome to CSS
+      </h1>
+
+      <p>
+        CSS controls the appearance of HTML content.
+      </p>
+
+      <a
+        class="button"
+        href="/courses"
+      >
+        Explore Courses
+      </a>
+
+    </main>
+
+  </body>
+
+</html>
+```
+
+CSS:
+
+```css
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #222222;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: #222222;
+  color: white;
+  text-decoration: none;
+}
+```
+
+This is already enough to create a simple styled webpage.
+
+---
+
+## Practice
+
+Create a simple webpage called **My CSS Introduction**.
+
+Your HTML should contain:
+
+1. A main heading.
+2. A paragraph introducing yourself.
+3. A second heading.
+4. A paragraph explaining why you want to learn web development.
+5. A link to another page.
+6. A button.
+
+Then create an external stylesheet called:
+
+```text
+styles.css
+```
+
+Use CSS to change:
+
+- Page background
+- Heading color
+- Heading size
+- Paragraph color
+- Paragraph line height
+- Link appearance
+- Button background
+- Button text color
+- Button spacing
+
+<PracticeBox
+  title="Style your first webpage"
+  description="Create a simple HTML page and style it using an external CSS stylesheet. Experiment with colors, typography, spacing, and a button."
+  hint="Start by connecting styles.css with a link element inside head. Then create CSS rules using selectors for the body, headings, paragraphs, links, and button."
+/>
+
+---
+
+## Quick check
+
+<Quiz
+  question="What is the primary purpose of CSS?"
+  options={[
+    "To structure the meaning of a webpage",
+    "To control the presentation and appearance of content",
+    "To create databases",
+    "To replace JavaScript"
+  ]}
+  answer={1}
+  explanation="CSS controls the presentation and visual appearance of structured HTML content."
+/>
+
+---
+
+## Another quick check
+
+<Quiz
+  question="Which part of a CSS rule selects the HTML elements to style?"
+  options={[
+    "Value",
+    "Property",
+    "Selector",
+    "Declaration"
+  ]}
+  answer={2}
+  explanation="The selector identifies which HTML elements a CSS rule targets."
+/>
+
+---
+
+## One more quick check
+
+<Quiz
+  question="Which approach is commonly preferred for CSS in larger projects?"
+  options={[
+    "Inline CSS everywhere",
+    "External stylesheets",
+    "HTML comments",
+    "JavaScript strings"
+  ]}
+  answer={1}
+  explanation="External stylesheets make styles easier to reuse, organize, and maintain across larger projects."
+/>
+
+---
+
+## Try it yourself
+
+Create a small **FullStack Academy welcome page**.
+
+Your HTML should contain:
+
+```text
+Main
+├── Heading
+├── Introduction paragraph
+├── Course link
+└── Call-to-action button
+```
+
+Create a separate:
+
+```text
+styles.css
+```
+
+Then style the page.
+
+Try changing:
+
+```text
+Background
+Text colors
+Font sizes
+Spacing
+Borders
+Button appearance
+```
+
+Open Developer Tools and experiment with additional CSS declarations.
+
+After experimenting, move the final changes into your stylesheet.
+
+<TryIt
+  title="Build your first styled page"
+/>
+
+---
+
+## Common mistakes
+
+### Mistake 1: Forgetting to connect the stylesheet
+
+Creating:
+
+```text
+styles.css
+```
+
+does not automatically apply it.
+
+You must connect it:
+
+```html
+<link
+  rel="stylesheet"
+  href="styles.css"
+>
+```
+
+---
+
+### Mistake 2: Writing CSS inside the wrong file
+
+CSS should not be written as if it were HTML.
+
+Correct CSS:
+
+```css
+h1 {
+  color: blue;
+}
+```
+
+Not:
+
+```html
+<h1>
+  color: blue;
+</h1>
+```
+
+---
+
+### Mistake 3: Forgetting the semicolon
+
+Write:
+
+```css
+p {
+  color: gray;
+  font-size: 18px;
+}
+```
+
+rather than:
+
+```css
+p {
+  color: gray
+  font-size: 18px
+}
+```
+
+While some final declarations may be parsed without a semicolon, consistently using semicolons reduces mistakes and improves readability.
+
+---
+
+### Mistake 4: Confusing property and value
+
+In:
+
+```css
+color: red;
+```
+
+the:
+
+```text
+color → property
+red   → value
+```
+
+Do not reverse them.
+
+---
+
+### Mistake 5: Using IDs for everything
+
+Avoid creating many unique IDs solely for styling.
+
+Prefer reusable classes:
+
+```html
+<div class="card">
+```
+
+with:
+
+```css
+.card {
+  padding: 20px;
+}
+```
+
+---
+
+### Mistake 6: Using CSS to create semantic meaning
+
+CSS controls presentation.
+
+Do not replace meaningful HTML with generic elements simply because they can be styled.
+
+Prefer:
+
+```html
+<button>
+  Submit
+</button>
+```
+
+instead of:
+
+```html
+<div class="button">
+  Submit
+</div>
+```
+
+when the element is actually a button.
+
+---
+
+### Mistake 7: Ignoring responsive design
+
+A fixed width such as:
+
+```css
+.container {
+  width: 1200px;
+}
+```
+
+may cause problems on smaller screens.
+
+Responsive CSS will be covered later, but start developing the habit of thinking about different screen sizes.
+
+---
+
+## Key takeaway
+
+CSS controls the presentation of HTML.
+
+The basic CSS structure is:
+
+```css
+selector {
+  property: value;
+}
+```
+
+Remember:
+
+```text
+Selector    → what to style
+Property    → what aspect to change
+Value       → how it should be changed
+Declaration → property + value
+```
+
+CSS can be written as:
+
+```text
+Inline CSS
+Internal CSS
+External CSS
+```
+
+For maintainable projects, external stylesheets are commonly used.
+
+The core relationship is:
+
+```text
+HTML
+↓
+Structure and meaning
+
+CSS
+↓
+Presentation and layout
+
+JavaScript
+↓
+Behavior and interactivity
+```
+
+You will build on this foundation throughout the CSS curriculum.
+
+---
+
+## What you should know before continuing
+
+Before moving to the next lesson, you should be able to:
+
+- Explain what CSS is.
+- Explain why CSS is used.
+- Explain the relationship between HTML and CSS.
+- Explain the roles of HTML, CSS, and JavaScript.
+- Understand CSS syntax.
+- Identify selectors.
+- Identify properties.
+- Identify values.
+- Identify declarations.
+- Write basic CSS rules.
+- Write CSS comments.
+- Use inline CSS.
+- Use internal CSS.
+- Create an external stylesheet.
+- Connect CSS to HTML.
+- Use basic selectors.
+- Use classes.
+- Understand ID selectors.
+- Change colors.
+- Change backgrounds.
+- Change font sizes.
+- Align text.
+- Change width and height.
+- Add margins and padding.
+- Add borders.
+- Understand browser default styles.
+- Use Developer Tools to inspect CSS.
+- Understand the basic idea of the cascade.
+- Understand the basic idea of inheritance.
+- Keep semantic HTML separate from visual styling.
+
+If you can create an HTML page and connect an external CSS stylesheet to style it, you are ready to start learning CSS selectors in depth.
+
+---
+
+## Next lesson
+
+In the next lesson, we will study **CSS Selectors** in depth.
+
+You will learn how to target elements precisely using:
+
+```text
+Element selectors
+Class selectors
+ID selectors
+Universal selector
+Attribute selectors
+Grouping selectors
+Descendant selectors
+Child selectors
+Sibling selectors
+Pseudo-classes
+Pseudo-elements
+```
+
+Selectors are one of the most important foundations of CSS because they determine **which elements your styles apply to**.

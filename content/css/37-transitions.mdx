@@ -1,0 +1,137 @@
+---
+title: "CSS Transitions"
+description: "Master property transitions, timing functions, delays, explicit property lists, state changes, and reduced-motion handling."
+---
+
+# CSS Transitions
+
+## 1. What transitions solve
+
+A transition interpolates a property between states.
+
+```css
+.button {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+```
+
+Without the transition, the state change happens immediately.
+
+## 2. Transition components
+
+A transition can specify:
+
+```text
+property
+duration
+timing function
+delay
+```
+
+Example:
+
+```css
+transition:
+  opacity 200ms ease 50ms;
+```
+
+## 3. Timing functions
+
+Common timing functions:
+
+```text
+linear
+ease
+ease-in
+ease-out
+ease-in-out
+```
+
+Cubic-bezier functions can create custom curves.
+
+## 4. Avoiding `all`
+
+Instead of:
+
+```css
+transition: all 300ms ease;
+```
+
+prefer:
+
+```css
+transition:
+  transform 200ms ease,
+  opacity 200ms ease;
+```
+
+Explicit properties make motion predictable and prevent unrelated properties from animating unexpectedly.
+
+## 5. Performance
+
+Transforms and opacity are commonly good candidates for efficient animation. Layout-affecting changes can trigger more work.
+
+Do not assume a property is cheap in every context; test complex interfaces.
+
+## 6. Reduced motion
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    transition: none;
+  }
+}
+```
+
+Preserve clear state communication even when decorative motion is removed.
+
+<PracticeBox
+  title="Design intentional transitions"
+  description="Create hover, focus, and active states for a button and card. Transition only the properties that communicate the state change and test reduced motion."
+  hint="Compare a transform-based interaction with one that changes layout."
+/>
+
+<Quiz
+  question="Why is transition: all often discouraged?"
+  options={[
+    "It may animate properties you did not intend to animate",
+    "It disables hover",
+    "It only works with text",
+    "It removes the cascade"
+  ]}
+  answer={0}
+  explanation="Explicit transition properties make motion more predictable and maintainable."
+/>
+
+<TryIt title="Create accessible CSS transitions" />
+
+
+---
+
+# Learning Checkpoint
+
+By the end of **CSS Transitions**, you should be able to:
+
+- Explain the concept in your own words.
+- Write its basic syntax without copying.
+- Build at least one practical example.
+- Predict important behavior before checking the browser.
+- Debug common problems using Developer Tools.
+- Explain common mistakes and safer alternatives.
+- Test the technique with different content and viewport sizes.
+- Identify relevant accessibility and production considerations.
+- Decide when the technique is appropriate and when another CSS tool is better.
+
+## Before moving on
+
+Do not measure your progress by whether the example above works.
+
+Measure it by whether you can create a new example from a blank file, explain why it works, break it deliberately, and then diagnose the problem.
+
+That is the difference between **knowing CSS syntax** and **understanding CSS**.
