@@ -1,0 +1,2628 @@
+---
+title: "JavaScript Scope"
+description: "Understand JavaScript scope from the fundamentals to advanced lexical environments, block scope, function scope, global scope, closures, hoisting, shadowing, modules, and practical debugging."
+---
+
+# JavaScript Scope
+
+Scope determines **where a variable can be accessed** in a JavaScript program.
+
+Consider:
+
+```js
+function greet() {
+  const message = "Hello";
+
+  console.log(message);
+}
+
+greet();
+```
+
+`message` exists inside the function.
+
+Trying to use it outside:
+
+```js
+console.log(message);
+```
+
+does not work because the variable is outside its scope.
+
+Scope is one of the foundations of JavaScript.
+
+It affects:
+
+```text
+Where variables can be accessed
+How variables are resolved
+How functions see surrounding variables
+How closures work
+How modules isolate code
+How bugs involving names occur
+How large applications avoid global conflicts
+```
+
+---
+
+# Why Scope Matters
+
+Without scope, every variable could potentially interfere with every other variable.
+
+Imagine:
+
+```js
+let total = 100;
+```
+
+being used by dozens of unrelated parts of an application.
+
+One piece of code could accidentally change it:
+
+```js
+total = 0;
+```
+
+Scope provides boundaries.
+
+A well-designed program keeps data as close as possible to the code that needs it.
+
+---
+
+# Global Scope
+
+A variable declared at the top level of a classic script can be globally accessible.
+
+```js
+const appName = "Learning App";
+
+function showAppName() {
+  console.log(appName);
+}
+
+showAppName();
+```
+
+The function can access `appName` because the variable exists in an outer scope.
+
+Global state should be used carefully.
+
+Large amounts of global mutable state can make applications difficult to reason about.
+
+---
+
+# Local Scope
+
+A variable declared inside a function belongs to that function's local scope.
+
+```js
+function calculateTotal() {
+  const price = 100;
+  const quantity = 2;
+
+  return price * quantity;
+}
+```
+
+`price` and `quantity` are local.
+
+They are not directly available outside:
+
+```js
+console.log(price);
+```
+
+This separation prevents accidental access from unrelated code.
+
+---
+
+# Function Scope
+
+Variables declared with `var` are function-scoped.
+
+```js
+function example() {
+  var message = "Hello";
+
+  console.log(message);
+}
+
+example();
+```
+
+Outside the function:
+
+```js
+console.log(message);
+```
+
+the variable is unavailable.
+
+Function scope is one reason understanding `var` is important, even though modern code generally prefers `let` and `const`.
+
+---
+
+# Block Scope
+
+`let` and `const` are block-scoped.
+
+A block is created by:
+
+```js
+{
+  // block
+}
+```
+
+and commonly appears in:
+
+```js
+if (...) {
+}
+
+for (...) {
+}
+
+while (...) {
+}
+```
+
+Example:
+
+```js
+if (true) {
+  const message = "Hello";
+
+  console.log(message);
+}
+```
+
+Outside the block:
+
+```js
+console.log(message);
+```
+
+the variable is unavailable.
+
+---
+
+# `let` and `const` vs `var`
+
+Compare:
+
+```js
+if (true) {
+  let a = 10;
+  const b = 20;
+  var c = 30;
+}
+
+console.log(c);
+```
+
+`c` can be accessed because `var` is function-scoped.
+
+But:
+
+```js
+console.log(a);
+console.log(b);
+```
+
+fails because `a` and `b` are block-scoped.
+
+This is one reason `let` and `const` are preferred in modern JavaScript.
+
+---
+
+# Nested Scope
+
+Scopes can exist inside other scopes.
+
+```js
+const outer = "A";
+
+function example() {
+  const middle = "B";
+
+  if (true) {
+    const inner = "C";
+
+    console.log(outer);
+    console.log(middle);
+    console.log(inner);
+  }
+}
+```
+
+The innermost scope can generally access variables from its outer scopes.
+
+---
+
+# The Scope Chain
+
+When JavaScript encounters a variable name, it looks through relevant scopes.
+
+Conceptually:
+
+```text
+Current scope
+     ↓
+Outer scope
+     ↓
+Outer scope
+     ↓
+Global scope
+```
+
+Example:
+
+```js
+const globalValue = "global";
+
+function outer() {
+  const outerValue = "outer";
+
+  function inner() {
+    const innerValue = "inner";
+
+    console.log(innerValue);
+    console.log(outerValue);
+    console.log(globalValue);
+  }
+
+  inner();
+}
+```
+
+`inner()` can access variables from its surrounding scopes.
+
+---
+
+# Inner to Outer Access
+
+An inner scope can access an outer variable:
+
+```js
+const name = "Alex";
+
+function greet() {
+  console.log(name);
+}
+
+greet();
+```
+
+But an outer scope cannot directly access an inner variable:
+
+```js
+function greet() {
+  const message = "Hello";
+}
+
+console.log(message);
+```
+
+This direction is important:
+
+```text
+Inner → can usually read outer
+Outer → cannot directly read inner
+```
+
+---
+
+# Scope Is Lexical
+
+JavaScript uses **lexical scope**.
+
+This means scope is determined largely by where code is written, not by where a function happens to be called.
+
+Example:
+
+```js
+const value = "global";
+
+function outer() {
+  const value = "outer";
+
+  function inner() {
+    console.log(value);
+  }
+
+  return inner;
+}
+
+const fn = outer();
+
+fn();
+```
+
+The output is:
+
+```text
+outer
+```
+
+The function remembers the environment where it was defined.
+
+---
+
+# Lexical Environment
+
+A useful conceptual model is that JavaScript maintains environments containing bindings.
+
+For example:
+
+```js
+const name = "Alex";
+
+function greet() {
+  const message = "Hello";
+
+  console.log(message, name);
+}
+```
+
+Conceptually:
+
+```text
+Global Environment
+└── name
+
+greet Environment
+└── message
+└── reference to outer environment
+```
+
+When `name` is requested inside `greet`, JavaScript can search the surrounding environment.
+
+The exact engine implementation is more sophisticated, but this model is useful for learning.
+
+---
+
+# Scope Resolution
+
+Consider:
+
+```js
+const value = "global";
+
+function outer() {
+  const value = "outer";
+
+  function inner() {
+    const value = "inner";
+
+    console.log(value);
+  }
+
+  inner();
+}
+
+outer();
+```
+
+Output:
+
+```text
+inner
+```
+
+JavaScript finds the nearest matching binding.
+
+It does not continue searching once the appropriate local binding is found.
+
+---
+
+# Variable Shadowing
+
+Shadowing happens when an inner scope declares a variable with the same name as an outer variable.
+
+```js
+const name = "Alex";
+
+function greet() {
+  const name = "Sam";
+
+  console.log(name);
+}
+
+greet();
+
+console.log(name);
+```
+
+Output:
+
+```text
+Sam
+Alex
+```
+
+The inner `name` shadows the outer `name`.
+
+---
+
+# Shadowing With Nested Blocks
+
+```js
+let value = "outer";
+
+{
+  let value = "inner";
+
+  console.log(value);
+}
+
+console.log(value);
+```
+
+Output:
+
+```text
+inner
+outer
+```
+
+Each `value` belongs to a different scope.
+
+---
+
+# Avoiding Unnecessary Shadowing
+
+Although legal:
+
+```js
+const user = "Alex";
+
+function showUser() {
+  const user = "Sam";
+
+  console.log(user);
+}
+```
+
+it can become confusing in larger code.
+
+Prefer descriptive names when two concepts are different:
+
+```js
+const currentUser = "Alex";
+
+function showUser() {
+  const selectedUser = "Sam";
+
+  console.log(selectedUser);
+}
+```
+
+Clear naming reduces mental overhead.
+
+---
+
+# Block Scope in `if`
+
+```js
+if (true) {
+  const status = "active";
+
+  console.log(status);
+}
+```
+
+This works.
+
+But:
+
+```js
+console.log(status);
+```
+
+does not.
+
+The `if` block created a scope for the `const` binding.
+
+---
+
+# Block Scope in Loops
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+```
+
+The loop variable is not available afterward:
+
+```js
+console.log(i);
+```
+
+This is desirable because the counter is an implementation detail of the loop.
+
+---
+
+# `var` in Loops
+
+Compare:
+
+```js
+for (var i = 0; i < 3; i++) {
+  console.log(i);
+}
+
+console.log(i);
+```
+
+The final value is accessible because `var` is not block-scoped.
+
+With:
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+```
+
+the loop variable is scoped to the loop.
+
+Modern JavaScript generally favors `let` or `const`.
+
+---
+
+# Scope and `const`
+
+`const` does not mean the value is deeply immutable.
+
+It means the binding cannot be reassigned.
+
+```js
+const user = {
+  name: "Alex"
+};
+
+user.name = "Sam";
+```
+
+This is allowed.
+
+But:
+
+```js
+user = {};
+```
+
+is not allowed.
+
+Scope determines where the binding exists.
+
+`const` determines whether the binding can be reassigned.
+
+These are different concepts.
+
+---
+
+# Scope and Objects
+
+An object can contain values, but object properties do not create lexical scope.
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(user.name);
+```
+
+The property:
+
+```text
+name
+```
+
+is not a variable declaration in a new JavaScript lexical scope.
+
+This distinction becomes important when learning closures and modules.
+
+---
+
+# Scope and Arrays
+
+Likewise:
+
+```js
+const numbers = [10, 20, 30];
+```
+
+does not create a new lexical scope around each element.
+
+The variable:
+
+```text
+numbers
+```
+
+has a scope.
+
+The array's elements are data stored inside that value.
+
+---
+
+# Function Scope vs Block Scope
+
+Consider:
+
+```js
+function example() {
+  if (true) {
+    var a = 10;
+    let b = 20;
+  }
+
+  console.log(a);
+  console.log(b);
+}
+```
+
+`a` is accessible inside the function because `var` is function-scoped.
+
+`b` is not accessible because `let` is block-scoped.
+
+This difference is important when reading older JavaScript code.
+
+---
+
+# Hoisting and Scope
+
+Hoisting describes how declarations are processed before normal execution reaches their textual position.
+
+Function declarations can be called before their declaration:
+
+```js
+greet();
+
+function greet() {
+  console.log("Hello");
+}
+```
+
+`var` declarations are also hoisted, but their initialization behavior is different:
+
+```js
+console.log(value);
+
+var value = 10;
+```
+
+The output is:
+
+```text
+undefined
+```
+
+Conceptually:
+
+```js
+var value;
+
+console.log(value);
+
+value = 10;
+```
+
+---
+
+# `let` and `const` Hoisting
+
+`let` and `const` declarations are also processed before execution reaches them, but they cannot be accessed before initialization.
+
+```js
+console.log(value);
+
+let value = 10;
+```
+
+This throws a `ReferenceError`.
+
+The period between entering the scope and reaching the declaration's initialization is commonly called the **Temporal Dead Zone (TDZ)**.
+
+---
+
+# Temporal Dead Zone
+
+Example:
+
+```js
+{
+  console.log(value);
+
+  let value = 10;
+}
+```
+
+The access occurs before initialization.
+
+This is the TDZ for `value`.
+
+After:
+
+```js
+let value = 10;
+```
+
+the binding can be used.
+
+The TDZ helps catch certain accidental uses of variables before their declaration.
+
+---
+
+# TDZ Does Not Mean "Not Hoisted"
+
+A common oversimplification is:
+
+> `let` and `const` are not hoisted.
+
+A more accurate learning model is:
+
+```text
+Their bindings are created for the scope,
+but they cannot be accessed before initialization.
+```
+
+Understanding this distinction becomes useful when studying execution and environments.
+
+---
+
+# Function Declarations and Scope
+
+A function declaration itself creates a binding in its surrounding scope.
+
+```js
+function greet() {
+  console.log("Hello");
+}
+```
+
+The name:
+
+```text
+greet
+```
+
+can be referenced from code that has access to that scope.
+
+Nested functions create nested lexical relationships.
+
+---
+
+# Closures
+
+A closure is created when a function retains access to variables from its lexical environment after the surrounding function has returned.
+
+Example:
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return function () {
+    count++;
+
+    return count;
+  };
+}
+
+const counter = createCounter();
+
+console.log(counter());
+console.log(counter());
+```
+
+Output:
+
+```text
+1
+2
+```
+
+`createCounter()` has finished executing, but the returned function still accesses `count`.
+
+---
+
+# Why Closures Work
+
+The returned function was created inside:
+
+```js
+createCounter
+```
+
+Its lexical environment includes access to:
+
+```js
+count
+```
+
+The function retains that connection.
+
+Conceptually:
+
+```text
+createCounter()
+    ↓
+count = 0
+    ↓
+returns function
+    ↓
+function retains access to count
+```
+
+This is one of the most important consequences of lexical scope.
+
+---
+
+# Independent Closures
+
+Each call can create independent state.
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return () => ++count;
+}
+
+const first = createCounter();
+const second = createCounter();
+
+console.log(first());
+console.log(first());
+
+console.log(second());
+console.log(second());
+```
+
+Output:
+
+```text
+1
+2
+1
+2
+```
+
+The two functions do not share the same `count`.
+
+Each invocation created a separate lexical environment.
+
+---
+
+# Closure for Private State
+
+Closures can hide implementation details.
+
+```js
+function createBankAccount(initialBalance) {
+  let balance = initialBalance;
+
+  return {
+    deposit(amount) {
+      balance += amount;
+    },
+
+    getBalance() {
+      return balance;
+    }
+  };
+}
+
+const account = createBankAccount(1000);
+
+account.deposit(500);
+
+console.log(account.getBalance());
+```
+
+There is no direct:
+
+```js
+account.balance
+```
+
+property.
+
+The balance is held in the closure.
+
+This is one way JavaScript can implement encapsulated state.
+
+---
+
+# Closures in Event Handlers
+
+Closures are common in browser programming.
+
+```js
+function createButtonHandler(message) {
+  return function () {
+    console.log(message);
+  };
+}
+
+const handler = createButtonHandler("Button clicked");
+```
+
+The handler retains access to:
+
+```text
+message
+```
+
+even after `createButtonHandler()` has returned.
+
+DOM event handling will be covered more deeply later.
+
+---
+
+# Closures and Loops
+
+Modern `let` bindings behave differently from old `var` loop patterns.
+
+Example:
+
+```js
+const functions = [];
+
+for (let i = 0; i < 3; i++) {
+  functions.push(() => i);
+}
+
+console.log(functions[0]());
+console.log(functions[1]());
+console.log(functions[2]());
+```
+
+Output:
+
+```text
+0
+1
+2
+```
+
+Each iteration has appropriate block-scoped behavior for the loop binding.
+
+With `var`, classic closure bugs can occur because the same function-scoped binding is reused.
+
+---
+
+# The Classic `var` Loop Problem
+
+```js
+const functions = [];
+
+for (var i = 0; i < 3; i++) {
+  functions.push(() => i);
+}
+
+console.log(functions[0]());
+console.log(functions[1]());
+console.log(functions[2]());
+```
+
+The result is:
+
+```text
+3
+3
+3
+```
+
+All functions refer to the same `var` binding.
+
+This is one of the historical reasons block-scoped `let` is so useful.
+
+---
+
+# Scope and Modules
+
+Modern JavaScript modules have their own module scope.
+
+Example:
+
+```js
+const apiUrl = "https://example.com";
+
+export function getApiUrl() {
+  return apiUrl;
+}
+```
+
+`apiUrl` does not automatically become a global variable simply because it exists at the top level of the module.
+
+Modules help prevent accidental global namespace pollution.
+
+Module syntax will be studied in greater detail later.
+
+---
+
+# Importing Does Not Mean Global
+
+Suppose a module exports:
+
+```js
+export const taxRate = 0.18;
+```
+
+Another module can import it:
+
+```js
+import { taxRate } from "./tax.js";
+```
+
+The importing module receives the binding through the module system.
+
+This is different from putting everything on a global object.
+
+---
+
+# Scope and the Global Object
+
+Browsers expose a global object, commonly accessed through:
+
+```js
+globalThis
+```
+
+Example:
+
+```js
+console.log(globalThis);
+```
+
+Do not assume every top-level variable becomes a property of the global object.
+
+For modern JavaScript, module scope and lexical declarations provide important isolation.
+
+---
+
+# `globalThis`
+
+`globalThis` provides a standard way to access the global object.
+
+In browser environments it corresponds to the global browser context.
+
+In other JavaScript environments it provides the corresponding global object.
+
+Avoid using global state simply because it is accessible.
+
+Global APIs are useful, but application data should usually be kept in controlled scopes.
+
+---
+
+# Scope and `this`
+
+Scope and `this` are different concepts.
+
+Scope determines:
+
+```text
+Which variables can be resolved
+```
+
+`this` is a separate mechanism related to function invocation and context.
+
+Example:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+```
+
+Here:
+
+```text
+this
+```
+
+is not a lexical variable resolved through the normal scope chain.
+
+Do not confuse:
+
+```text
+scope
+```
+
+with:
+
+```text
+this
+```
+
+---
+
+# Scope and Closures vs `this`
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    const message = "Hello";
+
+    console.log(message);
+    console.log(this.name);
+  }
+};
+```
+
+`message` is resolved through lexical scope.
+
+`this.name` uses the function's `this` value.
+
+These mechanisms can appear together but serve different purposes.
+
+---
+
+# Scope and Parameters
+
+Function parameters are local bindings.
+
+```js
+function greet(name) {
+  console.log(name);
+}
+```
+
+`name` belongs to the function's parameter environment.
+
+Each call receives its own parameter binding.
+
+```js
+greet("Alex");
+greet("Sam");
+```
+
+The calls can use different values.
+
+---
+
+# Parameter Shadowing
+
+Be careful when parameter names overlap with outer names.
+
+```js
+const name = "Alex";
+
+function greet(name) {
+  console.log(name);
+}
+
+greet("Sam");
+```
+
+The parameter shadows the outer `name` inside the function.
+
+This is legal and often useful, but avoid unnecessary ambiguity.
+
+---
+
+# Scope and Default Parameters
+
+Default parameters have their own interesting scope behavior.
+
+For example:
+
+```js
+const value = 10;
+
+function example(value = 20) {
+  console.log(value);
+}
+
+example();
+```
+
+Output:
+
+```text
+20
+```
+
+The parameter binding is used inside the function.
+
+Parameter environments become more important when default values refer to other parameters.
+
+---
+
+# Nested Functions
+
+Functions can be defined inside other functions:
+
+```js
+function outer() {
+  const message = "Hello";
+
+  function inner() {
+    console.log(message);
+  }
+
+  inner();
+}
+
+outer();
+```
+
+The nested function can access the outer function's variables.
+
+This relationship is the basis for many closure patterns.
+
+---
+
+# Scope and Memory
+
+A closure can keep referenced data reachable.
+
+Example:
+
+```js
+function createLargeDataHandler() {
+  const data = new Array(100000);
+
+  return function () {
+    return data.length;
+  };
+}
+
+const handler = createLargeDataHandler();
+```
+
+As long as the returned function needs `data`, the environment containing the referenced data may remain reachable.
+
+This is why unnecessary long-lived closures can contribute to memory usage.
+
+Garbage collection will be studied separately, but scope and reachability are closely related.
+
+---
+
+# Avoiding Accidental Global Variables
+
+Do not rely on undeclared assignments:
+
+```js
+function example() {
+  value = 10;
+}
+```
+
+In strict mode, this causes an error.
+
+Always declare variables:
+
+```js
+function example() {
+  const value = 10;
+}
+```
+
+or:
+
+```js
+let value = 10;
+```
+
+Undeclared global state can create difficult bugs.
+
+---
+
+# Strict Mode and Scope
+
+Strict mode makes certain unsafe behaviors errors.
+
+```js
+"use strict";
+
+function example() {
+  value = 10;
+}
+```
+
+The undeclared assignment is rejected.
+
+Modules are automatically strict mode.
+
+Strict mode helps expose mistakes rather than silently creating problematic behavior.
+
+---
+
+# Common Mistake: Accessing a Local Variable Globally
+
+Broken:
+
+```js
+function createUser() {
+  const name = "Alex";
+}
+
+console.log(name);
+```
+
+`name` exists only inside `createUser()`.
+
+Move the value into an appropriate outer scope or return it:
+
+```js
+function createUser() {
+  return "Alex";
+}
+
+const name = createUser();
+
+console.log(name);
+```
+
+---
+
+# Common Mistake: Assuming `if` Creates Function Scope
+
+This:
+
+```js
+if (true) {
+  var value = 10;
+}
+
+console.log(value);
+```
+
+works because `var` is function-scoped.
+
+This:
+
+```js
+if (true) {
+  let value = 10;
+}
+
+console.log(value);
+```
+
+does not work because `let` is block-scoped.
+
+---
+
+# Common Mistake: Confusing Shadowing With Reassignment
+
+Shadowing:
+
+```js
+let value = 10;
+
+{
+  let value = 20;
+}
+```
+
+These are two different bindings.
+
+Reassignment:
+
+```js
+let value = 10;
+
+value = 20;
+```
+
+This changes the same binding.
+
+They are fundamentally different operations.
+
+---
+
+# Common Mistake: Assuming Closures Copy Values
+
+Closures retain access to bindings; they should not be thought of simply as taking a frozen snapshot.
+
+Example:
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return {
+    increment() {
+      count++;
+    },
+
+    get() {
+      return count;
+    }
+  };
+}
+```
+
+Both methods access the same `count` binding.
+
+---
+
+# Common Mistake: Using Too Much Global State
+
+Avoid:
+
+```js
+let currentUser;
+let cart;
+let selectedProduct;
+let total;
+let theme;
+let notification;
+```
+
+all living as mutable global variables.
+
+Prefer controlled scopes and modules:
+
+```text
+Application state
+Feature state
+Function-local state
+Module-local state
+```
+
+This makes dependencies and ownership clearer.
+
+---
+
+# Common Mistake: Overusing Closures
+
+Closures are powerful, but not every variable needs a closure.
+
+If a simple function parameter is enough:
+
+```js
+function addTax(price, rate) {
+  return price * rate;
+}
+```
+
+do not create a closure unnecessarily.
+
+Use closures when persistent private state or lexical configuration provides a real benefit.
+
+---
+
+# Debugging Lab 1
+
+Predict the output:
+
+```js
+const value = "global";
+
+function test() {
+  const value = "local";
+
+  console.log(value);
+}
+
+test();
+
+console.log(value);
+```
+
+Explain shadowing.
+
+---
+
+# Debugging Lab 2
+
+What happens?
+
+```js
+function test() {
+  if (true) {
+    let value = 10;
+  }
+
+  console.log(value);
+}
+
+test();
+```
+
+Why?
+
+---
+
+# Debugging Lab 3
+
+Predict:
+
+```js
+var value = 10;
+
+{
+  var value = 20;
+}
+
+console.log(value);
+```
+
+Now change both declarations to `let`.
+
+Explain the difference.
+
+---
+
+# Debugging Lab 4
+
+Predict:
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return () => ++count;
+}
+
+const counter = createCounter();
+
+console.log(counter());
+console.log(counter());
+```
+
+Explain where `count` lives.
+
+---
+
+# Debugging Lab 5
+
+Predict:
+
+```js
+const functions = [];
+
+for (let i = 0; i < 3; i++) {
+  functions.push(() => i);
+}
+
+console.log(functions[0]());
+console.log(functions[1]());
+console.log(functions[2]());
+```
+
+Then change `let` to `var` and compare.
+
+---
+
+# Debugging Lab 6
+
+Find the issue:
+
+```js
+function update() {
+  total = total + 1;
+}
+```
+
+Assume there is no declared `total`.
+
+How should the code be redesigned?
+
+---
+
+# Practice: Scope Basics
+
+## Exercise 1
+
+Create a global variable and access it from a function.
+
+## Exercise 2
+
+Create a function-local variable and prove that it cannot be accessed outside the function.
+
+## Exercise 3
+
+Create a block with `let` and `const`.
+
+Try accessing both outside the block.
+
+## Exercise 4
+
+Create the same example using `var`.
+
+Observe the difference.
+
+---
+
+# Practice: Scope Chain
+
+## Exercise 5
+
+Create:
+
+```text
+Global scope
+Outer function
+Inner function
+```
+
+Declare one variable in each.
+
+Determine which variables the inner function can access.
+
+## Exercise 6
+
+Try accessing the inner variable from the outer function.
+
+Explain why it fails.
+
+---
+
+# Practice: Shadowing
+
+## Exercise 7
+
+Create three nested scopes with the same variable name.
+
+Print the value from each scope.
+
+## Exercise 8
+
+Rewrite the example using descriptive names to avoid shadowing.
+
+Compare readability.
+
+---
+
+# Practice: Hoisting and TDZ
+
+## Exercise 9
+
+Experiment with:
+
+```js
+var
+let
+const
+function declaration
+```
+
+before their textual declaration.
+
+Document what happens.
+
+## Exercise 10
+
+Create an example that demonstrates the Temporal Dead Zone.
+
+Explain why the access fails.
+
+---
+
+# Practice: Closures
+
+## Exercise 11
+
+Create a counter closure.
+
+It should support:
+
+```text
+increment
+get
+reset
+```
+
+## Exercise 12
+
+Create two independent counters.
+
+Prove that their state is independent.
+
+## Exercise 13
+
+Create:
+
+```js
+createMultiplier(multiplier)
+```
+
+Return a function that remembers the multiplier.
+
+---
+
+# Practice: Private State
+
+## Exercise 14
+
+Create a bank account closure with:
+
+```text
+deposit
+withdraw
+getBalance
+```
+
+Do not expose the balance as a public variable.
+
+## Exercise 15
+
+Add validation so withdrawals cannot exceed the balance.
+
+---
+
+# Practice: Loop Closures
+
+## Exercise 16
+
+Create three functions in a loop using `let`.
+
+Each function should return its iteration number.
+
+## Exercise 17
+
+Repeat using `var`.
+
+Explain why the result changes.
+
+## Exercise 18
+
+Fix the `var` version without simply replacing it with `let`.
+
+This exercise is about understanding the underlying closure behavior.
+
+---
+
+# Practice: Module Scope
+
+## Exercise 19
+
+Create a module-local constant.
+
+Export a function that reads it.
+
+Do not export the constant itself.
+
+## Exercise 20
+
+Create two modules with variables having the same name.
+
+Verify that they do not conflict simply because the names match.
+
+---
+
+# Output Prediction
+
+Predict before running.
+
+## Question 1
+
+```js
+const name = "Alex";
+
+function greet() {
+  const name = "Sam";
+
+  console.log(name);
+}
+
+greet();
+```
+
+## Question 2
+
+```js
+let value = 10;
+
+{
+  let value = 20;
+  console.log(value);
+}
+
+console.log(value);
+```
+
+## Question 3
+
+```js
+var value = 10;
+
+{
+  var value = 20;
+}
+
+console.log(value);
+```
+
+## Question 4
+
+```js
+function test() {
+  const value = 10;
+}
+
+test();
+
+console.log(value);
+```
+
+## Question 5
+
+```js
+function outer() {
+  const value = 10;
+
+  return function () {
+    return value;
+  };
+}
+
+const fn = outer();
+
+console.log(fn());
+```
+
+## Question 6
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return () => ++count;
+}
+
+const a = createCounter();
+const b = createCounter();
+
+console.log(a());
+console.log(a());
+console.log(b());
+```
+
+## Question 7
+
+```js
+console.log(value);
+
+var value = 10;
+```
+
+## Question 8
+
+```js
+console.log(value);
+
+let value = 10;
+```
+
+## Question 9
+
+```js
+const functions = [];
+
+for (let i = 0; i < 3; i++) {
+  functions.push(() => i);
+}
+
+console.log(functions[0]());
+console.log(functions[1]());
+console.log(functions[2]());
+```
+
+## Question 10
+
+```js
+const functions = [];
+
+for (var i = 0; i < 3; i++) {
+  functions.push(() => i);
+}
+
+console.log(functions[0]());
+console.log(functions[1]());
+console.log(functions[2]());
+```
+
+---
+
+# Coding Challenge 1 — Scope Explorer
+
+Create a program containing:
+
+```text
+Global variable
+Function variable
+Nested function variable
+Block variable
+Parameter
+```
+
+Print every variable from every scope where it is legally accessible.
+
+Then document:
+
+```text
+Which scope owns it?
+Which scopes can read it?
+Which scopes cannot read it?
+```
+
+---
+
+# Coding Challenge 2 — Counter Factory
+
+Build:
+
+```js
+createCounter(initialValue)
+```
+
+Return an object:
+
+```text
+increment()
+decrement()
+getValue()
+reset()
+```
+
+Requirements:
+
+```text
+Private count
+Independent instances
+No global state
+Predictable behavior
+```
+
+Create three counters and demonstrate that their state remains separate.
+
+---
+
+# Coding Challenge 3 — Bank Account Closure
+
+Create:
+
+```js
+createAccount(initialBalance)
+```
+
+Return:
+
+```text
+deposit()
+withdraw()
+getBalance()
+```
+
+Rules:
+
+```text
+Deposit must be positive
+Withdrawal must be positive
+Withdrawal cannot exceed balance
+Balance cannot be directly accessed
+```
+
+Add transaction history inside the closure.
+
+Then provide a method:
+
+```text
+getTransactions()
+```
+
+that returns a safe representation of the history.
+
+---
+
+# Coding Challenge 4 — Configurable Formatter
+
+Create:
+
+```js
+createFormatter(prefix, suffix)
+```
+
+It should return a function that formats strings.
+
+Example concept:
+
+```js
+const titleFormatter =
+  createFormatter("[", "]");
+
+console.log(titleFormatter("JavaScript"));
+```
+
+Create multiple formatters with different configurations.
+
+Explain which variables are retained through the closure.
+
+---
+
+# Coding Challenge 5 — Scope Debugging
+
+Create a file containing at least ten deliberate scope mistakes.
+
+Include:
+
+```text
+Out-of-scope variable
+Accidental global
+Unnecessary shadowing
+TDZ access
+Incorrect var usage
+Closure misunderstanding
+Module-scope misunderstanding
+```
+
+Debug every issue.
+
+For each one, document:
+
+```text
+Problem
+Reason
+Correct scope
+Fix
+```
+
+---
+
+# Advanced Challenge — Closure-Based Cache
+
+Create:
+
+```js
+createCache()
+```
+
+It should return methods:
+
+```text
+set(key, value)
+get(key)
+has(key)
+clear()
+size()
+```
+
+The internal cache must not be directly accessible.
+
+Then add:
+
+```text
+delete(key)
+```
+
+Explain how the closure protects the cache implementation.
+
+---
+
+# Advanced Challenge — Memoized Function
+
+Create:
+
+```js
+memoize(fn)
+```
+
+The function should return another function that remembers results.
+
+Example:
+
+```js
+const expensive = memoize(number => {
+  return number * number;
+});
+
+console.log(expensive(10));
+console.log(expensive(10));
+```
+
+Track how many times the original function executes.
+
+Then discuss:
+
+```text
+Cache key design
+Memory growth
+Object arguments
+Multiple arguments
+Invalidation
+```
+
+---
+
+# Advanced Challenge — Scope-Aware Module Design
+
+Create a small module system using ES modules.
+
+Design:
+
+```text
+config.js
+calculator.js
+index.js
+```
+
+Keep internal implementation details private.
+
+Export only the functions that consumers need.
+
+For example:
+
+```text
+calculator.js
+├── private helper
+├── private constant
+└── exported public function
+```
+
+Then explain why module scope is safer than putting implementation details on the global object.
+
+---
+
+# Advanced Challenge — Closure-Based State Machine
+
+Create:
+
+```js
+createStateMachine(initialState)
+```
+
+The returned object should provide:
+
+```text
+getState()
+transition(nextState)
+reset()
+```
+
+Valid states:
+
+```text
+idle
+loading
+success
+error
+```
+
+Prevent invalid transitions.
+
+Keep the current state private using closure.
+
+Then extend it to maintain a transition history.
+
+---
+
+# Advanced Challenge — Debug the `var` Closure
+
+Start with:
+
+```js
+const handlers = [];
+
+for (var i = 0; i < 5; i++) {
+  handlers.push(() => i);
+}
+```
+
+All handlers produce the same final value.
+
+Fix this problem using a helper function:
+
+```js
+function createHandler(value) {
+  // ...
+}
+```
+
+Do not use `let` in the final solution.
+
+Explain how the helper creates a separate lexical environment for each iteration.
+
+---
+
+# Advanced Challenge — Memory and Closures
+
+Design an experiment that creates many closures holding data.
+
+Investigate:
+
+```text
+What variables remain reachable?
+What happens when references are removed?
+Can unused closures be garbage collected?
+What happens if a long-lived object stores every closure?
+```
+
+Use Developer Tools where available.
+
+Do not attempt to manually force garbage collection in production code.
+
+The purpose is to understand how scope, closures, reachability, and memory can interact.
+
+---
+
+# Scope Design Principles
+
+Prefer:
+
+```text
+Smallest useful scope
+const by default
+let when reassignment is required
+Explicit dependencies
+Module-local state
+Focused closures
+Clear names
+Minimal global state
+```
+
+Be cautious with:
+
+```text
+Global mutable variables
+Unnecessary shadowing
+Large closure state
+Accidental globals
+Deeply nested scopes
+Unclear dependencies
+```
+
+A smaller scope usually means fewer places can accidentally interfere with a value.
+
+---
+
+# Scope Debugging Checklist
+
+When you see:
+
+```text
+ReferenceError
+Unexpected value
+Variable not accessible
+Closure behaving unexpectedly
+```
+
+ask:
+
+```text
+Where was the variable declared?
+Which block contains it?
+Which function contains it?
+Which module contains it?
+Is it shadowed?
+Was it initialized?
+Is it in the TDZ?
+Is the function closing over it?
+Is it actually a property rather than a variable?
+Is this a `this` problem instead of a scope problem?
+```
+
+This checklist can save significant debugging time.
+
+---
+
+# Scope and Maintainability
+
+Good scope design reduces coupling.
+
+Instead of:
+
+```js
+let currentTotal = 0;
+
+function addItem(price) {
+  currentTotal += price;
+}
+```
+
+prefer explicit state where practical:
+
+```js
+function addItem(total, price) {
+  return total + price;
+}
+```
+
+Or encapsulate state intentionally:
+
+```js
+function createCart() {
+  let total = 0;
+
+  return {
+    add(price) {
+      total += price;
+    },
+
+    getTotal() {
+      return total;
+    }
+  };
+}
+```
+
+Different designs are appropriate for different applications.
+
+The important point is to make ownership of state clear.
+
+---
+
+# Scope Is Not Just a Syntax Rule
+
+Understanding scope allows you to reason about:
+
+```text
+Closures
+Callbacks
+Modules
+Event handlers
+State management
+Memory retention
+Function behavior
+Variable collisions
+Application architecture
+```
+
+The more complex your JavaScript becomes, the more important scope becomes.
+
+---
+
+<PracticeBox
+  title="Scope mastery lab"
+  description="Build a scope map for a program containing global, module, function, block, parameter, and closure variables. For each binding, document where it can be accessed and where it cannot."
+  hint="Do not guess from indentation alone. Identify the actual lexical boundaries created by blocks, functions, and modules."
+/>
+
+<PracticeBox
+  title="Closure laboratory"
+  description="Build a counter factory, private bank account, configurable formatter, and cache. Demonstrate that each instance maintains independent private state."
+  hint="Use Developer Tools and logging to understand which functions retain access to which variables."
+/>
+
+<PracticeBox
+  title="Scope debugging lab"
+  description="Create and debug examples involving shadowing, accidental globals, TDZ errors, var loop closures, and out-of-scope variables."
+  hint="For every error, first identify the declaration's scope before changing the code."
+/>
+
+<Quiz
+  question="What does scope determine in JavaScript?"
+  options={[
+    "Only how fast code runs",
+    "Where a variable binding can be accessed and resolved",
+    "Only the value of this",
+    "Only how arrays are stored"
+  ]}
+  answer={1}
+  explanation="Scope defines the regions of code in which variable bindings can be accessed and how names are resolved through surrounding environments."
+/>
+
+<Quiz
+  question="Which declarations are block-scoped?"
+  options={[
+    "Only var",
+    "let and const",
+    "Only function declarations",
+    "All declarations behave exactly like var"
+  ]}
+  answer={1}
+  explanation="let and const are block-scoped, while var is function-scoped."
+/>
+
+<Quiz
+  question="What happens when an inner scope declares a variable with the same name as an outer variable?"
+  options={[
+    "The outer variable is deleted",
+    "The inner variable shadows the outer variable",
+    "Both variables automatically merge",
+    "The program always crashes"
+  ]}
+  answer={1}
+  explanation="The inner binding shadows the outer binding within the inner scope."
+/>
+
+<Quiz
+  question="What is a closure?"
+  options={[
+    "A loop that never ends",
+    "A function retaining access to its lexical environment",
+    "A special kind of array",
+    "A replacement for objects"
+  ]}
+  answer={1}
+  explanation="A closure allows a function to retain access to variables from its surrounding lexical scope."
+/>
+
+<Quiz
+  question="Why do separate calls to a counter factory create independent counters?"
+  options={[
+    "They share one global variable",
+    "Each call creates a separate lexical environment",
+    "JavaScript automatically copies the console",
+    "Counters cannot share variables"
+  ]}
+  answer={1}
+  explanation="Each invocation creates its own environment containing its own count binding, which the returned closure can retain."
+/>
+
+<Quiz
+  question="What is the Temporal Dead Zone associated with let and const?"
+  options={[
+    "The period after a variable is deleted",
+    "The period before a lexical binding is initialized during which accessing it is not allowed",
+    "A special loop condition",
+    "The time needed for garbage collection"
+  ]}
+  answer={1}
+  explanation="A let or const binding exists in its scope but cannot be accessed before initialization."
+/>
+
+<Quiz
+  question="What is the main scope difference between var and let?"
+  options={[
+    "var is function-scoped while let is block-scoped",
+    "var is block-scoped while let is global",
+    "They always have identical scope",
+    "let can only be used inside functions"
+  ]}
+  answer={0}
+  explanation="var is function-scoped, while let is block-scoped."
+/>
+
+<Quiz
+  question="Why is excessive global mutable state usually discouraged?"
+  options={[
+    "Global variables cannot hold numbers",
+    "It increases the number of places that can modify shared state and makes dependencies harder to reason about",
+    "Global variables are always slower",
+    "It prevents functions from being called"
+  ]}
+  answer={1}
+  explanation="Shared mutable global state increases coupling and makes program behavior harder to understand and maintain."
+/>
+
+<Quiz
+  question="Which statement about scope and this is correct?"
+  options={[
+    "They are exactly the same mechanism",
+    "Scope resolves lexical variable bindings, while this is determined through separate function-context rules",
+    "this is always found through the scope chain",
+    "Scope only applies to object methods"
+  ]}
+  answer={1}
+  explanation="Scope and this are separate concepts. Scope handles lexical variable resolution, while this follows function invocation/context rules."
+/>
+
+<TryIt title="Experiment with JavaScript scope" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain what scope means.
+- Distinguish global, local, function, block, and module scope.
+- Explain lexical scope.
+- Describe the scope chain.
+- Understand how inner scopes access outer bindings.
+- Understand why outer scopes cannot directly access inner local bindings.
+- Explain variable shadowing.
+- Distinguish shadowing from reassignment.
+- Explain the scope difference between var, let, and const.
+- Understand block scope in conditionals and loops.
+- Explain basic hoisting behavior.
+- Understand the Temporal Dead Zone.
+- Explain why function declarations behave differently from function expressions.
+- Explain what a lexical environment represents conceptually.
+- Understand closures.
+- Build independent closure instances.
+- Use closures for private state.
+- Recognize closures in callbacks and event handlers.
+- Understand classic var loop-closure problems.
+- Explain module scope.
+- Understand the role of globalThis.
+- Distinguish lexical scope from this.
+- Recognize accidental global variables.
+- Understand how scope can affect memory reachability.
+- Design code with smaller and clearer scopes.
+- Debug scope-related errors systematically.
+- Decide when closures provide a genuine architectural benefit.
+
+---
+
+# Final Challenge
+
+Build a **Private Application State Manager** using closures and modules.
+
+Your system should support:
+
+```text
+Application state
+User state
+Settings
+Notifications
+```
+
+Create a module that keeps internal state private.
+
+Expose only methods such as:
+
+```text
+getState()
+updateUser()
+updateSettings()
+addNotification()
+removeNotification()
+reset()
+```
+
+Requirements:
+
+```text
+No unnecessary global mutable state
+Private internal state
+Clear public API
+Independent state ownership
+Input validation
+Predictable return values
+No direct access to internal bindings
+```
+
+Then create two independent state-manager instances.
+
+Prove that:
+
+```text
+Instance A changes
+Instance B remains unchanged
+```
+
+Next, intentionally introduce:
+
+```text
+A shadowing bug
+A TDZ error
+An accidental global
+A var loop closure bug
+An out-of-scope access
+```
+
+Debug every problem.
+
+Finally, document the scope map:
+
+```text
+Module scope
+    ↓
+Factory function scope
+    ↓
+Private state
+    ↓
+Returned methods
+    ↓
+Closure access
+```
+
+The goal is not merely to memorize the definition of scope.
+
+The goal is to understand **why JavaScript can safely organize complex programs through lexical boundaries, closures, and modules**.
+
+---
+
+# Next Lesson
+
+Continue to **Arrays** to learn how JavaScript stores ordered collections and how to create, access, modify, search, iterate, copy, transform, and manage collections of data.

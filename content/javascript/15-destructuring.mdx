@@ -1,0 +1,4921 @@
+---
+title: "JavaScript Destructuring"
+description: "Learn JavaScript destructuring from absolute beginner to advanced level, including object destructuring, array destructuring, defaults, renaming, nested destructuring, rest and spread interactions, function parameters, API responses, swapping values, iteration, debugging, practical projects, exercises, quizzes, and advanced challenges."
+---
+
+# JavaScript Destructuring
+
+Destructuring is a JavaScript feature that allows you to extract values from arrays and properties from objects and assign them to variables in a concise way.
+
+Without destructuring:
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25,
+  city: "Prayagraj"
+};
+
+const name = user.name;
+const age = user.age;
+const city = user.city;
+```
+
+With destructuring:
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25,
+  city: "Prayagraj"
+};
+
+const { name, age, city } = user;
+```
+
+Destructuring is widely used in modern JavaScript.
+
+You will encounter it in:
+
+```text
+Objects
+Arrays
+Functions
+API responses
+React
+Node.js
+Express
+Modules
+Configuration
+Data processing
+Loops
+Promises
+Database results
+```
+
+This lesson progresses from the fundamentals to advanced destructuring patterns.
+
+---
+
+# What Is Destructuring?
+
+Destructuring is a syntax for extracting values from:
+
+```text
+Arrays
+Objects
+```
+
+and assigning those values to variables.
+
+The two major forms are:
+
+```js
+const [a, b] = array;
+```
+
+and:
+
+```js
+const { a, b } = object;
+```
+
+Array destructuring is based on **position**.
+
+Object destructuring is based on **property names**.
+
+---
+
+# Why Destructuring Is Useful
+
+Suppose:
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+```
+
+Without destructuring:
+
+```js
+const name = user.name;
+const age = user.age;
+```
+
+With destructuring:
+
+```js
+const { name, age } = user;
+```
+
+This can reduce repetitive property access and make data extraction clearer.
+
+---
+
+# Array Destructuring
+
+Consider:
+
+```js
+const colors = [
+  "red",
+  "green",
+  "blue"
+];
+```
+
+You can extract values:
+
+```js
+const [first, second, third] = colors;
+
+console.log(first);
+console.log(second);
+console.log(third);
+```
+
+Output:
+
+```text
+red
+green
+blue
+```
+
+The variables receive values according to their positions.
+
+---
+
+# Array Destructuring Is Position-Based
+
+Consider:
+
+```js
+const numbers = [10, 20, 30];
+
+const [a, b, c] = numbers;
+```
+
+The mapping is:
+
+```text
+a → 10
+b → 20
+c → 30
+```
+
+The variable names do not need to match anything in the array.
+
+---
+
+# Object Destructuring Is Name-Based
+
+Consider:
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+
+const { name, age } = user;
+```
+
+The mapping is:
+
+```text
+name → user.name
+age  → user.age
+```
+
+The property names matter.
+
+---
+
+# Object Destructuring Does Not Depend on Property Order
+
+This works:
+
+```js
+const user = {
+  age: 25,
+  name: "Anurag"
+};
+
+const { name, age } = user;
+```
+
+The result is still:
+
+```text
+name → Anurag
+age  → 25
+```
+
+Object destructuring uses property keys, not object property order.
+
+---
+
+# Basic Array Destructuring
+
+```js
+const languages = [
+  "C",
+  "C++",
+  "JavaScript"
+];
+
+const [first, second, third] = languages;
+
+console.log(first);
+console.log(second);
+console.log(third);
+```
+
+---
+
+# Basic Object Destructuring
+
+```js
+const student = {
+  name: "Anurag",
+  course: "Full Stack Development"
+};
+
+const { name, course } = student;
+
+console.log(name);
+console.log(course);
+```
+
+---
+
+# Destructuring With `let`
+
+```js
+let [a, b] = [10, 20];
+
+console.log(a);
+console.log(b);
+```
+
+Destructuring is not limited to `const`.
+
+---
+
+# Destructuring With `var`
+
+It is also syntactically possible:
+
+```js
+var { name } = {
+  name: "Anurag"
+};
+```
+
+However, modern JavaScript generally prefers:
+
+```js
+const
+```
+
+or:
+
+```js
+let
+```
+
+because of their clearer scoping behavior.
+
+---
+
+# Extracting Only Required Array Values
+
+You do not have to extract every element.
+
+```js
+const numbers = [
+  10,
+  20,
+  30,
+  40
+];
+
+const [first] = numbers;
+
+console.log(first);
+```
+
+Output:
+
+```text
+10
+```
+
+---
+
+# Skipping Array Elements
+
+Use empty positions to skip values.
+
+```js
+const numbers = [
+  10,
+  20,
+  30
+];
+
+const [
+  first,
+  ,
+  third
+] = numbers;
+
+console.log(first);
+console.log(third);
+```
+
+Output:
+
+```text
+10
+30
+```
+
+The empty slot skips the second element.
+
+---
+
+# Extracting the First Two Values
+
+```js
+const values = [
+  "A",
+  "B",
+  "C",
+  "D"
+];
+
+const [first, second] = values;
+
+console.log(first);
+console.log(second);
+```
+
+The remaining values are ignored.
+
+---
+
+# Array Rest Destructuring
+
+Use:
+
+```js
+...
+```
+
+to collect remaining values.
+
+```js
+const numbers = [
+  10,
+  20,
+  30,
+  40
+];
+
+const [first, ...rest] = numbers;
+
+console.log(first);
+console.log(rest);
+```
+
+Output:
+
+```text
+10
+[20, 30, 40]
+```
+
+---
+
+# Rest Must Be Last
+
+This is valid:
+
+```js
+const [first, ...rest] = numbers;
+```
+
+This is invalid:
+
+```js
+const [...rest, last] = numbers;
+```
+
+A rest element must be the final element in a destructuring pattern.
+
+---
+
+# Array Rest With Multiple Values
+
+```js
+const values = [
+  1,
+  2,
+  3,
+  4,
+  5
+];
+
+const [
+  first,
+  second,
+  ...remaining
+] = values;
+
+console.log(first);
+console.log(second);
+console.log(remaining);
+```
+
+Output:
+
+```text
+1
+2
+[3, 4, 5]
+```
+
+---
+
+# Default Values in Array Destructuring
+
+If an array does not contain enough values, you can provide defaults.
+
+```js
+const numbers = [10];
+
+const [a, b = 20] = numbers;
+
+console.log(a);
+console.log(b);
+```
+
+Output:
+
+```text
+10
+20
+```
+
+---
+
+# Default Values Apply to `undefined`
+
+Consider:
+
+```js
+const [value = 100] = [undefined];
+
+console.log(value);
+```
+
+Output:
+
+```text
+100
+```
+
+The default is used when the extracted value is `undefined`.
+
+---
+
+# Default Does Not Apply to `null`
+
+Consider:
+
+```js
+const [value = 100] = [null];
+
+console.log(value);
+```
+
+Output:
+
+```text
+null
+```
+
+A default value is not used for `null`.
+
+This distinction is important.
+
+---
+
+# Multiple Array Defaults
+
+```js
+const values = [10];
+
+const [
+  a = 1,
+  b = 2,
+  c = 3
+] = values;
+
+console.log(a);
+console.log(b);
+console.log(c);
+```
+
+Output:
+
+```text
+10
+2
+3
+```
+
+---
+
+# Object Default Values
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  name,
+  age = 25
+} = user;
+
+console.log(name);
+console.log(age);
+```
+
+Output:
+
+```text
+Anurag
+25
+```
+
+---
+
+# Object Defaults Also Apply to `undefined`
+
+```js
+const user = {
+  name: "Anurag",
+  age: undefined
+};
+
+const {
+  age = 25
+} = user;
+
+console.log(age);
+```
+
+Output:
+
+```text
+25
+```
+
+---
+
+# Object Defaults Do Not Apply to `null`
+
+```js
+const user = {
+  age: null
+};
+
+const {
+  age = 25
+} = user;
+
+console.log(age);
+```
+
+Output:
+
+```text
+null
+```
+
+---
+
+# Renaming Object Properties
+
+Suppose:
+
+```js
+const user = {
+  name: "Anurag"
+};
+```
+
+You can assign the property to a different variable name:
+
+```js
+const {
+  name: userName
+} = user;
+
+console.log(userName);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+The syntax:
+
+```js
+name: userName
+```
+
+means:
+
+```text
+Take property "name"
+and store its value in variable "userName".
+```
+
+---
+
+# Renaming Multiple Properties
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+
+const {
+  name: userName,
+  age: userAge
+} = user;
+
+console.log(userName);
+console.log(userAge);
+```
+
+---
+
+# Renaming With Defaults
+
+You can combine renaming and defaults:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  name: userName,
+  age: userAge = 25
+} = user;
+```
+
+---
+
+# Renaming Does Not Change the Object
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  name: userName
+} = user;
+
+console.log(user.name);
+console.log(userName);
+```
+
+Both refer to the same original value.
+
+The object is not renamed or modified.
+
+---
+
+# Object Rest Destructuring
+
+Object destructuring can collect remaining properties.
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25,
+  city: "Prayagraj"
+};
+
+const {
+  name,
+  ...details
+} = user;
+
+console.log(name);
+console.log(details);
+```
+
+Output:
+
+```text
+Anurag
+{
+  age: 25,
+  city: "Prayagraj"
+}
+```
+
+---
+
+# Object Rest vs Array Rest
+
+Array:
+
+```js
+const [first, ...rest] = values;
+```
+
+The rest contains:
+
+```text
+remaining array elements
+```
+
+Object:
+
+```js
+const { name, ...rest } = user;
+```
+
+The rest contains:
+
+```text
+remaining object properties
+```
+
+---
+
+# Rest Does Not Mutate the Original
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+
+const {
+  name,
+  ...rest
+} = user;
+
+console.log(user);
+```
+
+The original object remains unchanged.
+
+---
+
+# Nested Object Destructuring
+
+Consider:
+
+```js
+const user = {
+  name: "Anurag",
+  address: {
+    city: "Prayagraj",
+    country: "India"
+  }
+};
+```
+
+You can destructure nested properties:
+
+```js
+const {
+  name,
+  address: {
+    city,
+    country
+  }
+} = user;
+
+console.log(name);
+console.log(city);
+console.log(country);
+```
+
+---
+
+# Nested Destructuring Does Not Create the Parent Variable
+
+Consider:
+
+```js
+const user = {
+  address: {
+    city: "Prayagraj"
+  }
+};
+
+const {
+  address: {
+    city
+  }
+} = user;
+```
+
+You get:
+
+```js
+city
+```
+
+but not automatically:
+
+```js
+address
+```
+
+as a new variable.
+
+If you need both:
+
+```js
+const {
+  address,
+  address: {
+    city
+  }
+} = user;
+```
+
+---
+
+# Nested Defaults
+
+Consider:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  address: {
+    city = "Unknown"
+  } = {}
+} = user;
+
+console.log(city);
+```
+
+Output:
+
+```text
+Unknown
+```
+
+The `= {}` is important because `address` itself may be missing.
+
+---
+
+# Deeply Nested Destructuring
+
+You can destructure several levels:
+
+```js
+const data = {
+  user: {
+    profile: {
+      contact: {
+        email: "anurag@example.com"
+      }
+    }
+  }
+};
+
+const {
+  user: {
+    profile: {
+      contact: {
+        email
+      }
+    }
+  }
+} = data;
+
+console.log(email);
+```
+
+This is valid but can become difficult to read.
+
+Prefer intermediate variables when nesting becomes excessive.
+
+---
+
+# Deep Destructuring Readability
+
+Instead of:
+
+```js
+const {
+  user: {
+    profile: {
+      contact: {
+        email
+      }
+    }
+  }
+} = data;
+```
+
+you can write:
+
+```js
+const { user } = data;
+const { profile } = user;
+const { contact } = profile;
+const { email } = contact;
+```
+
+Choose the form that makes the code easiest to understand.
+
+---
+
+# Destructuring Function Parameters
+
+Destructuring can happen directly in function parameters.
+
+Example:
+
+```js
+function greet({ name }) {
+  console.log(`Hello ${name}`);
+}
+
+greet({
+  name: "Anurag"
+});
+```
+
+This is extremely common in modern JavaScript.
+
+---
+
+# Multiple Object Parameters
+
+```js
+function introduce({
+  name,
+  age,
+  city
+}) {
+  console.log(
+    `${name} is ${age} and lives in ${city}.`
+  );
+}
+
+introduce({
+  name: "Anurag",
+  age: 25,
+  city: "Prayagraj"
+});
+```
+
+---
+
+# Function Parameter Defaults
+
+Consider:
+
+```js
+function greet({
+  name = "Guest"
+} = {}) {
+  console.log(`Hello ${name}`);
+}
+```
+
+Now these calls work:
+
+```js
+greet({
+  name: "Anurag"
+});
+
+greet({});
+greet();
+```
+
+The outer:
+
+```js
+= {}
+```
+
+protects against the entire argument being `undefined`.
+
+---
+
+# Why `= {}` Matters
+
+This:
+
+```js
+function greet({ name = "Guest" }) {
+}
+```
+
+fails when called as:
+
+```js
+greet();
+```
+
+because JavaScript cannot destructure `undefined`.
+
+This:
+
+```js
+function greet({
+  name = "Guest"
+} = {}) {
+}
+```
+
+handles the missing argument.
+
+---
+
+# Array Destructuring in Function Parameters
+
+```js
+function firstTwo([first, second]) {
+  console.log(first);
+  console.log(second);
+}
+
+firstTwo([10, 20]);
+```
+
+The function expects an iterable value.
+
+---
+
+# Parameter Renaming
+
+You can rename object properties in parameters:
+
+```js
+function printUser({
+  name: userName,
+  age: userAge
+}) {
+  console.log(userName);
+  console.log(userAge);
+}
+```
+
+---
+
+# Destructuring Returned Objects
+
+Functions often return objects:
+
+```js
+function getUser() {
+  return {
+    name: "Anurag",
+    age: 25
+  };
+}
+
+const {
+  name,
+  age
+} = getUser();
+```
+
+This is useful when a function returns multiple named results.
+
+---
+
+# Destructuring Returned Arrays
+
+```js
+function getCoordinates() {
+  return [100, 200];
+}
+
+const [x, y] = getCoordinates();
+
+console.log(x);
+console.log(y);
+```
+
+Array destructuring is useful when the return values have a defined positional meaning.
+
+---
+
+# Swapping Variables
+
+Destructuring provides a concise way to swap values:
+
+```js
+let a = 10;
+let b = 20;
+
+[a, b] = [b, a];
+
+console.log(a);
+console.log(b);
+```
+
+Output:
+
+```text
+20
+10
+```
+
+No temporary variable is required.
+
+---
+
+# Swapping Three Variables
+
+```js
+let a = 1;
+let b = 2;
+let c = 3;
+
+[a, b, c] = [c, a, b];
+
+console.log(a);
+console.log(b);
+console.log(c);
+```
+
+The right side is evaluated first, then the assignments happen according to the destructuring pattern.
+
+---
+
+# Assignment Destructuring
+
+Destructuring does not always need a declaration.
+
+Given:
+
+```js
+let a;
+let b;
+
+[a, b] = [10, 20];
+```
+
+This assigns new values to existing variables.
+
+---
+
+# Parentheses and Assignment Destructuring
+
+When using an object destructuring assignment without a declaration:
+
+```js
+let name;
+
+({ name } = user);
+```
+
+The parentheses are necessary because:
+
+```js
+{ name } = user;
+```
+
+can be interpreted as a block rather than an assignment expression.
+
+---
+
+# Destructuring and Iterables
+
+Array destructuring works with **iterables**, not only arrays.
+
+For example:
+
+```js
+const [a, b] = "JS";
+
+console.log(a);
+console.log(b);
+```
+
+Output:
+
+```text
+J
+S
+```
+
+Strings are iterable.
+
+---
+
+# Set Destructuring
+
+A `Set` is iterable:
+
+```js
+const values = new Set([
+  10,
+  20,
+  30
+]);
+
+const [first, second] = values;
+
+console.log(first);
+console.log(second);
+```
+
+---
+
+# Map Destructuring
+
+A `Map` is iterable over key-value pairs:
+
+```js
+const map = new Map([
+  ["name", "Anurag"],
+  ["age", 25]
+]);
+
+const [first, second] = map;
+
+console.log(first);
+console.log(second);
+```
+
+Each item is an array containing:
+
+```text
+key
+value
+```
+
+You can destructure further:
+
+```js
+const [
+  [firstKey, firstValue],
+  [secondKey, secondValue]
+] = map;
+```
+
+---
+
+# `for...of` With Destructuring
+
+Destructuring is especially useful when iterating over object entries.
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25,
+  city: "Prayagraj"
+};
+
+for (const [key, value] of Object.entries(user)) {
+  console.log(key, value);
+}
+```
+
+`Object.entries()` returns arrays:
+
+```js
+[
+  ["name", "Anurag"],
+  ["age", 25],
+  ["city", "Prayagraj"]
+]
+```
+
+---
+
+# Destructuring in Array Methods
+
+You can destructure callback parameters:
+
+```js
+const users = [
+  { name: "A", age: 20 },
+  { name: "B", age: 25 }
+];
+
+const names = users.map(
+  ({ name }) => name
+);
+
+console.log(names);
+```
+
+Output:
+
+```text
+["A", "B"]
+```
+
+---
+
+# Destructuring in `filter()`
+
+```js
+const users = [
+  { name: "A", active: true },
+  { name: "B", active: false },
+  { name: "C", active: true }
+];
+
+const activeUsers = users.filter(
+  ({ active }) => active
+);
+```
+
+This avoids repeatedly writing:
+
+```js
+user.active
+```
+
+---
+
+# Destructuring in `find()`
+
+```js
+const users = [
+  { id: 1, name: "A" },
+  { id: 2, name: "B" }
+];
+
+const user = users.find(
+  ({ id }) => id === 2
+);
+```
+
+---
+
+# Destructuring in `reduce()`
+
+You can destructure the current element:
+
+```js
+const products = [
+  { price: 100, quantity: 2 },
+  { price: 50, quantity: 3 }
+];
+
+const total = products.reduce(
+  (sum, { price, quantity }) =>
+    sum + price * quantity,
+  0
+);
+
+console.log(total);
+```
+
+---
+
+# Destructuring API Responses
+
+Suppose an API returns:
+
+```js
+const response = {
+  data: {
+    user: {
+      name: "Anurag"
+    }
+  },
+  status: 200
+};
+```
+
+You can write:
+
+```js
+const {
+  data: {
+    user: {
+      name
+    }
+  },
+  status
+} = response;
+```
+
+This is useful when the response structure is known and stable.
+
+---
+
+# API Destructuring With Renaming
+
+```js
+const response = {
+  data: {
+    user: {
+      name: "Anurag"
+    }
+  }
+};
+
+const {
+  data: {
+    user: {
+      name: userName
+    }
+  }
+} = response;
+
+console.log(userName);
+```
+
+---
+
+# API Destructuring With Defaults
+
+```js
+const response = {
+  data: {
+    user: {
+      name: "Anurag"
+    }
+  }
+};
+
+const {
+  data: {
+    user: {
+      name,
+      role = "user"
+    }
+  }
+} = response;
+```
+
+Defaults can protect optional fields, but they do not validate that the entire response has the expected structure.
+
+---
+
+# Destructuring Does Not Validate Data
+
+This code:
+
+```js
+const {
+  user: {
+    name
+  }
+} = response;
+```
+
+assumes:
+
+```text
+response exists
+response.user exists
+response.user is object-like
+```
+
+If `response.user` is `undefined`, destructuring can throw.
+
+Validation is still necessary when data comes from untrusted or unreliable sources.
+
+---
+
+# Safe API Data Handling
+
+For external data, first validate or normalize the structure.
+
+Then destructure:
+
+```js
+const user = validateUser(response.user);
+
+const {
+  name,
+  age
+} = user;
+```
+
+This separates:
+
+```text
+Validation
+Data extraction
+Business logic
+```
+
+---
+
+# Destructuring and Optional Chaining
+
+Optional chaining:
+
+```js
+const city =
+  user?.address?.city;
+```
+
+Destructuring:
+
+```js
+const {
+  address: {
+    city
+  }
+} = user;
+```
+
+These are not interchangeable.
+
+Optional chaining safely handles missing intermediate properties.
+
+Destructuring expects the pattern to be structurally available unless defaults are supplied appropriately.
+
+---
+
+# Destructuring With Nullish Data
+
+This can fail:
+
+```js
+const {
+  address: {
+    city
+  }
+} = user;
+```
+
+if:
+
+```js
+user.address === null
+```
+
+A default of:
+
+```js
+address = {}
+```
+
+handles `undefined`, but not `null`.
+
+For external data, normalize or validate nullish cases explicitly.
+
+---
+
+# Destructuring and Spread Syntax
+
+Destructuring and spread both use:
+
+```js
+...
+```
+
+but serve different purposes.
+
+Spread creates or expands values:
+
+```js
+const copy = {
+  ...user
+};
+```
+
+Destructuring extracts values:
+
+```js
+const {
+  name
+} = user;
+```
+
+---
+
+# Rest vs Spread
+
+Rest:
+
+```js
+const {
+  name,
+  ...details
+} = user;
+```
+
+collects remaining properties.
+
+Spread:
+
+```js
+const updated = {
+  ...user,
+  age: 26
+};
+```
+
+expands properties into a new object.
+
+---
+
+# Shallow Copy Warning
+
+Object spread and object rest operate at the top level.
+
+Consider:
+
+```js
+const user = {
+  name: "Anurag",
+  address: {
+    city: "Prayagraj"
+  }
+};
+
+const {
+  ...copy
+} = user;
+```
+
+`copy.address` references the same nested object as `user.address`.
+
+Destructuring is not deep cloning.
+
+---
+
+# Deep Clone Is Different
+
+Do not assume:
+
+```js
+const {
+  ...copy
+} = user;
+```
+
+creates a completely independent deep copy.
+
+For deep cloning, use an appropriate method for your data and runtime, such as:
+
+```js
+structuredClone(user);
+```
+
+when supported and appropriate for the data.
+
+---
+
+# Destructuring and `undefined`
+
+Consider:
+
+```js
+const {
+  name
+} = {
+  name: undefined
+};
+
+console.log(name);
+```
+
+The result is:
+
+```text
+undefined
+```
+
+If you specify:
+
+```js
+const {
+  name = "Guest"
+} = {
+  name: undefined
+};
+```
+
+the default is used.
+
+---
+
+# Destructuring and Missing Properties
+
+Missing object properties also produce `undefined`:
+
+```js
+const {
+  age
+} = {
+  name: "Anurag"
+};
+
+console.log(age);
+```
+
+Output:
+
+```text
+undefined
+```
+
+---
+
+# Destructuring and Extra Properties
+
+Extra object properties are ignored unless collected using rest.
+
+```js
+const {
+  name
+} = {
+  name: "Anurag",
+  age: 25,
+  city: "Prayagraj"
+};
+```
+
+Only `name` is extracted.
+
+---
+
+# Computed Property Names
+
+Object destructuring supports computed property names.
+
+Example:
+
+```js
+const key = "name";
+
+const user = {
+  name: "Anurag"
+};
+
+const {
+  [key]: value
+} = user;
+
+console.log(value);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+---
+
+# Why Computed Destructuring Is Useful
+
+It is useful when the property to extract is dynamic:
+
+```js
+const field = "email";
+
+const data = {
+  email: "anurag@example.com",
+  name: "Anurag"
+};
+
+const {
+  [field]: value
+} = data;
+```
+
+Now:
+
+```js
+value
+```
+
+contains the value of the dynamically selected property.
+
+---
+
+# Destructuring With Symbols
+
+Object properties can be keyed by Symbols.
+
+Computed property destructuring can access them:
+
+```js
+const key = Symbol("id");
+
+const obj = {
+  [key]: 42
+};
+
+const {
+  [key]: id
+} = obj;
+
+console.log(id);
+```
+
+---
+
+# Destructuring Primitive Values
+
+Object destructuring can perform property access on values that can be boxed into objects.
+
+For example:
+
+```js
+const { length } = "JavaScript";
+
+console.log(length);
+```
+
+Output:
+
+```text
+10
+```
+
+Although this is valid, destructuring is most useful when the structure communicates meaningful data.
+
+---
+
+# Array Destructuring With Defaults and Rest
+
+```js
+const values = [10];
+
+const [
+  first,
+  second = 20,
+  ...remaining
+] = values;
+
+console.log(first);
+console.log(second);
+console.log(remaining);
+```
+
+Output:
+
+```text
+10
+20
+[]
+```
+
+---
+
+# Nested Array Destructuring
+
+```js
+const coordinates = [
+  [10, 20],
+  [30, 40]
+];
+
+const [
+  [x1, y1],
+  [x2, y2]
+] = coordinates;
+
+console.log(x1, y1);
+console.log(x2, y2);
+```
+
+---
+
+# Mixed Object and Array Destructuring
+
+```js
+const data = {
+  user: {
+    name: "Anurag",
+    scores: [90, 85, 95]
+  }
+};
+
+const {
+  user: {
+    name,
+    scores: [
+      html,
+      css,
+      javascript
+    ]
+  }
+} = data;
+
+console.log(name);
+console.log(html);
+console.log(css);
+console.log(javascript);
+```
+
+This pattern is powerful but should be used carefully for readability.
+
+---
+
+# Mixed Array and Object Destructuring
+
+```js
+const data = [
+  {
+    name: "Anurag"
+  },
+  {
+    name: "Rahul"
+  }
+];
+
+const [
+  { name: firstName },
+  { name: secondName }
+] = data;
+
+console.log(firstName);
+console.log(secondName);
+```
+
+---
+
+# Destructuring in `for...of`
+
+```js
+const users = [
+  {
+    name: "Anurag",
+    age: 25
+  },
+  {
+    name: "Rahul",
+    age: 24
+  }
+];
+
+for (const { name, age } of users) {
+  console.log(name, age);
+}
+```
+
+This is often cleaner than:
+
+```js
+for (const user of users) {
+  console.log(user.name, user.age);
+}
+```
+
+---
+
+# Destructuring `Object.entries()`
+
+```js
+const scores = {
+  html: 90,
+  css: 85,
+  javascript: 95
+};
+
+for (const [subject, score] of Object.entries(scores)) {
+  console.log(`${subject}: ${score}`);
+}
+```
+
+---
+
+# Destructuring `Object.keys()`
+
+`Object.keys()` returns an array of keys:
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+
+const [firstKey, secondKey] =
+  Object.keys(user);
+
+console.log(firstKey);
+console.log(secondKey);
+```
+
+---
+
+# Destructuring `Object.values()`
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+
+const [name, age] =
+  Object.values(user);
+
+console.log(name);
+console.log(age);
+```
+
+Be careful: unlike object destructuring, this depends on the iteration order of the returned values.
+
+---
+
+# Destructuring Function Return Values
+
+Use object destructuring when results are named:
+
+```js
+function calculate() {
+  return {
+    subtotal: 1000,
+    tax: 180,
+    total: 1180
+  };
+}
+
+const {
+  subtotal,
+  tax,
+  total
+} = calculate();
+```
+
+Use array destructuring when results have positional meaning:
+
+```js
+function coordinates() {
+  return [10, 20];
+}
+
+const [x, y] = coordinates();
+```
+
+---
+
+# Object vs Array Return Design
+
+Compare:
+
+```js
+return [1000, 180, 1180];
+```
+
+with:
+
+```js
+return {
+  subtotal: 1000,
+  tax: 180,
+  total: 1180
+};
+```
+
+The object is usually easier to maintain when values have distinct semantic names.
+
+The array can be concise when positions are naturally understood.
+
+---
+
+# Destructuring and Module Imports
+
+Destructuring-like syntax appears in named imports:
+
+```js
+import {
+  readFile,
+  writeFile
+} from "./file-utils.js";
+```
+
+Conceptually, this resembles extracting named exports, although module imports have their own language semantics and are not simply runtime object destructuring.
+
+---
+
+# Destructuring and React-Style Code
+
+A common pattern in component APIs is:
+
+```js
+function UserCard({
+  name,
+  age,
+  city
+}) {
+  return `
+    <article>
+      <h2>${name}</h2>
+      <p>${age}</p>
+      <p>${city}</p>
+    </article>
+  `;
+}
+```
+
+Many JavaScript frameworks and libraries use this style extensively.
+
+---
+
+# Destructuring Configuration Objects
+
+```js
+function createServer({
+  host = "localhost",
+  port = 3000,
+  secure = false
+} = {}) {
+  console.log(host);
+  console.log(port);
+  console.log(secure);
+}
+```
+
+This allows callers to provide only the settings they need:
+
+```js
+createServer({
+  port: 8080
+});
+```
+
+---
+
+# Destructuring and Options Objects
+
+Options objects make APIs extensible.
+
+Instead of:
+
+```js
+createUser(name, age, city, active, role);
+```
+
+use:
+
+```js
+createUser({
+  name,
+  age,
+  city,
+  active,
+  role
+});
+```
+
+Then:
+
+```js
+function createUser({
+  name,
+  age,
+  city,
+  active = true,
+  role = "user"
+}) {
+  // ...
+}
+```
+
+This is often easier to evolve.
+
+---
+
+# Destructuring and API Evolution
+
+Suppose version one uses:
+
+```js
+function createUser({
+  name,
+  age
+}) {
+}
+```
+
+Later you add:
+
+```js
+role
+```
+
+Existing callers can continue to work:
+
+```js
+createUser({
+  name: "Anurag",
+  age: 25
+});
+```
+
+with:
+
+```js
+role = "user"
+```
+
+This is one reason options objects are popular.
+
+---
+
+# Destructuring and Defaults Are Not Validation
+
+Consider:
+
+```js
+function createUser({
+  age = 18
+} = {}) {
+}
+```
+
+This does not guarantee that:
+
+```js
+age
+```
+
+is a valid age.
+
+The caller can pass:
+
+```js
+age: "hello"
+```
+
+You still need validation.
+
+---
+
+# Destructuring and Type Safety
+
+In JavaScript, destructuring itself does not provide static type checking.
+
+If using TypeScript, you can combine destructuring with type annotations.
+
+Conceptually:
+
+```ts
+function greet({
+  name,
+  age
+}: {
+  name: string;
+  age: number;
+}) {
+  // ...
+}
+```
+
+The exact TypeScript syntax and type-system behavior should be learned as part of TypeScript.
+
+---
+
+# Debugging Destructuring
+
+Common problems include:
+
+```text
+Wrong property name
+Wrong array position
+Missing nested object
+Unexpected undefined
+Unexpected null
+Incorrect default assumption
+Rest placed incorrectly
+Incorrect rename syntax
+Destructuring the wrong data shape
+```
+
+---
+
+# Debugging Object Destructuring
+
+Consider:
+
+```js
+const user = {
+  username: "Anurag"
+};
+
+const {
+  name
+} = user;
+
+console.log(name);
+```
+
+Output:
+
+```text
+undefined
+```
+
+The problem is not that destructuring failed.
+
+The property is:
+
+```text
+username
+```
+
+not:
+
+```text
+name
+```
+
+---
+
+# Debugging Array Destructuring
+
+Consider:
+
+```js
+const values = [
+  "first",
+  "second"
+];
+
+const [
+  second,
+  first
+] = values;
+```
+
+Output:
+
+```text
+first
+second
+```
+
+The variable names do not determine positions.
+
+The pattern determines positions.
+
+---
+
+# Debugging Nested Destructuring
+
+This can fail:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  address: {
+    city
+  }
+} = user;
+```
+
+Why?
+
+Because:
+
+```js
+user.address
+```
+
+is `undefined`.
+
+Use an appropriate default if the missing address is valid:
+
+```js
+const {
+  address: {
+    city = "Unknown"
+  } = {}
+} = user;
+```
+
+---
+
+# Debugging `null`
+
+This does not solve a null parent:
+
+```js
+const user = {
+  address: null
+};
+
+const {
+  address: {
+    city
+  } = {}
+} = user;
+```
+
+The default `{}` applies when `address` is `undefined`, not when it is `null`.
+
+You must explicitly handle the possibility of `null`.
+
+---
+
+# Debugging Function Parameters
+
+This function:
+
+```js
+function greet({ name }) {
+  console.log(name);
+}
+```
+
+fails when called as:
+
+```js
+greet();
+```
+
+Use:
+
+```js
+function greet({ name } = {}) {
+  console.log(name);
+}
+```
+
+if an omitted argument should be allowed.
+
+---
+
+# Debugging Renaming
+
+This:
+
+```js
+const {
+  name: userName
+} = user;
+```
+
+creates:
+
+```js
+userName
+```
+
+It does **not** create:
+
+```js
+name
+```
+
+If you write:
+
+```js
+console.log(name);
+```
+
+you may get a `ReferenceError` if no other `name` variable exists.
+
+---
+
+# Debugging Rest
+
+This:
+
+```js
+const {
+  name,
+  ...details
+} = user;
+```
+
+means:
+
+```text
+name → extracted
+details → remaining properties
+```
+
+It does not mean:
+
+```text
+details → nested details property
+```
+
+---
+
+# Debugging Deep Destructuring
+
+If you have:
+
+```js
+const response = {
+  data: null
+};
+```
+
+this can fail:
+
+```js
+const {
+  data: {
+    user
+  }
+} = response;
+```
+
+because `data` is null.
+
+When working with external data, validate or normalize the structure before deep destructuring.
+
+---
+
+# Debugging With Intermediate Variables
+
+When a complex pattern fails, break it apart:
+
+```js
+const { data } = response;
+
+console.log(data);
+
+const { user } = data;
+
+console.log(user);
+
+const { name } = user;
+
+console.log(name);
+```
+
+This identifies exactly where the expected structure differs.
+
+---
+
+# Debugging Tip: Inspect the Actual Shape
+
+Before destructuring unknown data:
+
+```js
+console.log(data);
+console.log(typeof data);
+```
+
+For objects:
+
+```js
+console.log(Object.keys(data));
+```
+
+For arrays:
+
+```js
+console.log(Array.isArray(data));
+console.log(data.length);
+```
+
+Inspect the actual data before assuming its shape.
+
+---
+
+# Performance Considerations
+
+Destructuring is primarily a syntax feature that improves readability.
+
+Do not assume destructuring automatically creates expensive copies.
+
+For example:
+
+```js
+const {
+  name
+} = user;
+```
+
+extracts a value.
+
+Object rest:
+
+```js
+const {
+  name,
+  ...details
+} = user;
+```
+
+creates a new object containing the remaining properties, so it does involve copying those properties.
+
+Optimize only when profiling identifies a meaningful bottleneck.
+
+---
+
+# Destructuring and Mutation
+
+Destructuring itself does not mutate the source object or array.
+
+Example:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  name
+} = user;
+```
+
+The object remains unchanged.
+
+However, if an extracted value is itself a reference to an object, mutating that nested object can affect the original object.
+
+---
+
+# Reference Behavior
+
+Consider:
+
+```js
+const user = {
+  profile: {
+    city: "Prayagraj"
+  }
+};
+
+const {
+  profile
+} = user;
+
+profile.city = "Delhi";
+
+console.log(user.profile.city);
+```
+
+Output:
+
+```text
+Delhi
+```
+
+Why?
+
+Because:
+
+```js
+profile
+```
+
+references the same nested object.
+
+Destructuring does not deep clone objects.
+
+---
+
+# Array Reference Behavior
+
+Similarly:
+
+```js
+const data = {
+  numbers: [1, 2, 3]
+};
+
+const {
+  numbers
+} = data;
+
+numbers.push(4);
+
+console.log(data.numbers);
+```
+
+The original nested array is changed.
+
+---
+
+# Avoiding Accidental Mutation
+
+If you need an independent shallow array:
+
+```js
+const {
+  numbers
+} = data;
+
+const copy = [
+  ...numbers
+];
+```
+
+For nested data, choose an appropriate deep-copy or immutable data strategy.
+
+---
+
+# Destructuring With `Map.entries()`
+
+```js
+const map = new Map([
+  ["name", "Anurag"],
+  ["age", 25]
+]);
+
+for (const [
+  key,
+  value
+] of map.entries()) {
+  console.log(key, value);
+}
+```
+
+---
+
+# Destructuring With `Set`
+
+```js
+const set = new Set([
+  "JavaScript",
+  "Python",
+  "C++"
+]);
+
+for (const value of set) {
+  console.log(value);
+}
+```
+
+You can also destructure the iterator:
+
+```js
+const [
+  first,
+  second
+] = set;
+```
+
+---
+
+# Destructuring Generators
+
+Generators are iterable:
+
+```js
+function* values() {
+  yield 10;
+  yield 20;
+  yield 30;
+}
+
+const [
+  a,
+  b
+] = values();
+
+console.log(a);
+console.log(b);
+```
+
+Output:
+
+```text
+10
+20
+```
+
+---
+
+# Iterator Requirement
+
+Array destructuring requires an iterable on the right-hand side.
+
+For example:
+
+```js
+const [a, b] = null;
+```
+
+throws because `null` is not iterable.
+
+Likewise, an ordinary non-iterable object does not work with array destructuring:
+
+```js
+const [a, b] = {
+  a: 10,
+  b: 20
+};
+```
+
+Object destructuring should be used for object properties:
+
+```js
+const { a, b } = {
+  a: 10,
+  b: 20
+};
+```
+
+---
+
+# Object Destructuring and Primitive Values
+
+Object destructuring differs because property access semantics can work with values that are boxed where appropriate.
+
+For example:
+
+```js
+const { length } = "Hello";
+
+console.log(length);
+```
+
+This works because strings expose a `length` property.
+
+But:
+
+```js
+const { x } = null;
+```
+
+throws because nullish values cannot be destructured as objects.
+
+---
+
+# Destructuring and Proxies
+
+Object destructuring accesses properties, so JavaScript Proxy traps can observe those accesses.
+
+Example:
+
+```js
+const target = {
+  name: "Anurag"
+};
+
+const proxy = new Proxy(target, {
+  get(object, property) {
+    console.log("Reading:", property);
+    return object[property];
+  }
+});
+
+const {
+  name
+} = proxy;
+```
+
+Destructuring can therefore trigger custom property-access behavior.
+
+This is an advanced language detail that matters when working with reactive systems or metaprogramming.
+
+---
+
+# Destructuring and Getters
+
+Getters are invoked when their properties are accessed.
+
+```js
+const user = {
+  get name() {
+    console.log("Getter called");
+    return "Anurag";
+  }
+};
+
+const {
+  name
+} = user;
+```
+
+The getter executes during destructuring.
+
+Be aware of side effects in getters.
+
+---
+
+# Destructuring With Computed Keys
+
+Example:
+
+```js
+const field = "email";
+
+const user = {
+  email: "anurag@example.com"
+};
+
+const {
+  [field]: email
+} = user;
+
+console.log(email);
+```
+
+The computed key expression is evaluated to determine which property to read.
+
+---
+
+# Destructuring Assignment Evaluation
+
+For:
+
+```js
+const {
+  name,
+  age
+} = user;
+```
+
+JavaScript evaluates the right-hand side and then performs the property extraction according to the pattern.
+
+Understanding this becomes important when destructuring values with getters, proxies, computed keys, or default expressions.
+
+---
+
+# Defaults Can Execute Code
+
+Consider:
+
+```js
+function getDefault() {
+  console.log("Default used");
+  return 100;
+}
+
+const {
+  value = getDefault()
+} = {
+  value: 10
+};
+```
+
+The default function is not called because:
+
+```js
+value
+```
+
+is already defined.
+
+But:
+
+```js
+const {
+  value = getDefault()
+} = {};
+```
+
+does call it.
+
+Defaults are expressions, not static constants.
+
+---
+
+# Default Expressions Can Be Complex
+
+You can write:
+
+```js
+const {
+  value = calculateDefault()
+} = data;
+```
+
+But avoid putting unnecessary complexity into destructuring patterns.
+
+Prefer:
+
+```js
+const {
+  value
+} = data;
+
+const finalValue =
+  value ?? calculateDefault();
+```
+
+when the business rule is more complicated or needs to distinguish `null` from `undefined`.
+
+---
+
+# Destructuring and `??`
+
+Remember:
+
+```js
+const {
+  value = 100
+} = {
+  value: null
+};
+```
+
+produces:
+
+```text
+null
+```
+
+If you want both `null` and `undefined` to use a fallback:
+
+```js
+const finalValue =
+  value ?? 100;
+```
+
+This is a useful distinction.
+
+---
+
+# Destructuring and `||`
+
+Avoid blindly replacing:
+
+```js
+const {
+  value = 100
+} = data;
+```
+
+with:
+
+```js
+const finalValue =
+  value || 100;
+```
+
+because `||` treats all falsy values as fallback conditions.
+
+For example:
+
+```js
+0
+""
+false
+NaN
+```
+
+may be valid values.
+
+---
+
+# Practical Project: User Profile Extractor
+
+Create:
+
+```js
+extractUserProfile(user)
+```
+
+Input:
+
+```js
+const user = {
+  id: 101,
+  name: "Anurag",
+  email: "anurag@example.com",
+  address: {
+    city: "Prayagraj",
+    country: "India"
+  },
+  roles: [
+    "student",
+    "developer"
+  ]
+};
+```
+
+Return:
+
+```js
+{
+  name,
+  email,
+  city,
+  primaryRole
+}
+```
+
+Use:
+
+```text
+Object destructuring
+Nested destructuring
+Array destructuring
+Renaming
+```
+
+---
+
+# Practical Project: Product Data Processor
+
+Given:
+
+```js
+const products = [
+  {
+    name: "Laptop",
+    price: 60000,
+    stock: 5
+  },
+  {
+    name: "Mouse",
+    price: 1000,
+    stock: 20
+  }
+];
+```
+
+Use destructuring to:
+
+```text
+Calculate total inventory value
+Filter products in stock
+Create product summaries
+```
+
+Avoid repeatedly accessing:
+
+```js
+product.name
+product.price
+product.stock
+```
+
+---
+
+# Practical Project: API Response Processor
+
+Given:
+
+```js
+const response = {
+  status: 200,
+  data: {
+    users: [
+      {
+        id: 1,
+        name: "Anurag"
+      },
+      {
+        id: 2,
+        name: "Rahul"
+      }
+    ]
+  }
+};
+```
+
+Use destructuring to extract:
+
+```text
+status
+users
+```
+
+Then use array destructuring inside a loop or callback.
+
+---
+
+# Practical Project: Configuration Manager
+
+Create:
+
+```js
+createApp({
+  port,
+  host,
+  debug,
+  database
+})
+```
+
+Provide defaults:
+
+```text
+host → localhost
+port → 3000
+debug → false
+```
+
+For database:
+
+```text
+host
+port
+name
+```
+
+Use nested destructuring carefully.
+
+---
+
+# Practical Project: Shopping Cart Calculator
+
+Given:
+
+```js
+const cart = [
+  {
+    name: "Laptop",
+    price: 50000,
+    quantity: 1
+  },
+  {
+    name: "Mouse",
+    price: 1000,
+    quantity: 2
+  }
+];
+```
+
+Use destructuring inside `reduce()`:
+
+```js
+const total = cart.reduce(
+  (sum, { price, quantity }) =>
+    sum + price * quantity,
+  0
+);
+```
+
+Extend the project to calculate:
+
+```text
+Subtotal
+Tax
+Discount
+Grand total
+```
+
+---
+
+# Practical Project: Coordinate Processor
+
+Given:
+
+```js
+const points = [
+  [10, 20],
+  [30, 40],
+  [50, 60]
+];
+```
+
+Use nested array destructuring:
+
+```js
+for (const [x, y] of points) {
+  console.log(x, y);
+}
+```
+
+Then calculate:
+
+```text
+Minimum X
+Maximum X
+Minimum Y
+Maximum Y
+```
+
+---
+
+# Practical Project: Key-Value Inspector
+
+Given:
+
+```js
+const settings = {
+  theme: "dark",
+  language: "en",
+  notifications: true
+};
+```
+
+Use:
+
+```js
+Object.entries()
+```
+
+and destructuring to print:
+
+```text
+theme → dark
+language → en
+notifications → true
+```
+
+---
+
+# Practical Project: Safe User Options
+
+Create:
+
+```js
+function createUser({
+  name,
+  age,
+  role = "user",
+  active = true
+} = {}) {
+  // validate and create user
+}
+```
+
+Test:
+
+```js
+createUser();
+
+createUser({
+  name: "Anurag",
+  age: 25
+});
+
+createUser({
+  name: "Rahul",
+  age: 24,
+  role: "admin",
+  active: false
+});
+```
+
+Add validation for:
+
+```text
+Required name
+Valid age
+Allowed role
+Boolean active
+```
+
+---
+
+# Advanced Project: Data Normalizer
+
+Build:
+
+```js
+normalizeApiResponse(response)
+```
+
+The input may contain:
+
+```text
+data missing
+data null
+users missing
+users empty
+user address missing
+optional role
+```
+
+Normalize it into:
+
+```js
+{
+  users: [],
+  total: 0,
+  status: "unknown"
+}
+```
+
+Then destructure the normalized result.
+
+This demonstrates an important professional pattern:
+
+```text
+Untrusted external data
+        ↓
+Validation / normalization
+        ↓
+Predictable internal shape
+        ↓
+Destructuring
+        ↓
+Business logic
+```
+
+---
+
+# Advanced Project: Options-Based Function API
+
+Build:
+
+```js
+generateReport({
+  title,
+  author,
+  format = "html",
+  includeSummary = true,
+  includeCharts = false
+} = {})
+```
+
+Support:
+
+```text
+HTML
+Markdown
+Plain text
+```
+
+Use destructuring for configuration.
+
+Then validate:
+
+```text
+format
+title
+author
+```
+
+---
+
+# Advanced Project: Nested Configuration
+
+Design:
+
+```js
+createApplication({
+  server: {
+    host,
+    port
+  },
+  database: {
+    host,
+    port,
+    name
+  },
+  logging: {
+    level,
+    enabled
+  }
+});
+```
+
+Provide sensible defaults.
+
+Be careful when an entire nested section is missing:
+
+```js
+createApplication({
+  server: {
+    port: 8080
+  }
+});
+```
+
+Make sure the implementation does not throw simply because optional configuration is absent.
+
+---
+
+# Advanced Challenge: Refactor Repetitive Access
+
+Start with:
+
+```js
+function printOrder(order) {
+  console.log(order.customer.name);
+  console.log(order.customer.email);
+  console.log(order.items[0].name);
+  console.log(order.items[0].price);
+}
+```
+
+Refactor using destructuring.
+
+Then decide whether deep destructuring improves or harms readability.
+
+---
+
+# Advanced Challenge: Destructuring API Data Safely
+
+Given unreliable API responses:
+
+```js
+const response = await fetchData();
+```
+
+Possible shapes include:
+
+```js
+{
+  data: {
+    user: {
+      name: "Anurag"
+    }
+  }
+}
+```
+
+or:
+
+```js
+{
+  data: null
+}
+```
+
+or:
+
+```js
+{}
+```
+
+Design a normalization layer before destructuring.
+
+Do not solve the problem only by adding increasingly deep defaults.
+
+---
+
+# Advanced Challenge: Dynamic Property Destructuring
+
+Create:
+
+```js
+function getField(object, field) {
+  // use computed property destructuring
+}
+```
+
+Example:
+
+```js
+getField(
+  {
+    name: "Anurag",
+    age: 25
+  },
+  "name"
+);
+```
+
+should return:
+
+```text
+Anurag
+```
+
+Handle:
+
+```text
+Missing property
+null object
+undefined object
+```
+
+appropriately.
+
+---
+
+# Advanced Challenge: Destructuring With Iterators
+
+Create a custom iterable object.
+
+Then extract values using:
+
+```js
+const [first, second, third] = iterable;
+```
+
+Investigate:
+
+```text
+Symbol.iterator
+Iterator.next()
+done
+value
+```
+
+This demonstrates why array destructuring works with more than arrays.
+
+---
+
+# Advanced Challenge: Destructuring and Getters
+
+Create an object with getters:
+
+```js
+const user = {
+  get name() {
+    console.log("name accessed");
+    return "Anurag";
+  }
+};
+```
+
+Then destructure:
+
+```js
+const { name } = user;
+```
+
+Observe when the getter executes.
+
+Then create a getter that throws an error and investigate how destructuring propagates it.
+
+---
+
+# Advanced Challenge: Destructuring and Proxies
+
+Create a Proxy that logs property access.
+
+Then:
+
+```js
+const {
+  name,
+  age
+} = proxy;
+```
+
+Observe:
+
+```text
+Which properties are accessed?
+In what order?
+What happens when a property is missing?
+```
+
+This is useful for understanding advanced JavaScript metaprogramming.
+
+---
+
+# Debugging Tasks
+
+## Debugging Task 1: Wrong Property
+
+Find the problem:
+
+```js
+const user = {
+  username: "Anurag"
+};
+
+const {
+  name
+} = user;
+
+console.log(name);
+```
+
+Why is the result `undefined`?
+
+---
+
+## Debugging Task 2: Wrong Array Order
+
+Find the logical mistake:
+
+```js
+const values = [
+  "first",
+  "second"
+];
+
+const [
+  second,
+  first
+] = values;
+
+console.log(first);
+console.log(second);
+```
+
+Explain why the variable names do not control the positions.
+
+---
+
+## Debugging Task 3: Missing Nested Object
+
+Fix:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  address: {
+    city
+  }
+} = user;
+```
+
+Decide whether:
+
+```text
+Missing address is valid
+```
+
+or:
+
+```text
+Missing address indicates invalid data
+```
+
+and design accordingly.
+
+---
+
+## Debugging Task 4: Null Nested Object
+
+Why can this still fail?
+
+```js
+const user = {
+  address: null
+};
+
+const {
+  address: {
+    city
+  } = {}
+} = user;
+```
+
+Explain the difference between:
+
+```text
+undefined
+null
+```
+
+in destructuring defaults.
+
+---
+
+## Debugging Task 5: Function Parameter
+
+Fix:
+
+```js
+function greet({ name }) {
+  console.log(name);
+}
+
+greet();
+```
+
+Make the function safely support an omitted argument.
+
+---
+
+## Debugging Task 6: Rename Confusion
+
+Consider:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  name: userName
+} = user;
+
+console.log(name);
+```
+
+What error can occur?
+
+Explain what variable actually exists.
+
+---
+
+## Debugging Task 7: Rest Position
+
+Why is this invalid?
+
+```js
+const [
+  ...rest,
+  last
+] = [1, 2, 3];
+```
+
+Rewrite it using a valid pattern.
+
+---
+
+## Debugging Task 8: External API Shape
+
+The application expects:
+
+```js
+response.data.user.name
+```
+
+but the server returns:
+
+```js
+{
+  data: null
+}
+```
+
+Explain why this destructuring fails:
+
+```js
+const {
+  data: {
+    user: {
+      name
+    }
+  }
+} = response;
+```
+
+Design a normalization strategy.
+
+---
+
+## Debugging Task 9: Accidental Mutation
+
+Find the reference-related issue:
+
+```js
+const state = {
+  user: {
+    name: "Anurag"
+  }
+};
+
+const {
+  user
+} = state;
+
+user.name = "Rahul";
+
+console.log(state.user.name);
+```
+
+Explain why the original state changed.
+
+---
+
+## Debugging Task 10: Default Value Misunderstanding
+
+What does this print?
+
+```js
+const {
+  value = 100
+} = {
+  value: null
+};
+
+console.log(value);
+```
+
+Why is the result not `100`?
+
+---
+
+## Debugging Task 11: Computed Property
+
+Complete:
+
+```js
+function getValue(object, key) {
+  const {
+    // ...
+  } = object;
+
+  return value;
+}
+```
+
+The function should dynamically extract the property specified by `key`.
+
+---
+
+## Debugging Task 12: Complex Destructuring
+
+Refactor:
+
+```js
+const {
+  user: {
+    profile: {
+      contact: {
+        email
+      }
+    }
+  }
+} = response;
+```
+
+into smaller steps.
+
+Explain when the smaller version is easier to debug.
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+const [a, b] = [10, 20];
+
+console.log(a);
+console.log(b);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+const {
+  name
+} = {
+  name: "Anurag",
+  age: 25
+};
+
+console.log(name);
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+const [
+  first,
+  ,
+  third
+] = [10, 20, 30];
+
+console.log(first);
+console.log(third);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+const [
+  a,
+  b = 20
+] = [10];
+
+console.log(a);
+console.log(b);
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+const {
+  age = 25
+} = {
+  age: null
+};
+
+console.log(age);
+```
+
+What is printed?
+
+---
+
+## Question 6
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const {
+  name: userName
+} = user;
+
+console.log(userName);
+```
+
+What is printed?
+
+---
+
+## Question 7
+
+```js
+const values = [1, 2, 3, 4];
+
+const [
+  first,
+  ...rest
+] = values;
+
+console.log(first);
+console.log(rest);
+```
+
+What is printed?
+
+---
+
+## Question 8
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25,
+  city: "Prayagraj"
+};
+
+const {
+  name,
+  ...details
+} = user;
+
+console.log(name);
+console.log(details);
+```
+
+What is printed?
+
+---
+
+## Question 9
+
+```js
+let a = 10;
+let b = 20;
+
+[a, b] = [b, a];
+
+console.log(a);
+console.log(b);
+```
+
+What is printed?
+
+---
+
+## Question 10
+
+```js
+const [
+  [x, y],
+  [a, b]
+] = [
+  [10, 20],
+  [30, 40]
+];
+
+console.log(x, y);
+console.log(a, b);
+```
+
+What is printed?
+
+---
+
+## Question 11
+
+```js
+function greet({
+  name = "Guest"
+} = {}) {
+  return `Hello ${name}`;
+}
+
+console.log(greet());
+console.log(greet({}));
+console.log(greet({ name: "Anurag" }));
+```
+
+What is printed?
+
+---
+
+## Question 12
+
+```js
+const {
+  value = 100
+} = {
+  value: undefined
+};
+
+console.log(value);
+```
+
+What is printed?
+
+---
+
+## Question 13
+
+```js
+const [
+  first,
+  ...rest
+] = "JavaScript";
+
+console.log(first);
+console.log(rest);
+```
+
+What is printed?
+
+---
+
+## Question 14
+
+```js
+const user = {
+  profile: {
+    city: "Prayagraj"
+  }
+};
+
+const {
+  profile: {
+    city
+  }
+} = user;
+
+console.log(city);
+```
+
+What is printed?
+
+---
+
+## Question 15
+
+```js
+const values = new Set([
+  10,
+  20,
+  30
+]);
+
+const [
+  first,
+  second
+] = values;
+
+console.log(first);
+console.log(second);
+```
+
+What is printed?
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="What does destructuring allow you to do?"
+  options={[
+    "Delete variables",
+    "Extract values from arrays and properties from objects",
+    "Convert all objects into strings",
+    "Create classes automatically"
+  ]}
+  answer={1}
+  explanation="Destructuring provides concise syntax for extracting values from arrays and properties from objects."
+/>
+
+<Quiz
+  question="What determines values in array destructuring?"
+  options={[
+    "Property names",
+    "Object keys",
+    "Position",
+    "Variable length"
+  ]}
+  answer={2}
+  explanation="Array destructuring is position-based."
+/>
+
+<Quiz
+  question="What determines values in object destructuring?"
+  options={[
+    "Property names",
+    "Array positions",
+    "Variable declaration order",
+    "Object size"
+  ]}
+  answer={0}
+  explanation="Object destructuring extracts properties based on property keys."
+/>
+
+<Quiz
+  question="Which syntax performs array destructuring?"
+  options={[
+    "const { a, b } = values;",
+    "const [a, b] = values;",
+    "const (a, b) = values;",
+    "const <a, b> = values;"
+  ]}
+  answer={1}
+  explanation="Square brackets are used for array or iterable destructuring."
+/>
+
+<Quiz
+  question="Which syntax performs object destructuring?"
+  options={[
+    "const [a, b] = object;",
+    "const { a, b } = object;",
+    "const (a, b) = object;",
+    "const <a, b> = object;"
+  ]}
+  answer={1}
+  explanation="Curly braces are used for object destructuring."
+/>
+
+<Quiz
+  question="What does the rest element do in array destructuring?"
+  options={[
+    "Deletes remaining values",
+    "Collects remaining values into an array",
+    "Sorts the array",
+    "Copies only the first value"
+  ]}
+  answer={1}
+  explanation="An array rest element collects remaining iterable values into a new array."
+/>
+
+<Quiz
+  question="Where must a rest element appear in a destructuring pattern?"
+  options={[
+    "First",
+    "Middle",
+    "Last",
+    "Anywhere"
+  ]}
+  answer={2}
+  explanation="A rest element must be the final element in its destructuring pattern."
+/>
+
+<Quiz
+  question="When is a destructuring default value used?"
+  options={[
+    "When the value is null",
+    "When the value is undefined",
+    "When the value is false",
+    "When the value is zero"
+  ]}
+  answer={1}
+  explanation="Destructuring defaults are used when the extracted value is undefined."
+/>
+
+<Quiz
+  question="Does a destructuring default replace null?"
+  options={[
+    "Yes",
+    "No",
+    "Only for arrays",
+    "Only for objects"
+  ]}
+  answer={1}
+  explanation="A default value is not used when the extracted value is null."
+/>
+
+<Quiz
+  question="What does this mean: const { name: userName } = user?"
+  options={[
+    "Rename the object",
+    "Take user.name and store it in userName",
+    "Create a property named userName",
+    "Delete name"
+  ]}
+  answer={1}
+  explanation="The property name is name, while the local variable created is userName."
+/>
+
+<Quiz
+  question="Does object destructuring depend on property order?"
+  options={[
+    "Yes",
+    "No",
+    "Only with numbers",
+    "Only with strings"
+  ]}
+  answer={1}
+  explanation="Object destructuring matches properties by key name rather than object property order."
+/>
+
+<Quiz
+  question="What happens to extra object properties when they are not included in the destructuring pattern?"
+  options={[
+    "They are deleted",
+    "They are ignored",
+    "They become array elements",
+    "They cause an error"
+  ]}
+  answer={1}
+  explanation="Unselected properties remain on the source object and are ignored unless collected with rest."
+/>
+
+<Quiz
+  question="What does object rest collect?"
+  options={[
+    "Remaining object properties",
+    "Remaining array indexes",
+    "Only undefined values",
+    "Only methods"
+  ]}
+  answer={0}
+  explanation="Object rest collects the remaining own enumerable properties into a new object."
+/>
+
+<Quiz
+  question="What is required on the right side of array destructuring?"
+  options={[
+    "A class",
+    "An iterable",
+    "Only an array",
+    "A string only"
+  ]}
+  answer={1}
+  explanation="Array destructuring uses the iterable protocol, so the right-hand side must be iterable."
+/>
+
+<Quiz
+  question="Are strings iterable?"
+  options={[
+    "No",
+    "Yes",
+    "Only in Node.js",
+    "Only in browsers"
+  ]}
+  answer={1}
+  explanation="Strings are iterable, so their characters can be extracted using array destructuring."
+/>
+
+<Quiz
+  question="Which function is useful with destructuring key-value pairs?"
+  options={[
+    "Object.entries()",
+    "Object.length()",
+    "Object.pairsOnly()",
+    "Object.valuesOnly()"
+  ]}
+  answer={0}
+  explanation="Object.entries() returns an array of [key, value] pairs that can be destructured."
+/>
+
+<Quiz
+  question="Why can function parameter destructuring fail when the argument is omitted?"
+  options={[
+    "Functions cannot use objects",
+    "JavaScript cannot destructure undefined without an appropriate default",
+    "Destructuring only works outside functions",
+    "The function becomes asynchronous"
+  ]}
+  answer={1}
+  explanation="Calling a function with no argument provides undefined, which cannot be destructured as an object unless a default such as = {} is supplied."
+/>
+
+<Quiz
+  question="Which parameter pattern allows an omitted options object?"
+  options={[
+    "function f({ name }) {}",
+    "function f({ name } = {}) {}",
+    "function f([name]) {}",
+    "function f(name = []) {}"
+  ]}
+  answer={1}
+  explanation="The = {} default supplies an object when the argument is undefined."
+/>
+
+<Quiz
+  question="Does destructuring deeply clone objects?"
+  options={[
+    "Yes",
+    "No",
+    "Only arrays",
+    "Only primitive values"
+  ]}
+  answer={1}
+  explanation="Destructuring extracts values and references; it does not perform a deep clone."
+/>
+
+<Quiz
+  question="What happens if an extracted nested property is itself an object?"
+  options={[
+    "It is always cloned",
+    "The extracted variable can reference the same object",
+    "It becomes a string",
+    "It is frozen"
+  ]}
+  answer={1}
+  explanation="Object and array values are references, so extracting them does not automatically clone them."
+/>
+
+<Quiz
+  question="What does computed property destructuring allow?"
+  options={[
+    "Choosing a property dynamically",
+    "Creating a new class",
+    "Sorting properties",
+    "Removing properties"
+  ]}
+  answer={0}
+  explanation="Computed keys allow an expression to determine which property is extracted."
+/>
+
+<Quiz
+  question="What is the difference between rest and spread?"
+  options={[
+    "They are always identical",
+    "Rest collects values; spread expands values",
+    "Rest expands values; spread collects values",
+    "Neither works with objects"
+  ]}
+  answer={1}
+  explanation="Rest gathers remaining values, while spread expands values into a new context."
+/>
+
+<Quiz
+  question="Which is a good reason to use destructuring in function parameters?"
+  options={[
+    "To make APIs less flexible",
+    "To extract named options directly",
+    "To prevent validation",
+    "To remove objects"
+  ]}
+  answer={1}
+  explanation="Parameter destructuring makes named options directly available inside a function."
+/>
+
+<Quiz
+  question="What does this do? [a, b] = [b, a]"
+  options={[
+    "Deletes a and b",
+    "Swaps the values of a and b",
+    "Creates an object",
+    "Sorts b"
+  ]}
+  answer={1}
+  explanation="Array destructuring assignment can swap existing variables without a temporary variable."
+/>
+
+<Quiz
+  question="What happens if a property is missing during object destructuring?"
+  options={[
+    "It becomes undefined",
+    "It always throws",
+    "It becomes null",
+    "It becomes false"
+  ]}
+  answer={0}
+  explanation="A missing object property evaluates to undefined unless a default value is supplied."
+/>
+
+<Quiz
+  question="What is the best approach for deeply destructuring unreliable API data?"
+  options={[
+    "Always add more nested destructuring",
+    "Validate or normalize the data before destructuring",
+    "Ignore errors",
+    "Use eval()"
+  ]}
+  answer={1}
+  explanation="Validation or normalization creates a predictable internal shape and makes later destructuring safer."
+/>
+
+<Quiz
+  question="What happens when object rest is used?"
+  options={[
+    "The source object is deleted",
+    "Remaining properties are collected into a new object",
+    "The object becomes an array",
+    "Only methods are copied"
+  ]}
+  answer={1}
+  explanation="Object rest creates a new object containing the properties not selected elsewhere in the pattern."
+/>
+
+<Quiz
+  question="Which value does a destructuring default not replace?"
+  options={[
+    "undefined",
+    "Missing property",
+    "null",
+    "Omitted array element"
+  ]}
+  answer={2}
+  explanation="Destructuring defaults are triggered by undefined, including missing properties, but not by null."
+/>
+
+<Quiz
+  question="What can array destructuring consume besides arrays?"
+  options={[
+    "Only plain objects",
+    "Any iterable",
+    "Only numbers",
+    "Only JSON"
+  ]}
+  answer={1}
+  explanation="Array destructuring works through the iterable protocol."
+/>
+
+<Quiz
+  question="Which statement about destructuring is correct?"
+  options={[
+    "It automatically validates external data",
+    "It automatically deep clones objects",
+    "It is primarily syntax for extracting structured values",
+    "It replaces all property access"
+  ]}
+  answer={2}
+  explanation="Destructuring is syntax for extracting values and properties; it does not replace validation or deep cloning."
+/>
+
+---
+
+# Final Checklist
+
+You should now be able to:
+
+- Explain destructuring.
+- Explain why destructuring is useful.
+- Distinguish array destructuring from object destructuring.
+- Perform basic array destructuring.
+- Perform basic object destructuring.
+- Understand position-based array extraction.
+- Understand name-based object extraction.
+- Skip array elements.
+- Extract only selected values.
+- Use array rest.
+- Use object rest.
+- Understand rest placement rules.
+- Use default values.
+- Understand defaults with undefined.
+- Understand defaults with null.
+- Rename object properties.
+- Combine renaming and defaults.
+- Destructure nested objects.
+- Destructure nested arrays.
+- Mix object and array destructuring.
+- Destructure function parameters.
+- Use parameter defaults.
+- Understand why = {} is useful.
+- Destructure function return values.
+- Swap variables using destructuring.
+- Perform destructuring assignment.
+- Understand parentheses in object assignment destructuring.
+- Destructure strings.
+- Destructure Sets.
+- Destructure Maps.
+- Destructure generators.
+- Use destructuring with for...of.
+- Use destructuring with Object.entries().
+- Use destructuring in map().
+- Use destructuring in filter().
+- Use destructuring in find().
+- Use destructuring in reduce().
+- Destructure API responses.
+- Rename API response properties.
+- Provide defaults for optional fields.
+- Understand that destructuring does not validate data.
+- Use validation and normalization before destructuring unreliable data.
+- Understand destructuring vs optional chaining.
+- Understand destructuring vs spread.
+- Understand rest vs spread.
+- Understand shallow-copy behavior.
+- Understand reference behavior.
+- Use computed property names.
+- Destructure Symbol-keyed properties.
+- Understand getters during destructuring.
+- Understand Proxy behavior.
+- Understand default expressions.
+- Understand destructuring with `??`.
+- Understand destructuring with `||`.
+- Debug incorrect property names.
+- Debug incorrect array positions.
+- Debug missing nested objects.
+- Debug null nested values.
+- Debug function parameter failures.
+- Debug rename mistakes.
+- Debug rest-element mistakes.
+- Debug external API shape problems.
+- Debug accidental reference mutation.
+- Refactor repetitive property access.
+- Design options-object APIs.
+- Build configuration functions.
+- Build safe data normalization layers.
+- Use destructuring while keeping code readable.
+- Recognize when destructuring becomes too complex.
+- Understand that destructuring does not deep clone data.
+- Understand that destructuring does not replace validation.
+- Use destructuring effectively in professional JavaScript.
+
+---
+
+# Final Practice Challenge
+
+Build a **Student Management System** using destructuring throughout the implementation.
+
+Use this data:
+
+```js
+const students = [
+  {
+    id: 1,
+    name: "Anurag",
+    profile: {
+      city: "Prayagraj",
+      country: "India"
+    },
+    scores: {
+      html: 92,
+      css: 88,
+      javascript: 95
+    },
+    skills: [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    active: true
+  },
+  {
+    id: 2,
+    name: "Rahul",
+    profile: {
+      city: "Lucknow",
+      country: "India"
+    },
+    scores: {
+      html: 85,
+      css: 90,
+      javascript: 82
+    },
+    skills: [
+      "HTML",
+      "CSS"
+    ],
+    active: false
+  }
+];
+```
+
+Create functions:
+
+```js
+getStudentSummary(student)
+getActiveStudents(students)
+getStudentAverage(student)
+getTopStudent(students)
+getStudentSkills(student)
+```
+
+Requirements:
+
+```text
+1. Use object destructuring.
+2. Use nested destructuring.
+3. Use array destructuring.
+4. Use renaming at least once.
+5. Use defaults for optional values.
+6. Use destructuring inside a callback.
+7. Use destructuring in a for...of loop.
+8. Use Object.entries() with destructuring.
+9. Do not mutate the source data.
+10. Validate the data before deep destructuring.
+11. Handle missing skills.
+12. Handle missing profile data.
+13. Handle an empty student array.
+14. Handle missing score fields.
+15. Keep complex destructuring readable.
+```
+
+Then create an advanced version where student data comes from an unreliable API.
+
+Design the architecture as:
+
+```text
+API response
+    ↓
+Validation
+    ↓
+Normalization
+    ↓
+Predictable student objects
+    ↓
+Destructuring
+    ↓
+Business logic
+    ↓
+Formatted output
+```
+
+Explain why destructuring belongs after normalization rather than being used as a replacement for validation.
+
+---
+
+# Final Reflection
+
+Answer these questions before moving to the next lesson:
+
+```text
+1. What is destructuring?
+
+2. Why is destructuring useful?
+
+3. What is the difference between array and object destructuring?
+
+4. Is array destructuring position-based or name-based?
+
+5. Is object destructuring position-based or name-based?
+
+6. How do you skip an array element?
+
+7. What does array rest do?
+
+8. What does object rest do?
+
+9. Why must rest appear last?
+
+10. When is a destructuring default used?
+
+11. Does a default replace null?
+
+12. What does property renaming mean?
+
+13. What does { name: userName } create?
+
+14. How do you destructure nested objects?
+
+15. How do you destructure nested arrays?
+
+16. How do you safely destructure an optional nested object?
+
+17. Why does = {} matter in function parameters?
+
+18. How can destructuring be used with function return values?
+
+19. How can destructuring swap variables?
+
+20. What is destructuring assignment?
+
+21. Why are parentheses sometimes required around object destructuring assignment?
+
+22. Does array destructuring work with strings?
+
+23. Does array destructuring work with Sets?
+
+24. Does array destructuring work with Maps?
+
+25. What is an iterable?
+
+26. How can destructuring be used with Object.entries()?
+
+27. How can destructuring be used with map()?
+
+28. How can destructuring be used with reduce()?
+
+29. How can destructuring improve options-object APIs?
+
+30. Does destructuring validate API data?
+
+31. Why can deep destructuring fail with unreliable API responses?
+
+32. Why is normalization useful before destructuring?
+
+33. What is the difference between rest and spread?
+
+34. Does destructuring deep clone objects?
+
+35. What happens when you destructure a nested object reference?
+
+36. How do computed property names work in destructuring?
+
+37. How can getters affect destructuring?
+
+38. How can Proxies affect destructuring?
+
+39. Can default expressions execute functions?
+
+40. What is the difference between a destructuring default and the ?? operator?
+
+41. How would you debug an undefined destructured property?
+
+42. How would you debug a missing nested property?
+
+43. How would you debug null nested data?
+
+44. How would you debug a function using parameter destructuring?
+
+45. When should complex destructuring be broken into multiple steps?
+
+46. How would you design a safe API normalization layer?
+
+47. When does destructuring improve readability?
+
+48. When can destructuring reduce readability?
+
+49. How can destructuring help write cleaner callback functions?
+
+50. How can destructuring be used in full-stack application code?
+```
+
+---
+
+# Key Takeaway
+
+Destructuring gives JavaScript a concise way to extract structured data.
+
+The two most important patterns are:
+
+```js
+const [first, second] = array;
+```
+
+and:
+
+```js
+const { name, age } = object;
+```
+
+From there, you can combine:
+
+```text
+Defaults
+Renaming
+Rest
+Nested patterns
+Function parameters
+Iteration
+Computed properties
+API processing
+```
+
+But remember:
+
+> Destructuring makes data extraction concise; it does not make unreliable data reliable.
+
+For professional applications, especially full-stack applications, use the pattern:
+
+```text
+External data
+    ↓
+Validate
+    ↓
+Normalize
+    ↓
+Destructure
+    ↓
+Process
+```
+
+Use destructuring when it makes your code clearer.
+
+If a destructuring pattern becomes so deeply nested that you need to mentally reconstruct the entire data structure just to understand one variable, simplify it.
+
+The goal is not the shortest code.
+
+The goal is:
+
+```text
+Readable
+Predictable
+Maintainable
+Safe
+Testable
+```
+
+JavaScript code.

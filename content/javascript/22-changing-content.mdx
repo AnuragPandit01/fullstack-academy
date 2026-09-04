@@ -1,0 +1,6065 @@
+---
+title: "Changing Content"
+description: "Master JavaScript DOM content manipulation from beginner to advanced, including text, HTML, form values, safe updates, dynamic content, debugging, accessibility, performance, and practical projects."
+---
+
+# Changing Content
+
+In the previous lesson, you learned how to **select elements** from the DOM.
+
+Now you will learn what to do after you have selected them.
+
+One of the most common DOM operations is changing what an element displays.
+
+For example:
+
+```html
+<h1 id="title">
+  Welcome
+</h1>
+```
+
+JavaScript can select the heading:
+
+```js
+const title =
+  document.querySelector("#title");
+```
+
+and change its content:
+
+```js
+title.textContent =
+  "Welcome to FullStack Academy";
+```
+
+This lesson focuses on changing content safely, predictably, and professionally.
+
+You will learn:
+
+- `textContent`
+- `innerText`
+- `innerHTML`
+- `outerHTML`
+- `insertAdjacentHTML()`
+- `insertAdjacentText()`
+- `insertAdjacentElement()`
+- `createTextNode()`
+- `replaceChildren()`
+- `append()`
+- `prepend()`
+- `before()`
+- `after()`
+- `replaceWith()`
+- `remove()`
+- `DocumentFragment`
+- dynamic text updates
+- dynamic HTML updates
+- safe rendering
+- escaping and XSS
+- form values
+- content clearing
+- preserving existing nodes
+- replacing nodes
+- accessibility considerations
+- performance
+- debugging
+- practical projects
+
+---
+
+# Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain what DOM content manipulation means.
+- Change an element's text with `textContent`.
+- Understand the difference between `textContent` and `innerText`.
+- Understand why `textContent` is generally preferred for plain text.
+- Insert HTML with `innerHTML`.
+- Explain the security risks of inserting untrusted HTML.
+- Understand when `innerHTML` is appropriate.
+- Replace all child content.
+- Add content without destroying existing nodes.
+- Use `append()` and `prepend()`.
+- Use `before()` and `after()`.
+- Replace elements with `replaceWith()`.
+- Remove elements with `remove()`.
+- Insert HTML at precise positions with `insertAdjacentHTML()`.
+- Insert text with `insertAdjacentText()`.
+- Insert nodes with `insertAdjacentElement()`.
+- Create text nodes with `createTextNode()`.
+- Build DOM nodes with `createElement()`.
+- Understand `outerHTML`.
+- Understand `innerHTML`.
+- Work with form values using `.value`.
+- Distinguish text content from form values.
+- Clear an element safely.
+- Preserve existing event listeners when adding nodes.
+- Understand when replacing content destroys child nodes.
+- Build dynamic UI updates.
+- Avoid common DOM manipulation bugs.
+- Recognize XSS risks.
+- Build reusable rendering functions.
+- Optimize large DOM updates.
+- Debug content-related problems.
+- Build practical DOM projects.
+
+---
+
+# 1. What Does Changing Content Mean?
+
+Changing content means modifying what exists inside an element.
+
+Consider:
+
+```html
+<p id="message">
+  Original message
+</p>
+```
+
+JavaScript can change it:
+
+```js
+const message =
+  document.querySelector(
+    "#message"
+  );
+
+message.textContent =
+  "New message";
+```
+
+The page now displays:
+
+```text
+New message
+```
+
+---
+
+# 2. The DOM Is Mutable
+
+The DOM is not a fixed representation.
+
+JavaScript can modify it while the page is running.
+
+Conceptually:
+
+```text
+HTML source
+    ↓
+DOM
+    ↓
+JavaScript
+    ↓
+DOM changes
+    ↓
+Browser updates page
+```
+
+This is the foundation of interactive websites.
+
+---
+
+# 3. The Most Important Content APIs
+
+You will frequently encounter:
+
+```js
+element.textContent
+element.innerText
+element.innerHTML
+element.outerHTML
+```
+
+and:
+
+```js
+element.append()
+element.prepend()
+element.before()
+element.after()
+element.replaceWith()
+element.remove()
+```
+
+Each API has a different purpose.
+
+---
+
+# 4. `textContent`
+
+The most important plain-text content property is:
+
+```js
+element.textContent
+```
+
+You can read it:
+
+```js
+const heading =
+  document.querySelector("h1");
+
+console.log(
+  heading.textContent
+);
+```
+
+You can write it:
+
+```js
+heading.textContent =
+  "New Heading";
+```
+
+---
+
+# 5. Setting `textContent`
+
+HTML:
+
+```html
+<p id="message">
+  Hello
+</p>
+```
+
+JavaScript:
+
+```js
+const message =
+  document.querySelector(
+    "#message"
+  );
+
+message.textContent =
+  "Hello JavaScript";
+```
+
+The text changes immediately.
+
+---
+
+# 6. `textContent` Treats Input as Text
+
+This is one of its most important properties.
+
+```js
+message.textContent =
+  "<strong>Hello</strong>";
+```
+
+The browser displays:
+
+```text
+<strong>Hello</strong>
+```
+
+as text.
+
+It does **not** create a `<strong>` element.
+
+This makes `textContent` a safer default when you want to display untrusted or ordinary text.
+
+---
+
+# 7. Example
+
+```js
+const output =
+  document.querySelector(
+    "#output"
+  );
+
+output.textContent =
+  "<h2>Hello</h2>";
+```
+
+The browser does not interpret the string as HTML.
+
+Instead, it displays the characters:
+
+```text
+<h2>Hello</h2>
+```
+
+---
+
+# 8. `textContent` and HTML Escaping
+
+Because:
+
+```js
+textContent
+```
+
+does not parse the assigned string as HTML, markup characters are treated as content.
+
+For example:
+
+```js
+element.textContent =
+  "<img src=x onerror=alert(1)>";
+```
+
+does not create an image element.
+
+This is one reason `textContent` is preferable when you only need text.
+
+---
+
+# 9. Reading `textContent`
+
+Suppose:
+
+```html
+<div>
+  Hello
+  <strong>World</strong>
+</div>
+```
+
+Then:
+
+```js
+const div =
+  document.querySelector("div");
+
+console.log(
+  div.textContent
+);
+```
+
+returns the text represented by the element's descendants.
+
+It includes text from descendant nodes.
+
+---
+
+# 10. `textContent` Includes Descendant Text
+
+For:
+
+```html
+<div>
+  Hello
+  <span>World</span>
+</div>
+```
+
+the element's:
+
+```js
+textContent
+```
+
+includes both:
+
+```text
+Hello
+World
+```
+
+The nested `<span>` does not hide its text from `textContent`.
+
+---
+
+# 11. `innerText`
+
+Another property is:
+
+```js
+element.innerText
+```
+
+It represents rendered text more closely.
+
+Example:
+
+```js
+const message =
+  document.querySelector(
+    "#message"
+  );
+
+console.log(
+  message.innerText
+);
+```
+
+Unlike `textContent`, `innerText` is influenced by CSS and rendering.
+
+---
+
+# 12. `textContent` vs `innerText`
+
+The important conceptual difference:
+
+```text
+textContent
+→ text in the DOM tree
+
+innerText
+→ rendered/visible text behavior
+```
+
+`innerText` can be affected by:
+
+- CSS
+- visibility
+- layout
+- line breaks
+- rendering state
+
+---
+
+# 13. Hidden Elements
+
+Suppose:
+
+```html
+<p id="message">
+  Visible text
+</p>
+
+<p id="hidden">
+  Hidden text
+</p>
+```
+
+and CSS:
+
+```css
+#hidden {
+  display: none;
+}
+```
+
+The hidden paragraph still has text in the DOM.
+
+`textContent` can include:
+
+```text
+Hidden text
+```
+
+while `innerText` reflects rendered text behavior and can omit text that is not rendered.
+
+---
+
+# 14. Which Should You Prefer?
+
+For ordinary application code:
+
+```js
+element.textContent =
+  value;
+```
+
+is usually the best choice when you mean:
+
+> Put this value here as plain text.
+
+Use:
+
+```js
+innerText
+```
+
+when you specifically need rendered text semantics.
+
+---
+
+# 15. `innerHTML`
+
+`innerHTML` represents the HTML markup inside an element.
+
+Example:
+
+```html
+<div id="content">
+  <p>Hello</p>
+</div>
+```
+
+JavaScript:
+
+```js
+const content =
+  document.querySelector(
+    "#content"
+  );
+
+console.log(
+  content.innerHTML
+);
+```
+
+The result contains the markup for the child content.
+
+---
+
+# 16. Setting `innerHTML`
+
+You can replace an element's children with HTML:
+
+```js
+content.innerHTML =
+  "<h2>Hello</h2>";
+```
+
+The browser parses the string as HTML.
+
+The result is an actual:
+
+```html
+<h2>Hello</h2>
+```
+
+element inside `content`.
+
+---
+
+# 17. `textContent` vs `innerHTML`
+
+Compare:
+
+```js
+element.textContent =
+  "<strong>Hello</strong>";
+```
+
+with:
+
+```js
+element.innerHTML =
+  "<strong>Hello</strong>";
+```
+
+The first displays:
+
+```text
+<strong>Hello</strong>
+```
+
+The second creates:
+
+```html
+<strong>Hello</strong>
+```
+
+This distinction is fundamental.
+
+---
+
+# 18. When `innerHTML` Is Useful
+
+`innerHTML` can be convenient when you intentionally have trusted HTML markup to insert.
+
+For example:
+
+```js
+content.innerHTML = `
+  <article class="card">
+    <h2>Product</h2>
+    <p>Description</p>
+  </article>
+`;
+```
+
+This can be concise for controlled templates.
+
+But you must understand the security implications.
+
+---
+
+# 19. The Security Problem With `innerHTML`
+
+Never assume arbitrary strings are safe HTML.
+
+For example:
+
+```js
+const userInput =
+  getUserInput();
+
+element.innerHTML =
+  userInput;
+```
+
+If the input contains malicious markup, the browser may interpret it as HTML.
+
+This can lead to:
+
+> Cross-Site Scripting (XSS)
+
+---
+
+# 20. XSS Concept
+
+XSS occurs when attacker-controlled content becomes executable or otherwise dangerous content in a web page.
+
+A simplified dangerous pattern is:
+
+```js
+element.innerHTML =
+  untrustedValue;
+```
+
+The problem is not the property itself.
+
+The problem is:
+
+```text
+Untrusted data
++
+HTML interpretation
+```
+
+---
+
+# 21. Safe Plain Text Rendering
+
+If you only need text:
+
+```js
+element.textContent =
+  untrustedValue;
+```
+
+This avoids interpreting the value as HTML.
+
+This is one of the simplest and most useful security rules in DOM programming.
+
+---
+
+# 22. Do Not Build HTML From Untrusted Data
+
+Avoid:
+
+```js
+element.innerHTML = `
+  <h2>${user.name}</h2>
+`;
+```
+
+when:
+
+```text
+user.name
+```
+
+may contain untrusted content.
+
+Instead, create elements and assign text:
+
+```js
+const heading =
+  document.createElement("h2");
+
+heading.textContent =
+  user.name;
+
+element.replaceChildren(
+  heading
+);
+```
+
+---
+
+# 23. Trusted vs Untrusted HTML
+
+A useful mental model:
+
+```text
+Trusted application-controlled HTML
+→ innerHTML may be appropriate
+
+Untrusted user/API/external HTML
+→ do not blindly assign to innerHTML
+```
+
+Even data from an API should not automatically be considered safe.
+
+---
+
+# 24. `innerHTML = ""`
+
+A common way to clear content is:
+
+```js
+element.innerHTML = "";
+```
+
+This removes the element's child content.
+
+It is simple and widely used.
+
+But remember:
+
+> Replacing the content removes existing child nodes.
+
+If those nodes had event listeners or state stored directly on them, those nodes are discarded.
+
+---
+
+# 25. `replaceChildren()`
+
+A modern, explicit way to replace children is:
+
+```js
+element.replaceChildren();
+```
+
+This clears all child nodes.
+
+You can also pass nodes:
+
+```js
+element.replaceChildren(
+  heading,
+  paragraph
+);
+```
+
+This replaces all existing children with the provided nodes.
+
+---
+
+# 26. Clearing Content With `replaceChildren()`
+
+Instead of:
+
+```js
+element.innerHTML = "";
+```
+
+you can use:
+
+```js
+element.replaceChildren();
+```
+
+This clearly communicates:
+
+> Replace the children with nothing.
+
+---
+
+# 27. `replaceChildren()` With Text
+
+Create a text node:
+
+```js
+const text =
+  document.createTextNode(
+    "Hello"
+  );
+
+element.replaceChildren(
+  text
+);
+```
+
+Now the element contains the text node.
+
+For simple text, however:
+
+```js
+element.textContent =
+  "Hello";
+```
+
+is easier.
+
+---
+
+# 28. `append()`
+
+The:
+
+```js
+append()
+```
+
+method adds content at the end of an element's children.
+
+Example:
+
+```html
+<div id="box">
+  <p>First</p>
+</div>
+```
+
+JavaScript:
+
+```js
+const box =
+  document.querySelector(
+    "#box"
+  );
+
+const paragraph =
+  document.createElement(
+    "p"
+  );
+
+paragraph.textContent =
+  "Second";
+
+box.append(
+  paragraph
+);
+```
+
+---
+
+# 29. `append()` With Text
+
+`append()` can also accept strings:
+
+```js
+box.append(
+  "Hello"
+);
+```
+
+The string is inserted as a text node.
+
+This is different from:
+
+```js
+box.innerHTML =
+  "Hello";
+```
+
+because `append()` does not parse the string as HTML.
+
+---
+
+# 30. `append()` Multiple Items
+
+You can append multiple nodes or strings:
+
+```js
+box.append(
+  "Hello ",
+  paragraph,
+  "!"
+);
+```
+
+This is convenient when constructing content.
+
+---
+
+# 31. `appendChild()`
+
+An older and still valid API is:
+
+```js
+box.appendChild(
+  paragraph
+);
+```
+
+It accepts a Node.
+
+Unlike `append()`, it does not accept arbitrary strings.
+
+---
+
+# 32. `append()` vs `appendChild()`
+
+Conceptually:
+
+```text
+append()
+→ modern and flexible
+→ accepts Nodes and strings
+→ can append multiple values
+
+appendChild()
+→ accepts one Node
+→ older DOM API
+```
+
+Both remain useful.
+
+---
+
+# 33. `prepend()`
+
+To insert content at the beginning:
+
+```js
+box.prepend(
+  paragraph
+);
+```
+
+Example:
+
+```html
+<div id="box">
+  <p>Existing</p>
+</div>
+```
+
+After:
+
+```js
+const first =
+  document.createElement(
+    "p"
+  );
+
+first.textContent =
+  "First";
+
+box.prepend(first);
+```
+
+the new paragraph appears before the existing paragraph.
+
+---
+
+# 34. `before()`
+
+You can insert content immediately before an element:
+
+```js
+paragraph.before(
+  heading
+);
+```
+
+Suppose:
+
+```html
+<div>
+  <p id="target">
+    Target
+  </p>
+</div>
+```
+
+Then:
+
+```js
+target.before(
+  newElement
+);
+```
+
+places `newElement` before `target`.
+
+---
+
+# 35. `after()`
+
+Similarly:
+
+```js
+target.after(
+  newElement
+);
+```
+
+places the new node after the target.
+
+---
+
+# 36. `before()` and `after()` With Text
+
+They can accept strings:
+
+```js
+target.before(
+  "Before"
+);
+
+target.after(
+  "After"
+);
+```
+
+The strings are treated as text nodes.
+
+They are not parsed as HTML.
+
+---
+
+# 37. `replaceWith()`
+
+You can replace an element itself:
+
+```js
+target.replaceWith(
+  replacement
+);
+```
+
+Example:
+
+```js
+const oldHeading =
+  document.querySelector(
+    "#old"
+  );
+
+const newHeading =
+  document.createElement(
+    "h2"
+  );
+
+newHeading.textContent =
+  "New Heading";
+
+oldHeading.replaceWith(
+  newHeading
+);
+```
+
+---
+
+# 38. `remove()`
+
+To remove an element:
+
+```js
+element.remove();
+```
+
+Example:
+
+```js
+const banner =
+  document.querySelector(
+    ".banner"
+  );
+
+banner.remove();
+```
+
+The element is removed from its parent.
+
+---
+
+# 39. Creating Elements
+
+Dynamic content often begins with:
+
+```js
+document.createElement()
+```
+
+Example:
+
+```js
+const paragraph =
+  document.createElement(
+    "p"
+  );
+```
+
+Now:
+
+```text
+paragraph
+```
+
+is a DOM element that has not yet been inserted.
+
+---
+
+# 40. Set Text on Created Elements
+
+```js
+const paragraph =
+  document.createElement(
+    "p"
+  );
+
+paragraph.textContent =
+  "Dynamic paragraph";
+```
+
+Then:
+
+```js
+document.body.append(
+  paragraph
+);
+```
+
+The element becomes part of the document.
+
+---
+
+# 41. Creating Multiple Elements
+
+```js
+const card =
+  document.createElement(
+    "article"
+  );
+
+const title =
+  document.createElement(
+    "h2"
+  );
+
+const description =
+  document.createElement(
+    "p"
+  );
+
+title.textContent =
+  "Laptop";
+
+description.textContent =
+  "A powerful computer.";
+
+card.append(
+  title,
+  description
+);
+```
+
+Then:
+
+```js
+container.append(
+  card
+);
+```
+
+---
+
+# 42. `createTextNode()`
+
+You can explicitly create a text node:
+
+```js
+const text =
+  document.createTextNode(
+    "Hello"
+  );
+```
+
+Then:
+
+```js
+element.append(
+  text
+);
+```
+
+For ordinary text, this is usually less convenient than:
+
+```js
+element.textContent =
+  "Hello";
+```
+
+but it is useful when you need explicit node construction.
+
+---
+
+# 43. Text Nodes vs Elements
+
+The DOM contains different node types.
+
+For example:
+
+```html
+<p>Hello</p>
+```
+
+contains:
+
+```text
+Element node: p
+Text node: Hello
+```
+
+Understanding this distinction helps explain why:
+
+```js
+textContent
+```
+
+and:
+
+```js
+innerHTML
+```
+
+behave differently.
+
+---
+
+# 44. `innerHTML` Replaces Children
+
+Consider:
+
+```html
+<div id="app">
+  <button id="save">
+    Save
+  </button>
+</div>
+```
+
+Then:
+
+```js
+app.innerHTML =
+  "<p>Updated</p>";
+```
+
+The old button node is removed and a new paragraph is created.
+
+Any JavaScript reference to the old button still points to that old node, but it is no longer the child of `app`.
+
+---
+
+# 45. Why Replacing Children Matters
+
+Suppose:
+
+```js
+const button =
+  document.querySelector(
+    "#save"
+  );
+
+button.addEventListener(
+  "click",
+  handleSave
+);
+```
+
+Later:
+
+```js
+app.innerHTML =
+  "<button id='save'>Save</button>";
+```
+
+The original button has been removed.
+
+The new button is a different DOM node and does not automatically inherit the old listener.
+
+---
+
+# 46. Adding Without Replacing
+
+If you need to preserve existing nodes:
+
+```js
+app.append(
+  newElement
+);
+```
+
+instead of:
+
+```js
+app.innerHTML =
+  "...";
+```
+
+Adding a new node does not remove the existing child nodes.
+
+This distinction is essential.
+
+---
+
+# 47. `innerHTML` and Event Listeners
+
+A common bug:
+
+```js
+container.innerHTML +=
+  "<button>New</button>";
+```
+
+Developers may assume this simply appends a button.
+
+However, assigning to `innerHTML` reparses and replaces the element's existing children.
+
+Existing child node references and directly attached listeners can therefore be lost.
+
+Prefer explicit DOM insertion when preserving existing nodes matters.
+
+---
+
+# 48. Safer Dynamic Rendering
+
+Instead of:
+
+```js
+container.innerHTML += `
+  <li>${name}</li>
+`;
+```
+
+build the node:
+
+```js
+const item =
+  document.createElement(
+    "li"
+  );
+
+item.textContent =
+  name;
+
+container.append(
+  item
+);
+```
+
+This is safer for untrusted text and preserves existing children.
+
+---
+
+# 49. `insertAdjacentHTML()`
+
+Sometimes you intentionally want to insert HTML relative to an element.
+
+Use:
+
+```js
+element.insertAdjacentHTML(
+  position,
+  html
+);
+```
+
+Positions include:
+
+```text
+beforebegin
+afterbegin
+beforeend
+afterend
+```
+
+---
+
+# 50. `insertAdjacentHTML()` Positions
+
+For:
+
+```html
+<div id="box">
+  Existing
+</div>
+```
+
+the positions are:
+
+```text
+beforebegin
+<div>
+
+afterbegin
+  Existing
+
+beforeend
+  Existing
+</div>
+
+afterend
+</div>
+```
+
+This is easiest to remember visually.
+
+---
+
+# 51. `beforebegin`
+
+```js
+box.insertAdjacentHTML(
+  "beforebegin",
+  "<p>Before</p>"
+);
+```
+
+The new HTML is inserted immediately before `box`.
+
+---
+
+# 52. `afterbegin`
+
+```js
+box.insertAdjacentHTML(
+  "afterbegin",
+  "<p>First</p>"
+);
+```
+
+The new HTML becomes the first child inside `box`.
+
+---
+
+# 53. `beforeend`
+
+```js
+box.insertAdjacentHTML(
+  "beforeend",
+  "<p>Last</p>"
+);
+```
+
+The new HTML becomes the last child inside `box`.
+
+---
+
+# 54. `afterend`
+
+```js
+box.insertAdjacentHTML(
+  "afterend",
+  "<p>After</p>"
+);
+```
+
+The new HTML is inserted immediately after `box`.
+
+---
+
+# 55. `insertAdjacentText()`
+
+If you need relative insertion of plain text:
+
+```js
+element.insertAdjacentText(
+  "beforeend",
+  "Hello"
+);
+```
+
+The value is treated as text rather than HTML.
+
+---
+
+# 56. `insertAdjacentElement()`
+
+You can insert an existing DOM element:
+
+```js
+element.insertAdjacentElement(
+  "beforeend",
+  newElement
+);
+```
+
+This places the element at the requested position.
+
+---
+
+# 57. Choosing an Insertion Method
+
+Use:
+
+```text
+textContent
+→ replace text
+
+innerHTML
+→ intentionally parse HTML
+
+append()
+→ add nodes/text at end
+
+prepend()
+→ add nodes/text at beginning
+
+before()
+→ insert before element
+
+after()
+→ insert after element
+
+replaceWith()
+→ replace element
+
+remove()
+→ remove element
+```
+
+For HTML-string insertion:
+
+```text
+insertAdjacentHTML()
+```
+
+can be useful.
+
+---
+
+# 58. `outerHTML`
+
+`innerHTML` represents the HTML inside an element.
+
+`outerHTML` represents the element itself and its contents.
+
+Example:
+
+```html
+<div id="box">
+  Hello
+</div>
+```
+
+Conceptually:
+
+```js
+box.innerHTML
+```
+
+represents:
+
+```html
+Hello
+```
+
+while:
+
+```js
+box.outerHTML
+```
+
+represents:
+
+```html
+<div id="box">
+  Hello
+</div>
+```
+
+---
+
+# 59. Setting `outerHTML`
+
+You can replace an element with new markup:
+
+```js
+box.outerHTML =
+  "<section>New</section>";
+```
+
+The original `box` element is replaced.
+
+This is powerful but should be used deliberately.
+
+---
+
+# 60. Why `outerHTML` Can Be Dangerous to References
+
+Suppose:
+
+```js
+const box =
+  document.querySelector(
+    "#box"
+  );
+```
+
+Then:
+
+```js
+box.outerHTML =
+  "<div id='box'>New</div>";
+```
+
+The old `box` reference points to the old node.
+
+The document now contains a different element.
+
+This can surprise beginners.
+
+---
+
+# 61. `textContent` Is Usually Best for Text
+
+If your goal is:
+
+```text
+Show a message
+Show a username
+Show an error
+Show a number
+Show a label
+```
+
+prefer:
+
+```js
+element.textContent =
+  value;
+```
+
+This clearly communicates intent and avoids interpreting the value as HTML.
+
+---
+
+# 62. Form Inputs Are Different
+
+For:
+
+```html
+<input id="name">
+```
+
+you usually change the user's current input with:
+
+```js
+input.value =
+  "Anurag";
+```
+
+not:
+
+```js
+input.textContent =
+  "Anurag";
+```
+
+---
+
+# 63. Why `textContent` Does Not Set Input Value
+
+An input is a void element and does not have child text content representing its current value.
+
+Correct:
+
+```js
+const input =
+  document.querySelector(
+    "#name"
+  );
+
+input.value =
+  "Anurag";
+```
+
+---
+
+# 64. Textarea Values
+
+For:
+
+```html
+<textarea id="message"></textarea>
+```
+
+the current editable value is:
+
+```js
+textarea.value
+```
+
+Set it with:
+
+```js
+textarea.value =
+  "Hello";
+```
+
+---
+
+# 65. Select Values
+
+For:
+
+```html
+<select id="country">
+  <option value="in">
+    India
+  </option>
+
+  <option value="us">
+    United States
+  </option>
+</select>
+```
+
+you can set:
+
+```js
+country.value =
+  "in";
+```
+
+The selected option changes accordingly.
+
+---
+
+# 66. Checkbox and Radio Controls
+
+For checkboxes and radio buttons, the state is generally controlled through:
+
+```js
+element.checked
+```
+
+For example:
+
+```js
+checkbox.checked =
+  true;
+```
+
+This is not a text-content operation.
+
+---
+
+# 67. Content vs State
+
+A useful distinction:
+
+```text
+textContent
+→ textual DOM content
+
+value
+→ current form control value
+
+checked
+→ checkbox/radio state
+
+selected
+→ option selection state
+```
+
+Choose the property that represents the thing you actually want to change.
+
+---
+
+# 68. Setting Numbers
+
+Suppose:
+
+```js
+const count =
+  document.querySelector(
+    "#count"
+  );
+```
+
+You can write:
+
+```js
+count.textContent =
+  42;
+```
+
+JavaScript converts the value to text for display.
+
+You do not need:
+
+```js
+String(42)
+```
+
+for ordinary assignment.
+
+---
+
+# 69. Template Literals for Content
+
+You can construct text:
+
+```js
+const name =
+  "Anurag";
+
+message.textContent =
+  `Hello, ${name}!`;
+```
+
+This is safe as text.
+
+Even if the name contains markup characters, `textContent` treats the result as text.
+
+---
+
+# 70. Rendering Dynamic Data
+
+Suppose:
+
+```js
+const user = {
+  name: "Anurag",
+  role: "Student"
+};
+```
+
+You can render:
+
+```js
+nameElement.textContent =
+  user.name;
+
+roleElement.textContent =
+  user.role;
+```
+
+This is safer than constructing HTML strings with untrusted values.
+
+---
+
+# 71. Rendering Multiple Fields
+
+HTML:
+
+```html
+<article id="profile">
+  <h2 class="name"></h2>
+  <p class="role"></p>
+</article>
+```
+
+JavaScript:
+
+```js
+const profile =
+  document.querySelector(
+    "#profile"
+  );
+
+profile.querySelector(
+  ".name"
+).textContent =
+  user.name;
+
+profile.querySelector(
+  ".role"
+).textContent =
+  user.role;
+```
+
+This is a simple component rendering pattern.
+
+---
+
+# 72. Reusable Render Function
+
+```js
+function renderUser(
+  user,
+  container
+) {
+  const name =
+    container.querySelector(
+      ".name"
+    );
+
+  const role =
+    container.querySelector(
+      ".role"
+    );
+
+  name.textContent =
+    user.name;
+
+  role.textContent =
+    user.role;
+}
+```
+
+Then:
+
+```js
+renderUser(
+  user,
+  profile
+);
+```
+
+---
+
+# 73. Rendering a List
+
+Suppose:
+
+```js
+const names = [
+  "Anurag",
+  "Rahul",
+  "Priya"
+];
+```
+
+Create:
+
+```js
+const list =
+  document.querySelector(
+    "#users"
+  );
+
+names.forEach(
+  (name) => {
+    const item =
+      document.createElement(
+        "li"
+      );
+
+    item.textContent =
+      name;
+
+    list.append(item);
+  }
+);
+```
+
+This creates one list item per name.
+
+---
+
+# 74. Clearing Before Rendering
+
+If the list may already contain old items:
+
+```js
+list.replaceChildren();
+
+names.forEach(
+  (name) => {
+    const item =
+      document.createElement(
+        "li"
+      );
+
+    item.textContent =
+      name;
+
+    list.append(item);
+  }
+);
+```
+
+This creates a fresh rendering.
+
+---
+
+# 75. Rendering With `innerHTML`
+
+For trusted, application-controlled templates:
+
+```js
+list.innerHTML =
+  names.map(
+    (name) =>
+      `<li>${name}</li>`
+  ).join("");
+```
+
+This is concise.
+
+But if:
+
+```text
+name
+```
+
+is untrusted, this pattern is dangerous.
+
+---
+
+# 76. Safe Version
+
+```js
+list.replaceChildren();
+
+names.forEach(
+  (name) => {
+    const item =
+      document.createElement(
+        "li"
+      );
+
+    item.textContent =
+      name;
+
+    list.append(item);
+  }
+);
+```
+
+The data remains text.
+
+---
+
+# 77. `DocumentFragment`
+
+When constructing many nodes, a:
+
+```js
+DocumentFragment
+```
+
+can be useful.
+
+Create one:
+
+```js
+const fragment =
+  document.createDocumentFragment();
+```
+
+Then:
+
+```js
+names.forEach(
+  (name) => {
+    const item =
+      document.createElement(
+        "li"
+      );
+
+    item.textContent =
+      name;
+
+    fragment.append(item);
+  }
+);
+```
+
+Finally:
+
+```js
+list.append(
+  fragment
+);
+```
+
+---
+
+# 78. Why Use a Fragment?
+
+A `DocumentFragment` provides a temporary DOM container for building a group of nodes before inserting them into the document.
+
+Conceptually:
+
+```text
+Build nodes
+   ↓
+Fragment
+   ↓
+One insertion
+   ↓
+Document
+```
+
+This can make bulk DOM construction cleaner and can reduce unnecessary document-level updates.
+
+Modern browsers also optimize many DOM operations, so use fragments for clear bulk construction rather than assuming they are always dramatically faster.
+
+---
+
+# 79. Moving Existing Nodes
+
+Appending an existing element moves it.
+
+Example:
+
+```js
+const first =
+  document.querySelector(
+    "#first"
+  );
+
+const second =
+  document.querySelector(
+    "#second"
+  );
+
+second.append(first);
+```
+
+The `first` element is moved inside `second`.
+
+It is not cloned.
+
+---
+
+# 80. Moving vs Cloning
+
+If you want a copy:
+
+```js
+const copy =
+  first.cloneNode(true);
+```
+
+Then:
+
+```js
+second.append(copy);
+```
+
+This is different from:
+
+```js
+second.append(first);
+```
+
+which moves the original node.
+
+---
+
+# 81. `cloneNode()`
+
+Example:
+
+```js
+const card =
+  document.querySelector(
+    ".card"
+  );
+
+const copy =
+  card.cloneNode(true);
+
+container.append(copy);
+```
+
+The argument:
+
+```js
+true
+```
+
+means:
+
+> Clone descendant nodes too.
+
+---
+
+# 82. Cloning and Event Listeners
+
+A cloned node does not automatically copy JavaScript event listeners added with:
+
+```js
+addEventListener()
+```
+
+So:
+
+```js
+cloneNode(true)
+```
+
+does not mean:
+
+```text
+Clone all JavaScript behavior
+```
+
+It clones the DOM structure and attributes.
+
+---
+
+# 83. Preserving Event Listeners
+
+If you need to add new content while preserving existing listeners:
+
+```js
+container.append(
+  newElement
+);
+```
+
+is usually preferable to rebuilding the container's entire `innerHTML`.
+
+---
+
+# 84. `innerHTML` and Form State
+
+Replacing a form's inner HTML can replace form controls.
+
+That means current:
+
+```text
+input values
+checked states
+focus
+references
+event listeners
+```
+
+can be lost.
+
+Be careful when re-rendering forms.
+
+---
+
+# 85. Focus Can Be Lost
+
+Suppose a user is typing:
+
+```html
+<input id="search">
+```
+
+If your rendering code replaces the input node:
+
+```js
+container.innerHTML =
+  "...";
+```
+
+the user's focused element may disappear.
+
+The new input is a different node.
+
+This can create poor user experience.
+
+---
+
+# 86. Partial Updates
+
+A better approach is often to update only the content that actually changed.
+
+Instead of:
+
+```js
+app.innerHTML =
+  entirePage;
+```
+
+use:
+
+```js
+title.textContent =
+  newTitle;
+
+status.textContent =
+  newStatus;
+```
+
+This preserves unrelated DOM state.
+
+---
+
+# 87. Fine-Grained Updates
+
+Fine-grained updates can preserve:
+
+```text
+focus
+selection
+input state
+scroll position
+event listeners
+component state
+```
+
+when those nodes are not replaced.
+
+This is an important principle for interactive interfaces.
+
+---
+
+# 88. Rendering State vs Updating State
+
+Suppose a counter:
+
+```html
+<button id="increment">
+  +
+</button>
+
+<span id="count">
+  0
+</span>
+```
+
+You do not need to rebuild the entire UI.
+
+Instead:
+
+```js
+count++;
+countElement.textContent =
+  count;
+```
+
+Update only what changed.
+
+---
+
+# 89. Example: Counter
+
+```js
+let count = 0;
+
+const button =
+  document.querySelector(
+    "#increment"
+  );
+
+const output =
+  document.querySelector(
+    "#count"
+  );
+
+button.addEventListener(
+  "click",
+  () => {
+    count += 1;
+
+    output.textContent =
+      count;
+  }
+);
+```
+
+This is a simple but important example of DOM content updates.
+
+---
+
+# 90. Example: Status Message
+
+```js
+function showStatus(
+  message,
+  type
+) {
+  status.textContent =
+    message;
+
+  status.dataset.status =
+    type;
+}
+```
+
+Usage:
+
+```js
+showStatus(
+  "Saved successfully.",
+  "success"
+);
+```
+
+Only the content and state metadata are updated.
+
+---
+
+# 91. Avoid Mixing Data and Markup
+
+A common beginner pattern:
+
+```js
+const html =
+  "<p>" +
+  name +
+  "</p>";
+```
+
+This mixes:
+
+```text
+Data
++
+HTML
+```
+
+A safer structure is:
+
+```js
+const paragraph =
+  document.createElement(
+    "p"
+  );
+
+paragraph.textContent =
+  name;
+```
+
+Now data and structure are separate.
+
+---
+
+# 92. When HTML Templates Are Useful
+
+HTML templates can still be useful when:
+
+```text
+Markup is controlled.
+The template is intentionally HTML.
+Data is properly escaped/sanitized.
+The team understands the security boundary.
+```
+
+Do not treat `innerHTML` as forbidden.
+
+Treat it as a tool that parses strings as HTML.
+
+---
+
+# 93. Sanitization
+
+If your application genuinely needs to render user-provided HTML, you need an appropriate sanitization strategy.
+
+Do not write an incomplete homemade sanitizer such as:
+
+```js
+html.replace(
+  /<script>/g,
+  ""
+);
+```
+
+HTML security is more complicated than removing one tag.
+
+For user-generated HTML, use a well-maintained sanitizer appropriate to your environment and security requirements.
+
+---
+
+# 94. Text vs HTML Decision
+
+Ask:
+
+```text
+Do I need plain text?
+→ textContent
+
+Do I intentionally need trusted HTML?
+→ innerHTML / insertAdjacentHTML
+
+Do I need a new DOM node?
+→ createElement
+
+Do I need to add a node?
+→ append / prepend / before / after
+
+Do I need to replace a node?
+→ replaceWith
+
+Do I need to remove a node?
+→ remove
+```
+
+This decision process prevents many bugs.
+
+---
+
+# 95. Accessibility and Dynamic Content
+
+When dynamically changing content, think about users of assistive technologies.
+
+For example:
+
+```html
+<p
+  id="status"
+  aria-live="polite">
+</p>
+```
+
+Then:
+
+```js
+status.textContent =
+  "Profile saved successfully.";
+```
+
+An appropriate live region can communicate important updates to screen-reader users.
+
+---
+
+# 96. Do Not Abuse Live Regions
+
+Not every text update needs:
+
+```html
+aria-live
+```
+
+Use live regions for meaningful dynamic status information.
+
+Avoid causing constant announcements for:
+
+```text
+animations
+timers
+decorative updates
+rapidly changing counters
+```
+
+unless there is a genuine accessibility requirement.
+
+---
+
+# 97. Error Messages
+
+Dynamic validation messages should be meaningful.
+
+Example:
+
+```js
+error.textContent =
+  "Email address is required.";
+```
+
+For accessible forms, the message should also be properly associated with the relevant control and validation state.
+
+Content manipulation is only one part of accessible form design.
+
+---
+
+# 98. Empty Content
+
+To clear an element:
+
+```js
+element.textContent =
+  "";
+```
+
+or:
+
+```js
+element.replaceChildren();
+```
+
+Choose based on what you are trying to express.
+
+For an element whose purpose is simply to contain text, `textContent = ""` is very clear.
+
+For replacing child nodes generally:
+
+```js
+replaceChildren()
+```
+
+is explicit.
+
+---
+
+# 99. Whitespace
+
+HTML contains whitespace text nodes.
+
+For example:
+
+```html
+<div>
+  Hello
+</div>
+```
+
+may contain whitespace around:
+
+```text
+Hello
+```
+
+`textContent` can therefore include whitespace that is present in the DOM.
+
+Do not assume the result is always a perfectly trimmed sentence.
+
+---
+
+# 100. Trimming Text
+
+If you need normalized user-facing text:
+
+```js
+const value =
+  element.textContent.trim();
+```
+
+Remember that:
+
+```js
+trim()
+```
+
+creates a new string.
+
+It does not change the DOM.
+
+---
+
+# 101. `innerText` and Layout
+
+Because `innerText` reflects rendered text, reading it can involve style/layout considerations.
+
+This is one reason:
+
+```js
+textContent
+```
+
+is generally preferable when you simply need DOM text.
+
+Do not use `innerText` everywhere by habit.
+
+---
+
+# 102. `innerHTML` Serialization
+
+Reading:
+
+```js
+element.innerHTML
+```
+
+gives an HTML serialization of the element's child content.
+
+It is useful for:
+
+```text
+inspection
+controlled templates
+debugging
+serialization-like tasks
+```
+
+but should not automatically be used as your primary state representation.
+
+---
+
+# 103. Content Is Not Application State
+
+Avoid using:
+
+```js
+element.innerHTML
+```
+
+as the application's source of truth.
+
+For example, do not make your entire application state depend on parsing the DOM repeatedly.
+
+A stronger architecture is often:
+
+```text
+Application state
+      ↓
+Render/update DOM
+```
+
+rather than:
+
+```text
+DOM
+      ↓
+Parse DOM as state
+      ↓
+Application
+```
+
+---
+
+# 104. State-Driven Updates
+
+Example:
+
+```js
+const state = {
+  count: 0
+};
+
+function render() {
+  countElement.textContent =
+    state.count;
+}
+```
+
+Then:
+
+```js
+state.count += 1;
+
+render();
+```
+
+This creates a simple relationship:
+
+```text
+state → DOM
+```
+
+---
+
+# 105. Rendering Functions Should Be Predictable
+
+A good rendering function should have a clear responsibility.
+
+For example:
+
+```js
+function renderCount(
+  value
+) {
+  countElement.textContent =
+    value;
+}
+```
+
+Avoid functions that unexpectedly:
+
+```text
+change unrelated content
+replace entire sections
+remove event listeners
+modify application state
+```
+
+unless that behavior is explicitly part of their responsibility.
+
+---
+
+# 106. Avoid Excessive DOM Replacement
+
+This:
+
+```js
+container.innerHTML =
+  entireApplication;
+```
+
+may be easy initially.
+
+But as applications become complex, full replacement can cause:
+
+```text
+Lost focus
+Lost selection
+Lost listeners
+Lost element references
+Unnecessary work
+Unexpected UI state resets
+```
+
+Prefer targeted updates when appropriate.
+
+---
+
+# 107. Batch DOM Construction
+
+For many elements:
+
+```js
+const fragment =
+  document.createDocumentFragment();
+
+for (
+  let i = 0;
+  i < 1000;
+  i++
+) {
+  const item =
+    document.createElement(
+      "li"
+    );
+
+  item.textContent =
+    `Item ${i + 1}`;
+
+  fragment.append(item);
+}
+
+list.append(fragment);
+```
+
+This is a useful pattern for bulk DOM construction.
+
+---
+
+# 108. Performance: Measure First
+
+Do not assume:
+
+```text
+innerHTML is always faster
+```
+
+or:
+
+```text
+createElement is always faster
+```
+
+or:
+
+```text
+DocumentFragment always makes everything faster
+```
+
+Actual performance depends on:
+
+```text
+DOM size
+browser
+layout/style complexity
+number of updates
+event listeners
+application architecture
+```
+
+Measure real bottlenecks.
+
+---
+
+# 109. Avoid Layout Thrashing
+
+Repeatedly changing the DOM and immediately reading layout information can cause unnecessary layout work.
+
+For example, repeatedly alternating:
+
+```text
+write
+read layout
+write
+read layout
+```
+
+can be expensive.
+
+Although layout optimization is an advanced topic, remember:
+
+> Batch related DOM updates when practical.
+
+---
+
+# 110. Updating One Node
+
+Simple:
+
+```js
+title.textContent =
+  "New Title";
+```
+
+This is usually preferable to:
+
+```js
+container.innerHTML =
+  "<h1>New Title</h1>";
+```
+
+when only the title needs to change.
+
+---
+
+# 111. Updating Multiple Nodes
+
+```js
+title.textContent =
+  data.title;
+
+description.textContent =
+  data.description;
+
+price.textContent =
+  data.price;
+```
+
+This preserves the surrounding structure.
+
+---
+
+# 112. Conditional Content
+
+Example:
+
+```js
+if (isLoggedIn) {
+  message.textContent =
+    "Welcome back!";
+} else {
+  message.textContent =
+    "Please log in.";
+}
+```
+
+The content changes according to application state.
+
+---
+
+# 113. Loading States
+
+```js
+status.textContent =
+  "Loading...";
+```
+
+Later:
+
+```js
+status.textContent =
+  "Data loaded.";
+```
+
+This pattern is common in applications that fetch data asynchronously.
+
+---
+
+# 114. Error States
+
+```js
+try {
+  // operation
+} catch (error) {
+  status.textContent =
+    "Something went wrong.";
+}
+```
+
+Do not automatically expose raw internal errors to users.
+
+A developer-facing log and a user-facing message can be different:
+
+```js
+console.error(error);
+
+status.textContent =
+  "Unable to load the data.";
+```
+
+---
+
+# 115. Dynamic HTML From Trusted Data
+
+If you intentionally render controlled HTML:
+
+```js
+const cardHTML = `
+  <article class="card">
+    <h2>JavaScript</h2>
+    <p>Learn DOM manipulation.</p>
+  </article>
+`;
+
+container.innerHTML =
+  cardHTML;
+```
+
+This is legitimate.
+
+The key question is:
+
+> Where did this HTML come from?
+
+---
+
+# 116. Never Trust a String Because It "Looks Safe"
+
+This:
+
+```js
+const html =
+  `<p>${userInput}</p>`;
+```
+
+is still HTML containing untrusted data.
+
+The fact that your template is controlled does not automatically make interpolated values safe.
+
+Use:
+
+```js
+textContent
+```
+
+for untrusted text or sanitize HTML with an appropriate security solution when HTML is genuinely required.
+
+---
+
+# 117. `insertAdjacentHTML()` Security
+
+The same rule applies to:
+
+```js
+element.insertAdjacentHTML(
+  "beforeend",
+  untrustedHTML
+);
+```
+
+It parses the string as HTML.
+
+Therefore, untrusted HTML should not be inserted blindly.
+
+---
+
+# 118. `textContent` With User Data
+
+Safe pattern:
+
+```js
+const item =
+  document.createElement(
+    "li"
+  );
+
+item.textContent =
+  userInput;
+
+list.append(item);
+```
+
+This keeps:
+
+```text
+User data
+```
+
+as:
+
+```text
+Text
+```
+
+rather than markup.
+
+---
+
+# 119. Example: Comment System
+
+HTML:
+
+```html
+<form id="commentForm">
+  <input id="commentInput">
+  <button type="submit">
+    Post
+  </button>
+</form>
+
+<ul id="comments"></ul>
+```
+
+JavaScript:
+
+```js
+form.addEventListener(
+  "submit",
+  (event) => {
+    event.preventDefault();
+
+    const text =
+      input.value.trim();
+
+    if (!text) {
+      return;
+    }
+
+    const item =
+      document.createElement(
+        "li"
+      );
+
+    item.textContent =
+      text;
+
+    comments.append(item);
+
+    input.value =
+      "";
+  }
+);
+```
+
+This is a practical safe rendering pattern.
+
+---
+
+# 120. Why This Pattern Is Good
+
+The comment system:
+
+```text
+reads form value
+↓
+validates it
+↓
+creates DOM node
+↓
+assigns textContent
+↓
+inserts node
+↓
+clears input
+```
+
+No HTML parsing is needed for the user-provided comment.
+
+---
+
+# 121. Dynamic Card Example
+
+```js
+function createCard(
+  title,
+  description
+) {
+  const card =
+    document.createElement(
+      "article"
+    );
+
+  const heading =
+    document.createElement(
+      "h2"
+    );
+
+  const paragraph =
+    document.createElement(
+      "p"
+    );
+
+  heading.textContent =
+    title;
+
+  paragraph.textContent =
+    description;
+
+  card.append(
+    heading,
+    paragraph
+  );
+
+  return card;
+}
+```
+
+Then:
+
+```js
+container.append(
+  createCard(
+    "JavaScript",
+    "Learn DOM manipulation."
+  )
+);
+```
+
+---
+
+# 122. Why Return a Node?
+
+Returning the created node makes the function reusable:
+
+```js
+const card =
+  createCard(
+    title,
+    description
+  );
+
+container.append(card);
+```
+
+You could later:
+
+```js
+card.classList.add(
+  "featured"
+);
+```
+
+or attach events.
+
+---
+
+# 123. Building Complex Components
+
+A larger component can be constructed:
+
+```js
+function createProduct(
+  product
+) {
+  const article =
+    document.createElement(
+      "article"
+    );
+
+  article.className =
+    "product";
+
+  const title =
+    document.createElement(
+      "h2"
+    );
+
+  title.textContent =
+    product.name;
+
+  const price =
+    document.createElement(
+      "p"
+    );
+
+  price.textContent =
+    `₹${product.price}`;
+
+  article.append(
+    title,
+    price
+  );
+
+  return article;
+}
+```
+
+This keeps data values separate from HTML structure.
+
+---
+
+# 124. Updating Existing Components
+
+Sometimes creating from scratch is unnecessary.
+
+If:
+
+```js
+const product =
+  document.querySelector(
+    ".product"
+  );
+```
+
+then:
+
+```js
+product.querySelector(
+  ".name"
+).textContent =
+  data.name;
+
+product.querySelector(
+  ".price"
+).textContent =
+  `₹${data.price}`;
+```
+
+This is a targeted update.
+
+---
+
+# 125. Full Replacement vs Partial Update
+
+### Full replacement
+
+```js
+container.innerHTML =
+  template;
+```
+
+Useful when:
+
+```text
+The entire content is intentionally rebuilt.
+```
+
+### Partial update
+
+```js
+title.textContent =
+  newTitle;
+```
+
+Useful when:
+
+```text
+Only one part changed.
+```
+
+Choose based on the UI requirement.
+
+---
+
+# 126. Debugging: Content Does Not Change
+
+If:
+
+```js
+element.textContent =
+  "Hello";
+```
+
+does not appear to work, check:
+
+```text
+1. Is element null?
+2. Is the correct element selected?
+3. Does another script overwrite it?
+4. Is the element hidden?
+5. Is the selector correct?
+6. Does the code execute?
+7. Is the DOM replaced later?
+8. Are you inspecting the correct element?
+```
+
+---
+
+# 127. Debugging: `textContent` Appears Empty
+
+Possible reasons:
+
+```text
+The element has no text descendants.
+The content is generated differently.
+You selected the wrong element.
+The text is stored in an input's value.
+The node was replaced.
+```
+
+For form controls, inspect:
+
+```js
+input.value
+```
+
+instead.
+
+---
+
+# 128. Debugging: `innerHTML` Does Not Work
+
+Check:
+
+```text
+Is the HTML string valid?
+Is the element correct?
+Is another script replacing it?
+Are you accidentally inserting text with textContent?
+Are quotes/backticks correct?
+Is the generated markup being parsed as expected?
+```
+
+---
+
+# 129. Debugging: XSS Concern
+
+If you see:
+
+```js
+element.innerHTML =
+  userInput;
+```
+
+stop and ask:
+
+```text
+Is userInput trusted?
+```
+
+If the answer is:
+
+```text
+No
+```
+
+prefer:
+
+```js
+element.textContent =
+  userInput;
+```
+
+when the requirement is plain text.
+
+---
+
+# 130. Debugging: Lost Event Listener
+
+If an event handler stops working after rendering:
+
+```js
+container.innerHTML =
+  template;
+```
+
+check whether the target element was replaced.
+
+The new element is not the same node as the old one.
+
+Possible solutions include:
+
+```text
+Targeted updates
+Reattach listeners
+Event delegation
+Component initialization after rendering
+```
+
+---
+
+# 131. Debugging: `innerHTML +=`
+
+Be particularly careful with:
+
+```js
+container.innerHTML +=
+  newHTML;
+```
+
+This may look like an append operation but uses `innerHTML` assignment semantics.
+
+It can replace and recreate existing descendants.
+
+Prefer:
+
+```js
+container.insertAdjacentHTML(
+  "beforeend",
+  newHTML
+);
+```
+
+when intentionally inserting trusted HTML without rebuilding the existing child HTML, or better yet use DOM nodes for untrusted data.
+
+---
+
+# 132. Debugging: Form Input Does Not Update
+
+If you wrote:
+
+```js
+input.textContent =
+  "Hello";
+```
+
+and the visible input remains unchanged, use:
+
+```js
+input.value =
+  "Hello";
+```
+
+The current value of an input is represented by `.value`.
+
+---
+
+# 133. Debugging: Text Looks Different
+
+If:
+
+```js
+element.textContent
+```
+
+and:
+
+```js
+element.innerText
+```
+
+produce different results, investigate:
+
+```text
+CSS display
+visibility
+hidden elements
+whitespace
+line breaks
+rendered layout
+```
+
+The two properties intentionally have different semantics.
+
+---
+
+# 134. Debugging: Old Reference
+
+Suppose:
+
+```js
+const button =
+  document.querySelector(
+    "#save"
+  );
+```
+
+Then:
+
+```js
+container.innerHTML =
+  "<button id='save'>Save</button>";
+```
+
+If you later inspect:
+
+```js
+button
+```
+
+it refers to the old node.
+
+Select the new button if you need the replacement:
+
+```js
+const newButton =
+  document.querySelector(
+    "#save"
+  );
+```
+
+---
+
+# 135. Content Manipulation and Memory
+
+Removing a DOM node:
+
+```js
+element.remove();
+```
+
+does not necessarily mean every JavaScript reference to it disappears immediately.
+
+If your code still holds:
+
+```js
+const oldElement =
+  ...
+```
+
+that reference may keep the node reachable.
+
+Good application design avoids retaining unnecessary references to removed nodes.
+
+---
+
+# 136. Content and Garbage Collection
+
+The JavaScript garbage collector can reclaim objects that are no longer reachable.
+
+Therefore:
+
+```text
+Removed from DOM
+```
+
+does not mean:
+
+```text
+Immediately destroyed
+```
+
+and:
+
+```text
+Still referenced
+```
+
+can prevent collection.
+
+This becomes more important in long-running applications.
+
+---
+
+# 137. `replaceChildren()` and State
+
+When:
+
+```js
+container.replaceChildren(
+  newElement
+);
+```
+
+existing children are removed.
+
+Any direct state associated with those nodes may disappear with them:
+
+```text
+focus
+selection
+event listeners
+DOM references
+input state
+```
+
+unless you intentionally preserve or recreate it.
+
+---
+
+# 138. Mutation and References
+
+Suppose:
+
+```js
+const paragraph =
+  document.querySelector(
+    "#message"
+  );
+```
+
+Changing:
+
+```js
+paragraph.textContent =
+  "Updated";
+```
+
+keeps the same node.
+
+Replacing:
+
+```js
+paragraph.replaceWith(
+  newParagraph
+);
+```
+
+removes the original node.
+
+This distinction matters when other code holds references to the element.
+
+---
+
+# 139. Same Node vs New Node
+
+### Mutating existing node
+
+```js
+element.textContent =
+  "Updated";
+```
+
+Same node.
+
+### Replacing node
+
+```js
+element.replaceWith(
+  replacement
+);
+```
+
+Different node.
+
+This is one of the most important concepts in DOM manipulation.
+
+---
+
+# 140. Content Updates and Event Delegation
+
+Event delegation can reduce problems caused by dynamically replacing child nodes.
+
+Instead of attaching listeners to every button:
+
+```js
+buttons.forEach(
+  (button) => {
+    button.addEventListener(
+      "click",
+      handleClick
+    );
+  }
+);
+```
+
+a parent can listen:
+
+```js
+container.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+Then dynamic children can often work without individually reattaching listeners.
+
+You will study events and delegation in depth in later lessons.
+
+---
+
+# 141. Content Updates and Templates
+
+The HTML `<template>` element can store inert markup.
+
+Example:
+
+```html
+<template id="cardTemplate">
+  <article class="card">
+    <h2 class="title"></h2>
+    <p class="description"></p>
+  </article>
+</template>
+```
+
+JavaScript can clone:
+
+```js
+const template =
+  document.querySelector(
+    "#cardTemplate"
+  );
+
+const card =
+  template.content.cloneNode(
+    true
+  );
+```
+
+Then populate the cloned nodes.
+
+This becomes useful for reusable structures.
+
+---
+
+# 142. Template Example
+
+```js
+const fragment =
+  template.content.cloneNode(
+    true
+  );
+
+const title =
+  fragment.querySelector(
+    ".title"
+  );
+
+title.textContent =
+  "JavaScript";
+
+container.append(
+  fragment
+);
+```
+
+This combines:
+
+```text
+template
++
+cloning
++
+safe text insertion
++
+DOM insertion
+```
+
+---
+
+# 143. Why Templates Are Useful
+
+Templates can keep large HTML structures out of JavaScript strings.
+
+Instead of:
+
+```js
+container.innerHTML =
+  `<article>...</article>`;
+```
+
+you can maintain the structure in HTML and clone it.
+
+This can improve readability for complex markup.
+
+---
+
+# 144. Safe Rendering Architecture
+
+A strong basic architecture is:
+
+```text
+Data
+ ↓
+Create/select DOM nodes
+ ↓
+Assign safe text/state
+ ↓
+Insert/update nodes
+```
+
+For trusted static markup:
+
+```text
+HTML template
+ ↓
+Clone
+ ↓
+Populate safe values
+ ↓
+Insert
+```
+
+---
+
+# 145. Professional Rule
+
+A very useful rule to remember:
+
+> **Use HTML parsing only when you actually need HTML.**
+
+If you only need text:
+
+```js
+textContent
+```
+
+If you need a DOM element:
+
+```js
+createElement()
+```
+
+If you need trusted HTML markup:
+
+```js
+innerHTML
+```
+
+or:
+
+```js
+insertAdjacentHTML()
+```
+
+with appropriate security considerations.
+
+---
+
+# 146. Practical Project 1: Message Board
+
+Build:
+
+```text
+Input
+Post button
+Message list
+Clear button
+```
+
+Requirements:
+
+```text
+Read the input value.
+Trim whitespace.
+Create a list item.
+Set its text using textContent.
+Append it to the list.
+Clear the input.
+Clear all messages with replaceChildren().
+```
+
+Do not use `innerHTML` for user messages.
+
+---
+
+# 147. Practical Project 2: Live Counter
+
+Build:
+
+```text
+Increment
+Decrement
+Reset
+```
+
+Display:
+
+```text
+0
+```
+
+Update only the counter element's:
+
+```js
+textContent
+```
+
+Do not rebuild the entire interface for every click.
+
+---
+
+# 148. Practical Project 3: User Profile
+
+Create:
+
+```text
+Name
+Role
+Bio
+```
+
+Store the data:
+
+```js
+const user = {
+  name: "Anurag",
+  role: "Student",
+  bio: "Learning JavaScript."
+};
+```
+
+Render the values with:
+
+```js
+textContent
+```
+
+Add an Update button that changes the displayed profile.
+
+---
+
+# 149. Practical Project 4: Product List
+
+Create a product list from:
+
+```js
+const products = [
+  {
+    name: "Laptop",
+    price: 55000
+  },
+  {
+    name: "Phone",
+    price: 30000
+  },
+  {
+    name: "Keyboard",
+    price: 2500
+  }
+];
+```
+
+Build each card with:
+
+```js
+createElement()
+```
+
+Use:
+
+```js
+textContent
+```
+
+for product data.
+
+Append the cards to the page.
+
+---
+
+# 150. Practical Project 5: Trusted HTML Renderer
+
+Create a small renderer that accepts only application-controlled templates.
+
+Demonstrate:
+
+```js
+innerHTML
+```
+
+and:
+
+```js
+insertAdjacentHTML()
+```
+
+Use only hard-coded/trusted HTML.
+
+Then explain why the same implementation should not be used for arbitrary user input.
+
+---
+
+# 151. Practical Project 6: Comment Renderer
+
+Build a comment system.
+
+Requirements:
+
+```text
+Comment input
+Submit button
+Comment list
+Delete button
+```
+
+Each comment should be created with DOM methods.
+
+User-provided comment text must be inserted using:
+
+```js
+textContent
+```
+
+not:
+
+```js
+innerHTML
+```
+
+---
+
+# 152. Practical Project 7: Dynamic Notifications
+
+Build a notification area.
+
+Functions:
+
+```js
+showSuccess(message)
+showError(message)
+showInfo(message)
+```
+
+Each function should:
+
+```text
+Create notification element
+Set text
+Set type
+Append notification
+Provide close button
+```
+
+Do not replace the entire notification container each time.
+
+---
+
+# 153. Practical Project 8: Shopping Cart
+
+Create:
+
+```text
+Product name
+Price
+Quantity
+Cart total
+```
+
+When quantity changes:
+
+```text
+Update only affected values.
+```
+
+Do not rebuild unrelated UI.
+
+Use:
+
+```js
+textContent
+```
+
+for displayed values.
+
+---
+
+# 154. Advanced Project 1: Safe User Table
+
+Create a user table from dynamic data:
+
+```js
+const users = [
+  {
+    name: "...",
+    email: "...",
+    role: "..."
+  }
+];
+```
+
+Requirements:
+
+```text
+Create rows with createElement().
+Use textContent for values.
+Do not inject user data through innerHTML.
+Add action buttons.
+Update individual cells.
+Remove individual rows.
+```
+
+---
+
+# 155. Advanced Project 2: Component Renderer
+
+Create:
+
+```js
+function createUserCard(
+  user
+) {
+  // ...
+}
+```
+
+The function must:
+
+```text
+Return a DOM node.
+Never use innerHTML for user-provided values.
+Use semantic HTML.
+Create child nodes explicitly.
+Allow the caller to append the card anywhere.
+```
+
+---
+
+# 156. Advanced Project 3: Re-render vs Partial Update
+
+Build a dashboard with:
+
+```text
+Username
+Notifications
+Balance
+Last updated
+```
+
+Create two versions:
+
+### Version A
+
+Replace the whole dashboard using controlled HTML.
+
+### Version B
+
+Update each field individually.
+
+Then compare:
+
+```text
+Code clarity
+Focus behavior
+Node identity
+Event listeners
+Performance
+Maintainability
+```
+
+---
+
+# 157. Advanced Project 4: Template-Based Card System
+
+Create an HTML:
+
+```html
+<template>
+```
+
+for a product card.
+
+Clone the template for each product.
+
+Populate:
+
+```text
+title
+price
+category
+description
+```
+
+with safe DOM updates.
+
+Add a button to each card.
+
+---
+
+# 158. Advanced Project 5: Large List Renderer
+
+Generate:
+
+```text
+1,000 list items
+```
+
+Use:
+
+```js
+DocumentFragment
+```
+
+to build the list before inserting it.
+
+Then create a second implementation that appends directly.
+
+Measure the actual performance rather than assuming one is always faster.
+
+---
+
+# 159. Advanced Project 6: Accessible Status System
+
+Build:
+
+```html
+<p
+  id="status"
+  aria-live="polite">
+</p>
+```
+
+Create:
+
+```js
+setStatus(
+  message,
+  type
+)
+```
+
+Requirements:
+
+```text
+Update textContent.
+Update status metadata.
+Avoid unnecessary announcements.
+Clear status when appropriate.
+```
+
+---
+
+# 160. Debugging Challenge 1
+
+Why does this display literal HTML?
+
+```js
+message.textContent =
+  "<strong>Hello</strong>";
+```
+
+What would you use if the requirement intentionally calls for trusted HTML?
+
+---
+
+# 161. Debugging Challenge 2
+
+What is the security problem?
+
+```js
+output.innerHTML =
+  userInput;
+```
+
+How would you safely display the same value as plain text?
+
+---
+
+# 162. Debugging Challenge 3
+
+Why does this fail to change the visible input?
+
+```js
+input.textContent =
+  "Hello";
+```
+
+What should be used?
+
+---
+
+# 163. Debugging Challenge 4
+
+What happens here?
+
+```js
+const button =
+  document.querySelector(
+    "#save"
+  );
+
+container.innerHTML =
+  "<button id='save'>Save</button>";
+```
+
+Is `button` the same node as the new button?
+
+---
+
+# 164. Debugging Challenge 5
+
+Why can this cause event listeners to disappear?
+
+```js
+container.innerHTML =
+  newMarkup;
+```
+
+Explain what happens to the existing child nodes.
+
+---
+
+# 165. Debugging Challenge 6
+
+Why is this potentially problematic?
+
+```js
+container.innerHTML +=
+  "<li>New item</li>";
+```
+
+What alternative could preserve existing child nodes more predictably?
+
+---
+
+# 166. Debugging Challenge 7
+
+What is wrong with:
+
+```js
+list.innerHTML =
+  names.map(
+    name =>
+      `<li>${name}</li>`
+  ).join("");
+```
+
+when `names` contains arbitrary user-provided strings?
+
+---
+
+# 167. Debugging Challenge 8
+
+Write a safe version of:
+
+```js
+list.innerHTML =
+  names.map(
+    name =>
+      `<li>${name}</li>`
+  ).join("");
+```
+
+using:
+
+```js
+createElement()
+textContent
+append()
+```
+
+---
+
+# 168. Debugging Challenge 9
+
+What does this do?
+
+```js
+container.append(
+  existingElement
+);
+```
+
+Does it clone the element or move it?
+
+---
+
+# 169. Debugging Challenge 10
+
+How can you clone instead?
+
+```js
+const copy =
+  existingElement.cloneNode(
+    true
+  );
+```
+
+Explain the meaning of:
+
+```js
+true
+```
+
+---
+
+# 170. Debugging Challenge 11
+
+Why might a user lose focus while typing if your application repeatedly executes:
+
+```js
+form.innerHTML =
+  template;
+```
+
+---
+
+# 171. Debugging Challenge 12
+
+Which is more appropriate for displaying:
+
+```text
+<hello>
+```
+
+as literal text?
+
+```js
+textContent
+```
+
+or:
+
+```js
+innerHTML
+```
+
+Explain why.
+
+---
+
+# 172. Debugging Challenge 13
+
+Which is more appropriate for:
+
+```text
+Current input value
+```
+
+```js
+input.textContent
+```
+
+or:
+
+```js
+input.value
+```
+
+---
+
+# 173. Debugging Challenge 14
+
+What does:
+
+```js
+element.replaceChildren();
+```
+
+do?
+
+How is it different conceptually from:
+
+```js
+element.replaceWith();
+```
+
+---
+
+# 174. Debugging Challenge 15
+
+What is the difference between:
+
+```js
+element.innerHTML
+```
+
+and:
+
+```js
+element.outerHTML
+```
+
+---
+
+# 175. Debugging Challenge 16
+
+What happens here?
+
+```js
+element.before(
+  "<p>Hello</p>"
+);
+```
+
+Does it create a paragraph element?
+
+Explain.
+
+---
+
+# 176. Debugging Challenge 17
+
+How is this different?
+
+```js
+element.insertAdjacentHTML(
+  "beforebegin",
+  "<p>Hello</p>"
+);
+```
+
+---
+
+# 177. Debugging Challenge 18
+
+Why should you be careful with:
+
+```js
+element.insertAdjacentHTML(
+  "beforeend",
+  untrustedHTML
+);
+```
+
+---
+
+# 178. Debugging Challenge 19
+
+Why is:
+
+```js
+element.textContent =
+  userInput;
+```
+
+generally safer than:
+
+```js
+element.innerHTML =
+  userInput;
+```
+
+for displaying user input?
+
+---
+
+# 179. Debugging Challenge 20
+
+Why might this be unnecessary?
+
+```js
+element.textContent =
+  String(count);
+```
+
+What can you write instead?
+
+---
+
+# 180. Guess the Output
+
+## Question 1
+
+```js
+const p =
+  document.createElement("p");
+
+p.textContent =
+  "<b>Hello</b>";
+
+console.log(
+  p.textContent
+);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+What happens?
+
+```js
+p.innerHTML =
+  "<b>Hello</b>";
+
+console.log(
+  p.textContent
+);
+```
+
+---
+
+## Question 3
+
+What does this return?
+
+```js
+input.value
+```
+
+when:
+
+```html
+<input value="Hello">
+```
+
+is currently displaying:
+
+```text
+Hello
+```
+
+---
+
+## Question 4
+
+What does:
+
+```js
+document
+  .querySelectorAll(
+    ".item"
+  )
+  .length
+```
+
+tell you?
+
+---
+
+## Question 5
+
+What happens when:
+
+```js
+container.append(
+  existingElement
+);
+```
+
+is executed?
+
+---
+
+## Question 6
+
+What happens when:
+
+```js
+existingElement.remove();
+```
+
+is executed?
+
+---
+
+## Question 7
+
+What does:
+
+```js
+container.replaceChildren();
+```
+
+do?
+
+---
+
+## Question 8
+
+What does:
+
+```js
+target.before(
+  "Hello"
+);
+```
+
+insert?
+
+---
+
+## Question 9
+
+What does:
+
+```js
+target.after(
+  "Hello"
+);
+```
+
+insert?
+
+---
+
+## Question 10
+
+What happens when:
+
+```js
+target.replaceWith(
+  replacement
+);
+```
+
+is executed?
+
+---
+
+## Question 11
+
+What does:
+
+```js
+box.innerHTML
+```
+
+represent?
+
+---
+
+## Question 12
+
+What does:
+
+```js
+box.outerHTML
+```
+
+represent?
+
+---
+
+## Question 13
+
+Which is safer for untrusted plain text?
+
+```js
+element.textContent =
+  value;
+```
+
+or:
+
+```js
+element.innerHTML =
+  value;
+```
+
+---
+
+## Question 14
+
+What does this create?
+
+```js
+const item =
+  document.createElement(
+    "li"
+  );
+```
+
+---
+
+## Question 15
+
+What does this do?
+
+```js
+item.textContent =
+  "Hello";
+
+list.append(item);
+```
+
+---
+
+## Question 16
+
+What does:
+
+```js
+list.prepend(item);
+```
+
+do?
+
+---
+
+## Question 17
+
+What happens to existing children when:
+
+```js
+container.innerHTML =
+  "<p>New</p>";
+```
+
+runs?
+
+---
+
+## Question 18
+
+What happens to existing children when:
+
+```js
+container.append(
+  newParagraph
+);
+```
+
+runs?
+
+---
+
+## Question 19
+
+What does:
+
+```js
+element.innerText
+```
+
+generally represent differently from:
+
+```js
+element.textContent
+```
+
+---
+
+## Question 20
+
+What happens when:
+
+```js
+element.textContent =
+  "";
+```
+
+is executed?
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="Which property is generally preferred for inserting plain text?"
+  options={[
+    "textContent",
+    "innerHTML",
+    "outerHTML",
+    "style"
+  ]}
+  answer={0}
+  explanation="textContent inserts the value as text rather than parsing it as HTML."
+/>
+
+<Quiz
+  question="Which property parses an assigned string as HTML?"
+  options={[
+    "textContent",
+    "innerHTML",
+    "innerText",
+    "value"
+  ]}
+  answer={1}
+  explanation="innerHTML parses the assigned string as HTML and replaces the element's child content."
+/>
+
+<Quiz
+  question="Which property is influenced by rendered layout and CSS?"
+  options={[
+    "textContent",
+    "innerText",
+    "value",
+    "dataset"
+  ]}
+  answer={1}
+  explanation="innerText reflects rendered text behavior and can be affected by CSS and layout."
+/>
+
+<Quiz
+  question="What happens when textContent is assigned '<strong>Hello</strong>'?"
+  options={[
+    "A strong element is created",
+    "The text is displayed literally",
+    "An error always occurs",
+    "The browser executes the HTML"
+  ]}
+  answer={1}
+  explanation="textContent treats the assigned value as text rather than HTML."
+/>
+
+<Quiz
+  question="What is a major security concern with assigning untrusted data to innerHTML?"
+  options={[
+    "Memory allocation",
+    "XSS",
+    "CSS specificity",
+    "Variable hoisting"
+  ]}
+  answer={1}
+  explanation="Untrusted HTML can introduce Cross-Site Scripting vulnerabilities."
+/>
+
+<Quiz
+  question="Which method appends content at the end of an element's children?"
+  options={[
+    "prepend()",
+    "append()",
+    "before()",
+    "replaceWith()"
+  ]}
+  answer={1}
+  explanation="append() adds nodes or text at the end of the element's children."
+/>
+
+<Quiz
+  question="Which method inserts content at the beginning of an element's children?"
+  options={[
+    "append()",
+    "prepend()",
+    "after()",
+    "remove()"
+  ]}
+  answer={1}
+  explanation="prepend() inserts nodes or text before the existing first child."
+/>
+
+<Quiz
+  question="Which method inserts a node immediately before an element?"
+  options={[
+    "before()",
+    "prepend()",
+    "append()",
+    "replaceChildren()"
+  ]}
+  answer={0}
+  explanation="before() inserts content immediately before the target element."
+/>
+
+<Quiz
+  question="Which method inserts a node immediately after an element?"
+  options={[
+    "after()",
+    "append()",
+    "prepend()",
+    "remove()"
+  ]}
+  answer={0}
+  explanation="after() inserts content immediately after the target element."
+/>
+
+<Quiz
+  question="Which method replaces an element itself?"
+  options={[
+    "replaceWith()",
+    "replaceChildren()",
+    "append()",
+    "textContent"
+  ]}
+  answer={0}
+  explanation="replaceWith() replaces the target element with provided nodes or text."
+/>
+
+<Quiz
+  question="Which method removes an element from the DOM?"
+  options={[
+    "delete()",
+    "remove()",
+    "clear()",
+    "destroy()"
+  ]}
+  answer={1}
+  explanation="Element.remove() removes the element from its parent."
+/>
+
+<Quiz
+  question="Which method clears an element's children without replacing the element itself?"
+  options={[
+    "replaceChildren()",
+    "replaceWith()",
+    "remove()",
+    "outerHTML"
+  ]}
+  answer={0}
+  explanation="Calling replaceChildren() with no arguments removes all child nodes."
+/>
+
+<Quiz
+  question="Which property represents the HTML inside an element?"
+  options={[
+    "outerHTML",
+    "innerHTML",
+    "textContent",
+    "value"
+  ]}
+  answer={1}
+  explanation="innerHTML represents the element's child HTML."
+/>
+
+<Quiz
+  question="Which property includes the element itself in its HTML representation?"
+  options={[
+    "innerHTML",
+    "outerHTML",
+    "textContent",
+    "innerText"
+  ]}
+  answer={1}
+  explanation="outerHTML includes the element's own opening/closing markup and its descendants."
+/>
+
+<Quiz
+  question="Which property should generally be used to set the current value of an input?"
+  options={[
+    "textContent",
+    "innerHTML",
+    "value",
+    "outerHTML"
+  ]}
+  answer={2}
+  explanation="Form controls such as input use value for their current editable value."
+/>
+
+<Quiz
+  question="Which property is commonly used for the current state of a checkbox?"
+  options={[
+    "checked",
+    "textContent",
+    "valueText",
+    "selectedText"
+  ]}
+  answer={0}
+  explanation="Checkboxes and radio controls expose their checked state through checked."
+/>
+
+<Quiz
+  question="What does append(existingElement) generally do?"
+  options={[
+    "Clones the element",
+    "Moves the existing element",
+    "Deletes the element",
+    "Converts it to HTML"
+  ]}
+  answer={1}
+  explanation="Appending an existing node moves that node to the new position."
+/>
+
+<Quiz
+  question="Which method can clone a DOM node?"
+  options={[
+    "copyNode()",
+    "cloneNode()",
+    "duplicate()",
+    "copyElement()"
+  ]}
+  answer={1}
+  explanation="cloneNode() creates a copy of a DOM node."
+/>
+
+<Quiz
+  question="What does cloneNode(true) mean?"
+  options={[
+    "Clone only attributes",
+    "Clone descendants as well",
+    "Clone event listeners automatically",
+    "Move the node"
+  ]}
+  answer={1}
+  explanation="The deep flag true clones descendant nodes too."
+/>
+
+<Quiz
+  question="Does cloneNode(true) automatically copy addEventListener() listeners?"
+  options={[
+    "Yes",
+    "No",
+    "Only click listeners",
+    "Only listeners on children"
+  ]}
+  answer={1}
+  explanation="JavaScript event listeners added with addEventListener() are not automatically copied by cloneNode()."
+/>
+
+<Quiz
+  question="Which API is useful for inserting trusted HTML at a precise position?"
+  options={[
+    "insertAdjacentHTML()",
+    "insertHTMLNode()",
+    "appendHTML()",
+    "placeHTML()"
+  ]}
+  answer={0}
+  explanation="insertAdjacentHTML() parses HTML and inserts it at a specified relative position."
+/>
+
+<Quiz
+  question="Which insertAdjacentHTML() position inserts inside an element as the first child?"
+  options={[
+    "beforebegin",
+    "afterbegin",
+    "beforeend",
+    "afterend"
+  ]}
+  answer={1}
+  explanation="afterbegin inserts immediately after the element's opening tag."
+/>
+
+<Quiz
+  question="Which insertAdjacentHTML() position inserts inside an element as the last child?"
+  options={[
+    "beforebegin",
+    "afterbegin",
+    "beforeend",
+    "afterend"
+  ]}
+  answer={2}
+  explanation="beforeend inserts immediately before the element's closing tag."
+/>
+
+<Quiz
+  question="Which insertAdjacentHTML() position inserts immediately before the element?"
+  options={[
+    "beforebegin",
+    "afterbegin",
+    "beforeend",
+    "afterend"
+  ]}
+  answer={0}
+  explanation="beforebegin inserts before the target element."
+/>
+
+<Quiz
+  question="Which insertAdjacentHTML() position inserts immediately after the element?"
+  options={[
+    "beforebegin",
+    "afterbegin",
+    "beforeend",
+    "afterend"
+  ]}
+  answer={3}
+  explanation="afterend inserts after the target element."
+/>
+
+<Quiz
+  question="Which method creates a new element node?"
+  options={[
+    "document.createElement()",
+    "document.makeElement()",
+    "document.newElement()",
+    "document.buildElement()"
+  ]}
+  answer={0}
+  explanation="document.createElement() creates a new element node."
+/>
+
+<Quiz
+  question="Which method creates an explicit text node?"
+  options={[
+    "createTextNode()",
+    "makeText()",
+    "newTextNode()",
+    "textNode()"
+  ]}
+  answer={0}
+  explanation="document.createTextNode() creates a Text node."
+/>
+
+<Quiz
+  question="Which API is a good choice for rendering untrusted plain text?"
+  options={[
+    "textContent",
+    "innerHTML",
+    "insertAdjacentHTML()",
+    "outerHTML"
+  ]}
+  answer={0}
+  explanation="textContent treats the value as text instead of parsing it as HTML."
+/>
+
+<Quiz
+  question="What is a common consequence of replacing child nodes with innerHTML?"
+  options={[
+    "Existing child nodes may be destroyed and recreated",
+    "CSS stops working",
+    "JavaScript variables are deleted",
+    "The document reloads"
+  ]}
+  answer={0}
+  explanation="innerHTML assignment replaces the element's child content, which can destroy existing child nodes and their direct listeners."
+/>
+
+<Quiz
+  question="Why can full DOM replacement cause an input to lose focus?"
+  options={[
+    "The browser disables focus",
+    "The original input node may be removed and replaced",
+    "textContent removes focus",
+    "CSS selectors prevent focus"
+  ]}
+  answer={1}
+  explanation="Replacing the input node removes the focused node and creates a different node."
+/>
+
+<Quiz
+  question="What is a DocumentFragment useful for?"
+  options={[
+    "Building a group of nodes before inserting them",
+    "Storing CSS permanently",
+    "Replacing JavaScript variables",
+    "Creating network requests"
+  ]}
+  answer={0}
+  explanation="A DocumentFragment provides a temporary container for constructing a group of DOM nodes before insertion."
+/>
+
+<Quiz
+  question="What should you generally do before optimizing DOM updates?"
+  options={[
+    "Measure the actual bottleneck",
+    "Replace everything with innerHTML",
+    "Avoid createElement()",
+    "Use the longest selector"
+  ]}
+  answer={0}
+  explanation="Performance decisions should be based on measurement and profiling."
+/>
+
+<Quiz
+  question="Which is the most appropriate property for setting a text input's current value?"
+  options={[
+    "innerText",
+    "textContent",
+    "value",
+    "innerHTML"
+  ]}
+  answer={2}
+  explanation="The current editable value of an input is represented by its value property."
+/>
+
+<Quiz
+  question="Which approach best separates untrusted data from markup?"
+  options={[
+    "Interpolate untrusted data into innerHTML",
+    "Use createElement() and textContent",
+    "Use eval()",
+    "Put all data into outerHTML"
+  ]}
+  answer={1}
+  explanation="Creating DOM nodes and assigning untrusted values with textContent avoids interpreting those values as HTML."
+/>
+
+---
+
+# Hands-On Practice
+
+Complete these exercises before reading the solutions.
+
+## Exercise 1 — Change a Heading
+
+Create:
+
+```html
+<h1 id="title">
+  Original Title
+</h1>
+```
+
+Use:
+
+```js
+textContent
+```
+
+to change it to:
+
+```text
+JavaScript DOM
+```
+
+---
+
+## Exercise 2 — Literal HTML
+
+Set:
+
+```js
+element.textContent =
+  "<strong>Hello</strong>";
+```
+
+Observe the result.
+
+Then change it to:
+
+```js
+element.innerHTML =
+  "<strong>Hello</strong>";
+```
+
+Compare the two.
+
+---
+
+## Exercise 3 — `innerText`
+
+Create a visible paragraph and a hidden paragraph.
+
+Compare:
+
+```js
+textContent
+```
+
+and:
+
+```js
+innerText
+```
+
+for the parent element.
+
+---
+
+## Exercise 4 — Add a Paragraph
+
+Create a paragraph dynamically:
+
+```js
+document.createElement(
+  "p"
+);
+```
+
+Set its text and append it.
+
+---
+
+## Exercise 5 — Prepend Content
+
+Create a list.
+
+Add several items.
+
+Use:
+
+```js
+prepend()
+```
+
+to insert a new first item.
+
+---
+
+## Exercise 6 — Before and After
+
+Create:
+
+```html
+<p id="target">
+  Target
+</p>
+```
+
+Use:
+
+```js
+before()
+```
+
+and:
+
+```js
+after()
+```
+
+to insert text and elements around it.
+
+---
+
+## Exercise 7 — Replace an Element
+
+Create:
+
+```html
+<h1 id="old">
+  Old
+</h1>
+```
+
+Create a new:
+
+```html
+<h2>
+  New
+</h2>
+```
+
+and replace the old heading using:
+
+```js
+replaceWith()
+```
+
+---
+
+## Exercise 8 — Remove an Element
+
+Create a button that removes a paragraph when clicked.
+
+Use:
+
+```js
+element.remove();
+```
+
+---
+
+## Exercise 9 — Form Value
+
+Create:
+
+```html
+<input id="username">
+```
+
+Set:
+
+```js
+input.value =
+  "JavaScript Student";
+```
+
+Verify why `textContent` is not the correct API for the current input value.
+
+---
+
+## Exercise 10 — Safe Comment
+
+Create a comment input.
+
+When submitted:
+
+```text
+Read value
+Trim it
+Create li
+Set textContent
+Append li
+Clear input
+```
+
+Test with:
+
+```text
+<b>Hello</b>
+```
+
+and verify that it appears as text rather than bold HTML.
+
+---
+
+## Exercise 11 — Dynamic Cards
+
+Create five product cards using:
+
+```js
+createElement()
+```
+
+Each card must contain:
+
+```text
+Title
+Description
+Price
+```
+
+Use:
+
+```js
+textContent
+```
+
+for all dynamic values.
+
+---
+
+## Exercise 12 — Clear and Re-render
+
+Create a list.
+
+Write:
+
+```js
+renderItems(items)
+```
+
+that:
+
+```text
+Clears the list.
+Creates items.
+Appends them.
+```
+
+Use:
+
+```js
+replaceChildren()
+```
+
+to clear the old content.
+
+---
+
+## Exercise 13 — DocumentFragment
+
+Create 100 list items.
+
+Build them inside:
+
+```js
+DocumentFragment
+```
+
+Then append the fragment once.
+
+---
+
+## Exercise 14 — Trusted HTML
+
+Create a hard-coded trusted HTML template.
+
+Render it using:
+
+```js
+innerHTML
+```
+
+Then explain why you would not use the same pattern for arbitrary user input.
+
+---
+
+## Exercise 15 — `insertAdjacentHTML()`
+
+Create a container and experiment with:
+
+```text
+beforebegin
+afterbegin
+beforeend
+afterend
+```
+
+Draw the DOM structure before and after each operation.
+
+---
+
+# Final Challenge: Safe Dynamic Dashboard
+
+Build a complete dynamic dashboard using JavaScript DOM manipulation.
+
+The dashboard should contain:
+
+```text
+Header
+User information
+Statistics
+Notifications
+Recent activities
+Product list
+Footer
+```
+
+Use a JavaScript state object:
+
+```js
+const state = {
+  user: {
+    name: "Anurag",
+    role: "Student"
+  },
+
+  stats: {
+    courses: 6,
+    lessons: 42,
+    progress: 78
+  },
+
+  notifications: [
+    "New lesson available",
+    "Assignment submitted"
+  ]
+};
+```
+
+Your implementation must:
+
+```text
+1. Select the application root.
+2. Render the user's name with textContent.
+3. Render the role with textContent.
+4. Render statistics with textContent.
+5. Render notifications using createElement().
+6. Clear notification content using replaceChildren().
+7. Avoid innerHTML for dynamic user-provided data.
+8. Add a notification without replacing existing notifications.
+9. Remove a notification individually.
+10. Update a statistic without rebuilding the dashboard.
+11. Create product cards dynamically.
+12. Use DocumentFragment for a large product list.
+13. Demonstrate append(), prepend(), before(), and after().
+14. Demonstrate replaceWith().
+15. Demonstrate remove().
+16. Include a loading status.
+17. Include an error status.
+18. Use an aria-live region for meaningful status updates.
+19. Preserve input focus during partial updates.
+20. Avoid unnecessary full-container replacement.
+```
+
+---
+
+# Advanced Challenge: Secure Content Renderer
+
+Create:
+
+```js
+function renderText(
+  element,
+  value
+)
+```
+
+that safely renders arbitrary text.
+
+Then create:
+
+```js
+function createMessage(
+  message
+)
+```
+
+that returns:
+
+```html
+<li>
+  ...
+</li>
+```
+
+without using:
+
+```js
+innerHTML
+```
+
+for the message value.
+
+Test with:
+
+```text
+Hello
+```
+
+```text
+<b>Hello</b>
+```
+
+```text
+<img src=x onerror=alert(1)>
+```
+
+All three must appear as ordinary text.
+
+---
+
+# Architecture Challenge
+
+Build two renderers.
+
+## Renderer A — String-Based
+
+Use:
+
+```js
+innerHTML
+```
+
+with controlled, trusted markup.
+
+## Renderer B — Node-Based
+
+Use:
+
+```js
+createElement()
+textContent
+append()
+```
+
+Then compare:
+
+```text
+Readability
+Security
+Performance
+Node identity
+Event listeners
+Focus behavior
+Maintainability
+```
+
+Write your own conclusion explaining when each approach is appropriate.
+
+---
+
+# Key API Reference
+
+## Plain Text
+
+```js
+element.textContent =
+  "Hello";
+```
+
+---
+
+## Rendered Text
+
+```js
+element.innerText
+```
+
+---
+
+## HTML Inside Element
+
+```js
+element.innerHTML
+```
+
+---
+
+## Element + Its HTML
+
+```js
+element.outerHTML
+```
+
+---
+
+## Add at End
+
+```js
+element.append(
+  child
+);
+```
+
+---
+
+## Add at Beginning
+
+```js
+element.prepend(
+  child
+);
+```
+
+---
+
+## Insert Before
+
+```js
+element.before(
+  child
+);
+```
+
+---
+
+## Insert After
+
+```js
+element.after(
+  child
+);
+```
+
+---
+
+## Replace Element
+
+```js
+element.replaceWith(
+  replacement
+);
+```
+
+---
+
+## Remove Element
+
+```js
+element.remove();
+```
+
+---
+
+## Replace All Children
+
+```js
+element.replaceChildren(
+  child1,
+  child2
+);
+```
+
+---
+
+## Clear Children
+
+```js
+element.replaceChildren();
+```
+
+---
+
+## Create Element
+
+```js
+document.createElement(
+  "div"
+);
+```
+
+---
+
+## Create Text Node
+
+```js
+document.createTextNode(
+  "Hello"
+);
+```
+
+---
+
+## Insert HTML
+
+```js
+element.insertAdjacentHTML(
+  "beforeend",
+  html
+);
+```
+
+---
+
+## Insert Text
+
+```js
+element.insertAdjacentText(
+  "beforeend",
+  text
+);
+```
+
+---
+
+## Insert Existing Element
+
+```js
+element.insertAdjacentElement(
+  "beforeend",
+  child
+);
+```
+
+---
+
+## Input Value
+
+```js
+input.value =
+  "Hello";
+```
+
+---
+
+## Checkbox State
+
+```js
+checkbox.checked =
+  true;
+```
+
+---
+
+# Final Assessment
+
+Before moving forward, you should be able to explain all of the following without memorizing blindly.
+
+### Text
+
+```text
+textContent
+innerText
+```
+
+### HTML
+
+```text
+innerHTML
+outerHTML
+insertAdjacentHTML()
+```
+
+### DOM Nodes
+
+```text
+createElement()
+createTextNode()
+append()
+prepend()
+before()
+after()
+replaceWith()
+remove()
+replaceChildren()
+```
+
+### Forms
+
+```text
+value
+checked
+```
+
+### Security
+
+```text
+trusted HTML
+untrusted text
+XSS
+safe rendering
+sanitization
+```
+
+### Performance
+
+```text
+targeted updates
+batching
+DocumentFragment
+layout work
+measurement
+```
+
+### Architecture
+
+```text
+state
+↓
+render
+↓
+DOM
+```
+
+---
+
+# Key Takeaways
+
+The DOM gives JavaScript several ways to change page content.
+
+For plain text, prefer:
+
+```js
+element.textContent =
+  value;
+```
+
+because the value is treated as text rather than HTML.
+
+For rendered-text semantics, you may use:
+
+```js
+element.innerText
+```
+
+when its layout-aware behavior is actually needed.
+
+For intentionally parsing trusted HTML:
+
+```js
+element.innerHTML =
+  html;
+```
+
+or:
+
+```js
+element.insertAdjacentHTML(
+  "beforeend",
+  html
+);
+```
+
+But never blindly treat untrusted data as HTML.
+
+For dynamic DOM construction:
+
+```js
+const item =
+  document.createElement(
+    "li"
+  );
+
+item.textContent =
+  value;
+
+list.append(item);
+```
+
+For adding content:
+
+```js
+append()
+prepend()
+before()
+after()
+```
+
+For replacement:
+
+```js
+replaceWith()
+replaceChildren()
+```
+
+For removal:
+
+```js
+remove()
+```
+
+For form controls:
+
+```js
+input.value
+checkbox.checked
+```
+
+are more appropriate than text-content properties.
+
+The most important security principle is:
+
+> **If the data is supposed to be text, insert it as text.**
+
+The most important architecture principle is:
+
+> **Update only the DOM that actually needs to change when practical.**
+
+And the most important performance principle is:
+
+> **Measure real bottlenecks instead of optimizing based on assumptions.**
+
+You now have the foundation for manipulating the visible content of web pages. The next lessons can build on these skills to handle **attributes, classes, styles, events, forms, and increasingly interactive DOM applications**.

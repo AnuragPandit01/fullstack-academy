@@ -1,0 +1,3501 @@
+---
+title: "JavaScript Arrays"
+description: "Learn JavaScript arrays from the fundamentals to advanced collection processing, including indexing, mutation, iteration, searching, sorting, copying, transformation, multidimensional data, performance, and practical problem solving."
+---
+
+# JavaScript Arrays
+
+An array is an ordered collection of values.
+
+Arrays are used everywhere in JavaScript applications:
+
+```text
+Users
+Products
+Orders
+Messages
+Scores
+Tasks
+Search results
+API responses
+Table rows
+Configuration data
+```
+
+A simple array:
+
+```js
+const fruits = ["Apple", "Banana", "Mango"];
+```
+
+Each item has a position called an **index**.
+
+```text
+Apple   → index 0
+Banana  → index 1
+Mango   → index 2
+```
+
+JavaScript arrays are zero-indexed.
+
+---
+
+# Why Arrays Matter
+
+Real applications rarely work with only one piece of data.
+
+Instead of:
+
+```js
+const product1 = "Laptop";
+const product2 = "Mouse";
+const product3 = "Keyboard";
+```
+
+use:
+
+```js
+const products = [
+  "Laptop",
+  "Mouse",
+  "Keyboard"
+];
+```
+
+Now the collection can be:
+
+```text
+Iterated
+Filtered
+Searched
+Sorted
+Transformed
+Counted
+Combined
+Copied
+Passed to functions
+```
+
+Arrays are one of the most important data structures in JavaScript.
+
+---
+
+# Creating an Array
+
+The most common syntax is:
+
+```js
+const numbers = [10, 20, 30];
+```
+
+An array can contain different values:
+
+```js
+const values = [
+  "JavaScript",
+  100,
+  true,
+  null
+];
+```
+
+JavaScript does not require every element to have the same type.
+
+However, keeping arrays logically consistent usually makes programs easier to understand.
+
+---
+
+# Empty Arrays
+
+Create an empty array:
+
+```js
+const tasks = [];
+```
+
+Then add data:
+
+```js
+tasks.push("Learn JavaScript");
+tasks.push("Practice arrays");
+```
+
+Now:
+
+```js
+console.log(tasks);
+```
+
+produces:
+
+```text
+["Learn JavaScript", "Practice arrays"]
+```
+
+---
+
+# Array Indexes
+
+Indexes start at zero:
+
+```js
+const colors = [
+  "red",
+  "green",
+  "blue"
+];
+
+console.log(colors[0]);
+console.log(colors[1]);
+console.log(colors[2]);
+```
+
+Output:
+
+```text
+red
+green
+blue
+```
+
+The last valid index is:
+
+```js
+array.length - 1
+```
+
+---
+
+# Accessing the Last Element
+
+For:
+
+```js
+const numbers = [10, 20, 30, 40];
+```
+
+the last item can be accessed with:
+
+```js
+numbers[numbers.length - 1]
+```
+
+Modern JavaScript also provides:
+
+```js
+numbers.at(-1)
+```
+
+The `at()` method is useful when working from the end of a collection.
+
+---
+
+# Array Length
+
+Use:
+
+```js
+const numbers = [10, 20, 30];
+
+console.log(numbers.length);
+```
+
+Result:
+
+```text
+3
+```
+
+`length` represents the array's current length property.
+
+It is not always simply a count of explicitly stored values because arrays can contain holes.
+
+---
+
+# Updating an Element
+
+Array elements can be changed:
+
+```js
+const fruits = ["Apple", "Banana", "Mango"];
+
+fruits[1] = "Orange";
+
+console.log(fruits);
+```
+
+Result:
+
+```text
+["Apple", "Orange", "Mango"]
+```
+
+The array itself is mutable even when the variable is declared with `const`.
+
+---
+
+# `const` Arrays Are Mutable
+
+This is valid:
+
+```js
+const numbers = [1, 2, 3];
+
+numbers[0] = 100;
+numbers.push(4);
+```
+
+But this is not:
+
+```js
+numbers = [5, 6, 7];
+```
+
+`const` prevents reassignment of the variable binding.
+
+It does not freeze the array.
+
+---
+
+# Adding With `push()`
+
+`push()` adds one or more elements to the end.
+
+```js
+const fruits = ["Apple"];
+
+fruits.push("Banana");
+fruits.push("Mango");
+
+console.log(fruits);
+```
+
+Result:
+
+```text
+["Apple", "Banana", "Mango"]
+```
+
+`push()` returns the new length.
+
+```js
+const length = fruits.push("Orange");
+
+console.log(length);
+```
+
+---
+
+# Removing With `pop()`
+
+`pop()` removes and returns the last element.
+
+```js
+const fruits = [
+  "Apple",
+  "Banana",
+  "Mango"
+];
+
+const removed = fruits.pop();
+
+console.log(removed);
+console.log(fruits);
+```
+
+Result:
+
+```text
+Mango
+["Apple", "Banana"]
+```
+
+---
+
+# Adding With `unshift()`
+
+`unshift()` adds elements to the beginning.
+
+```js
+const numbers = [2, 3];
+
+numbers.unshift(1);
+
+console.log(numbers);
+```
+
+Result:
+
+```text
+[1, 2, 3]
+```
+
+---
+
+# Removing With `shift()`
+
+`shift()` removes and returns the first element.
+
+```js
+const numbers = [1, 2, 3];
+
+const first = numbers.shift();
+
+console.log(first);
+console.log(numbers);
+```
+
+Result:
+
+```text
+1
+[2, 3]
+```
+
+Repeated `shift()` operations can be less efficient than removing from the end, especially for large arrays, because remaining elements may need to be reindexed.
+
+---
+
+# `push()` and `pop()` Pattern
+
+Arrays are often used as stacks.
+
+```js
+const stack = [];
+
+stack.push("A");
+stack.push("B");
+stack.push("C");
+
+console.log(stack.pop());
+console.log(stack.pop());
+```
+
+Output:
+
+```text
+C
+B
+```
+
+This follows:
+
+```text
+LIFO
+Last In, First Out
+```
+
+---
+
+# `shift()` and `push()` Pattern
+
+A queue can be represented with:
+
+```js
+const queue = [];
+
+queue.push("A");
+queue.push("B");
+queue.push("C");
+
+console.log(queue.shift());
+```
+
+Output:
+
+```text
+A
+```
+
+This follows:
+
+```text
+FIFO
+First In, First Out
+```
+
+For high-performance queues, repeatedly shifting large arrays may not be ideal. Later, you can design queues with an index or another data structure.
+
+---
+
+# Checking Whether an Array Contains a Value
+
+Use:
+
+```js
+const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.includes("Banana"));
+```
+
+Result:
+
+```text
+true
+```
+
+And:
+
+```js
+console.log(fruits.includes("Orange"));
+```
+
+returns:
+
+```text
+false
+```
+
+---
+
+# Finding an Index With `indexOf()`
+
+```js
+const fruits = [
+  "Apple",
+  "Banana",
+  "Mango"
+];
+
+console.log(fruits.indexOf("Banana"));
+```
+
+Result:
+
+```text
+1
+```
+
+If the value is not found:
+
+```js
+fruits.indexOf("Orange");
+```
+
+returns:
+
+```text
+-1
+```
+
+---
+
+# `includes()` vs `indexOf()`
+
+Use `includes()` when you only need a yes/no answer:
+
+```js
+if (fruits.includes("Mango")) {
+  // ...
+}
+```
+
+Use `indexOf()` when you need the position:
+
+```js
+const index = fruits.indexOf("Mango");
+```
+
+Choose the method that communicates your intent.
+
+---
+
+# Iterating With `for`
+
+The traditional loop:
+
+```js
+const numbers = [10, 20, 30];
+
+for (let i = 0; i < numbers.length; i++) {
+  console.log(numbers[i]);
+}
+```
+
+This gives direct access to the index.
+
+It is useful when:
+
+```text
+You need the index
+You need custom loop control
+You need break/continue
+You are working with multiple positions
+```
+
+---
+
+# Iterating With `for...of`
+
+When you only need values:
+
+```js
+const numbers = [10, 20, 30];
+
+for (const number of numbers) {
+  console.log(number);
+}
+```
+
+This is often cleaner than manually managing indexes.
+
+---
+
+# Iterating With `forEach()`
+
+```js
+const numbers = [10, 20, 30];
+
+numbers.forEach(number => {
+  console.log(number);
+});
+```
+
+`forEach()` runs a callback for each element.
+
+It is useful for side effects such as:
+
+```text
+Logging
+Updating an external structure
+Triggering an operation
+```
+
+It is not the right tool when you need to stop iteration early with `break`.
+
+---
+
+# `forEach()` and Index
+
+The callback can receive:
+
+```text
+value
+index
+array
+```
+
+Example:
+
+```js
+const fruits = ["Apple", "Banana", "Mango"];
+
+fruits.forEach((fruit, index) => {
+  console.log(index, fruit);
+});
+```
+
+Output:
+
+```text
+0 Apple
+1 Banana
+2 Mango
+```
+
+---
+
+# `map()`
+
+`map()` creates a new array by transforming each element.
+
+```js
+const numbers = [1, 2, 3];
+
+const doubled = numbers.map(number => {
+  return number * 2;
+});
+
+console.log(doubled);
+```
+
+Result:
+
+```text
+[2, 4, 6]
+```
+
+The original array remains unchanged:
+
+```text
+numbers → [1, 2, 3]
+doubled  → [2, 4, 6]
+```
+
+---
+
+# `map()` Must Return a Value
+
+Correct:
+
+```js
+const doubled = numbers.map(number => {
+  return number * 2;
+});
+```
+
+Potential mistake:
+
+```js
+const doubled = numbers.map(number => {
+  number * 2;
+});
+```
+
+The callback returns `undefined`, so the resulting array contains undefined values.
+
+---
+
+# `filter()`
+
+`filter()` creates a new array containing elements that pass a condition.
+
+```js
+const numbers = [1, 2, 3, 4, 5, 6];
+
+const evenNumbers = numbers.filter(number => {
+  return number % 2 === 0;
+});
+
+console.log(evenNumbers);
+```
+
+Result:
+
+```text
+[2, 4, 6]
+```
+
+The callback should produce a truthy/falsy decision.
+
+---
+
+# `find()`
+
+`find()` returns the first element that satisfies a condition.
+
+```js
+const users = [
+  { id: 1, name: "Alex" },
+  { id: 2, name: "Sam" },
+  { id: 3, name: "Jordan" }
+];
+
+const user = users.find(user => user.id === 2);
+
+console.log(user);
+```
+
+Result:
+
+```text
+{ id: 2, name: "Sam" }
+```
+
+If no element matches:
+
+```text
+undefined
+```
+
+---
+
+# `findIndex()`
+
+`findIndex()` returns the index of the first matching element.
+
+```js
+const numbers = [10, 25, 30, 40];
+
+const index = numbers.findIndex(number => number > 20);
+
+console.log(index);
+```
+
+Result:
+
+```text
+1
+```
+
+If nothing matches:
+
+```text
+-1
+```
+
+---
+
+# `some()`
+
+`some()` checks whether at least one element passes a condition.
+
+```js
+const numbers = [1, 3, 5, 8];
+
+const hasEven = numbers.some(number => {
+  return number % 2 === 0;
+});
+
+console.log(hasEven);
+```
+
+Result:
+
+```text
+true
+```
+
+It can stop as soon as a matching element is found.
+
+---
+
+# `every()`
+
+`every()` checks whether all elements pass a condition.
+
+```js
+const numbers = [2, 4, 6, 8];
+
+const allEven = numbers.every(number => {
+  return number % 2 === 0;
+});
+
+console.log(allEven);
+```
+
+Result:
+
+```text
+true
+```
+
+It can stop as soon as an element fails the condition.
+
+---
+
+# `reduce()`
+
+`reduce()` combines array elements into a single result.
+
+Example:
+
+```js
+const numbers = [10, 20, 30];
+
+const total = numbers.reduce((sum, number) => {
+  return sum + number;
+}, 0);
+
+console.log(total);
+```
+
+Result:
+
+```text
+60
+```
+
+The second argument:
+
+```js
+0
+```
+
+is the initial accumulator value.
+
+---
+
+# Understanding `reduce()`
+
+Conceptually:
+
+```text
+initial = 0
+
+0 + 10 → 10
+10 + 20 → 30
+30 + 30 → 60
+```
+
+The accumulator carries information from one iteration to the next.
+
+`reduce()` can produce:
+
+```text
+Numbers
+Strings
+Objects
+Arrays
+Maps
+Other custom structures
+```
+
+---
+
+# `reduce()` for Counting
+
+```js
+const fruits = [
+  "apple",
+  "banana",
+  "apple",
+  "orange",
+  "banana",
+  "apple"
+];
+
+const counts = fruits.reduce((result, fruit) => {
+  result[fruit] = (result[fruit] || 0) + 1;
+  return result;
+}, {});
+
+console.log(counts);
+```
+
+Conceptual result:
+
+```js
+{
+  apple: 3,
+  banana: 2,
+  orange: 1
+}
+```
+
+This pattern appears frequently in data processing.
+
+---
+
+# `reduce()` for Grouping
+
+Given:
+
+```js
+const products = [
+  { name: "Laptop", category: "electronics" },
+  { name: "Mouse", category: "electronics" },
+  { name: "Chair", category: "furniture" }
+];
+```
+
+You can group them:
+
+```js
+const grouped = products.reduce((result, product) => {
+  const category = product.category;
+
+  if (!result[category]) {
+    result[category] = [];
+  }
+
+  result[category].push(product);
+
+  return result;
+}, {});
+```
+
+Now products are organized by category.
+
+Later, `Object.groupBy()` can provide another modern approach where supported.
+
+---
+
+# Sorting Arrays
+
+Use:
+
+```js
+sort()
+```
+
+Example:
+
+```js
+const names = [
+  "Charlie",
+  "Alice",
+  "Bob"
+];
+
+names.sort();
+
+console.log(names);
+```
+
+Result:
+
+```text
+["Alice", "Bob", "Charlie"]
+```
+
+Important:
+
+**`sort()` mutates the array.**
+
+---
+
+# Numeric Sorting
+
+This surprises many beginners:
+
+```js
+const numbers = [10, 2, 30, 4];
+
+numbers.sort();
+
+console.log(numbers);
+```
+
+The default sort treats elements as strings for comparison.
+
+Use a comparator for numeric sorting:
+
+```js
+numbers.sort((a, b) => a - b);
+```
+
+Ascending:
+
+```text
+2, 4, 10, 30
+```
+
+Descending:
+
+```js
+numbers.sort((a, b) => b - a);
+```
+
+---
+
+# Sorting Objects
+
+```js
+const products = [
+  { name: "Laptop", price: 1000 },
+  { name: "Mouse", price: 50 },
+  { name: "Keyboard", price: 100 }
+];
+
+products.sort((a, b) => {
+  return a.price - b.price;
+});
+```
+
+Now the lowest-priced product comes first.
+
+---
+
+# Stable Sorting
+
+Modern JavaScript specifies stable sorting.
+
+If two elements compare as equal, their relative order is preserved.
+
+Example:
+
+```js
+const users = [
+  { name: "Alex", age: 20 },
+  { name: "Sam", age: 20 },
+  { name: "Jordan", age: 18 }
+];
+
+users.sort((a, b) => a.age - b.age);
+```
+
+Alex and Sam retain their relative order because both have the same age.
+
+---
+
+# Reversing an Array
+
+```js
+const numbers = [1, 2, 3];
+
+numbers.reverse();
+
+console.log(numbers);
+```
+
+Result:
+
+```text
+[3, 2, 1]
+```
+
+`reverse()` mutates the array.
+
+Modern non-mutating alternatives include:
+
+```js
+numbers.toReversed()
+```
+
+when supported by the target environment.
+
+---
+
+# Non-Mutating Copy Before Sorting
+
+If you need to preserve the original:
+
+```js
+const numbers = [3, 1, 2];
+
+const sorted = [...numbers].sort((a, b) => a - b);
+```
+
+Now:
+
+```text
+numbers → [3, 1, 2]
+sorted  → [1, 2, 3]
+```
+
+This pattern is useful when working with state that should not be mutated.
+
+---
+
+# `slice()`
+
+`slice()` creates a shallow copy of part of an array.
+
+```js
+const numbers = [10, 20, 30, 40];
+
+const result = numbers.slice(1, 3);
+
+console.log(result);
+```
+
+Result:
+
+```text
+[20, 30]
+```
+
+The end index is excluded.
+
+---
+
+# Copying an Array With `slice()`
+
+```js
+const original = [1, 2, 3];
+
+const copy = original.slice();
+```
+
+Now the arrays are separate array objects.
+
+Changing the array structure of `copy` does not change `original`.
+
+---
+
+# Spread Syntax
+
+Another common copying technique:
+
+```js
+const original = [1, 2, 3];
+
+const copy = [...original];
+```
+
+Spread can also combine arrays:
+
+```js
+const first = [1, 2];
+const second = [3, 4];
+
+const combined = [...first, ...second];
+```
+
+Result:
+
+```text
+[1, 2, 3, 4]
+```
+
+---
+
+# Shallow Copies
+
+Spread and `slice()` make shallow copies.
+
+Consider:
+
+```js
+const original = [
+  { name: "Alex" }
+];
+
+const copy = [...original];
+
+copy[0].name = "Sam";
+```
+
+The nested object is still shared.
+
+Conceptually:
+
+```text
+original array
+     ↓
+same object ← copy array
+```
+
+This distinction becomes essential when working with nested application state.
+
+---
+
+# Deep Copying
+
+For structured clone-compatible data, modern JavaScript provides:
+
+```js
+const copy = structuredClone(original);
+```
+
+This can create a deep clone of supported values.
+
+Do not treat JSON serialization as a universal deep-copy solution:
+
+```js
+JSON.parse(JSON.stringify(value))
+```
+
+It has limitations and can lose or transform certain JavaScript values.
+
+Choose cloning strategies based on the actual data.
+
+---
+
+# `splice()`
+
+`splice()` changes the original array by adding, removing, or replacing elements.
+
+```js
+const numbers = [10, 20, 30, 40];
+
+numbers.splice(1, 2);
+
+console.log(numbers);
+```
+
+Result:
+
+```text
+[10, 40]
+```
+
+It removed two elements starting at index 1.
+
+---
+
+# Inserting With `splice()`
+
+```js
+const numbers = [10, 30];
+
+numbers.splice(1, 0, 20);
+
+console.log(numbers);
+```
+
+Result:
+
+```text
+[10, 20, 30]
+```
+
+The second argument:
+
+```text
+0
+```
+
+means no elements are removed.
+
+---
+
+# Replacing With `splice()`
+
+```js
+const numbers = [10, 20, 30];
+
+numbers.splice(1, 1, 99);
+
+console.log(numbers);
+```
+
+Result:
+
+```text
+[10, 99, 30]
+```
+
+One element was removed and one was inserted.
+
+---
+
+# `toSpliced()`
+
+Modern JavaScript provides:
+
+```js
+toSpliced()
+```
+
+which returns a modified copy instead of mutating the original.
+
+Concept:
+
+```js
+const original = [10, 20, 30];
+
+const updated = original.toSpliced(1, 1, 99);
+```
+
+Now:
+
+```text
+original → [10, 20, 30]
+updated  → [10, 99, 30]
+```
+
+This is especially useful in immutable state-management patterns.
+
+---
+
+# `concat()`
+
+`concat()` combines arrays without modifying the original.
+
+```js
+const first = [1, 2];
+const second = [3, 4];
+
+const combined = first.concat(second);
+```
+
+Result:
+
+```text
+[1, 2, 3, 4]
+```
+
+Spread syntax is often more concise:
+
+```js
+const combined = [...first, ...second];
+```
+
+---
+
+# `join()`
+
+`join()` converts array elements into a string.
+
+```js
+const words = [
+  "JavaScript",
+  "is",
+  "powerful"
+];
+
+const sentence = words.join(" ");
+
+console.log(sentence);
+```
+
+Result:
+
+```text
+JavaScript is powerful
+```
+
+---
+
+# `flat()`
+
+Nested arrays can be flattened.
+
+```js
+const values = [
+  [1, 2],
+  [3, 4]
+];
+
+console.log(values.flat());
+```
+
+Result:
+
+```text
+[1, 2, 3, 4]
+```
+
+You can specify depth:
+
+```js
+nested.flat(2);
+```
+
+---
+
+# `flatMap()`
+
+`flatMap()` combines mapping and one-level flattening.
+
+```js
+const words = ["hello", "world"];
+
+const letters = words.flatMap(word => {
+  return word.split("");
+});
+```
+
+Conceptually:
+
+```text
+map each word
+↓
+produce arrays
+↓
+flatten one level
+```
+
+Use it when the transformation naturally produces zero or more output elements per input.
+
+---
+
+# Multidimensional Arrays
+
+Arrays can contain arrays:
+
+```js
+const matrix = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
+```
+
+Access:
+
+```js
+console.log(matrix[0][1]);
+```
+
+Result:
+
+```text
+2
+```
+
+This is common for:
+
+```text
+Matrices
+Game boards
+Tables
+Grid layouts
+Nested datasets
+```
+
+---
+
+# Iterating a Matrix
+
+```js
+for (const row of matrix) {
+  for (const value of row) {
+    console.log(value);
+  }
+}
+```
+
+This uses nested iteration.
+
+---
+
+# Array Destructuring
+
+You can extract elements into variables:
+
+```js
+const colors = [
+  "red",
+  "green",
+  "blue"
+];
+
+const [first, second, third] = colors;
+```
+
+Now:
+
+```text
+first  → red
+second → green
+third  → blue
+```
+
+---
+
+# Skipping Array Elements
+
+```js
+const values = [10, 20, 30];
+
+const [first, , third] = values;
+```
+
+Now:
+
+```text
+first → 10
+third → 30
+```
+
+---
+
+# Rest Destructuring
+
+```js
+const numbers = [1, 2, 3, 4, 5];
+
+const [first, second, ...remaining] = numbers;
+```
+
+Result:
+
+```text
+first     → 1
+second    → 2
+remaining → [3, 4, 5]
+```
+
+This is different from a function rest parameter, although both use `...`.
+
+---
+
+# Swapping Variables
+
+Array destructuring can swap values:
+
+```js
+let a = 10;
+let b = 20;
+
+[a, b] = [b, a];
+
+console.log(a);
+console.log(b);
+```
+
+Result:
+
+```text
+20
+10
+```
+
+---
+
+# Arrays of Objects
+
+A very common real-world structure:
+
+```js
+const users = [
+  {
+    id: 1,
+    name: "Alex",
+    active: true
+  },
+  {
+    id: 2,
+    name: "Sam",
+    active: false
+  }
+];
+```
+
+You can combine array methods with object access:
+
+```js
+const activeUsers = users.filter(user => user.active);
+```
+
+---
+
+# Mapping Objects
+
+```js
+const names = users.map(user => user.name);
+
+console.log(names);
+```
+
+Result:
+
+```text
+["Alex", "Sam"]
+```
+
+This pattern is common when converting API data into UI-friendly data.
+
+---
+
+# Searching Arrays of Objects
+
+```js
+const user = users.find(user => {
+  return user.id === 2;
+});
+```
+
+You can also search by another property:
+
+```js
+const user = users.find(user => {
+  return user.name === "Alex";
+});
+```
+
+Choose a unique identifier when possible for reliable lookup.
+
+---
+
+# Chaining Array Methods
+
+Methods can be chained:
+
+```js
+const result = products
+  .filter(product => product.active)
+  .map(product => product.price)
+  .reduce((total, price) => total + price, 0);
+```
+
+Conceptually:
+
+```text
+Products
+↓
+Active products
+↓
+Prices
+↓
+Total
+```
+
+Chaining can be expressive, but avoid chains so complex that they become difficult to debug.
+
+---
+
+# Filtering Then Sorting
+
+```js
+const result = products
+  .filter(product => product.inStock)
+  .sort((a, b) => a.price - b.price);
+```
+
+Remember that `sort()` mutates the array returned by `filter()`.
+
+It does not mutate the original `products` array in this example because `filter()` created a new array.
+
+---
+
+# Sorting Then Mapping
+
+```js
+const names = products
+  .slice()
+  .sort((a, b) => a.price - b.price)
+  .map(product => product.name);
+```
+
+The `slice()` protects the original array from the sorting mutation.
+
+---
+
+# Array Mutation
+
+Mutating methods include:
+
+```text
+push()
+pop()
+shift()
+unshift()
+splice()
+sort()
+reverse()
+```
+
+Modern non-mutating alternatives include:
+
+```text
+toSorted()
+toReversed()
+toSpliced()
+```
+
+when supported by the project's JavaScript runtime.
+
+Understanding mutation is essential when working with application state.
+
+---
+
+# Immutable Update Pattern
+
+Instead of:
+
+```js
+products.push(newProduct);
+```
+
+you may use:
+
+```js
+const updatedProducts = [
+  ...products,
+  newProduct
+];
+```
+
+Instead of:
+
+```js
+products.splice(index, 1);
+```
+
+you may use:
+
+```js
+const updatedProducts = products.filter(
+  (_, currentIndex) => currentIndex !== index
+);
+```
+
+The appropriate technique depends on the application architecture.
+
+---
+
+# Updating an Object Inside an Array
+
+Suppose:
+
+```js
+const users = [
+  { id: 1, name: "Alex" },
+  { id: 2, name: "Sam" }
+];
+```
+
+Create a new array:
+
+```js
+const updatedUsers = users.map(user => {
+  if (user.id === 2) {
+    return {
+      ...user,
+      name: "Jordan"
+    };
+  }
+
+  return user;
+});
+```
+
+This creates a new array and a new object for the changed user.
+
+---
+
+# Removing an Object From an Array
+
+```js
+const updatedUsers = users.filter(user => {
+  return user.id !== 2;
+});
+```
+
+The original array remains unchanged.
+
+This pattern is common in UI state management.
+
+---
+
+# Replacing an Object
+
+```js
+const updatedUsers = users.map(user => {
+  if (user.id === 2) {
+    return {
+      ...user,
+      active: true
+    };
+  }
+
+  return user;
+});
+```
+
+Only the matching object receives a new object value.
+
+---
+
+# Array Equality
+
+Arrays are objects, so comparing arrays with `===` checks identity:
+
+```js
+console.log([1, 2] === [1, 2]);
+```
+
+Result:
+
+```text
+false
+```
+
+These are two different array objects.
+
+Even:
+
+```js
+const a = [1, 2];
+const b = a;
+
+console.log(a === b);
+```
+
+returns:
+
+```text
+true
+```
+
+because both variables refer to the same array.
+
+---
+
+# Reference Behavior
+
+Consider:
+
+```js
+const original = [1, 2, 3];
+const reference = original;
+
+reference.push(4);
+
+console.log(original);
+```
+
+Result:
+
+```text
+[1, 2, 3, 4]
+```
+
+Both variables reference the same array.
+
+A shallow copy avoids this:
+
+```js
+const copy = [...original];
+```
+
+---
+
+# Empty Slots
+
+Arrays can contain holes:
+
+```js
+const values = [];
+
+values[2] = "Hello";
+
+console.log(values);
+console.log(values.length);
+```
+
+The length becomes:
+
+```text
+3
+```
+
+but indexes `0` and `1` are holes rather than ordinary explicitly assigned values.
+
+Avoid relying on sparse arrays unless you intentionally understand their behavior.
+
+---
+
+# Array-Like Objects
+
+Not every indexed collection is an actual array.
+
+Examples can include:
+
+```text
+NodeList
+HTMLCollection
+arguments
+```
+
+They may have:
+
+```text
+length
+indexed access
+```
+
+without having every array method.
+
+Sometimes conversion is useful:
+
+```js
+const array = Array.from(collection);
+```
+
+---
+
+# `Array.from()`
+
+`Array.from()` creates an array from an iterable or array-like value.
+
+Example:
+
+```js
+const text = "hello";
+
+const letters = Array.from(text);
+
+console.log(letters);
+```
+
+Result:
+
+```text
+["h", "e", "l", "l", "o"]
+```
+
+It can also transform during creation:
+
+```js
+const squares = Array.from(
+  { length: 5 },
+  (_, index) => (index + 1) ** 2
+);
+```
+
+---
+
+# `Array.isArray()`
+
+To check whether a value is an actual array:
+
+```js
+Array.isArray(value);
+```
+
+Example:
+
+```js
+console.log(Array.isArray([1, 2, 3]));
+console.log(Array.isArray("hello"));
+```
+
+Result:
+
+```text
+true
+false
+```
+
+Do not use:
+
+```js
+typeof value === "array"
+```
+
+because JavaScript reports arrays as objects with `typeof`.
+
+---
+
+# Creating Arrays With `Array()`
+
+You can write:
+
+```js
+const numbers = Array(3);
+```
+
+This creates an array with length 3 containing holes.
+
+Compare:
+
+```js
+const numbers = Array(3);
+const values = [3];
+```
+
+These are not equivalent.
+
+For normal application code, array literals are usually clearer:
+
+```js
+const numbers = [];
+```
+
+---
+
+# `Array.of()`
+
+`Array.of()` avoids some confusing behavior of `Array()`.
+
+```js
+console.log(Array.of(3));
+```
+
+Result:
+
+```text
+[3]
+```
+
+Whereas:
+
+```js
+console.log(Array(3));
+```
+
+creates an array with length 3.
+
+---
+
+# Performance Basics
+
+For common arrays:
+
+```text
+Index access → typically O(1)
+push → typically O(1) amortized
+pop → typically O(1)
+shift → typically O(n)
+unshift → typically O(n)
+find → O(n)
+includes → O(n)
+filter → O(n)
+map → O(n)
+reduce → O(n)
+sort → generally O(n log n) comparison behavior
+```
+
+These are useful high-level expectations, not promises for every JavaScript engine or special array shape.
+
+---
+
+# Why `shift()` Can Be Expensive
+
+Consider:
+
+```text
+[A, B, C, D, E]
+```
+
+Removing A may require remaining elements to move:
+
+```text
+[B, C, D, E]
+```
+
+For large collections and frequent queue operations, maintaining a front index can be more efficient.
+
+Example:
+
+```js
+const queue = [];
+let front = 0;
+
+queue.push("A");
+queue.push("B");
+queue.push("C");
+
+console.log(queue[front++]);
+```
+
+This avoids repeatedly shifting every remaining item.
+
+---
+
+# Large Array Processing
+
+When processing large datasets:
+
+```text
+Avoid unnecessary copies
+Avoid repeated full scans
+Avoid unnecessary sorting
+Use early termination where possible
+Choose appropriate data structures
+Measure before optimizing
+```
+
+Do not optimize blindly.
+
+Correctness and maintainability come first.
+
+---
+
+# Avoiding Unnecessary Chains
+
+This is valid:
+
+```js
+const result = data
+  .filter(...)
+  .map(...)
+  .filter(...)
+  .sort(...)
+  .map(...);
+```
+
+But if the pipeline becomes difficult to understand, split it:
+
+```js
+const active = data.filter(...);
+const transformed = active.map(...);
+const valid = transformed.filter(...);
+const sorted = valid.sort(...);
+```
+
+Readable intermediate variables can be better than extremely compact code.
+
+---
+
+# Array Methods and Side Effects
+
+Be careful:
+
+```js
+const result = users.map(user => {
+  user.active = true;
+  return user;
+});
+```
+
+This mutates the original user objects.
+
+If immutability is desired:
+
+```js
+const result = users.map(user => ({
+  ...user,
+  active: true
+}));
+```
+
+Know whether your callback is:
+
+```text
+Transforming
+Filtering
+Searching
+Reducing
+Mutating
+Triggering a side effect
+```
+
+---
+
+# `map()` vs `forEach()`
+
+Use `map()` when you want a new transformed array:
+
+```js
+const names = users.map(user => user.name);
+```
+
+Use `forEach()` when you simply want to perform an action for each item:
+
+```js
+users.forEach(user => {
+  console.log(user.name);
+});
+```
+
+Do not use `map()` and ignore its returned array without a reason.
+
+---
+
+# `filter()` vs `find()`
+
+Use `filter()` when you want **all** matching items:
+
+```js
+const activeUsers = users.filter(user => user.active);
+```
+
+Use `find()` when you want the **first** matching item:
+
+```js
+const user = users.find(user => user.active);
+```
+
+Choosing the correct method communicates intent.
+
+---
+
+# `some()` vs `every()`
+
+`some()`:
+
+```text
+Does at least one match?
+```
+
+`every()`:
+
+```text
+Do all match?
+```
+
+Example:
+
+```js
+const numbers = [2, 4, 6];
+
+numbers.some(number => number > 5);
+numbers.every(number => number % 2 === 0);
+```
+
+These methods can make boolean logic clearer than manually managing flags.
+
+---
+
+# `reduce()` Should Be Used Carefully
+
+`reduce()` is powerful but can become unreadable.
+
+This:
+
+```js
+const total = numbers.reduce(
+  (sum, number) => sum + number,
+  0
+);
+```
+
+is clear.
+
+But forcing unrelated transformations into one giant reducer can make code harder to maintain.
+
+Use the simplest method that expresses the operation clearly.
+
+---
+
+# Debugging Lab 1
+
+Find the mistake:
+
+```js
+const numbers = [1, 2, 3];
+
+const doubled = numbers.map(number => {
+  number * 2;
+});
+
+console.log(doubled);
+```
+
+What does the resulting array contain?
+
+---
+
+# Debugging Lab 2
+
+Predict:
+
+```js
+const numbers = [10, 2, 30];
+
+numbers.sort();
+
+console.log(numbers);
+```
+
+Why might the order surprise you?
+
+---
+
+# Debugging Lab 3
+
+Find the mutation:
+
+```js
+const original = [3, 1, 2];
+
+const sorted = original.sort((a, b) => a - b);
+
+console.log(original);
+console.log(sorted);
+```
+
+How can you preserve `original`?
+
+---
+
+# Debugging Lab 4
+
+Predict:
+
+```js
+const original = [
+  { name: "Alex" }
+];
+
+const copy = [...original];
+
+copy[0].name = "Sam";
+
+console.log(original[0].name);
+```
+
+Why did the original object change?
+
+---
+
+# Debugging Lab 5
+
+Find the issue:
+
+```js
+const users = [
+  { id: 1, active: true },
+  { id: 2, active: false }
+];
+
+const active = users.map(user => {
+  if (user.active) {
+    return user;
+  }
+});
+
+console.log(active);
+```
+
+Is `map()` the right method for the intended result?
+
+---
+
+# Debugging Lab 6
+
+Find the design problem:
+
+```js
+const numbers = [1, 2, 3];
+
+numbers.forEach(number => {
+  return number * 2;
+});
+```
+
+Where does the returned value go?
+
+---
+
+# Debugging Lab 7
+
+Predict:
+
+```js
+const numbers = [1, 2, 3, 4];
+
+const result = numbers.reduce(
+  (total, number) => total + number,
+  0
+);
+
+console.log(result);
+```
+
+Trace every accumulator value.
+
+---
+
+# Debugging Lab 8
+
+What is the difference between:
+
+```js
+const a = [1, 2, 3];
+const b = a;
+```
+
+and:
+
+```js
+const a = [1, 2, 3];
+const b = [...a];
+```
+
+Demonstrate with `push()`.
+
+---
+
+# Practice: Array Basics
+
+## Exercise 1
+
+Create an array containing five programming languages.
+
+Print:
+
+```text
+First item
+Third item
+Last item
+Length
+```
+
+## Exercise 2
+
+Create an empty array and add five values using `push()`.
+
+## Exercise 3
+
+Remove the last element with `pop()`.
+
+## Exercise 4
+
+Add an element to the beginning with `unshift()`.
+
+## Exercise 5
+
+Remove the first element with `shift()`.
+
+---
+
+# Practice: Searching
+
+## Exercise 6
+
+Use `includes()` to determine whether an array contains a target value.
+
+## Exercise 7
+
+Use `indexOf()` to find the position of a value.
+
+## Exercise 8
+
+Use `find()` to locate a user by ID.
+
+## Exercise 9
+
+Use `findIndex()` to locate the position of a product.
+
+## Exercise 10
+
+Use `some()` to determine whether any product is out of stock.
+
+## Exercise 11
+
+Use `every()` to determine whether every score is valid.
+
+---
+
+# Practice: Transformation
+
+## Exercise 12
+
+Use `map()` to double every number.
+
+## Exercise 13
+
+Use `map()` to extract names from an array of users.
+
+## Exercise 14
+
+Use `map()` to create formatted product labels.
+
+## Exercise 15
+
+Use `filter()` to keep only even numbers.
+
+## Exercise 16
+
+Use `filter()` to keep active users.
+
+## Exercise 17
+
+Use `filter()` to remove invalid records.
+
+---
+
+# Practice: Reduction
+
+## Exercise 18
+
+Use `reduce()` to calculate a total.
+
+## Exercise 19
+
+Use `reduce()` to calculate the maximum value.
+
+## Exercise 20
+
+Use `reduce()` to count occurrences of words.
+
+## Exercise 21
+
+Use `reduce()` to calculate an order subtotal from product objects.
+
+## Exercise 22
+
+Use `reduce()` to group products by category.
+
+---
+
+# Practice: Sorting
+
+## Exercise 23
+
+Sort numbers ascending.
+
+## Exercise 24
+
+Sort numbers descending.
+
+## Exercise 25
+
+Sort users by age.
+
+## Exercise 26
+
+Sort products by price.
+
+## Exercise 27
+
+Sort products by name alphabetically.
+
+## Exercise 28
+
+Create a sorted copy without changing the original array.
+
+---
+
+# Practice: Copying and Mutation
+
+## Exercise 29
+
+Create a shallow copy using spread syntax.
+
+## Exercise 30
+
+Create a shallow copy using `slice()`.
+
+## Exercise 31
+
+Demonstrate why nested objects remain shared in a shallow copy.
+
+## Exercise 32
+
+Use `structuredClone()` for a suitable nested data structure.
+
+## Exercise 33
+
+Replace one item without mutating the original array.
+
+## Exercise 34
+
+Remove one item without mutating the original array.
+
+---
+
+# Practice: Multidimensional Arrays
+
+## Exercise 35
+
+Create a 3 × 3 matrix.
+
+## Exercise 36
+
+Print every value using nested loops.
+
+## Exercise 37
+
+Calculate the sum of every matrix value.
+
+## Exercise 38
+
+Find the largest value in a matrix.
+
+## Exercise 39
+
+Calculate the sum of each row.
+
+## Exercise 40
+
+Calculate the sum of each column.
+
+---
+
+# Practice: Array Destructuring
+
+## Exercise 41
+
+Extract the first three values from an array.
+
+## Exercise 42
+
+Skip the second value.
+
+## Exercise 43
+
+Collect the remaining values with rest syntax.
+
+## Exercise 44
+
+Swap two variables using destructuring.
+
+---
+
+# Output Prediction
+
+Predict before running.
+
+## Question 1
+
+```js
+const numbers = [10, 20, 30];
+
+console.log(numbers[0]);
+console.log(numbers[numbers.length - 1]);
+```
+
+## Question 2
+
+```js
+const numbers = [1, 2];
+
+numbers.push(3);
+
+console.log(numbers);
+```
+
+## Question 3
+
+```js
+const numbers = [1, 2, 3];
+
+console.log(numbers.pop());
+console.log(numbers);
+```
+
+## Question 4
+
+```js
+const numbers = [10, 2, 30];
+
+numbers.sort();
+
+console.log(numbers);
+```
+
+## Question 5
+
+```js
+const numbers = [1, 2, 3];
+
+const result = numbers.map(number => number * 2);
+
+console.log(numbers);
+console.log(result);
+```
+
+## Question 6
+
+```js
+const numbers = [1, 2, 3, 4];
+
+const result = numbers.filter(number => number % 2 === 0);
+
+console.log(result);
+```
+
+## Question 7
+
+```js
+const numbers = [1, 2, 3];
+
+const result = numbers.reduce(
+  (sum, number) => sum + number,
+  0
+);
+
+console.log(result);
+```
+
+## Question 8
+
+```js
+const values = [1, 2, 3];
+
+const copy = [...values];
+
+copy.push(4);
+
+console.log(values);
+console.log(copy);
+```
+
+## Question 9
+
+```js
+const users = [
+  { id: 1, name: "Alex" },
+  { id: 2, name: "Sam" }
+];
+
+const user = users.find(user => user.id === 2);
+
+console.log(user.name);
+```
+
+## Question 10
+
+```js
+const numbers = [2, 4, 6];
+
+console.log(numbers.some(number => number % 2 !== 0));
+console.log(numbers.every(number => number % 2 === 0));
+```
+
+---
+
+# Coding Challenge 1 — Student Results
+
+Create:
+
+```js
+const students = [
+  { name: "Alex", score: 82 },
+  { name: "Sam", score: 64 },
+  { name: "Jordan", score: 91 },
+  { name: "Taylor", score: 48 }
+];
+```
+
+Build functions that:
+
+```text
+Calculate average score
+Find highest score
+Find lowest score
+Filter passing students
+Create an array of names
+Sort students by score
+Determine whether everyone passed
+Determine whether anyone scored above 90
+```
+
+Avoid unnecessary mutation.
+
+---
+
+# Coding Challenge 2 — Shopping Cart
+
+Create a cart containing:
+
+```text
+Product name
+Price
+Quantity
+Category
+```
+
+Implement:
+
+```text
+calculateSubtotal()
+findMostExpensiveItem()
+calculateTotalQuantity()
+filterByCategory()
+removeProduct()
+updateQuantity()
+sortByPrice()
+```
+
+Return new arrays where appropriate instead of mutating shared state unnecessarily.
+
+---
+
+# Coding Challenge 3 — Search Results
+
+Create an array of products.
+
+Implement a search function that:
+
+```text
+Accepts a search term
+Ignores case
+Searches product names
+Searches descriptions
+Returns matching products
+```
+
+Then add:
+
+```text
+Category filter
+Price filter
+Sorting
+Result count
+```
+
+Keep each operation understandable.
+
+---
+
+# Coding Challenge 4 — Inventory Analysis
+
+Given an inventory array:
+
+```text
+Product
+Stock
+Price
+Category
+```
+
+calculate:
+
+```text
+Total inventory value
+Out-of-stock products
+Low-stock products
+Most expensive product
+Cheapest product
+Value by category
+Number of products per category
+```
+
+Use appropriate array methods rather than writing every operation as a manual loop.
+
+---
+
+# Coding Challenge 5 — Matrix Processor
+
+Build functions for a numeric matrix:
+
+```text
+sumMatrix()
+findMaximum()
+findMinimum()
+sumRows()
+sumColumns()
+findDiagonalSum()
+```
+
+Then validate that all rows have the expected length.
+
+Handle an empty matrix safely.
+
+---
+
+# Advanced Challenge — Immutable State Update
+
+Create a state:
+
+```js
+const state = {
+  users: [
+    { id: 1, name: "Alex", active: true },
+    { id: 2, name: "Sam", active: false }
+  ]
+};
+```
+
+Implement:
+
+```text
+addUser()
+removeUser()
+updateUser()
+toggleUser()
+```
+
+Rules:
+
+```text
+Do not mutate the original state
+Do not mutate the original users array
+Only create new objects where changes occur
+Preserve unchanged object references where practical
+```
+
+This is a realistic pattern for modern application state.
+
+---
+
+# Advanced Challenge — Data Pipeline
+
+Create a dataset of at least 100 records.
+
+Build a pipeline that:
+
+```text
+Filters invalid records
+Filters by status
+Transforms values
+Groups by category
+Sorts groups
+Calculates totals
+Produces a final report
+```
+
+Start with readable intermediate variables.
+
+Then experiment with a chained version.
+
+Compare which is easier to maintain.
+
+---
+
+# Advanced Challenge — Frequency Analyzer
+
+Build:
+
+```js
+analyzeWords(text)
+```
+
+Return:
+
+```js
+{
+  totalWords,
+  uniqueWords,
+  mostCommonWord,
+  frequencies
+}
+```
+
+Requirements:
+
+```text
+Normalize case
+Remove punctuation
+Handle empty input
+Ignore extra spaces
+Count occurrences
+Sort by frequency
+```
+
+Test with:
+
+```text
+Normal paragraph
+Repeated words
+Empty string
+Multiple spaces
+Punctuation
+Upper/lowercase variants
+```
+
+---
+
+# Advanced Challenge — Efficient Queue
+
+Do not use repeated:
+
+```js
+queue.shift();
+```
+
+for a high-volume queue.
+
+Build a queue using:
+
+```text
+Array storage
+Front index
+Enqueue operation
+Dequeue operation
+Peek operation
+Size operation
+```
+
+Then explain why the front-index approach can avoid repeated element shifting.
+
+---
+
+# Advanced Challenge — Pagination
+
+Given an array of records, create:
+
+```js
+paginate(items, page, pageSize)
+```
+
+Return:
+
+```text
+Current page items
+Current page
+Page size
+Total items
+Total pages
+Has next page
+Has previous page
+```
+
+Handle:
+
+```text
+Page 1
+Last page
+Page beyond range
+Zero page size
+Empty array
+Large page size
+```
+
+---
+
+# Advanced Challenge — Group and Aggregate
+
+Given:
+
+```js
+const sales = [
+  { product: "Laptop", category: "electronics", amount: 1200 },
+  { product: "Mouse", category: "electronics", amount: 50 },
+  { product: "Chair", category: "furniture", amount: 200 }
+];
+```
+
+Produce a report:
+
+```text
+Total sales
+Sales by category
+Number of transactions per category
+Average sale per category
+Highest transaction
+```
+
+Use `reduce()` where it improves clarity.
+
+---
+
+# Advanced Challenge — Deduplication
+
+Create:
+
+```js
+uniqueValues(values)
+```
+
+Then implement versions using:
+
+```text
+indexOf()
+Set
+reduce()
+```
+
+Compare:
+
+```text
+Readability
+Performance
+Handling of objects
+Handling of special values
+```
+
+For objects, define what "duplicate" actually means before implementing the solution.
+
+---
+
+# Advanced Challenge — Array Algorithm Practice
+
+Implement manually, without the corresponding built-in convenience method:
+
+```text
+customMap()
+customFilter()
+customFind()
+customSome()
+customEvery()
+customReduce()
+```
+
+For each:
+
+```text
+Match important standard behavior where practical
+Test empty arrays
+Test one-element arrays
+Test multiple elements
+Test callback behavior
+```
+
+The goal is understanding how the methods conceptually work, not replacing built-ins in production.
+
+---
+
+# Advanced Challenge — Large Dataset Review
+
+Generate or prepare a large dataset.
+
+Compare several approaches for:
+
+```text
+Searching
+Filtering
+Mapping
+Sorting
+Counting
+Grouping
+```
+
+Record:
+
+```text
+Algorithm
+Expected complexity
+Number of passes
+Whether it mutates
+Whether it creates new arrays
+```
+
+Use profiling tools when performance actually matters.
+
+Do not assume a micro-optimization is useful without measurement.
+
+---
+
+# Array Design Checklist
+
+Before using an array, ask:
+
+```text
+Is the order meaningful?
+Do I need duplicates?
+Do I need fast lookup by key?
+Will I frequently remove from the beginning?
+Will I frequently search by identifier?
+Will I sort the collection?
+Should the collection be mutated?
+Do I need a copy?
+Are nested objects shared?
+Is the dataset large?
+Would another data structure be more appropriate?
+```
+
+Arrays are excellent for ordered collections, but they are not the best structure for every problem.
+
+---
+
+# Array Method Selection Guide
+
+Use:
+
+```text
+for
+→ custom iteration and loop control
+
+for...of
+→ straightforward value iteration
+
+forEach
+→ side effects for each item
+
+map
+→ transform every item
+
+filter
+→ keep matching items
+
+find
+→ first matching item
+
+findIndex
+→ index of first matching item
+
+some
+→ at least one matches
+
+every
+→ all match
+
+reduce
+→ combine into another result
+
+sort
+→ reorder elements
+
+slice
+→ copy/extract without mutation
+
+splice
+→ mutate by insertion/removal/replacement
+
+toSorted
+→ sorted copy
+
+toReversed
+→ reversed copy
+
+toSpliced
+→ modified copy
+```
+
+Choosing the method based on intent makes code easier to read.
+
+---
+
+# Common Array Mistakes
+
+Watch for:
+
+```text
+Off-by-one indexes
+Using the wrong array method
+Forgetting that sort() mutates
+Forgetting that reverse() mutates
+Using default sort for numbers
+Confusing shallow and deep copies
+Mutating nested objects accidentally
+Using map() when filter() is intended
+Using forEach() when a returned array is needed
+Overusing reduce()
+Repeated shift() on huge queues
+Assuming arrays compare by contents
+Ignoring holes in sparse arrays
+```
+
+---
+
+<PracticeBox
+  title="Array fundamentals lab"
+  description="Build a complete collection manager that adds, removes, searches, updates, and displays records using arrays."
+  hint="Start with basic loops and indexes. Then rewrite appropriate operations using map, filter, find, some, every, and reduce."
+/>
+
+<PracticeBox
+  title="Array methods laboratory"
+  description="Take the same dataset and solve ten problems using different array methods. Explain why each method is appropriate."
+  hint="Do not choose a method because it is shorter. Choose it because its behavior matches the problem."
+/>
+
+<PracticeBox
+  title="Immutable array lab"
+  description="Build add, update, remove, and sort operations without mutating the original collection. Test nested objects to understand shallow-copy behavior."
+  hint="Use spread, map, filter, and modern non-mutating array methods where the project runtime supports them."
+/>
+
+<PracticeBox
+  title="Array performance lab"
+  description="Implement a queue using shift(), then implement one using a front index. Compare the approaches conceptually and with a sufficiently large dataset."
+  hint="Measure before making performance claims. Record the number of operations and explain why repeated shifting can become expensive."
+/>
+
+<Quiz
+  question="What is the first index of a JavaScript array?"
+  options={[
+    "0",
+    "1",
+    "-1",
+    "The index depends on the array length"
+  ]}
+  answer={0}
+  explanation="JavaScript arrays are zero-indexed, so the first element is at index 0."
+/>
+
+<Quiz
+  question="Which method creates a new array containing transformed values?"
+  options={[
+    "filter()",
+    "map()",
+    "find()",
+    "forEach()"
+  ]}
+  answer={1}
+  explanation="map() transforms each element and returns a new array containing the callback results."
+/>
+
+<Quiz
+  question="Which method returns the first matching element?"
+  options={[
+    "filter()",
+    "find()",
+    "every()",
+    "reduce()"
+  ]}
+  answer={1}
+  explanation="find() returns the first element for which the callback returns a truthy result, or undefined if none matches."
+/>
+
+<Quiz
+  question="What does filter() return?"
+  options={[
+    "The first matching element",
+    "A boolean",
+    "A new array containing elements that pass the condition",
+    "The original array only"
+  ]}
+  answer={2}
+  explanation="filter() creates a new array containing the elements whose callback result is truthy."
+/>
+
+<Quiz
+  question="Why can numbers.sort() produce surprising results?"
+  options={[
+    "Arrays cannot contain numbers",
+    "The default sorting behavior compares elements as strings",
+    "sort() always sorts randomly",
+    "sort() only works on objects"
+  ]}
+  answer={1}
+  explanation="Without a comparator, sort() uses string-based comparison behavior, so numeric values can appear in an unexpected order."
+/>
+
+<Quiz
+  question="Which method combines array elements into a single accumulated result?"
+  options={[
+    "reduce()",
+    "some()",
+    "find()",
+    "push()"
+  ]}
+  answer={0}
+  explanation="reduce() carries an accumulator through the elements and returns the final accumulated result."
+/>
+
+<Quiz
+  question="Which statement about const arrays is correct?"
+  options={[
+    "A const array cannot be changed at all",
+    "A const array can be mutated, but its variable binding cannot be reassigned",
+    "const arrays are automatically frozen",
+    "const arrays cannot contain objects"
+  ]}
+  answer={1}
+  explanation="const prevents reassignment of the binding. It does not automatically make the array immutable."
+/>
+
+<Quiz
+  question="What kind of copy does [...array] normally create?"
+  options={[
+    "A deep copy of every nested value",
+    "A shallow copy of the array",
+    "A frozen copy",
+    "A reference to the original array"
+  ]}
+  answer={1}
+  explanation="Spread creates a new array, but nested objects and arrays remain shared references."
+/>
+
+<Quiz
+  question="Which method checks whether at least one element satisfies a condition?"
+  options={[
+    "every()",
+    "some()",
+    "map()",
+    "reduce()"
+  ]}
+  answer={1}
+  explanation="some() returns true when at least one element makes the callback return a truthy value."
+/>
+
+<Quiz
+  question="Which method checks whether all elements satisfy a condition?"
+  options={[
+    "some()",
+    "find()",
+    "every()",
+    "filter()"
+  ]}
+  answer={2}
+  explanation="every() returns true only when every element passes the condition."
+/>
+
+<Quiz
+  question="Which operation is commonly O(n) for a normal array?"
+  options={[
+    "Index access",
+    "find()",
+    "Reading a known index",
+    "Accessing length"
+  ]}
+  answer={1}
+  explanation="find() may inspect every element, giving it linear-time behavior in the general case."
+/>
+
+<Quiz
+  question="Which statement about sort() is correct?"
+  options={[
+    "It always creates a new array",
+    "It mutates the array being sorted",
+    "It only sorts strings",
+    "It cannot accept a comparator"
+  ]}
+  answer={1}
+  explanation="sort() reorders the array in place. A copied array or toSorted() can be used when non-mutating behavior is desired."
+/>
+
+<TryIt title="Experiment with JavaScript arrays" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain what an array is.
+- Create empty and populated arrays.
+- Understand zero-based indexing.
+- Access and update elements.
+- Use `length`.
+- Add and remove elements.
+- Explain push, pop, shift, and unshift.
+- Use arrays as basic stacks and queues.
+- Search arrays with includes and indexOf.
+- Iterate with for, for...of, and forEach.
+- Transform data with map.
+- Filter data with filter.
+- Find values with find and findIndex.
+- Test conditions with some and every.
+- Aggregate values with reduce.
+- Sort primitive and object arrays.
+- Explain why numeric sorting needs a comparator.
+- Understand sort and reverse mutation.
+- Copy arrays with slice and spread.
+- Explain shallow copies.
+- Understand deep cloning with structuredClone where appropriate.
+- Add, remove, and replace elements with splice.
+- Use non-mutating array operations such as toSorted, toReversed, and toSpliced where supported.
+- Combine arrays with concat and spread.
+- Convert arrays to strings with join.
+- Flatten nested arrays.
+- Use flatMap.
+- Work with multidimensional arrays.
+- Destructure arrays.
+- Work with arrays of objects.
+- Chain array methods responsibly.
+- Distinguish mutation from immutable updates.
+- Understand array identity and reference behavior.
+- Recognize sparse arrays.
+- Recognize array-like objects.
+- Use Array.from and Array.isArray.
+- Explain basic array performance characteristics.
+- Choose appropriate array methods based on intent.
+- Debug common array mistakes.
+- Build practical data-processing systems using arrays.
+- Recognize when another data structure may be more appropriate.
+
+---
+
+# Final Challenge
+
+Build a **Complete Product Data Engine**.
+
+Start with at least 30 products:
+
+```js
+{
+  id,
+  name,
+  category,
+  price,
+  stock,
+  rating,
+  active
+}
+```
+
+Implement:
+
+```text
+getActiveProducts()
+searchProducts()
+filterByCategory()
+filterByPriceRange()
+sortByPrice()
+sortByRating()
+findProductById()
+getOutOfStockProducts()
+getLowStockProducts()
+calculateInventoryValue()
+calculateAverageRating()
+groupByCategory()
+getCategorySummary()
+paginateProducts()
+```
+
+Requirements:
+
+```text
+Use appropriate array methods
+Avoid unnecessary mutation
+Handle empty arrays
+Handle missing products
+Validate important inputs
+Preserve original data where appropriate
+Use meaningful function names
+Keep functions focused
+Test normal and edge cases
+```
+
+Then create a complete processing pipeline:
+
+```text
+Raw products
+      ↓
+Validate
+      ↓
+Active products
+      ↓
+Search/filter
+      ↓
+Sort
+      ↓
+Paginate
+      ↓
+Generate summary
+      ↓
+Render-ready data
+```
+
+Finally, profile the implementation and identify:
+
+```text
+How many times the data is traversed
+Where arrays are copied
+Where objects are copied
+Where sorting occurs
+Which operations are O(n)
+Which operations may become expensive
+```
+
+Do not optimize merely to reduce lines of code.
+
+Optimize only when the behavior, readability, and measured requirements justify it.
+
+---
+
+# Next Lesson
+
+Continue to **Objects** to learn how JavaScript represents structured entities using properties and methods, and how objects work with arrays, functions, destructuring, references, prototypes, and real-world application data.

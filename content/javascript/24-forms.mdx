@@ -1,0 +1,1518 @@
+---
+title: "HTML Forms"
+description: "Learn HTML forms from fundamentals to advanced controls, validation, accessibility, submission, security, and production-ready form design."
+---
+
+# HTML Forms
+
+HTML forms provide the standard interface for collecting information from users. Forms power registration, login, search, checkout, contact, surveys, applications, settings, uploads, and many other workflows.
+
+A form is not merely a collection of inputs. A complete form involves:
+
+```text
+Semantic structure
+Labels and descriptions
+Controls and names
+Native validation
+Keyboard interaction
+Accessible errors
+Submission behavior
+Server-side validation
+Security
+Responsive design
+Loading and success states
+```
+
+## The `<form>` element
+
+```html
+<form action="/register" method="post">
+  <!-- controls -->
+</form>
+```
+
+`action` identifies the submission destination and `method` describes how the form is submitted. GET is commonly used for retrieval/search; POST is commonly used for state-changing submissions.
+
+## A basic form
+
+```html
+<form action="/register" method="post">
+  <label for="name">Full name</label>
+  <input id="name" name="name" type="text" required>
+
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email" required>
+
+  <button type="submit">Create account</button>
+</form>
+```
+
+Notice the difference between `id` and `name`:
+
+```text
+id   → identifies an element and connects it to a label
+name → identifies the submitted field
+```
+
+A control normally needs a meaningful `name` to contribute its value to traditional form submission.
+
+# Labels
+
+Always provide a meaningful label for a user-facing control.
+
+```html
+<label for="username">Username</label>
+<input id="username" name="username" type="text">
+```
+
+The label improves understanding, accessibility, and usability. Do not make placeholder text the only label.
+
+## Placeholder text
+
+```html
+<label for="email">Email address</label>
+<input
+  id="email"
+  name="email"
+  type="email"
+  placeholder="you@example.com"
+>
+```
+
+A placeholder is supplemental hint text. It disappears when the user enters a value, so it should not replace the persistent label.
+
+# Input types
+
+HTML provides specialized controls:
+
+```text
+text
+email
+password
+tel
+url
+search
+number
+date
+time
+datetime-local
+month
+week
+color
+range
+file
+checkbox
+radio
+hidden
+```
+
+Choose the type according to the meaning of the value, not merely its appearance.
+
+## Text
+
+```html
+<input id="city" name="city" type="text">
+```
+
+Useful for names, cities, titles, usernames, and general short text.
+
+## Email
+
+```html
+<label for="email">Email</label>
+<input
+  id="email"
+  name="email"
+  type="email"
+  autocomplete="email"
+>
+```
+
+The browser can provide email-specific input behavior and native validation. The server must still validate the submitted value.
+
+## Password
+
+```html
+<label for="password">Password</label>
+<input
+  id="password"
+  name="password"
+  type="password"
+  autocomplete="new-password"
+>
+```
+
+`type="password"` obscures the displayed value; it does not hash or encrypt it. Password security belongs to the application/server.
+
+## Telephone
+
+```html
+<label for="phone">Phone number</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel">
+```
+
+Use `tel` rather than `number` for phone numbers. Phone numbers are identifiers and can contain `+`, spaces, parentheses, hyphens, extensions, and leading zeros.
+
+## URL
+
+```html
+<label for="website">Website</label>
+<input id="website" name="website" type="url">
+```
+
+## Search
+
+```html
+<label for="query">Search</label>
+<input id="query" name="q" type="search">
+```
+
+## Number
+
+```html
+<label for="quantity">Quantity</label>
+<input id="quantity" name="quantity" type="number" min="1" max="20" step="1">
+```
+
+Use number for actual numeric quantities, not phone numbers, postal codes, account identifiers, or values where leading zeros matter.
+
+# Textarea
+
+Use `<textarea>` for multi-line input.
+
+```html
+<label for="message">Message</label>
+<textarea id="message" name="message" rows="6"></textarea>
+```
+
+Common uses include comments, messages, descriptions, notes, and feedback.
+
+# Select controls
+
+```html
+<label for="country">Country</label>
+<select id="country" name="country">
+  <option value="">Choose a country</option>
+  <option value="in">India</option>
+  <option value="us">United States</option>
+  <option value="uk">United Kingdom</option>
+</select>
+```
+
+The visible text and submitted `value` can be different. Use meaningful values that the server understands.
+
+## Option groups
+
+```html
+<select name="course">
+  <optgroup label="Frontend">
+    <option value="html">HTML</option>
+    <option value="css">CSS</option>
+  </optgroup>
+  <optgroup label="Programming">
+    <option value="javascript">JavaScript</option>
+  </optgroup>
+</select>
+```
+
+## Multiple select
+
+```html
+<select id="skills" name="skills" multiple>
+  <option value="html">HTML</option>
+  <option value="css">CSS</option>
+  <option value="javascript">JavaScript</option>
+</select>
+```
+
+Multiple values can be submitted for the same field name.
+
+# Checkboxes
+
+Use checkboxes for independent choices.
+
+```html
+<label>
+  <input type="checkbox" name="newsletter" value="yes">
+  Subscribe to the newsletter
+</label>
+```
+
+Multiple checkboxes can represent multiple selections:
+
+```html
+<fieldset>
+  <legend>Skills</legend>
+  <label><input type="checkbox" name="skills" value="html"> HTML</label>
+  <label><input type="checkbox" name="skills" value="css"> CSS</label>
+  <label><input type="checkbox" name="skills" value="javascript"> JavaScript</label>
+</fieldset>
+```
+
+# Radio buttons
+
+Use radio buttons when one option must be chosen from a group.
+
+```html
+<fieldset>
+  <legend>Choose a plan</legend>
+  <label><input type="radio" name="plan" value="basic"> Basic</label>
+  <label><input type="radio" name="plan" value="pro"> Pro</label>
+</fieldset>
+```
+
+Radio buttons that share the same `name` form one choice group.
+
+# Checkbox vs radio
+
+```text
+Checkbox → independent choice; multiple selections may be valid
+Radio     → one choice from a mutually exclusive group
+```
+
+# Validation attributes
+
+HTML provides useful native constraints:
+
+```text
+required
+min
+max
+step
+minlength
+maxlength
+pattern
+input type
+```
+
+Example:
+
+```html
+<input
+  type="text"
+  name="username"
+  minlength="3"
+  maxlength="30"
+  required
+>
+```
+
+These improve usability, but they are not security boundaries.
+
+## Pattern
+
+```html
+<input
+  type="text"
+  name="code"
+  pattern="[A-Z]{3}[0-9]{3}"
+>
+```
+
+This describes a code such as `ABC123`. Use the simplest constraint that accurately expresses the requirement.
+
+# `autocomplete`
+
+Autocomplete helps browsers and password managers understand expected information.
+
+```html
+<input name="name" autocomplete="name">
+<input name="email" type="email" autocomplete="email">
+<input name="username" autocomplete="username">
+<input name="password" type="password" autocomplete="current-password">
+```
+
+Useful tokens include:
+
+```text
+name
+given-name
+family-name
+email
+tel
+street-address
+postal-code
+country
+username
+current-password
+new-password
+one-time-code
+organization
+```
+
+# Buttons
+
+Always make button intent explicit.
+
+```html
+<button type="submit">Save</button>
+<button type="button">Preview</button>
+<button type="reset">Reset</button>
+```
+
+A `<button>` inside a form can submit the form when its type is omitted. For non-submit actions, use `type="button"`.
+
+# GET forms
+
+A search form commonly uses GET:
+
+```html
+<form action="/search" method="get">
+  <label for="q">Search products</label>
+  <input id="q" name="q" type="search">
+  <button type="submit">Search</button>
+</form>
+```
+
+A search for `laptop` can conceptually produce a URL like:
+
+```text
+/search?q=laptop
+```
+
+# POST forms
+
+```html
+<form action="/account" method="post">
+  <label for="display-name">Display name</label>
+  <input id="display-name" name="displayName" type="text">
+  <button type="submit">Save</button>
+</form>
+```
+
+The server receives and validates the submitted fields.
+
+# Disabled vs readonly
+
+Disabled:
+
+```html
+<input name="id" value="A100" disabled>
+```
+
+Readonly:
+
+```html
+<input name="id" value="A100" readonly>
+```
+
+A disabled control is unavailable for normal interaction and is generally excluded from form submission. A readonly text control remains part of normal form submission. Choose deliberately.
+
+# Hidden inputs
+
+```html
+<input type="hidden" name="source" value="campaign">
+```
+
+Hidden does **not** mean secret or trusted. A client can inspect and modify hidden fields. Never use them as an authorization boundary.
+
+# File inputs
+
+```html
+<label for="resume">Resume</label>
+<input id="resume" name="resume" type="file">
+```
+
+A file picker can be guided with `accept`:
+
+```html
+<input
+  type="file"
+  name="profileImage"
+  accept="image/png, image/jpeg"
+>
+```
+
+`accept` is only a hint. The server must validate file type, content, size, storage, and access rules.
+
+For traditional multipart upload:
+
+```html
+<form
+  action="/upload"
+  method="post"
+  enctype="multipart/form-data"
+>
+  <input type="file" name="document">
+  <button type="submit">Upload</button>
+</form>
+```
+
+# Multiple files
+
+```html
+<input type="file" name="documents" multiple>
+```
+
+JavaScript can inspect them:
+
+```js
+const input = document.querySelector('input[type="file"]');
+
+for (const file of input.files) {
+  console.log(file.name, file.size, file.type);
+}
+```
+
+# Dates and times
+
+```html
+<label for="birth-date">Birth date</label>
+<input id="birth-date" name="birthDate" type="date">
+
+<label for="appointment">Appointment time</label>
+<input id="appointment" name="appointment" type="time">
+```
+
+Production applications must define how dates and times are interpreted, stored, and displayed, especially across time zones.
+
+# Range and color
+
+```html
+<label for="volume">Volume</label>
+<input id="volume" name="volume" type="range" min="0" max="100" value="50">
+
+<label for="theme">Theme color</label>
+<input id="theme" name="theme" type="color">
+```
+
+Use these controls when their interaction model actually matches the task.
+
+# Form data
+
+Traditional form submission uses field names and values. JavaScript can inspect the same information with `FormData`:
+
+```js
+const form = document.querySelector("form");
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const data = new FormData(form);
+
+  console.log(data.get("email"));
+  console.log(data.getAll("skills"));
+});
+```
+
+For multiple checkboxes with the same name, `getAll()` is useful.
+
+# Constraint Validation API
+
+JavaScript can inspect native validity:
+
+```js
+const input = document.querySelector("#email");
+
+console.log(input.validity.valid);
+```
+
+Useful validity properties include:
+
+```text
+valueMissing
+typeMismatch
+tooLong
+tooShort
+patternMismatch
+rangeUnderflow
+rangeOverflow
+stepMismatch
+badInput
+valid
+invalid
+```
+
+You can also use:
+
+```js
+form.checkValidity();
+form.reportValidity();
+```
+
+`checkValidity()` returns a boolean. `reportValidity()` asks the browser to report invalid controls.
+
+# JavaScript submission
+
+```js
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const formData = new FormData(form);
+
+  const response = await fetch("/api/register", {
+    method: "POST",
+    body: formData
+  });
+
+  if (!response.ok) {
+    // Handle server failure.
+    return;
+  }
+
+  // Handle success.
+});
+```
+
+Only intercept normal submission when custom behavior is actually needed. Progressive enhancement starts with a useful HTML form and then adds JavaScript.
+
+# Accessible descriptions and errors
+
+A field can have additional help text:
+
+```html
+<label for="password">Password</label>
+<input
+  id="password"
+  name="password"
+  type="password"
+  aria-describedby="password-help"
+>
+<p id="password-help">Use at least 12 characters.</p>
+```
+
+An error can be associated with a field:
+
+```html
+<label for="email">Email address</label>
+<input
+  id="email"
+  name="email"
+  type="email"
+  aria-invalid="true"
+  aria-describedby="email-error"
+>
+<p id="email-error">Enter a valid email address.</p>
+```
+
+Use native semantics first. ARIA should add information when native HTML does not already provide what is needed.
+
+# Fieldsets and legends
+
+Use `<fieldset>` and `<legend>` to group related controls:
+
+```html
+<fieldset>
+  <legend>Contact preferences</legend>
+
+  <label><input type="radio" name="contact" value="email"> Email</label>
+  <label><input type="radio" name="contact" value="phone"> Phone</label>
+</fieldset>
+```
+
+This is especially important for radio groups and related sets of controls.
+
+# Keyboard accessibility
+
+A form should be completable without a mouse.
+
+Test:
+
+```text
+Tab
+Shift + Tab
+Space
+Arrow keys
+Enter
+```
+
+Check that focus order is logical, focus is visible, controls have understandable names, and errors can be discovered and corrected.
+
+A useful focus style:
+
+```css
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+```
+
+Do not remove focus indicators without providing a clear accessible replacement.
+
+# Responsive forms
+
+Forms should work on:
+
+```text
+Small phones
+Large phones
+Tablets
+Laptops
+Desktop monitors
+Zoomed interfaces
+Large text
+```
+
+Prefer flexible widths:
+
+```css
+.form-field {
+  width: 100%;
+  max-width: 40rem;
+}
+```
+
+Do not design only for one screenshot width.
+
+# Form states
+
+Plan for:
+
+```text
+Empty
+Focused
+Filled
+Invalid
+Valid
+Disabled
+Readonly
+Submitting
+Success
+Server error
+Network error
+```
+
+A production form needs more than its default state.
+
+# Client-side vs server-side validation
+
+Client validation improves usability:
+
+```text
+required
+email format
+length
+range
+pattern
+```
+
+Server validation provides the actual trust boundary.
+
+A malicious client can:
+
+```text
+Disable JavaScript
+Modify HTML
+Bypass native validation
+Send requests manually
+Change request values
+```
+
+Therefore:
+
+```text
+Client validation → user experience
+Server validation → correctness and security
+```
+
+# Validation vs sanitization
+
+Validation asks:
+
+```text
+Is this value acceptable?
+```
+
+Normalization/sanitization asks:
+
+```text
+How should this value be transformed or represented safely?
+```
+
+These are different operations. Do not blindly transform input and assume the result is valid.
+
+# Security considerations
+
+Forms accept untrusted data. Depending on the application, consider:
+
+```text
+XSS
+CSRF
+SQL injection
+Command injection
+File upload attacks
+Authentication attacks
+Authorization failures
+Rate abuse
+Oversized payloads
+```
+
+HTML alone cannot solve these problems.
+
+## CSRF
+
+State-changing requests may require CSRF protection depending on the authentication and request architecture. A token may be included in a form:
+
+```html
+<input type="hidden" name="csrfToken" value="...">
+```
+
+The server must securely generate and validate it. A hidden input alone is not CSRF protection.
+
+## Passwords
+
+Use appropriate autocomplete:
+
+```html
+<input
+  type="password"
+  name="password"
+  autocomplete="new-password"
+>
+```
+
+Passwords must be securely handled and hashed on the server using a modern password-hashing mechanism. Never store plaintext passwords.
+
+## Authentication and authorization
+
+Validation can establish that an email has a valid format. Authentication establishes identity. Authorization determines what that identity is allowed to do.
+
+Never use a form field such as:
+
+```html
+<input type="hidden" name="isAdmin" value="true">
+```
+
+as proof of authorization.
+
+# Progressive enhancement
+
+Start with:
+
+```text
+Semantic HTML
+Correct labels
+Correct names
+Native controls
+Native validation
+Server endpoint
+```
+
+Then enhance with:
+
+```text
+Live validation
+Async submission
+Loading states
+Inline errors
+Dynamic fields
+Improved feedback
+```
+
+Do not make JavaScript responsible for basic semantics that HTML already provides well.
+
+# Dynamic fields
+
+JavaScript can create controls:
+
+```js
+const input = document.createElement("input");
+input.type = "text";
+input.name = "skills";
+container.append(input);
+```
+
+Dynamic controls still need:
+
+```text
+Labels
+Unique IDs
+Correct names
+Validation
+Keyboard access
+Error handling
+Removal/reordering controls
+```
+
+Never create duplicate IDs.
+
+# Mobile input hints
+
+`inputmode` can suggest an appropriate virtual keyboard:
+
+```html
+<input type="text" inputmode="numeric" name="otp">
+```
+
+`enterkeyhint` can suggest the intended keyboard action:
+
+```html
+<input type="search" enterkeyhint="search">
+```
+
+These are hints, not validation mechanisms.
+
+# Real-world registration form
+
+```html
+<form action="/register" method="post">
+  <fieldset>
+    <legend>Create your account</legend>
+
+    <label for="name">Full name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      autocomplete="new-password"
+      minlength="12"
+      required
+    >
+    <p id="password-help">Use at least 12 characters.</p>
+
+    <label>
+      <input type="checkbox" name="terms" value="accepted" required>
+      I agree to the terms.
+    </label>
+
+    <button type="submit">Create account</button>
+  </fieldset>
+</form>
+```
+
+This is a frontend foundation. Authentication, authorization, password storage, rate limiting, CSRF defenses, and server validation belong to the application backend.
+
+# Production form checklist
+
+Before shipping, verify:
+
+```text
+Every meaningful field has a label
+IDs are unique
+Labels are associated correctly
+Names are meaningful
+Input types are appropriate
+Autocomplete is useful
+Required fields are intentional
+Validation messages explain recovery
+Focus is visible
+Keyboard navigation works
+Related controls are grouped
+Errors are not communicated only through color
+The form works at narrow widths
+Submit state is clear
+Duplicate submissions are considered
+Server validation exists
+Authorization is server-enforced
+CSRF protection is appropriate
+Uploads are validated
+Hidden fields are not trusted
+Sensitive information is handled correctly
+```
+
+# Debugging Lab 1 — Missing label
+
+Find the problem:
+
+```html
+<input type="email" placeholder="Email">
+```
+
+Rewrite it using an explicit label and explain why the placeholder alone is insufficient.
+
+# Debugging Lab 2 — Broken label association
+
+```html
+<label for="email">Email</label>
+<input id="user-email" name="email" type="email">
+```
+
+Identify and fix the mismatch.
+
+# Debugging Lab 3 — Accidental submission
+
+```html
+<form>
+  <button>Preview</button>
+</form>
+```
+
+The button should not submit. Fix it and explain the default behavior.
+
+# Debugging Lab 4 — Wrong input type
+
+```html
+<input type="number" name="phone">
+```
+
+Replace it with a better control and explain why.
+
+# Debugging Lab 5 — Untrusted hidden value
+
+```html
+<input type="hidden" name="role" value="admin">
+```
+
+Explain why the server must not use this value to grant administrator privileges.
+
+# Debugging Lab 6 — File upload
+
+```html
+<form action="/upload" method="post">
+  <input type="file" name="document">
+</form>
+```
+
+What encoding attribute is needed for traditional multipart file upload?
+
+# Debugging Lab 7 — Missing error relationship
+
+```html
+<input id="email" name="email" aria-invalid="true">
+<p>Email is invalid.</p>
+```
+
+Improve the markup so the error is programmatically associated with the field.
+
+# Debugging Lab 8 — Client validation as security
+
+```js
+if (form.checkValidity()) {
+  allowAdminAction();
+}
+```
+
+Explain why this is a security design error.
+
+# Practice: Fundamentals
+
+1. Create a contact form with name, email, message, and submit.
+2. Add explicit labels and meaningful `name` attributes.
+3. Add appropriate autocomplete values.
+4. Mark only genuinely required fields as required.
+5. Add useful placeholders without removing labels.
+6. Create examples of text, email, password, tel, url, search, number, date, and time.
+7. Explain why each input type is appropriate.
+
+# Practice: Selection controls
+
+8. Create a country select.
+9. Create a radio group for subscription plans.
+10. Create independent interest checkboxes.
+11. Create a multiple skills select.
+12. Group related controls with fieldset and legend.
+13. Add a disabled option and explain why it is unavailable.
+
+# Practice: Validation
+
+14. Create a required email field.
+15. Create a username with minimum and maximum lengths.
+16. Create a quantity with min, max, and step.
+17. Create a code using pattern.
+18. Create a password with a sensible minimum length.
+19. Test empty, invalid, boundary, and valid values.
+
+# Practice: JavaScript forms
+
+20. Listen for submit.
+21. Prevent default submission.
+22. Create FormData.
+23. Read one value with `get()`.
+24. Read multiple values with `getAll()`.
+25. Use `checkValidity()`.
+26. Use `reportValidity()`.
+27. Build a submitting state.
+28. Handle success, server failure, and network failure.
+
+# Practice: Accessibility
+
+29. Audit a form for missing labels.
+30. Complete the form using only a keyboard.
+31. Add visible `:focus-visible` styles.
+32. Add help text with `aria-describedby`.
+33. Add an accessible inline error.
+34. Build an error summary for a multi-field form.
+35. Test zoom and narrow viewport behavior.
+
+# Practice: Files
+
+36. Create a resume upload form.
+37. Add an image `accept` hint.
+38. Allow multiple files.
+39. Inspect selected files with JavaScript.
+40. Document server-side file validation requirements.
+
+# Practice: Real-world forms
+
+41. Build a login form.
+42. Build a registration form.
+43. Build a search form.
+44. Build a contact form.
+45. Build a profile-edit form.
+46. Build a checkout information form.
+
+# Output Prediction
+
+Predict before running.
+
+## Question 1
+
+```html
+<form>
+  <input name="email" type="email" required>
+  <button type="submit">Submit</button>
+</form>
+```
+
+What happens when the user submits an empty form?
+
+## Question 2
+
+```html
+<label for="email">Email</label>
+<input id="user-email" name="email" type="email">
+```
+
+Is the label correctly associated?
+
+## Question 3
+
+```html
+<form>
+  <button>Preview</button>
+</form>
+```
+
+What is the likely default behavior of the button?
+
+## Question 4
+
+```html
+<input type="number" name="phone">
+```
+
+Is this an appropriate phone-number control?
+
+## Question 5
+
+```js
+const data = new FormData(form);
+console.log(data.get("email"));
+```
+
+What determines whether the email value is available under that key?
+
+## Question 6
+
+```html
+<input type="hidden" name="role" value="admin">
+```
+
+Can the server safely assume the user is an administrator?
+
+## Question 7
+
+```html
+<input type="text" minlength="5">
+```
+
+What kind of validation does `minlength` provide?
+
+## Question 8
+
+```html
+<form method="get" action="/search">
+  <input name="q">
+</form>
+```
+
+Where is the submitted query represented?
+
+# Coding Challenge 1 — Accessible Registration
+
+Build a registration form containing:
+
+```text
+Full name
+Email
+Username
+Password
+Password confirmation
+Terms
+Submit
+```
+
+Requirements:
+
+```text
+Correct labels
+Autocomplete
+Native validation
+Accessible errors
+Keyboard support
+Responsive layout
+Loading state
+Success state
+Server-error state
+```
+
+# Coding Challenge 2 — Search interface
+
+Build a search form with:
+
+```text
+Search term
+Category
+Minimum price
+Maximum price
+Availability
+Sort order
+```
+
+Use meaningful field names and GET semantics. Make the resulting query understandable.
+
+# Coding Challenge 3 — Contact form
+
+Build a contact form with:
+
+```text
+Name
+Email
+Subject
+Message
+Contact preference
+Submit
+```
+
+Add validation, help text, inline errors, an error summary, success feedback, and keyboard testing.
+
+# Coding Challenge 4 — File upload
+
+Build a resume-upload form with:
+
+```text
+Name
+Email
+Resume
+Portfolio URL
+Submit
+```
+
+Use `multipart/form-data`, an appropriate file hint, URL validation, and accessible labels. Document every server-side security check.
+
+# Coding Challenge 5 — Multi-step form
+
+Create:
+
+```text
+Personal
+Account
+Preferences
+Review
+Submit
+```
+
+Support next/back navigation, validation per step, preserved values, progress indication, review, and recoverable errors.
+
+# Advanced Challenge — Form validation engine
+
+Create a reusable JavaScript validation layer supporting:
+
+```text
+Required
+Email
+Minimum length
+Maximum length
+Pattern
+Minimum number
+Maximum number
+Custom validation
+```
+
+Example configuration:
+
+```js
+const rules = {
+  email: { required: true, email: true },
+  username: { required: true, minLength: 3, maxLength: 30 }
+};
+```
+
+Return structured errors from the validation layer. Keep DOM rendering separate so the validation logic can be tested independently.
+
+# Advanced Challenge — Dynamic form builder
+
+Create a form builder that can add:
+
+```text
+Text
+Email
+Number
+Textarea
+Select
+Checkbox
+Radio group
+```
+
+Support label, name, required, placeholder, help text, options, validation, unique IDs, removal, reordering, preview, and export. Generate safe semantic HTML and do not inject untrusted values as raw HTML.
+
+# Advanced Challenge — Async submission state machine
+
+Model:
+
+```text
+idle → editing → validating → submitting → success
+                                      ↘ error → editing
+```
+
+Prevent duplicate requests, preserve entered values, expose useful error messages, and restore controls after failure.
+
+# Advanced Challenge — Accessible error system
+
+Build reusable error handling that:
+
+```text
+Identifies invalid fields
+Sets invalid state
+Displays field-level errors
+Associates errors with controls
+Creates an error summary
+Moves focus appropriately
+Preserves input
+```
+
+Test with keyboard navigation, zoom, mobile layouts, long error messages, and multiple errors.
+
+# Advanced Challenge — Production form audit
+
+Audit a real form for:
+
+```text
+Semantic structure
+Labels
+Names
+IDs
+Autocomplete
+Input types
+Validation
+Keyboard navigation
+Focus
+Error handling
+Responsive behavior
+Submission
+Security
+```
+
+For every problem document:
+
+```text
+Problem
+Severity
+User impact
+Technical cause
+Fix
+```
+
+# Final Project — Production Multi-Step Application Form
+
+Build a complete multi-step application form:
+
+```text
+Step 1 → Personal information
+Step 2 → Contact information
+Step 3 → Account information
+Step 4 → Preferences
+Step 5 → Review
+Step 6 → Submit
+```
+
+Include:
+
+```text
+Full name
+Email
+Phone
+Date of birth
+Country
+Username
+Password
+Password confirmation
+Preferred contact method
+Interests
+Profile image
+Additional information
+Terms agreement
+```
+
+Requirements:
+
+```text
+Semantic HTML
+Correct labels
+Unique IDs
+Meaningful names
+Autocomplete
+Appropriate input types
+Native validation
+Custom validation where necessary
+Accessible errors
+Fieldset/legend
+Visible focus
+Keyboard-only completion
+Responsive layout
+File-upload handling
+Loading state
+Success state
+Server-error state
+Network-error state
+Duplicate-submission protection
+```
+
+Then document the security boundary:
+
+```text
+Which rules are checked by HTML?
+Which rules are enhanced by JavaScript?
+Which rules are enforced by the server?
+Which values are untrusted?
+How is CSRF handled?
+How are uploaded files validated?
+How are passwords stored?
+How is authorization enforced?
+```
+
+Test:
+
+```text
+Empty submission
+Invalid email
+Short password
+Mismatched passwords
+Missing required selection
+Very long input
+Invalid file
+Large file
+Slow network
+Server failure
+Repeated submission
+Keyboard-only navigation
+Mobile viewport
+Zoomed interface
+Screen-reader-oriented navigation
+```
+
+The goal is not simply to create a form that submits. The goal is to create a form that is semantic, accessible, responsive, resilient to errors, and secure at the application level.
+
+<PracticeBox
+  title="Form fundamentals lab"
+  description="Build an accessible contact form using semantic HTML, labels, appropriate input types, native validation, grouping, and a clear submit action."
+  hint="Start with HTML semantics before adding CSS or JavaScript."
+/>
+
+<PracticeBox
+  title="Validation laboratory"
+  description="Create a registration form and test required fields, email validation, length constraints, numeric ranges, patterns, and useful error messages."
+  hint="Use native browser validation first; add JavaScript where custom behavior improves the experience."
+/>
+
+<PracticeBox
+  title="Accessibility audit"
+  description="Audit a form using keyboard-only interaction and screen-reader-oriented thinking. Record every label, focus, grouping, instruction, and error problem."
+  hint="A form is not finished when it only looks correct."
+/>
+
+<PracticeBox
+  title="Production security lab"
+  description="Separate HTML usability constraints, JavaScript enhancements, and server-enforced security rules for a realistic form."
+  hint="Assume every browser-side value can be modified by the client."
+/>
+
+<Quiz
+  question="What is the primary purpose of the name attribute on a form control?"
+  options={["It controls CSS", "It identifies the field in submitted form data", "It encrypts the value", "It creates the label"]}
+  answer={1}
+  explanation="The name identifies a form field in submitted data. id has a different role and is commonly used for label association."
+/>
+
+<Quiz
+  question="Why should placeholder text not be the only label?"
+  options={["Placeholders cannot contain text", "They disappear and do not provide persistent field identification", "Browsers do not support them", "They submit automatically"]}
+  answer={1}
+  explanation="A label persistently communicates the purpose of a control; a placeholder is supplemental hint text."
+/>
+
+<Quiz
+  question="Which control is appropriate for one choice from a group?"
+  options={["Checkboxes", "Radio buttons sharing a name", "Textarea", "Hidden input"]}
+  answer={1}
+  explanation="Radio buttons with the same name form a mutually exclusive choice group."
+/>
+
+<Quiz
+  question="Why is server-side validation necessary?"
+  options={["Browsers cannot validate", "Clients can bypass or modify browser-side validation", "CSS requires it", "Forms cannot submit otherwise"]}
+  answer={1}
+  explanation="Client-side validation improves usability, but clients can construct requests independently. The server must enforce important rules."
+/>
+
+<Quiz
+  question="Can a hidden input be trusted for authorization?"
+  options={["Yes", "Only on mobile", "No, clients can modify it", "Only if the name is secret"]}
+  answer={2}
+  explanation="Hidden fields are controlled by the client and are not a security boundary."
+/>
+
+<Quiz
+  question="Which button type is normally used for an action that should not submit the form?"
+  options={["submit", "button", "reset", "hidden"]}
+  answer={1}
+  explanation="type=button explicitly creates a non-submitting button."
+/>
+
+<Quiz
+  question="What does fieldset and legend provide?"
+  options={["Encryption", "A semantic group and its descriptive name", "Automatic validation", "A replacement for all labels"]}
+  answer={1}
+  explanation="fieldset groups related controls and legend names that group."
+/>
+
+<Quiz
+  question="What is the purpose of FormData?"
+  options={["CSS styling", "Representing and working with form field data", "Password hashing", "Authorization"]}
+  answer={1}
+  explanation="FormData provides an interface for representing form data and can be used to inspect or submit it."
+/>
+
+<TryIt title="Build and test an HTML form" />
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Create semantic HTML forms.
+- Associate labels correctly with controls.
+- Distinguish `id` and `name`.
+- Choose appropriate input types.
+- Use textarea, select, checkbox, radio, file, date, time, range, and color controls.
+- Group related controls with fieldset and legend.
+- Use required, min, max, step, minlength, maxlength, and pattern.
+- Use autocomplete appropriately.
+- Choose correct button types.
+- Understand GET and POST form submission.
+- Work with FormData.
+- Use native constraint validation.
+- Design accessible help and error messages.
+- Support keyboard users and visible focus.
+- Build responsive forms.
+- Understand disabled, readonly, and hidden controls.
+- Understand file-upload requirements.
+- Distinguish client-side validation from server-side validation.
+- Recognize major form security concerns.
+- Build progressively enhanced forms.
+- Design dynamic forms without losing accessibility.
+- Test realistic success and failure states.
+- Build production-oriented registration, search, contact, upload, and multi-step forms.
+
+# Next Lesson
+
+Continue to the next lesson in the HTML learning path and apply forms, validation, accessibility, and complete document structure together.
+'''

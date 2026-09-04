@@ -1,0 +1,5385 @@
+---
+title: "JavaScript Strings"
+description: "Learn JavaScript strings from the fundamentals to advanced text processing, searching, transforming, formatting, Unicode, template literals, regular expressions, and practical application development."
+---
+
+# JavaScript Strings
+
+Strings are one of the most commonly used data types in JavaScript.
+
+Whenever an application works with:
+
+```text
+Names
+Emails
+Passwords
+Messages
+URLs
+File paths
+Search queries
+Descriptions
+HTML content
+JSON
+API data
+User input
+```
+
+it is working with strings.
+
+For example:
+
+```js
+const name = "Anurag";
+const email = "anurag@example.com";
+const message = "Welcome to FullStack Academy!";
+```
+
+Understanding strings is therefore essential for frontend development, backend development, APIs, forms, validation, data processing, and application security.
+
+---
+
+# What Is a String?
+
+A string is a sequence of text characters.
+
+Examples:
+
+```js
+"Hello"
+"JavaScript"
+"Full Stack Development"
+"12345"
+"true"
+""
+```
+
+A string can contain:
+
+```text
+Letters
+Numbers
+Spaces
+Symbols
+Punctuation
+Unicode characters
+Emoji
+Escape sequences
+```
+
+For example:
+
+```js
+const message = "Hello, World!";
+```
+
+The value:
+
+```text
+Hello, World!
+```
+
+is a string.
+
+---
+
+# Creating Strings
+
+JavaScript provides three common string literal syntaxes:
+
+```text
+Single quotes
+Double quotes
+Template literals
+```
+
+---
+
+# Single Quotes
+
+```js
+const name = 'Alex';
+```
+
+---
+
+# Double Quotes
+
+```js
+const name = "Alex";
+```
+
+Both create strings.
+
+```js
+const first = 'JavaScript';
+const second = "JavaScript";
+
+console.log(first === second);
+```
+
+Output:
+
+```text
+true
+```
+
+The choice between single and double quotes is primarily a coding-style decision.
+
+What matters most is consistency.
+
+---
+
+# Template Literals
+
+Template literals use backticks:
+
+```js
+const name = `Alex`;
+```
+
+They become especially powerful when you need interpolation or multiline strings.
+
+For example:
+
+```js
+const name = "Alex";
+const age = 25;
+
+const message = `My name is ${name} and I am ${age} years old.`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+My name is Alex and I am 25 years old.
+```
+
+---
+
+# String Type
+
+Use `typeof` to determine whether a value is a string:
+
+```js
+const message = "Hello";
+
+console.log(typeof message);
+```
+
+Output:
+
+```text
+string
+```
+
+You can compare:
+
+```js
+typeof "JavaScript"
+```
+
+with:
+
+```js
+typeof 100
+```
+
+The results are:
+
+```text
+string
+number
+```
+
+---
+
+# Empty Strings
+
+An empty string contains no characters:
+
+```js
+const message = "";
+```
+
+Its length is:
+
+```js
+console.log(message.length);
+```
+
+Output:
+
+```text
+0
+```
+
+An empty string is still a string:
+
+```js
+console.log(typeof message);
+```
+
+Output:
+
+```text
+string
+```
+
+Do not confuse:
+
+```js
+""
+```
+
+with:
+
+```js
+null
+```
+
+or:
+
+```js
+undefined
+```
+
+They represent different values.
+
+---
+
+# String Length
+
+The `length` property returns the number of UTF-16 code units in a string.
+
+For ordinary ASCII text, this usually matches the number of visible characters.
+
+```js
+const language = "JavaScript";
+
+console.log(language.length);
+```
+
+Output:
+
+```text
+10
+```
+
+For example:
+
+```js
+const name = "Alex";
+
+console.log(name.length);
+```
+
+Output:
+
+```text
+4
+```
+
+---
+
+# Spaces Count Too
+
+Consider:
+
+```js
+const message = "Hello World";
+```
+
+The space is part of the string.
+
+Therefore:
+
+```js
+console.log(message.length);
+```
+
+includes the space in the count.
+
+Whitespace can include:
+
+```text
+Spaces
+Tabs
+Line breaks
+Other Unicode whitespace characters
+```
+
+This becomes important during validation and formatting.
+
+---
+
+# Strings Are Immutable
+
+JavaScript strings are immutable.
+
+That means an existing string value cannot be changed in place.
+
+Consider:
+
+```js
+let message = "Hello";
+
+message[0] = "Y";
+
+console.log(message);
+```
+
+The string does not become:
+
+```text
+Yello
+```
+
+Instead, the original string remains unchanged.
+
+To create a changed string, create a new string:
+
+```js
+message = "Y" + message.slice(1);
+
+console.log(message);
+```
+
+Output:
+
+```text
+Yello
+```
+
+---
+
+# Immutability and Variables
+
+Remember the difference between:
+
+```text
+Changing a variable
+```
+
+and:
+
+```text
+Changing a string value
+```
+
+This is allowed:
+
+```js
+let message = "Hello";
+
+message = "Hi";
+```
+
+The variable now refers to a different string.
+
+But the original string value:
+
+```text
+"Hello"
+```
+
+was not modified.
+
+Strings are immutable values.
+
+---
+
+# Accessing Characters
+
+You can access characters using bracket notation:
+
+```js
+const word = "JavaScript";
+
+console.log(word[0]);
+console.log(word[1]);
+```
+
+Output:
+
+```text
+J
+a
+```
+
+Indexes start at:
+
+```text
+0
+```
+
+So:
+
+```text
+JavaScript
+0123456789
+```
+
+---
+
+# String Indexing
+
+For:
+
+```js
+const word = "Hello";
+```
+
+the indexes are:
+
+```text
+H → 0
+e → 1
+l → 2
+l → 3
+o → 4
+```
+
+Therefore:
+
+```js
+console.log(word[0]);
+console.log(word[4]);
+```
+
+Output:
+
+```text
+H
+o
+```
+
+---
+
+# Accessing the Last Character
+
+You can use:
+
+```js
+const word = "JavaScript";
+
+console.log(word[word.length - 1]);
+```
+
+Output:
+
+```text
+t
+```
+
+This pattern is extremely common:
+
+```js
+string[string.length - 1]
+```
+
+Modern JavaScript also provides:
+
+```js
+string.at(-1)
+```
+
+For example:
+
+```js
+console.log(word.at(-1));
+```
+
+Output:
+
+```text
+t
+```
+
+---
+
+# The `at()` Method
+
+`at()` supports positive and negative indexes.
+
+```js
+const word = "JavaScript";
+
+console.log(word.at(0));
+console.log(word.at(-1));
+console.log(word.at(-2));
+```
+
+Output:
+
+```text
+J
+t
+p
+```
+
+Negative indexes count backward from the end.
+
+This is often more readable than:
+
+```js
+word[word.length - 1]
+```
+
+---
+
+# Invalid Indexes
+
+If an index does not exist:
+
+```js
+const word = "Hello";
+
+console.log(word[100]);
+```
+
+The result is:
+
+```text
+undefined
+```
+
+Similarly:
+
+```js
+console.log(word.at(100));
+```
+
+returns:
+
+```text
+undefined
+```
+
+---
+
+# Iterating Over Characters
+
+You can use a `for...of` loop:
+
+```js
+const word = "Hello";
+
+for (const character of word) {
+  console.log(character);
+}
+```
+
+Output:
+
+```text
+H
+e
+l
+l
+o
+```
+
+This is generally preferable when you want to iterate through Unicode code points rather than manually using numeric indexes.
+
+---
+
+# String Concatenation
+
+Strings can be combined using the `+` operator.
+
+```js
+const firstName = "Alex";
+const lastName = "Smith";
+
+const fullName = firstName + " " + lastName;
+
+console.log(fullName);
+```
+
+Output:
+
+```text
+Alex Smith
+```
+
+This is called string concatenation.
+
+---
+
+# Concatenating Many Values
+
+You can combine multiple strings:
+
+```js
+const firstName = "Alex";
+const lastName = "Smith";
+const role = "Developer";
+
+const profile =
+  firstName + " " +
+  lastName + " - " +
+  role;
+
+console.log(profile);
+```
+
+This works, but template literals are often easier to read.
+
+---
+
+# Template Literal Interpolation
+
+Use:
+
+```js
+`${expression}`
+```
+
+inside a template literal.
+
+Example:
+
+```js
+const name = "Alex";
+const age = 25;
+
+const message = `Name: ${name}, Age: ${age}`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Name: Alex, Age: 25
+```
+
+The expression inside `${}` is evaluated.
+
+---
+
+# Expressions Inside Template Literals
+
+You can use expressions:
+
+```js
+const price = 1000;
+const quantity = 3;
+
+const message = `Total: ${price * quantity}`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Total: 3000
+```
+
+You can call functions:
+
+```js
+function getName() {
+  return "Alex";
+}
+
+console.log(`Hello, ${getName()}!`);
+```
+
+Output:
+
+```text
+Hello, Alex!
+```
+
+---
+
+# Multiline Strings
+
+Template literals can span multiple lines.
+
+```js
+const message = `Hello Alex,
+Welcome to FullStack Academy.
+Start learning JavaScript today.`;
+
+console.log(message);
+```
+
+The line breaks are part of the string.
+
+This is useful for:
+
+```text
+Messages
+Templates
+Emails
+SQL-like text
+Generated content
+Multiline configuration
+```
+
+---
+
+# Escape Sequences
+
+Strings can contain special characters using escape sequences.
+
+Common examples include:
+
+```text
+\n → newline
+\t → tab
+\\ → backslash
+\' → single quote
+\" → double quote
+\` → backtick
+```
+
+Example:
+
+```js
+const message = "Hello\nWorld";
+
+console.log(message);
+```
+
+Output:
+
+```text
+Hello
+World
+```
+
+---
+
+# Newline Example
+
+```js
+const text = "Line 1\nLine 2\nLine 3";
+
+console.log(text);
+```
+
+Output:
+
+```text
+Line 1
+Line 2
+Line 3
+```
+
+---
+
+# Tab Example
+
+```js
+const text = "Name:\tAlex";
+
+console.log(text);
+```
+
+The tab creates spacing between:
+
+```text
+Name:
+```
+
+and:
+
+```text
+Alex
+```
+
+---
+
+# Quotes Inside Strings
+
+If you need a double quote inside a double-quoted string:
+
+```js
+const message = "He said \"Hello\"";
+```
+
+Or use single quotes:
+
+```js
+const message = 'He said "Hello"';
+```
+
+Or use a template literal:
+
+```js
+const message = `He said "Hello"`;
+```
+
+Choose the representation that keeps the text readable.
+
+---
+
+# Backticks Inside Template Literals
+
+A backtick inside a template literal needs escaping:
+
+```js
+const message = `Use \`const\` when a variable is not reassigned.`;
+```
+
+---
+
+# `String()` Conversion
+
+The `String()` function converts a value to a string.
+
+```js
+console.log(String(100));
+console.log(String(true));
+console.log(String(null));
+```
+
+Output:
+
+```text
+100
+true
+null
+```
+
+The results are strings.
+
+---
+
+# String Conversion with Concatenation
+
+When using `+` with a string, JavaScript can perform string concatenation.
+
+```js
+const age = 25;
+
+const message = "Age: " + age;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Age: 25
+```
+
+The number is converted as part of the concatenation operation.
+
+Be careful with mixed-type expressions because `+` can mean either numeric addition or string concatenation.
+
+---
+
+# The `String.raw()` Function
+
+Template literals can also be used with `String.raw()`.
+
+For example:
+
+```js
+const path = String.raw`C:\Users\Alex\Documents`;
+
+console.log(path);
+```
+
+`String.raw()` is useful when you want a template literal representation that preserves escape sequences more literally.
+
+It does not make JavaScript strings universally "raw"; it is specifically a tagged-template utility.
+
+---
+
+# Comparing Strings
+
+Strings can be compared using comparison operators.
+
+```js
+console.log("apple" === "apple");
+```
+
+Output:
+
+```text
+true
+```
+
+Different strings:
+
+```js
+console.log("apple" === "Apple");
+```
+
+Output:
+
+```text
+false
+```
+
+String comparison is case-sensitive.
+
+---
+
+# Strict Equality
+
+Prefer:
+
+```js
+===
+```
+
+for string equality.
+
+Example:
+
+```js
+const username = "Alex";
+
+console.log(username === "Alex");
+```
+
+Output:
+
+```text
+true
+```
+
+Avoid relying on loose equality:
+
+```js
+==
+```
+
+when strict comparison communicates the intended type clearly.
+
+---
+
+# Lexicographic Comparison
+
+Strings can be compared using:
+
+```js
+<
+>
+<=
+>=
+```
+
+These comparisons use JavaScript's string comparison rules based on UTF-16 code units.
+
+For example:
+
+```js
+console.log("apple" < "banana");
+```
+
+Result:
+
+```text
+true
+```
+
+Do not assume these comparisons always match natural-language dictionary ordering across every language.
+
+For locale-aware sorting, use `localeCompare()` or `Intl.Collator`.
+
+---
+
+# `localeCompare()`
+
+`localeCompare()` compares strings according to locale-sensitive rules.
+
+```js
+console.log("apple".localeCompare("banana"));
+```
+
+A negative result indicates that `"apple"` sorts before `"banana"` under the chosen comparison.
+
+The exact numeric result should not be relied upon beyond its sign:
+
+```text
+negative → before
+zero     → equivalent
+positive → after
+```
+
+---
+
+# Case-Insensitive Comparison
+
+A simple case-insensitive comparison can normalize both strings:
+
+```js
+const first = "JavaScript";
+const second = "javascript";
+
+console.log(
+  first.toLowerCase() === second.toLowerCase()
+);
+```
+
+Output:
+
+```text
+true
+```
+
+However, for internationalized applications, case conversion and comparison can have locale-specific considerations.
+
+---
+
+# `toUpperCase()`
+
+Converts letters to uppercase.
+
+```js
+const text = "hello world";
+
+console.log(text.toUpperCase());
+```
+
+Output:
+
+```text
+HELLO WORLD
+```
+
+The original string remains unchanged.
+
+```js
+const text = "hello";
+
+text.toUpperCase();
+
+console.log(text);
+```
+
+Output:
+
+```text
+hello
+```
+
+Because strings are immutable.
+
+---
+
+# `toLowerCase()`
+
+Converts letters to lowercase.
+
+```js
+const text = "HELLO WORLD";
+
+console.log(text.toLowerCase());
+```
+
+Output:
+
+```text
+hello world
+```
+
+Again, the original string is unchanged.
+
+---
+
+# `toLocaleUpperCase()`
+
+For locale-sensitive transformations, JavaScript provides:
+
+```js
+toLocaleUpperCase()
+```
+
+Example:
+
+```js
+const text = "hello";
+
+console.log(text.toLocaleUpperCase());
+```
+
+The method can accept a locale:
+
+```js
+text.toLocaleUpperCase("tr");
+```
+
+Locale-sensitive transformations matter for international applications.
+
+---
+
+# `toLocaleLowerCase()`
+
+Similarly:
+
+```js
+const text = "HELLO";
+
+console.log(text.toLocaleLowerCase());
+```
+
+You can provide a locale when appropriate.
+
+---
+
+# `trim()`
+
+`trim()` removes whitespace from both ends of a string.
+
+```js
+const username = "   Alex   ";
+
+console.log(username.trim());
+```
+
+Output:
+
+```text
+Alex
+```
+
+The original string remains unchanged.
+
+---
+
+# `trimStart()`
+
+Removes whitespace from the beginning.
+
+```js
+const text = "   Hello";
+
+console.log(text.trimStart());
+```
+
+Output:
+
+```text
+Hello
+```
+
+---
+
+# `trimEnd()`
+
+Removes whitespace from the end.
+
+```js
+const text = "Hello   ";
+
+console.log(text.trimEnd());
+```
+
+Output:
+
+```text
+Hello
+```
+
+---
+
+# Why Trimming Matters
+
+User input often contains accidental whitespace.
+
+For example:
+
+```js
+const email = "  alex@example.com  ";
+```
+
+Before validation:
+
+```js
+const normalizedEmail = email.trim();
+```
+
+Now the value is easier to process.
+
+However, do not blindly trim every type of user input.
+
+Whitespace can be meaningful in:
+
+```text
+Passwords
+Preformatted text
+Code
+Certain identifiers
+User-authored content
+```
+
+Normalization should match the application's requirements.
+
+---
+
+# `includes()`
+
+Checks whether a string contains another string.
+
+```js
+const message = "Welcome to JavaScript";
+
+console.log(message.includes("JavaScript"));
+```
+
+Output:
+
+```text
+true
+```
+
+If the substring is absent:
+
+```js
+console.log(message.includes("Python"));
+```
+
+Output:
+
+```text
+false
+```
+
+---
+
+# `startsWith()`
+
+Checks whether a string begins with another string.
+
+```js
+const url = "https://example.com";
+
+console.log(url.startsWith("https://"));
+```
+
+Output:
+
+```text
+true
+```
+
+This can be useful for basic prefix checks.
+
+Do not treat string prefix checks alone as complete security validation for URLs or other security-sensitive input.
+
+---
+
+# `endsWith()`
+
+Checks whether a string ends with a substring.
+
+```js
+const file = "photo.jpg";
+
+console.log(file.endsWith(".jpg"));
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+# Optional Position Arguments
+
+Several string methods accept a starting position.
+
+For example:
+
+```js
+const text = "JavaScript is powerful";
+
+console.log(text.includes("Script", 4));
+```
+
+The search begins from the specified position.
+
+Understanding optional parameters makes string methods much more flexible.
+
+---
+
+# `indexOf()`
+
+Returns the index of the first occurrence of a substring.
+
+```js
+const text = "JavaScript";
+
+console.log(text.indexOf("Script"));
+```
+
+Output:
+
+```text
+4
+```
+
+If the substring is not found:
+
+```js
+console.log(text.indexOf("Python"));
+```
+
+Output:
+
+```text
+-1
+```
+
+This `-1` result is important to remember.
+
+---
+
+# `lastIndexOf()`
+
+Returns the index of the last occurrence.
+
+```js
+const text = "banana";
+
+console.log(text.lastIndexOf("a"));
+```
+
+Output:
+
+```text
+5
+```
+
+---
+
+# `indexOf()` and Existence Checks
+
+You can write:
+
+```js
+if (text.indexOf("JavaScript") !== -1) {
+  console.log("Found");
+}
+```
+
+But when you only need to know whether a substring exists, prefer:
+
+```js
+if (text.includes("JavaScript")) {
+  console.log("Found");
+}
+```
+
+It communicates intent more clearly.
+
+---
+
+# `search()`
+
+`search()` searches a string using a regular expression.
+
+```js
+const text = "JavaScript";
+
+console.log(text.search(/Script/));
+```
+
+Output:
+
+```text
+4
+```
+
+If no match exists:
+
+```js
+console.log(text.search(/Python/));
+```
+
+Output:
+
+```text
+-1
+```
+
+Regular expressions will be introduced more deeply later in this lesson.
+
+---
+
+# `match()`
+
+`match()` returns information about regular-expression matches.
+
+```js
+const text = "JavaScript Java";
+
+const result = text.match(/Java/g);
+
+console.log(result);
+```
+
+Output:
+
+```text
+["Java", "Java"]
+```
+
+Without the global flag:
+
+```js
+console.log(text.match(/Java/));
+```
+
+the result contains detailed match information.
+
+---
+
+# `matchAll()`
+
+`matchAll()` returns an iterator containing all matches and their detailed information.
+
+Example:
+
+```js
+const text = "cat dog cat";
+
+const matches = text.matchAll(/cat/g);
+
+for (const match of matches) {
+  console.log(match[0], match.index);
+}
+```
+
+Output:
+
+```text
+cat 0
+cat 8
+```
+
+This is useful when you need both matched text and positional information.
+
+---
+
+# `replace()`
+
+`replace()` returns a new string with a replacement applied.
+
+```js
+const text = "Hello World";
+
+const result = text.replace("World", "JavaScript");
+
+console.log(result);
+```
+
+Output:
+
+```text
+Hello JavaScript
+```
+
+The original remains:
+
+```text
+Hello World
+```
+
+---
+
+# Replacing Only the First Match
+
+With a plain string search:
+
+```js
+const text = "cat cat cat";
+
+console.log(text.replace("cat", "dog"));
+```
+
+Output:
+
+```text
+dog cat cat
+```
+
+Only the first matching occurrence is replaced.
+
+---
+
+# Replacing All Matches
+
+Modern JavaScript provides:
+
+```js
+replaceAll()
+```
+
+Example:
+
+```js
+const text = "cat cat cat";
+
+console.log(text.replaceAll("cat", "dog"));
+```
+
+Output:
+
+```text
+dog dog dog
+```
+
+---
+
+# `replace()` with Regular Expressions
+
+A global regular expression can also replace all matching occurrences:
+
+```js
+const text = "cat cat cat";
+
+console.log(text.replace(/cat/g, "dog"));
+```
+
+Output:
+
+```text
+dog dog dog
+```
+
+`replaceAll()` is often clearer when the task is simply literal global replacement.
+
+---
+
+# Replacement Functions
+
+The replacement can be a function.
+
+```js
+const text = "10 20 30";
+
+const result = text.replace(
+  /\d+/g,
+  match => Number(match) * 2
+);
+
+console.log(result);
+```
+
+Output:
+
+```text
+20 40 60
+```
+
+This allows dynamic transformation of matched text.
+
+---
+
+# `substring()`
+
+`substring()` extracts part of a string.
+
+```js
+const text = "JavaScript";
+
+console.log(text.substring(0, 4));
+```
+
+Output:
+
+```text
+Java
+```
+
+The end index is exclusive.
+
+So:
+
+```text
+0 → included
+4 → excluded
+```
+
+---
+
+# `slice()`
+
+`slice()` also extracts part of a string.
+
+```js
+const text = "JavaScript";
+
+console.log(text.slice(0, 4));
+```
+
+Output:
+
+```text
+Java
+```
+
+The end index is exclusive.
+
+---
+
+# Negative `slice()` Indexes
+
+Unlike `substring()`, `slice()` supports negative indexes.
+
+```js
+const text = "JavaScript";
+
+console.log(text.slice(-6));
+```
+
+Output:
+
+```text
+Script
+```
+
+This makes `slice()` especially convenient for extracting content from the end.
+
+---
+
+# `substring()` vs `slice()`
+
+Important differences include:
+
+```text
+slice()
+- supports negative indexes
+- commonly preferred for predictable substring extraction
+
+substring()
+- treats negative values as 0
+- swaps start/end arguments when start > end
+```
+
+Example:
+
+```js
+const text = "JavaScript";
+
+console.log(text.slice(-6));
+console.log(text.substring(-6));
+```
+
+The results are different.
+
+Use `slice()` when negative indexes or clearer boundary behavior are useful.
+
+---
+
+# `substr()` and Legacy Code
+
+You may encounter:
+
+```js
+substr()
+```
+
+in older JavaScript code.
+
+It is a legacy/deprecated API and should generally not be used in new code.
+
+Prefer:
+
+```js
+slice()
+```
+
+or:
+
+```js
+substring()
+```
+
+depending on the required behavior.
+
+---
+
+# `split()`
+
+`split()` converts a string into an array.
+
+```js
+const text = "HTML,CSS,JavaScript";
+
+const technologies = text.split(",");
+
+console.log(technologies);
+```
+
+Output:
+
+```text
+["HTML", "CSS", "JavaScript"]
+```
+
+This is one of the most useful string methods.
+
+---
+
+# Splitting on Spaces
+
+```js
+const sentence = "Learn JavaScript today";
+
+const words = sentence.split(" ");
+
+console.log(words);
+```
+
+Output:
+
+```text
+["Learn", "JavaScript", "today"]
+```
+
+Be careful with repeated whitespace:
+
+```js
+"Learn   JavaScript"
+```
+
+A simple `" "` separator may produce empty entries.
+
+For flexible whitespace, consider a regular expression such as:
+
+```js
+sentence.trim().split(/\s+/);
+```
+
+---
+
+# Splitting Into Characters
+
+You can use:
+
+```js
+const word = "Hello";
+
+console.log(word.split(""));
+```
+
+Output:
+
+```text
+["H", "e", "l", "l", "o"]
+```
+
+For Unicode-aware character segmentation, however, `split("")` is not always sufficient because JavaScript strings are based on UTF-16 code units.
+
+For complex human-language text, consider `Array.from()`, `for...of`, or `Intl.Segmenter` depending on the exact requirement.
+
+---
+
+# Joining Arrays Back Into Strings
+
+The reverse operation is commonly performed with:
+
+```js
+join()
+```
+
+Example:
+
+```js
+const words = ["JavaScript", "is", "powerful"];
+
+const sentence = words.join(" ");
+
+console.log(sentence);
+```
+
+Output:
+
+```text
+JavaScript is powerful
+```
+
+The combination:
+
+```js
+split()
+```
+
+and:
+
+```js
+join()
+```
+
+is extremely useful for text transformations.
+
+---
+
+# Practical Text Transformation
+
+Convert:
+
+```text
+hello-world-javascript
+```
+
+to:
+
+```text
+hello world javascript
+```
+
+using:
+
+```js
+const text = "hello-world-javascript";
+
+const result = text
+  .split("-")
+  .join(" ");
+
+console.log(result);
+```
+
+---
+
+# `repeat()`
+
+Repeats a string a specified number of times.
+
+```js
+const line = "-".repeat(10);
+
+console.log(line);
+```
+
+Output:
+
+```text
+----------
+```
+
+Useful for:
+
+```text
+Separators
+Formatting
+Simple text generation
+Testing
+Padding-like output
+```
+
+---
+
+# `padStart()`
+
+Pads a string at the beginning until it reaches a specified length.
+
+```js
+const id = "42";
+
+console.log(id.padStart(5, "0"));
+```
+
+Output:
+
+```text
+00042
+```
+
+---
+
+# `padEnd()`
+
+Pads a string at the end.
+
+```js
+const code = "42";
+
+console.log(code.padEnd(5, "0"));
+```
+
+Output:
+
+```text
+42000
+```
+
+---
+
+# Practical Number Formatting with Padding
+
+Suppose an application displays invoice IDs:
+
+```js
+const id = 42;
+
+const invoiceId = String(id).padStart(6, "0");
+
+console.log(invoiceId);
+```
+
+Output:
+
+```text
+000042
+```
+
+This is useful for presentation.
+
+Remember that the result is still a string.
+
+---
+
+# `concat()`
+
+Strings provide a `concat()` method:
+
+```js
+const first = "Hello";
+const second = "World";
+
+console.log(first.concat(" ", second));
+```
+
+Output:
+
+```text
+Hello World
+```
+
+However, modern code generally uses:
+
+```js
++
+```
+
+or:
+
+```js
+template literals
+```
+
+because they are often easier to read.
+
+---
+
+# `normalize()`
+
+Unicode allows some visually equivalent text to be represented using different sequences.
+
+For example, accented characters can sometimes be represented as:
+
+```text
+a single precomposed character
+```
+
+or:
+
+```text
+a base character + combining mark
+```
+
+`normalize()` can help standardize these representations.
+
+Example:
+
+```js
+const first = "\u00E9";
+const second = "\u0065\u0301";
+
+console.log(first === second);
+```
+
+This may produce:
+
+```text
+false
+```
+
+Normalize them:
+
+```js
+console.log(
+  first.normalize("NFC") === second.normalize("NFC")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+Unicode normalization is important when comparing or storing international text.
+
+---
+
+# Unicode Basics
+
+JavaScript strings are sequences of UTF-16 code units.
+
+Many common characters occupy one code unit:
+
+```js
+const text = "A";
+
+console.log(text.length);
+```
+
+Output:
+
+```text
+1
+```
+
+But some Unicode characters, including many emoji, require two UTF-16 code units.
+
+For example:
+
+```js
+const emoji = "😀";
+
+console.log(emoji.length);
+```
+
+The result is:
+
+```text
+2
+```
+
+even though users generally perceive it as one character.
+
+This distinction is extremely important.
+
+---
+
+# Code Units vs Characters
+
+Consider:
+
+```js
+const emoji = "😀";
+
+console.log(emoji.length);
+```
+
+`length` reports UTF-16 code units.
+
+It does not always report the number of user-perceived characters.
+
+For many simple strings:
+
+```text
+code units ≈ visible characters
+```
+
+But this is not universally true.
+
+---
+
+# Iterating Unicode Code Points
+
+`for...of` iterates strings by Unicode code point.
+
+```js
+const emoji = "😀";
+
+for (const character of emoji) {
+  console.log(character);
+}
+```
+
+This treats the emoji as one iteration value.
+
+Similarly:
+
+```js
+console.log(Array.from(emoji).length);
+```
+
+returns:
+
+```text
+1
+```
+
+for this example.
+
+---
+
+# Unicode Code Points
+
+JavaScript provides:
+
+```js
+codePointAt()
+```
+
+Example:
+
+```js
+const emoji = "😀";
+
+console.log(emoji.codePointAt(0));
+```
+
+Output:
+
+```text
+128512
+```
+
+You can convert a Unicode code point back to a string:
+
+```js
+console.log(String.fromCodePoint(128512));
+```
+
+Output:
+
+```text
+😀
+```
+
+---
+
+# `charCodeAt()`
+
+`charCodeAt()` returns the UTF-16 code unit at an index.
+
+```js
+const text = "ABC";
+
+console.log(text.charCodeAt(0));
+```
+
+Output:
+
+```text
+65
+```
+
+For characters outside the Basic Multilingual Plane, `charCodeAt()` may return one half of a surrogate pair.
+
+Use `codePointAt()` when you need Unicode code-point semantics.
+
+---
+
+# `String.fromCharCode()`
+
+Converts UTF-16 code units to a string.
+
+```js
+console.log(String.fromCharCode(65));
+```
+
+Output:
+
+```text
+A
+```
+
+For Unicode code points beyond the range of a single UTF-16 code unit, use:
+
+```js
+String.fromCodePoint()
+```
+
+instead.
+
+---
+
+# `String.fromCodePoint()`
+
+Example:
+
+```js
+console.log(
+  String.fromCodePoint(128512)
+);
+```
+
+Output:
+
+```text
+😀
+```
+
+This is the appropriate API for Unicode code points.
+
+---
+
+# Grapheme Clusters
+
+A user-perceived character can sometimes consist of multiple Unicode code points.
+
+For example:
+
+```text
+emoji + skin tone modifier
+```
+
+or:
+
+```text
+letter + combining accent
+```
+
+Therefore:
+
+```text
+UTF-16 code units
+≠
+Unicode code points
+≠
+user-perceived characters
+```
+
+These are three different concepts.
+
+For sophisticated text processing, `Intl.Segmenter` can help segment text according to grapheme clusters.
+
+---
+
+# `Intl.Segmenter`
+
+Example:
+
+```js
+const segmenter = new Intl.Segmenter(
+  "en",
+  { granularity: "grapheme" }
+);
+
+const text = "hello";
+
+const segments = [...segmenter.segment(text)];
+
+console.log(segments.length);
+```
+
+For more complex Unicode text, grapheme segmentation is often more appropriate than relying on `.length`.
+
+---
+
+# String Objects vs Primitive Strings
+
+Most strings are primitive values:
+
+```js
+const text = "Hello";
+```
+
+JavaScript also allows:
+
+```js
+const text = new String("Hello");
+```
+
+This creates a String object wrapper.
+
+Avoid using `new String()` for ordinary string values.
+
+Prefer:
+
+```js
+const text = "Hello";
+```
+
+Primitive strings are simpler and behave as expected in normal application code.
+
+---
+
+# Boxing
+
+When you call a method on a primitive string:
+
+```js
+const text = "Hello";
+
+console.log(text.toUpperCase());
+```
+
+JavaScript can temporarily provide object-like behavior so the method can be accessed.
+
+This is sometimes described as **boxing**.
+
+You do not normally need to manually create wrapper objects.
+
+---
+
+# String Methods Return New Values
+
+Because strings are immutable:
+
+```js
+const text = "hello";
+
+const upper = text.toUpperCase();
+```
+
+creates another string value.
+
+The original remains:
+
+```text
+hello
+```
+
+while:
+
+```text
+upper
+```
+
+contains:
+
+```text
+HELLO
+```
+
+This pattern applies to most string transformation methods.
+
+---
+
+# Chaining String Methods
+
+String methods can be chained.
+
+```js
+const username = "   Alex Smith   ";
+
+const normalized = username
+  .trim()
+  .toLowerCase()
+  .replaceAll(" ", "-");
+
+console.log(normalized);
+```
+
+Output:
+
+```text
+alex-smith
+```
+
+Method chaining can make transformations concise.
+
+However, avoid chains that become so long that their behavior is difficult to understand or debug.
+
+---
+
+# Building a Slug
+
+A simple slug generator might use:
+
+```js
+function createSlug(title) {
+  return title
+    .trim()
+    .toLowerCase()
+    .replaceAll(" ", "-");
+}
+
+console.log(
+  createSlug("JavaScript Objects and Strings")
+);
+```
+
+Output:
+
+```text
+javascript-objects-and-strings
+```
+
+A production slug generator may require much more normalization, including punctuation, Unicode, duplicate separators, and locale considerations.
+
+---
+
+# Removing Extra Spaces
+
+A simple normalization:
+
+```js
+function normalizeSpaces(text) {
+  return text
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+console.log(
+  normalizeSpaces("  Hello    JavaScript   World  ")
+);
+```
+
+Output:
+
+```text
+Hello JavaScript World
+```
+
+This is useful for many forms of user input.
+
+---
+
+# Capitalizing a Word
+
+A simple helper:
+
+```js
+function capitalize(word) {
+  if (word.length === 0) {
+    return word;
+  }
+
+  return word[0].toUpperCase() +
+    word.slice(1).toLowerCase();
+}
+
+console.log(capitalize("jAVASCRIPT"));
+```
+
+Output:
+
+```text
+Javascript
+```
+
+Be aware that true title casing and language-aware capitalization can be more complicated than this simple helper.
+
+---
+
+# Formatting a Full Name
+
+```js
+function formatName(firstName, lastName) {
+  return `${firstName.trim()} ${lastName.trim()}`;
+}
+
+console.log(
+  formatName("  Alex  ", "  Smith  ")
+);
+```
+
+Output:
+
+```text
+Alex Smith
+```
+
+The exact normalization rules should be chosen based on application requirements.
+
+---
+
+# Counting Characters
+
+A basic ASCII-oriented character count:
+
+```js
+function countCharacters(text) {
+  return text.length;
+}
+```
+
+For Unicode code points:
+
+```js
+function countCodePoints(text) {
+  return [...text].length;
+}
+```
+
+For user-perceived characters:
+
+```js
+function countGraphemes(text) {
+  const segmenter = new Intl.Segmenter(
+    undefined,
+    { granularity: "grapheme" }
+  );
+
+  return [...segmenter.segment(text)].length;
+}
+```
+
+The correct definition of "character" depends on the problem.
+
+---
+
+# Counting Words
+
+A basic word counter:
+
+```js
+function countWords(text) {
+  const normalized = text.trim();
+
+  if (normalized === "") {
+    return 0;
+  }
+
+  return normalized.split(/\s+/).length;
+}
+
+console.log(
+  countWords("Learn JavaScript step by step")
+);
+```
+
+Output:
+
+```text
+5
+```
+
+For sophisticated natural-language processing, simple whitespace splitting may not be enough.
+
+---
+
+# Searching for a Word
+
+```js
+function containsWord(text, word) {
+  return text
+    .toLowerCase()
+    .includes(word.toLowerCase());
+}
+
+console.log(
+  containsWord("Learn JavaScript", "javascript")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+This is useful for basic search features.
+
+---
+
+# Extracting Initials
+
+```js
+function getInitials(name) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map(word => word[0].toUpperCase())
+    .join("");
+}
+
+console.log(getInitials("Alex Smith"));
+```
+
+Output:
+
+```text
+AS
+```
+
+This technique can be used for simple profile avatars and labels.
+
+---
+
+# Masking Sensitive Text
+
+Suppose an application needs to display a masked identifier.
+
+```js
+function maskAccount(number) {
+  return "*".repeat(
+    Math.max(0, number.length - 4)
+  ) + number.slice(-4);
+}
+
+console.log(maskAccount("1234567890"));
+```
+
+Output:
+
+```text
+******7890
+```
+
+Do not confuse display masking with actual security.
+
+Masking text in a UI does not secure the underlying sensitive value.
+
+---
+
+# Basic Email Normalization
+
+A basic normalization might be:
+
+```js
+function normalizeEmail(email) {
+  return email.trim().toLowerCase();
+}
+
+console.log(
+  normalizeEmail("  Alex@Example.COM ")
+);
+```
+
+Output:
+
+```text
+alex@example.com
+```
+
+Be careful:
+
+> Email address normalization can have provider- and specification-specific rules.
+
+Do not implement assumptions such as removing dots or plus-tags universally.
+
+---
+
+# Basic Email Validation
+
+A simple application-level check might be:
+
+```js
+function isLikelyEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+```
+
+This can catch obvious malformed input.
+
+It is not a complete implementation of every valid email address.
+
+For production systems, use validation appropriate to the application's requirements and verify addresses when actual ownership matters.
+
+---
+
+# Regular Expressions
+
+A regular expression describes a pattern used for searching, matching, splitting, or replacing text.
+
+Example:
+
+```js
+const pattern = /javascript/i;
+```
+
+The `i` flag makes the match case-insensitive.
+
+```js
+console.log(
+  pattern.test("I am learning JavaScript")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+Regular expressions are powerful, but they can become difficult to read.
+
+Use them when they provide a clear benefit.
+
+---
+
+# Regex Character Classes
+
+Common patterns include:
+
+```text
+\d → digit
+\w → word character
+\s → whitespace
+.  → many characters except line terminators
+```
+
+For example:
+
+```js
+console.log(/\d+/.test("Order 123"));
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+# Regex Anchors
+
+Common anchors:
+
+```text
+^ → beginning
+$ → end
+```
+
+Example:
+
+```js
+const pattern = /^\d+$/;
+
+console.log(pattern.test("12345"));
+```
+
+Output:
+
+```text
+true
+```
+
+But:
+
+```js
+console.log(pattern.test("123abc"));
+```
+
+returns:
+
+```text
+false
+```
+
+The anchors require the entire string to match the pattern.
+
+---
+
+# Regex Quantifiers
+
+Common quantifiers include:
+
+```text
++ → one or more
+* → zero or more
+? → zero or one
+{n} → exactly n
+{n,} → at least n
+{n,m} → between n and m
+```
+
+Example:
+
+```js
+/^\d{6}$/
+```
+
+matches exactly six digits.
+
+```js
+console.log(/^\d{6}$/.test("123456"));
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+# Regex Flags
+
+Common flags include:
+
+```text
+g → global
+i → case-insensitive
+m → multiline
+s → dotAll
+u → Unicode-aware matching
+y → sticky matching
+d → match indices
+```
+
+Not every regular expression needs every flag.
+
+Use only the flags required by the task.
+
+---
+
+# Regex Security
+
+Be careful with complex regular expressions on untrusted input.
+
+Some poorly designed patterns can cause excessive backtracking and performance problems.
+
+This can become a denial-of-service risk in server applications.
+
+Prefer:
+
+```text
+Simple patterns
+Bounded input lengths
+Well-tested expressions
+Explicit validation
+```
+
+Avoid unnecessarily complicated regex patterns.
+
+---
+
+# `test()`
+
+The `test()` method returns a boolean.
+
+```js
+const pattern = /^\d+$/;
+
+console.log(pattern.test("123"));
+```
+
+Output:
+
+```text
+true
+```
+
+This is useful when you only need to know whether a pattern matches.
+
+---
+
+# `exec()`
+
+`exec()` returns detailed match information.
+
+```js
+const pattern = /JavaScript/;
+
+const result = pattern.exec(
+  "I am learning JavaScript"
+);
+
+console.log(result[0]);
+console.log(result.index);
+```
+
+Output:
+
+```text
+JavaScript
+13
+```
+
+When no match exists, `exec()` returns:
+
+```text
+null
+```
+
+---
+
+# `replace()` with Capture Groups
+
+Regular expressions can capture parts of a match.
+
+Example:
+
+```js
+const text = "John Smith";
+
+const result = text.replace(
+  /^(\w+)\s+(\w+)$/,
+  "$2, $1"
+);
+
+console.log(result);
+```
+
+Output:
+
+```text
+Smith, John
+```
+
+The groups:
+
+```text
+$1 → John
+$2 → Smith
+```
+
+Capture groups are useful for structured text transformations.
+
+---
+
+# Named Capture Groups
+
+Modern JavaScript supports named capture groups.
+
+```js
+const pattern =
+  /^(?<first>\w+)\s+(?<last>\w+)$/;
+
+const result = pattern.exec("John Smith");
+
+console.log(result.groups.first);
+console.log(result.groups.last);
+```
+
+Output:
+
+```text
+John
+Smith
+```
+
+Named groups can make complex regular expressions easier to understand.
+
+---
+
+# Splitting with Regular Expressions
+
+You can split using a regex.
+
+```js
+const text = "HTML, CSS; JavaScript Python";
+
+const parts = text.split(/[,;]\s*|\s+/);
+
+console.log(parts);
+```
+
+For real parsing tasks, make the delimiter pattern carefully match the actual input format.
+
+---
+
+# String Search vs Regex
+
+Use ordinary string methods when the requirement is simple.
+
+For example:
+
+```js
+text.includes("JavaScript");
+```
+
+is usually clearer than:
+
+```js
+/JavaScript/.test(text);
+```
+
+Use regular expressions when the pattern itself matters.
+
+For example:
+
+```js
+/^\d{6}$/
+```
+
+expresses a structured six-digit pattern much more directly.
+
+---
+
+# Formatting Text Safely
+
+When displaying user-provided text in a web page, do not assume that a string is safe HTML.
+
+For example:
+
+```js
+const userInput = "<img src=x onerror=alert(1)>";
+```
+
+If inserted into an HTML context incorrectly, user input can become executable markup.
+
+Prefer APIs and frameworks that safely treat data as text rather than HTML.
+
+For example, with browser DOM APIs:
+
+```js
+element.textContent = userInput;
+```
+
+is generally safer than:
+
+```js
+element.innerHTML = userInput;
+```
+
+when the intention is to display plain text.
+
+String processing and output encoding are separate concerns.
+
+---
+
+# Strings and URLs
+
+URLs are strings at the JavaScript type level:
+
+```js
+const url = "https://example.com/products";
+```
+
+But for reliable URL parsing, prefer the `URL` API rather than manually splitting strings.
+
+For example:
+
+```js
+const url = new URL(
+  "https://example.com/products?id=101"
+);
+
+console.log(url.pathname);
+console.log(url.searchParams.get("id"));
+```
+
+This is much safer and more expressive than manually parsing:
+
+```text
+?
+&
+=
+```
+
+---
+
+# Strings and File Extensions
+
+A simple extension check:
+
+```js
+const fileName = "photo.jpg";
+
+console.log(fileName.endsWith(".jpg"));
+```
+
+However, production file validation should not rely solely on filename strings.
+
+Actual uploaded files should be validated using appropriate server-side mechanisms.
+
+---
+
+# Strings and Form Input
+
+Suppose:
+
+```js
+const input = "   JavaScript   ";
+```
+
+A common processing pipeline might be:
+
+```js
+const value = input.trim();
+```
+
+Then validate:
+
+```js
+if (value.length === 0) {
+  console.log("Value is required");
+}
+```
+
+Then process:
+
+```js
+const normalized = value.toLowerCase();
+```
+
+The exact pipeline depends on what the input represents.
+
+---
+
+# Do Not Normalize Blindly
+
+Suppose the user enters a password:
+
+```js
+const password = "  secret  ";
+```
+
+Automatically applying:
+
+```js
+password.trim();
+```
+
+changes the user's password.
+
+That may be incorrect.
+
+Different fields require different policies.
+
+For example:
+
+```text
+Email → often trim and normalize appropriately
+Search query → often normalize whitespace
+Password → usually preserve exactly what the user entered
+Display name → application-specific
+Code → preserve formatting
+```
+
+Good string handling begins with understanding the meaning of the data.
+
+---
+
+# Practical Text Pipeline
+
+A common transformation pipeline is:
+
+```text
+Raw input
+    ↓
+Trim if appropriate
+    ↓
+Normalize if appropriate
+    ↓
+Validate
+    ↓
+Transform
+    ↓
+Store or display
+```
+
+Example:
+
+```js
+function normalizeUsername(input) {
+  return input
+    .trim()
+    .toLowerCase();
+}
+```
+
+Then:
+
+```js
+const username = normalizeUsername("  Alex  ");
+
+console.log(username);
+```
+
+Output:
+
+```text
+alex
+```
+
+---
+
+# String Utility Library
+
+You can build reusable string utilities:
+
+```js
+function isBlank(text) {
+  return text.trim().length === 0;
+}
+
+function reverse(text) {
+  return [...text].reverse().join("");
+}
+
+function countWords(text) {
+  const normalized = text.trim();
+
+  if (normalized === "") {
+    return 0;
+  }
+
+  return normalized.split(/\s+/).length;
+}
+
+function createSlug(text) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+}
+```
+
+These functions can form the foundation of a small text utility module.
+
+---
+
+# Reversing a String
+
+For simple Unicode code-point-aware reversal:
+
+```js
+function reverse(text) {
+  return [...text].reverse().join("");
+}
+
+console.log(reverse("Hello"));
+```
+
+Output:
+
+```text
+olleH
+```
+
+Remember that even this does not guarantee correct reversal of every user-perceived grapheme cluster.
+
+For complex Unicode text, use grapheme segmentation.
+
+---
+
+# Palindrome Checker
+
+A simple palindrome checker:
+
+```js
+function isPalindrome(text) {
+  const normalized = text
+    .toLowerCase()
+    .replace(/\s+/g, "");
+
+  return normalized ===
+    [...normalized].reverse().join("");
+}
+
+console.log(isPalindrome("level"));
+```
+
+Output:
+
+```text
+true
+```
+
+For more advanced applications, define clearly how punctuation, accents, and Unicode should be treated.
+
+---
+
+# Character Frequency
+
+Count characters:
+
+```js
+function characterFrequency(text) {
+  const frequency = {};
+
+  for (const character of text) {
+    frequency[character] =
+      (frequency[character] || 0) + 1;
+  }
+
+  return frequency;
+}
+
+console.log(
+  characterFrequency("banana")
+);
+```
+
+Conceptually:
+
+```text
+b → 1
+a → 3
+n → 2
+```
+
+For advanced Unicode-aware frequency analysis, consider grapheme segmentation.
+
+---
+
+# Word Frequency
+
+```js
+function wordFrequency(text) {
+  const words = text
+    .toLowerCase()
+    .trim()
+    .split(/\s+/);
+
+  const frequency = {};
+
+  for (const word of words) {
+    if (word === "") {
+      continue;
+    }
+
+    frequency[word] =
+      (frequency[word] || 0) + 1;
+  }
+
+  return frequency;
+}
+```
+
+This is a useful exercise for combining strings, arrays, loops, and objects.
+
+---
+
+# Extracting Numbers
+
+You can use a regular expression:
+
+```js
+const text = "Order 123 costs 4500";
+
+const numbers = text.match(/\d+/g);
+
+console.log(numbers);
+```
+
+Output:
+
+```text
+["123", "4500"]
+```
+
+If numeric values are required:
+
+```js
+const numbers = (text.match(/\d+/g) || [])
+  .map(Number);
+```
+
+Result:
+
+```text
+[123, 4500]
+```
+
+---
+
+# Extracting Hashtags
+
+A simple example:
+
+```js
+const text = "Learning #JavaScript and #WebDevelopment";
+
+const hashtags =
+  text.match(/#[A-Za-z0-9_]+/g) || [];
+
+console.log(hashtags);
+```
+
+Output:
+
+```text
+["#JavaScript", "#WebDevelopment"]
+```
+
+Real social-media text can involve Unicode letters and much more complicated rules.
+
+---
+
+# Extracting Mentions
+
+A simple ASCII-oriented example:
+
+```js
+const text = "Hello @alex and @priya";
+
+const mentions =
+  text.match(/@[A-Za-z0-9_]+/g) || [];
+
+console.log(mentions);
+```
+
+Output:
+
+```text
+["@alex", "@priya"]
+```
+
+Again, production systems should define the exact allowed syntax.
+
+---
+
+# Parsing CSV-Like Text
+
+For very simple comma-separated values:
+
+```js
+const line = "Alex,25,Developer";
+
+const values = line.split(",");
+
+console.log(values);
+```
+
+Output:
+
+```text
+["Alex", "25", "Developer"]
+```
+
+But real CSV allows:
+
+```text
+Quoted commas
+Escaped quotes
+Newlines
+Different delimiters
+Encoding concerns
+```
+
+Therefore:
+
+> Do not build a complete CSV parser with `split(",")`.
+
+Use a proper CSV parser when the format is truly CSV.
+
+---
+
+# Template Literals for UI Messages
+
+Template literals are useful for generating messages:
+
+```js
+const user = "Alex";
+const course = "JavaScript";
+
+const message = `
+Hello ${user},
+
+Welcome to the ${course} course.
+
+Start your first lesson today!
+`;
+
+console.log(message);
+```
+
+This is useful for:
+
+```text
+Notifications
+Emails
+Reports
+UI messages
+Generated documents
+```
+
+---
+
+# Template Literals Are Not HTML Sanitizers
+
+Do not assume that this:
+
+```js
+const html = `<h1>${userInput}</h1>`;
+```
+
+is safe.
+
+Template literals only construct strings.
+
+They do not escape HTML or sanitize untrusted input.
+
+Security depends on how the resulting string is used.
+
+---
+
+# String Performance
+
+Strings are immutable.
+
+Repeatedly constructing very large strings in inefficient ways can increase memory usage.
+
+For ordinary application messages:
+
+```js
+const message = `Hello ${name}`;
+```
+
+is perfectly normal.
+
+For large-scale text processing, consider the application's data flow and avoid unnecessary repeated transformations.
+
+Do not optimize string code prematurely.
+
+Measure real performance problems before complicating the implementation.
+
+---
+
+# String Comparison and Internationalization
+
+Simple comparison:
+
+```js
+"z" > "a"
+```
+
+works according to JavaScript's comparison rules.
+
+But human language sorting can be different.
+
+For user-facing lists:
+
+```js
+const names = ["Émile", "Adam", "Zoë"];
+
+names.sort((a, b) =>
+  a.localeCompare(b)
+);
+```
+
+For repeated comparisons with the same locale/options, `Intl.Collator` can be more efficient and configurable:
+
+```js
+const collator = new Intl.Collator("en");
+
+names.sort((a, b) =>
+  collator.compare(a, b)
+);
+```
+
+Internationalized applications should use locale-aware tools when appropriate.
+
+---
+
+# `Intl.Collator`
+
+`Intl.Collator` provides locale-sensitive comparison.
+
+```js
+const collator = new Intl.Collator(
+  "en",
+  {
+    sensitivity: "base"
+  }
+);
+
+console.log(
+  collator.compare("JavaScript", "javascript")
+);
+```
+
+A result of:
+
+```text
+0
+```
+
+indicates equivalent ordering under the selected comparison settings.
+
+The exact behavior depends on locale and options.
+
+---
+
+# String Formatting with `Intl`
+
+For formatted numbers and dates, do not manually build every string.
+
+Use internationalization APIs.
+
+Example:
+
+```js
+const price = 75000;
+
+const formatted = new Intl.NumberFormat(
+  "en-IN",
+  {
+    style: "currency",
+    currency: "INR"
+  }
+).format(price);
+
+console.log(formatted);
+```
+
+This is an example of using JavaScript's internationalization facilities rather than manual string concatenation.
+
+---
+
+# Strings and Regular Expressions: Choosing the Right Tool
+
+Use:
+
+```js
+includes()
+```
+
+when you need simple substring existence.
+
+Use:
+
+```js
+startsWith()
+```
+
+for prefixes.
+
+Use:
+
+```js
+endsWith()
+```
+
+for suffixes.
+
+Use:
+
+```js
+indexOf()
+```
+
+when you need the position.
+
+Use:
+
+```js
+replace()
+```
+
+for simple replacement.
+
+Use:
+
+```js
+replaceAll()
+```
+
+for literal global replacement.
+
+Use:
+
+```js
+match()
+```
+
+or:
+
+```js
+matchAll()
+```
+
+for regex matching.
+
+Use regular expressions when the pattern itself is meaningful.
+
+---
+
+# Common String Mistakes
+
+## Mistake 1: Forgetting Immutability
+
+Incorrect assumption:
+
+```js
+const text = "hello";
+
+text.toUpperCase();
+
+console.log(text);
+```
+
+Output remains:
+
+```text
+hello
+```
+
+Correct:
+
+```js
+const text = "hello";
+
+const upper = text.toUpperCase();
+
+console.log(upper);
+```
+
+---
+
+## Mistake 2: Confusing Index and Length
+
+For:
+
+```js
+const text = "Hello";
+```
+
+length is:
+
+```text
+5
+```
+
+but the last valid index is:
+
+```text
+4
+```
+
+Therefore:
+
+```js
+text[text.length]
+```
+
+is:
+
+```text
+undefined
+```
+
+Use:
+
+```js
+text[text.length - 1]
+```
+
+or:
+
+```js
+text.at(-1)
+```
+
+---
+
+## Mistake 3: Case Sensitivity
+
+```js
+"JavaScript".includes("javascript")
+```
+
+returns:
+
+```text
+false
+```
+
+If case-insensitive matching is required, normalize carefully:
+
+```js
+"JavaScript".toLowerCase()
+  .includes("javascript".toLowerCase());
+```
+
+---
+
+## Mistake 4: Assuming `length` Counts Visible Characters
+
+```js
+console.log("😀".length);
+```
+
+can produce:
+
+```text
+2
+```
+
+because the string contains two UTF-16 code units.
+
+---
+
+## Mistake 5: Treating `split(",")` as a CSV Parser
+
+```js
+line.split(",");
+```
+
+works only for very simple comma-separated text.
+
+Real CSV can contain quoted commas.
+
+---
+
+## Mistake 6: Blindly Trimming Passwords
+
+Do not automatically:
+
+```js
+password = password.trim();
+```
+
+unless that behavior is explicitly part of the application's password policy.
+
+---
+
+# Debugging Challenge 1
+
+What does this print?
+
+```js
+const text = "JavaScript";
+
+console.log(text[text.length]);
+```
+
+Answer:
+
+```text
+undefined
+```
+
+Why?
+
+The indexes are:
+
+```text
+0 through 9
+```
+
+while:
+
+```js
+text.length
+```
+
+is:
+
+```text
+10
+```
+
+The correct last index is:
+
+```js
+text.length - 1
+```
+
+---
+
+# Debugging Challenge 2
+
+What is wrong here?
+
+```js
+const text = "hello";
+
+text.toUpperCase();
+
+console.log(text);
+```
+
+The code does not mutate the string.
+
+Correct:
+
+```js
+const upper = text.toUpperCase();
+
+console.log(upper);
+```
+
+---
+
+# Debugging Challenge 3
+
+Why does this return `false`?
+
+```js
+const role = "Developer";
+
+console.log(role.includes("developer"));
+```
+
+Because string searches are case-sensitive.
+
+If the application requires case-insensitive matching:
+
+```js
+console.log(
+  role.toLowerCase().includes("developer")
+);
+```
+
+---
+
+# Debugging Challenge 4
+
+Find the problem:
+
+```js
+const emoji = "😀";
+
+console.log(emoji.length === 1);
+```
+
+The assumption that `.length` always equals the number of visible characters is incorrect.
+
+JavaScript `.length` counts UTF-16 code units.
+
+For this emoji:
+
+```js
+console.log([...emoji].length);
+```
+
+returns:
+
+```text
+1
+```
+
+---
+
+# Debugging Challenge 5
+
+Find the problem:
+
+```js
+const username = "   Alex   ";
+
+if (username.length === 0) {
+  console.log("Username required");
+}
+```
+
+A whitespace-only input is not detected.
+
+A better check is:
+
+```js
+if (username.trim().length === 0) {
+  console.log("Username required");
+}
+```
+
+Only use trimming when it matches the field's intended semantics.
+
+---
+
+# Practical String Exercise 1
+
+Create:
+
+```js
+const sentence =
+  "JavaScript is powerful and JavaScript is popular";
+```
+
+Perform:
+
+```text
+1. Find its length.
+2. Find the first occurrence of "JavaScript".
+3. Find the last occurrence of "JavaScript".
+4. Check whether it contains "powerful".
+5. Replace the first "JavaScript".
+6. Replace every "JavaScript".
+7. Convert the sentence to uppercase.
+8. Convert it to lowercase.
+```
+
+---
+
+# Practical String Exercise 2
+
+Create a function:
+
+```js
+createSlug(title)
+```
+
+Requirements:
+
+```text
+Trim surrounding whitespace
+Convert to lowercase
+Replace sequences of whitespace with -
+Remove unnecessary punctuation
+Avoid repeated hyphens
+```
+
+Example:
+
+```text
+"  Learn JavaScript: From Zero to Advanced!  "
+```
+
+Expected:
+
+```text
+learn-javascript-from-zero-to-advanced
+```
+
+---
+
+# Practical String Exercise 3
+
+Create:
+
+```js
+countWords(text)
+```
+
+Requirements:
+
+```text
+Empty input → 0
+Leading spaces → ignored
+Trailing spaces → ignored
+Multiple spaces → treated as one separator
+```
+
+Test:
+
+```text
+"   JavaScript    is    powerful   "
+```
+
+Expected:
+
+```text
+3
+```
+
+---
+
+# Practical String Exercise 4
+
+Create:
+
+```js
+reverseWords(sentence)
+```
+
+Example:
+
+```text
+"JavaScript is powerful"
+```
+
+Expected:
+
+```text
+"powerful is JavaScript"
+```
+
+Do not reverse the characters inside each word.
+
+---
+
+# Practical String Exercise 5
+
+Create:
+
+```js
+isPalindrome(text)
+```
+
+Test:
+
+```text
+level
+madam
+racecar
+hello
+```
+
+Then improve it to handle spaces:
+
+```text
+"never odd or even"
+```
+
+Define clearly whether punctuation and capitalization should be ignored.
+
+---
+
+# Practical String Exercise 6
+
+Create:
+
+```js
+characterFrequency(text)
+```
+
+Return an object containing each character and its frequency.
+
+For:
+
+```text
+banana
+```
+
+produce:
+
+```js
+{
+  b: 1,
+  a: 3,
+  n: 2
+}
+```
+
+Then extend the function to:
+
+```text
+Ignore spaces
+Ignore case
+Handle Unicode code points
+```
+
+---
+
+# Practical String Exercise 7
+
+Create:
+
+```js
+maskEmail(email)
+```
+
+Example:
+
+```text
+alex@example.com
+```
+
+Possible output:
+
+```text
+a***@example.com
+```
+
+Requirements:
+
+```text
+Preserve the domain
+Mask most of the local part
+Handle short local parts
+Handle invalid input gracefully
+```
+
+Think carefully about privacy and what information should remain visible.
+
+---
+
+# Practical String Exercise 8
+
+Create:
+
+```js
+extractNumbers(text)
+```
+
+For:
+
+```text
+"Orders: 120, 450 and 980"
+```
+
+return:
+
+```js
+[120, 450, 980]
+```
+
+Use:
+
+```js
+match()
+```
+
+and appropriate conversion.
+
+---
+
+# Practical String Exercise 9
+
+Create:
+
+```js
+normalizeText(text)
+```
+
+It should:
+
+```text
+Trim whitespace
+Collapse repeated whitespace
+Convert to lowercase
+```
+
+Example:
+
+```text
+"  Hello     JAVASCRIPT   World "
+```
+
+Expected:
+
+```text
+"hello javascript world"
+```
+
+---
+
+# Practical String Exercise 10
+
+Create:
+
+```js
+formatName(fullName)
+```
+
+Input:
+
+```text
+"   aLEX    pANDIT   "
+```
+
+Output:
+
+```text
+"Alex Pandit"
+```
+
+Support names containing multiple words.
+
+Consider whether the chosen capitalization algorithm works correctly for every language.
+
+---
+
+# PracticeBox: String Fundamentals Lab
+
+<PracticeBox
+  title="String fundamentals laboratory"
+  description="Create a text-analysis utility that reports string length, first character, last character, word count, and whether selected terms are present."
+  hint="Use length, at(), trim(), split(), includes(), and clear helper functions. Test empty and whitespace-only input."
+/>
+
+---
+
+# PracticeBox: String Transformation Lab
+
+<PracticeBox
+  title="Build a text transformation pipeline"
+  description="Create reusable functions for trimming, whitespace normalization, case conversion, slug creation, and text formatting."
+  hint="Keep each function focused. Then compose them into a predictable transformation pipeline."
+/>
+
+---
+
+# PracticeBox: Unicode Laboratory
+
+<PracticeBox
+  title="Explore Unicode strings"
+  description="Compare UTF-16 length, code-point iteration, Array.from(), codePointAt(), and grapheme segmentation using normal text, accented characters, and emoji."
+  hint="Do not assume that JavaScript string length equals the number of visible characters."
+/>
+
+---
+
+# PracticeBox: Regular Expression Laboratory
+
+<PracticeBox
+  title="Build a pattern matching toolkit"
+  description="Create small validators and extractors for numbers, usernames, hashtags, mentions, and simple identifiers."
+  hint="Start with simple expressions. Anchor patterns when the entire string must match and test edge cases."
+/>
+
+---
+
+# PracticeBox: Search Utility Lab
+
+<PracticeBox
+  title="Build a case-insensitive search utility"
+  description="Create a function that searches an array of strings or objects using normalized text and returns matching results."
+  hint="Decide whether the search should be case-sensitive, accent-sensitive, prefix-based, or substring-based before writing the implementation."
+/>
+
+---
+
+# PracticeBox: String Security Lab
+
+<PracticeBox
+  title="Safe text rendering challenge"
+  description="Experiment with displaying user-provided strings as text versus HTML and explain why template literals do not sanitize untrusted input."
+  hint="Use textContent for plain text output and treat HTML insertion as a separate security-sensitive operation."
+/>
+
+---
+
+# Knowledge Check
+
+<Quiz
+  question="What is a JavaScript string?"
+  options={[
+    "A mutable collection of numbers",
+    "A sequence of text represented as a JavaScript primitive value",
+    "Only a sequence of ASCII characters",
+    "An array of objects"
+  ]}
+  answer={1}
+  explanation="A string is a primitive text value represented internally using UTF-16 code units."
+/>
+
+<Quiz
+  question="Which syntax creates a template literal?"
+  options={[
+    '"Hello"',
+    "'Hello'",
+    "`Hello`",
+    "/Hello/"
+  ]}
+  answer={2}
+  explanation="Template literals use backticks."
+/>
+
+<Quiz
+  question="What does string immutability mean?"
+  options={[
+    "String variables cannot be reassigned",
+    "Existing string values cannot be modified in place",
+    "Strings cannot be compared",
+    "Strings cannot contain spaces"
+  ]}
+  answer={1}
+  explanation="String operations return new string values instead of changing an existing string in place."
+/>
+
+<Quiz
+  question="What is the index of the first character in a string?"
+  options={[
+    "0",
+    "1",
+    "-1",
+    "It depends on the string"
+  ]}
+  answer={0}
+  explanation="JavaScript string indexes start at 0."
+/>
+
+<Quiz
+  question="What does at(-1) return?"
+  options={[
+    "The first character",
+    "The last character",
+    "The string length",
+    "undefined for every string"
+  ]}
+  answer={1}
+  explanation="Negative indexes with at() count from the end, so -1 refers to the last code point."
+/>
+
+<Quiz
+  question="What does includes() return?"
+  options={[
+    "A new array",
+    "A boolean indicating whether the substring is found",
+    "The substring itself",
+    "The string length"
+  ]}
+  answer={1}
+  explanation="includes() returns true or false."
+/>
+
+<Quiz
+  question="What does indexOf() return when a substring is not found?"
+  options={[
+    "0",
+    "null",
+    "-1",
+    "undefined"
+  ]}
+  answer={2}
+  explanation="indexOf() returns -1 when the requested substring is not found."
+/>
+
+<Quiz
+  question="What does replace() return?"
+  options={[
+    "The original string modified in place",
+    "A new string with the replacement applied",
+    "An array",
+    "A boolean"
+  ]}
+  answer={1}
+  explanation="Strings are immutable, so replace() returns a new string."
+/>
+
+<Quiz
+  question="How can you replace every literal occurrence of a substring?"
+  options={[
+    "replaceAll()",
+    "replaceFirst()",
+    "deleteAll()",
+    "changeAll()"
+  ]}
+  answer={0}
+  explanation="replaceAll() performs literal global replacement."
+/>
+
+<Quiz
+  question="What does split() return?"
+  options={[
+    "A number",
+    "A boolean",
+    "An array",
+    "A regular expression"
+  ]}
+  answer={2}
+  explanation="split() divides a string and returns an array of substrings."
+/>
+
+<Quiz
+  question="Which method removes whitespace from both ends of a string?"
+  options={[
+    "clean()",
+    "trim()",
+    "strip()",
+    "removeSpaces()"
+  ]}
+  answer={1}
+  explanation="trim() removes whitespace from both the beginning and end."
+/>
+
+<Quiz
+  question="What does toUpperCase() do?"
+  options={[
+    "Mutates the original string",
+    "Returns a new uppercase string",
+    "Converts the string into an array",
+    "Removes spaces"
+  ]}
+  answer={1}
+  explanation="Strings are immutable, so toUpperCase() returns a new string."
+/>
+
+<Quiz
+  question="Why can '😀'.length produce 2?"
+  options={[
+    "Emoji are always counted twice by every language",
+    "JavaScript string length counts UTF-16 code units",
+    "The emoji contains two visible characters",
+    "length is broken"
+  ]}
+  answer={1}
+  explanation="Many emoji use a surrogate pair consisting of two UTF-16 code units."
+/>
+
+<Quiz
+  question="Which construct iterates a string by Unicode code points?"
+  options={[
+    "for...of",
+    "for...in only",
+    "Object.keys()",
+    "JSON.stringify()"
+  ]}
+  answer={0}
+  explanation="for...of over a string iterates its Unicode code points."
+/>
+
+<Quiz
+  question="What does normalize() help with?"
+  options={[
+    "Converting strings into numbers",
+    "Standardizing certain Unicode representations",
+    "Removing all whitespace",
+    "Creating arrays"
+  ]}
+  answer={1}
+  explanation="Unicode normalization can make canonically equivalent sequences use a consistent representation."
+/>
+
+<Quiz
+  question="Which method is useful for locale-aware string comparison?"
+  options={[
+    "localeCompare()",
+    "compareText()",
+    "sortString()",
+    "localeEqual()"
+  ]}
+  answer={0}
+  explanation="localeCompare() performs locale-sensitive string comparison."
+/>
+
+<Quiz
+  question="What does a regular expression describe?"
+  options={[
+    "Only a number",
+    "A text-matching pattern",
+    "A database table",
+    "A JavaScript class"
+  ]}
+  answer={1}
+  explanation="Regular expressions describe patterns used for matching, searching, splitting, and replacing text."
+/>
+
+<Quiz
+  question="What does the ^ regex anchor generally represent?"
+  options={[
+    "End of the string",
+    "Beginning of the string",
+    "A digit",
+    "A space"
+  ]}
+  answer={1}
+  explanation="^ is commonly used as a beginning-of-string anchor."
+/>
+
+<Quiz
+  question="What does the $ regex anchor generally represent?"
+  options={[
+    "Beginning of the string",
+    "End of the string",
+    "A digit",
+    "Any character"
+  ]}
+  answer={1}
+  explanation="$ is commonly used as an end-of-string anchor."
+/>
+
+<Quiz
+  question="Why is element.textContent generally safer than element.innerHTML for displaying untrusted plain text?"
+  options={[
+    "textContent automatically converts text into CSS",
+    "textContent treats the value as text rather than parsing it as HTML",
+    "innerHTML cannot display strings",
+    "textContent encrypts the value"
+  ]}
+  answer={1}
+  explanation="When the intent is plain text, textContent avoids interpreting the string as HTML markup."
+/>
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+const text = "JavaScript";
+
+console.log(text.length);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+const text = "Hello";
+
+console.log(text.at(-1));
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+const text = "hello";
+
+text.toUpperCase();
+
+console.log(text);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+const text = "cat cat cat";
+
+console.log(text.replace("cat", "dog"));
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+const text = "cat cat cat";
+
+console.log(text.replaceAll("cat", "dog"));
+```
+
+What is printed?
+
+---
+
+## Question 6
+
+```js
+const text = "JavaScript";
+
+console.log(text.includes("script"));
+```
+
+What is printed?
+
+---
+
+## Question 7
+
+```js
+const text = "JavaScript";
+
+console.log(text.slice(-6));
+```
+
+What is printed?
+
+---
+
+## Question 8
+
+```js
+const text = "A,B,C";
+
+console.log(text.split(",").length);
+```
+
+What is printed?
+
+---
+
+## Question 9
+
+```js
+const text = "42";
+
+console.log(text.padStart(5, "0"));
+```
+
+What is printed?
+
+---
+
+## Question 10
+
+```js
+const emoji = "😀";
+
+console.log([...emoji].length);
+```
+
+What is printed?
+
+---
+
+# Debugging Tasks
+
+## Debugging Task 1: String Immutability
+
+Fix:
+
+```js
+let title = "javascript";
+
+title.toUpperCase();
+
+console.log(title);
+```
+
+The intended output is:
+
+```text
+JAVASCRIPT
+```
+
+---
+
+## Debugging Task 2: Last Character
+
+Fix:
+
+```js
+const word = "JavaScript";
+
+console.log(word[word.length]);
+```
+
+The program should print:
+
+```text
+t
+```
+
+---
+
+## Debugging Task 3: Case-Insensitive Search
+
+Fix:
+
+```js
+const role = "Frontend Developer";
+
+if (role.includes("frontend")) {
+  console.log("Matched");
+}
+```
+
+The program should match regardless of capitalization.
+
+---
+
+## Debugging Task 4: Whitespace Validation
+
+Fix:
+
+```js
+const username = "     ";
+
+if (username.length === 0) {
+  console.log("Username required");
+}
+```
+
+Whitespace-only input should be rejected.
+
+---
+
+## Debugging Task 5: Unicode Length
+
+This program assumes `.length` counts visible characters:
+
+```js
+function visibleCharacterCount(text) {
+  return text.length;
+}
+```
+
+Improve it for Unicode code points, then discuss why code points still do not always equal user-perceived characters.
+
+---
+
+## Debugging Task 6: Incorrect CSV Parsing
+
+A developer writes:
+
+```js
+const line = 'Alex,"New Delhi, India",25';
+
+const values = line.split(",");
+
+console.log(values);
+```
+
+Explain why the result is not a correct CSV parse.
+
+Do not simply patch the split expression.
+
+Explain why a real CSV parser is needed for complete CSV support.
+
+---
+
+# Mini Project: Text Analyzer
+
+Build a text-analysis application.
+
+The application receives:
+
+```js
+const text = `
+JavaScript is powerful.
+JavaScript is flexible.
+Learning JavaScript requires practice.
+`;
+```
+
+Implement:
+
+```text
+getCharacterCount()
+getCodePointCount()
+getWordCount()
+getSentenceCount()
+getLineCount()
+getUniqueWords()
+getWordFrequency()
+findLongestWord()
+findShortestWord()
+containsWord()
+search()
+```
+
+Generate a report:
+
+```text
+Characters:
+Code points:
+Words:
+Sentences:
+Lines:
+Unique words:
+Longest word:
+Shortest word:
+```
+
+Then extend the project to:
+
+```text
+Ignore case
+Ignore punctuation
+Normalize whitespace
+Show top 10 words
+Search for a phrase
+Highlight matched terms
+```
+
+---
+
+# Mini Project: Username Generator
+
+Build:
+
+```js
+createUsername(fullName)
+```
+
+Requirements:
+
+```text
+Trim whitespace
+Normalize case
+Split words
+Use meaningful parts of the name
+Remove unsupported characters
+Avoid duplicate separators
+```
+
+Example:
+
+```text
+"  Alex Pandit  "
+```
+
+could produce:
+
+```text
+alex.pandit
+```
+
+Then add:
+
+```text
+Username length limits
+Reserved usernames
+Duplicate username handling
+Random suffix generation
+Unicode considerations
+Validation
+```
+
+---
+
+# Mini Project: Slug Generator
+
+Build a production-oriented slug utility.
+
+Input:
+
+```text
+"  JavaScript: From Beginner to Advanced!  "
+```
+
+Expected:
+
+```text
+javascript-from-beginner-to-advanced
+```
+
+Requirements:
+
+```text
+Trim
+Normalize case
+Normalize whitespace
+Remove or transform punctuation
+Collapse repeated separators
+Remove leading separators
+Remove trailing separators
+Handle Unicode
+Handle empty input
+```
+
+Then test:
+
+```text
+"Hello, World!"
+"   Multiple     Spaces   "
+"JavaScript & Web Development"
+""
+"😀 JavaScript 😀"
+"Crème brûlée"
+```
+
+Decide explicitly how your slug generator should handle Unicode.
+
+---
+
+# Mini Project: Form Input Normalizer
+
+Create a utility that accepts an object:
+
+```js
+const formData = {
+  name: "   Alex Pandit   ",
+  email: "  ALEX@EXAMPLE.COM ",
+  city: "  Prayagraj  ",
+  password: "  Secret  "
+};
+```
+
+Create:
+
+```js
+normalizeFormData(formData)
+```
+
+Requirements:
+
+```text
+Trim name
+Normalize email according to your chosen policy
+Trim city
+Do not silently alter password contents
+```
+
+Explain why each field receives a different treatment.
+
+---
+
+# Mini Project: Search Engine
+
+Create:
+
+```js
+const products = [
+  { name: "Laptop", category: "Electronics" },
+  { name: "Wireless Mouse", category: "Accessories" },
+  { name: "Mechanical Keyboard", category: "Accessories" },
+  { name: "Laptop Stand", category: "Accessories" }
+];
+```
+
+Implement:
+
+```text
+searchProducts()
+```
+
+The search should:
+
+```text
+Ignore case
+Search product names
+Search categories
+Return matching products
+Handle empty queries
+```
+
+Then extend it to:
+
+```text
+Prefix matching
+Exact matching
+Multiple search terms
+Ranking
+Highlighting
+```
+
+---
+
+# Mini Project: Password Strength Analyzer
+
+Create:
+
+```js
+analyzePassword(password)
+```
+
+Return an object such as:
+
+```js
+{
+  length: 12,
+  hasUppercase: true,
+  hasLowercase: true,
+  hasNumber: true,
+  hasSymbol: true,
+  score: 4
+}
+```
+
+Use string methods and regular expressions.
+
+Important:
+
+> This is an educational password-strength exercise, not a complete password-security system.
+
+Do not store plaintext passwords.
+
+Do not assume a simple character checklist can fully measure password strength.
+
+---
+
+# Mini Project: Log Analyzer
+
+Given:
+
+```js
+const logs = `
+INFO User logged in
+ERROR Database connection failed
+INFO User logged out
+WARNING High memory usage
+ERROR Payment failed
+`;
+```
+
+Build functions:
+
+```text
+countInfo()
+countWarnings()
+countErrors()
+getErrorMessages()
+getWarningMessages()
+searchLogs()
+```
+
+Then extend it to process:
+
+```text
+Timestamps
+User IDs
+Request IDs
+HTTP status codes
+Error categories
+```
+
+Use string methods and regular expressions carefully.
+
+---
+
+# Advanced Challenge: Unicode-Aware Text Analyzer
+
+Build a text analyzer that reports three different measurements:
+
+```text
+UTF-16 code units
+Unicode code points
+Grapheme clusters
+```
+
+For example, compare:
+
+```text
+A
+é
+e + combining accent
+😀
+👨‍👩‍👧‍👦
+```
+
+Use:
+
+```js
+text.length
+```
+
+for UTF-16 code units.
+
+Use:
+
+```js
+[...text].length
+```
+
+for code points.
+
+Use:
+
+```js
+Intl.Segmenter
+```
+
+with:
+
+```js
+{ granularity: "grapheme" }
+```
+
+for grapheme clusters.
+
+Document why the three results can differ.
+
+---
+
+# Advanced Challenge: International Search
+
+Build a search utility that supports:
+
+```text
+Case-insensitive comparison
+Locale-aware comparison
+Unicode normalization
+Accent-insensitive matching
+```
+
+Investigate:
+
+```js
+String.prototype.normalize()
+Intl.Collator
+Intl.Segmenter
+```
+
+Test with names and words from multiple languages.
+
+Do not assume that a single lowercase comparison is sufficient for every language.
+
+---
+
+# Advanced Challenge: Text Sanitization Design
+
+Design a utility pipeline for user-generated text.
+
+Your documentation must distinguish:
+
+```text
+Normalization
+Validation
+Encoding
+Sanitization
+Escaping
+Rendering
+Storage
+```
+
+Explain why:
+
+```js
+const html = `<p>${input}</p>`;
+```
+
+does not automatically make `input` safe.
+
+Then demonstrate safe plain-text rendering with:
+
+```js
+element.textContent = input;
+```
+
+and explain when HTML sanitization is required instead.
+
+---
+
+# Final Object + String Challenge
+
+Combine the previous objects lesson with strings.
+
+Create:
+
+```js
+const users = [
+  {
+    id: 1,
+    name: "  Alex Pandit  ",
+    email: "ALEX@example.com",
+    role: "Student",
+    bio: "Learning JavaScript and full stack development."
+  },
+  {
+    id: 2,
+    name: " Priya Sharma ",
+    email: "PRIYA@example.com",
+    role: "Student",
+    bio: "Frontend development enthusiast."
+  }
+];
+```
+
+Implement:
+
+```text
+normalizeUser()
+createUsername()
+createSlug()
+searchUsers()
+findUsersByRole()
+getInitials()
+getPublicProfile()
+```
+
+Your solution should demonstrate:
+
+```text
+Objects
+Arrays
+Strings
+String methods
+Template literals
+Regular expressions
+Object spread
+Destructuring
+Validation
+Normalization
+Unicode awareness
+Immutable-style updates
+```
+
+---
+
+# Final Knowledge Summary
+
+You should now be able to:
+
+- Explain what a JavaScript string is.
+- Create strings using single quotes.
+- Create strings using double quotes.
+- Create template literals.
+- Use template interpolation.
+- Create multiline strings.
+- Use escape sequences.
+- Check string types.
+- Work with empty strings.
+- Understand string length.
+- Understand string indexing.
+- Access characters using bracket notation.
+- Use `at()`.
+- Understand negative indexes.
+- Iterate over strings.
+- Concatenate strings.
+- Use template literals for readable interpolation.
+- Convert values to strings.
+- Understand string immutability.
+- Compare strings.
+- Use strict equality.
+- Understand basic lexicographic comparison.
+- Use `localeCompare()`.
+- Use `Intl.Collator`.
+- Convert strings to uppercase.
+- Convert strings to lowercase.
+- Use locale-aware case conversion.
+- Trim whitespace.
+- Use `trimStart()` and `trimEnd()`.
+- Search with `includes()`.
+- Check prefixes with `startsWith()`.
+- Check suffixes with `endsWith()`.
+- Find positions with `indexOf()`.
+- Find last positions with `lastIndexOf()`.
+- Search with regular expressions.
+- Use `match()`.
+- Use `matchAll()`.
+- Replace text with `replace()`.
+- Replace literal occurrences with `replaceAll()`.
+- Use replacement functions.
+- Extract substrings with `slice()`.
+- Understand `substring()`.
+- Understand why `substr()` should not be used in new code.
+- Split strings into arrays.
+- Join arrays into strings.
+- Repeat strings.
+- Pad strings.
+- Concatenate using `concat()`.
+- Normalize Unicode.
+- Understand UTF-16 code units.
+- Understand Unicode code points.
+- Use `codePointAt()`.
+- Use `charCodeAt()`.
+- Use `String.fromCodePoint()`.
+- Use `String.fromCharCode()`.
+- Understand grapheme clusters.
+- Use `Intl.Segmenter`.
+- Understand primitive strings versus String objects.
+- Understand boxing at a high level.
+- Chain string methods.
+- Build slugs.
+- Normalize whitespace.
+- Count words.
+- Count characters appropriately for the problem.
+- Build frequency analyzers.
+- Extract structured text with regex.
+- Use regex anchors.
+- Use regex quantifiers.
+- Use regex flags.
+- Use capture groups.
+- Use named capture groups.
+- Understand basic regex security concerns.
+- Distinguish simple string search from regex search.
+- Work safely with user-provided text.
+- Understand why template literals do not sanitize HTML.
+- Use `textContent` for plain-text DOM output.
+- Understand why URL parsing should use the `URL` API.
+- Build reusable string utility functions.
+- Build text-processing applications.
+- Design normalization pipelines.
+- Handle edge cases.
+- Reason about internationalized text.
+- Combine strings with objects and arrays in application development.
+
+---
+
+# Final Reflection
+
+Answer these questions before moving forward:
+
+```text
+1. Why are strings immutable in JavaScript?
+
+2. What is the difference between a string's length and its number of visible characters?
+
+3. Why can "😀".length be 2?
+
+4. What is the difference between UTF-16 code units, Unicode code points, and grapheme clusters?
+
+5. When should I use at() instead of bracket indexing?
+
+6. When should I use includes() instead of indexOf()?
+
+7. What is the difference between replace() and replaceAll()?
+
+8. Why is split(",") not a complete CSV parser?
+
+9. When should I use localeCompare() or Intl.Collator?
+
+10. What problem does normalize() solve?
+
+11. Why should passwords not automatically be trimmed or normalized?
+
+12. When should I use a regular expression instead of ordinary string methods?
+
+13. Why are complex regular expressions potentially dangerous with untrusted input?
+
+14. Why does a template literal not sanitize HTML?
+
+15. Why is textContent generally safer than innerHTML for displaying untrusted plain text?
+
+16. Why should URLs be parsed with the URL API instead of manual string splitting?
+
+17. How would you design a reusable string normalization pipeline?
+
+18. How should an application decide what "character count" actually means?
+
+19. How can string processing become part of data validation?
+
+20. How do strings, objects, arrays, and regular expressions work together in real applications?
+```
+
+The goal is not merely to memorize:
+
+```js
+"Hello".toUpperCase();
+```
+
+The goal is to understand **how JavaScript represents text, how strings behave as immutable values, how modern applications search and transform text, how Unicode affects real-world data, and how careful string handling contributes to correctness, internationalization, security, and maintainable software.**
+
+---
+
+# Next Lesson
+
+Continue to the next JavaScript lesson to build on these foundations with the next major language concept and increasingly realistic programming exercises.

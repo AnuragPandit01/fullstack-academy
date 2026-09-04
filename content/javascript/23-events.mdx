@@ -1,0 +1,5728 @@
+---
+title: "JavaScript Events"
+description: "Master JavaScript events from beginner to advanced, including event listeners, event objects, mouse and keyboard events, forms, propagation, delegation, custom events, accessibility, debugging, performance, and practical projects."
+---
+
+# JavaScript Events
+
+A modern web page is not just a document.
+
+It is an interactive application.
+
+Users:
+
+- click buttons
+- type into inputs
+- submit forms
+- move the mouse
+- press keys
+- scroll pages
+- focus fields
+- select options
+- drag elements
+- copy and paste
+- resize windows
+- interact with touch screens
+
+JavaScript responds to these interactions through **events**.
+
+An event is a signal that something happened.
+
+For example:
+
+```text
+User clicks button
+        ↓
+Browser creates click event
+        ↓
+JavaScript event listener runs
+        ↓
+Your application responds
+        ↓
+DOM changes
+```
+
+Events are one of the most important foundations of interactive web development.
+
+In this lesson you will learn events from the absolute beginner level through advanced professional concepts.
+
+You will learn:
+
+- what events are
+- event listeners
+- `addEventListener()`
+- event handler functions
+- event objects
+- common event types
+- mouse events
+- keyboard events
+- form events
+- focus events
+- input events
+- change events
+- submit events
+- clipboard events
+- drag events
+- pointer events
+- touch-related concepts
+- window events
+- event propagation
+- capturing
+- bubbling
+- `target`
+- `currentTarget`
+- `preventDefault()`
+- `stopPropagation()`
+- `stopImmediatePropagation()`
+- `once`
+- `passive`
+- `capture`
+- event delegation
+- dynamic elements
+- custom events
+- `dispatchEvent()`
+- `CustomEvent`
+- accessibility
+- keyboard interaction
+- performance
+- debugging
+- common event mistakes
+- practical projects
+- advanced challenges
+
+---
+
+# Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain what a browser event is.
+- Explain how JavaScript responds to user interactions.
+- Add event listeners with `addEventListener()`.
+- Remove event listeners with `removeEventListener()`.
+- Understand why function references matter when removing listeners.
+- Use the event object.
+- Understand `event.target`.
+- Understand `event.currentTarget`.
+- Handle mouse events.
+- Handle keyboard events.
+- Handle form events.
+- Handle focus events.
+- Handle `input` and `change`.
+- Handle form submission.
+- Prevent default browser behavior.
+- Understand event bubbling.
+- Understand event capturing.
+- Understand event propagation.
+- Stop propagation when appropriate.
+- Understand event delegation.
+- Handle dynamically created elements.
+- Use listener options such as `once`, `capture`, and `passive`.
+- Create and dispatch custom events.
+- Understand `CustomEvent`.
+- Build accessible keyboard interactions.
+- Debug event-related problems.
+- Avoid memory and performance problems.
+- Build practical event-driven applications.
+
+---
+
+# 1. What Is an Event?
+
+An event is an occurrence recognized by the browser.
+
+Examples:
+
+```text
+click
+keydown
+keyup
+input
+change
+submit
+focus
+blur
+scroll
+resize
+load
+pointerdown
+pointerup
+```
+
+JavaScript can listen for these events.
+
+---
+
+# 2. Real-World Analogy
+
+Think about a doorbell.
+
+```text
+Person presses button
+        ↓
+Doorbell event occurs
+        ↓
+Bell responds
+```
+
+A web application works similarly:
+
+```text
+User clicks button
+        ↓
+click event occurs
+        ↓
+listener runs
+        ↓
+application responds
+```
+
+The event is the signal.
+
+The listener contains the response.
+
+---
+
+# 3. Event-Driven Programming
+
+JavaScript in the browser is heavily event-driven.
+
+Instead of continuously asking:
+
+```js
+"Did the user click?"
+```
+
+you register a listener:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+The browser calls the function when the event occurs.
+
+---
+
+# 4. The Basic Event Pattern
+
+The fundamental pattern is:
+
+```js
+element.addEventListener(
+  "eventName",
+  handler
+);
+```
+
+Example:
+
+```js
+const button =
+  document.querySelector(
+    "#save"
+  );
+
+button.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "Button clicked"
+    );
+  }
+);
+```
+
+---
+
+# 5. Event Type
+
+The first argument:
+
+```js
+"click"
+```
+
+is the event type.
+
+Other examples:
+
+```js
+"input"
+"change"
+"submit"
+"keydown"
+"keyup"
+"focus"
+"blur"
+```
+
+The event type tells the browser what occurrence you care about.
+
+---
+
+# 6. Event Handler
+
+The second argument is the handler:
+
+```js
+() => {
+  console.log(
+    "Clicked"
+  );
+}
+```
+
+The handler is the function that runs when the event occurs.
+
+You can also use a named function:
+
+```js
+function handleClick() {
+  console.log(
+    "Clicked"
+  );
+}
+
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+---
+
+# 7. Do Not Call the Function Immediately
+
+This is correct:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+This is usually incorrect:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick()
+);
+```
+
+Why?
+
+Because:
+
+```js
+handleClick()
+```
+
+calls the function immediately.
+
+The browser needs the function itself so it can call it later.
+
+---
+
+# 8. Anonymous Functions
+
+You can define the handler directly:
+
+```js
+button.addEventListener(
+  "click",
+  function () {
+    console.log(
+      "Clicked"
+    );
+  }
+);
+```
+
+or:
+
+```js
+button.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "Clicked"
+    );
+  }
+);
+```
+
+This is convenient for short handlers.
+
+---
+
+# 9. Named Handlers
+
+For larger applications, named functions can improve readability:
+
+```js
+function handleSave() {
+  console.log(
+    "Saving..."
+  );
+}
+
+saveButton.addEventListener(
+  "click",
+  handleSave
+);
+```
+
+They also make listener removal possible when the same function reference is retained.
+
+---
+
+# 10. Removing an Event Listener
+
+Use:
+
+```js
+element.removeEventListener(
+  "click",
+  handleClick
+);
+```
+
+The event type and function reference must match the listener that was registered.
+
+---
+
+# 11. Function Identity Matters
+
+This does not remove the listener:
+
+```js
+button.addEventListener(
+  "click",
+  () => {
+    console.log("Hello");
+  }
+);
+
+button.removeEventListener(
+  "click",
+  () => {
+    console.log("Hello");
+  }
+);
+```
+
+These are two different function objects.
+
+Instead:
+
+```js
+function handleClick() {
+  console.log("Hello");
+}
+
+button.addEventListener(
+  "click",
+  handleClick
+);
+
+button.removeEventListener(
+  "click",
+  handleClick
+);
+```
+
+---
+
+# 12. Multiple Listeners
+
+You can attach multiple listeners:
+
+```js
+button.addEventListener(
+  "click",
+  firstHandler
+);
+
+button.addEventListener(
+  "click",
+  secondHandler
+);
+```
+
+Both can run when the event occurs.
+
+This can be useful when responsibilities are separated.
+
+---
+
+# 13. Same Function Added Multiple Times
+
+When the same function is registered for the same event type and relevant listener options, adding it again does not create an unlimited set of identical registrations.
+
+Still, avoid repeatedly registering listeners unnecessarily.
+
+Repeated setup code can cause unexpected behavior when different function references are used.
+
+---
+
+# 14. The Event Object
+
+When an event occurs, the browser provides information about it.
+
+Example:
+
+```js
+button.addEventListener(
+  "click",
+  (event) => {
+    console.log(event);
+  }
+);
+```
+
+The object is commonly called:
+
+```js
+event
+```
+
+or:
+
+```js
+e
+```
+
+Use a descriptive name in learning code:
+
+```js
+(event) => {
+  ...
+}
+```
+
+---
+
+# 15. Event Object Information
+
+Depending on the event, the object can contain information such as:
+
+```text
+event.type
+event.target
+event.currentTarget
+event.defaultPrevented
+event.bubbles
+event.cancelable
+```
+
+Mouse and pointer events may contain:
+
+```text
+clientX
+clientY
+button
+buttons
+pointerId
+```
+
+Keyboard events may contain:
+
+```text
+key
+code
+repeat
+altKey
+ctrlKey
+shiftKey
+metaKey
+```
+
+---
+
+# 16. `event.type`
+
+You can inspect the event type:
+
+```js
+button.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      event.type
+    );
+  }
+);
+```
+
+Output:
+
+```text
+click
+```
+
+---
+
+# 17. `event.target`
+
+`event.target` identifies the object on which the event originated.
+
+Example:
+
+```html
+<button id="save">
+  Save
+</button>
+```
+
+Then:
+
+```js
+button.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      event.target
+    );
+  }
+);
+```
+
+The target is the button that originated the click.
+
+---
+
+# 18. `event.currentTarget`
+
+`event.currentTarget` identifies the element whose listener is currently running.
+
+Example:
+
+```js
+button.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      event.currentTarget
+    );
+  }
+);
+```
+
+For a direct listener on the button, it is the button.
+
+---
+
+# 19. Target vs CurrentTarget
+
+This becomes especially important with event bubbling.
+
+Conceptually:
+
+```text
+target
+→ where the event originated
+
+currentTarget
+→ element whose listener is currently executing
+```
+
+They can be different.
+
+---
+
+# 20. Nested Example
+
+HTML:
+
+```html
+<div id="card">
+  <button id="buy">
+    Buy
+  </button>
+</div>
+```
+
+JavaScript:
+
+```js
+card.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      "target:",
+      event.target
+    );
+
+    console.log(
+      "currentTarget:",
+      event.currentTarget
+    );
+  }
+);
+```
+
+If the button is clicked:
+
+```text
+target
+→ button
+
+currentTarget
+→ card
+```
+
+because the listener is attached to `card`.
+
+---
+
+# 21. Mouse Events
+
+Common mouse events include:
+
+```text
+click
+dblclick
+mousedown
+mouseup
+mousemove
+mouseenter
+mouseleave
+mouseover
+mouseout
+contextmenu
+```
+
+Different events represent different mouse interactions.
+
+---
+
+# 22. `click`
+
+The most common mouse-related event:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+Use it for activation behavior.
+
+---
+
+# 23. `dblclick`
+
+Detect a double click:
+
+```js
+element.addEventListener(
+  "dblclick",
+  () => {
+    console.log(
+      "Double clicked"
+    );
+  }
+);
+```
+
+Do not use double-click when ordinary click activation is more accessible and predictable.
+
+---
+
+# 24. `mousedown`
+
+Runs when a mouse button is pressed:
+
+```js
+element.addEventListener(
+  "mousedown",
+  () => {
+    console.log(
+      "Mouse button pressed"
+    );
+  }
+);
+```
+
+---
+
+# 25. `mouseup`
+
+Runs when a pressed mouse button is released:
+
+```js
+element.addEventListener(
+  "mouseup",
+  () => {
+    console.log(
+      "Mouse button released"
+    );
+  }
+);
+```
+
+---
+
+# 26. `mousemove`
+
+Runs as the pointer moves.
+
+```js
+document.addEventListener(
+  "mousemove",
+  (event) => {
+    console.log(
+      event.clientX,
+      event.clientY
+    );
+  }
+);
+```
+
+This can fire very frequently.
+
+Avoid expensive work directly inside high-frequency handlers.
+
+---
+
+# 27. `mouseenter`
+
+```js
+element.addEventListener(
+  "mouseenter",
+  () => {
+    console.log(
+      "Pointer entered"
+    );
+  }
+);
+```
+
+It represents the pointer entering the element.
+
+---
+
+# 28. `mouseleave`
+
+```js
+element.addEventListener(
+  "mouseleave",
+  () => {
+    console.log(
+      "Pointer left"
+    );
+  }
+);
+```
+
+---
+
+# 29. `mouseover` and `mouseout`
+
+These events participate in propagation and can fire as the pointer moves between descendants.
+
+For simple "entered this element" behavior, `mouseenter` and `mouseleave` are often easier to reason about.
+
+---
+
+# 30. Keyboard Events
+
+Common keyboard events:
+
+```text
+keydown
+keyup
+```
+
+Use:
+
+```js
+input.addEventListener(
+  "keydown",
+  (event) => {
+    console.log(
+      event.key
+    );
+  }
+);
+```
+
+---
+
+# 31. `keydown`
+
+Runs when a key is pressed.
+
+```js
+document.addEventListener(
+  "keydown",
+  (event) => {
+    console.log(
+      "Pressed:",
+      event.key
+    );
+  }
+);
+```
+
+---
+
+# 32. `keyup`
+
+Runs when a key is released.
+
+```js
+document.addEventListener(
+  "keyup",
+  (event) => {
+    console.log(
+      "Released:",
+      event.key
+    );
+  }
+);
+```
+
+---
+
+# 33. `event.key`
+
+`event.key` describes the key value.
+
+Examples:
+
+```text
+"a"
+"Enter"
+"Escape"
+"ArrowUp"
+" "
+```
+
+The exact value depends on the key and keyboard layout.
+
+---
+
+# 34. `event.code`
+
+`event.code` identifies a physical keyboard key position.
+
+For example:
+
+```js
+event.code
+```
+
+may produce:
+
+```text
+KeyA
+Enter
+ArrowUp
+Space
+```
+
+A useful distinction:
+
+```text
+key
+→ interpreted key value
+
+code
+→ physical key location
+```
+
+---
+
+# 35. Keyboard Shortcuts
+
+Example:
+
+```js
+document.addEventListener(
+  "keydown",
+  (event) => {
+    if (
+      event.ctrlKey &&
+      event.key === "s"
+    ) {
+      console.log(
+        "Save shortcut"
+      );
+    }
+  }
+);
+```
+
+For application shortcuts, consider platform conventions and accessibility.
+
+---
+
+# 36. Modifier Keys
+
+Keyboard and mouse-related events can expose:
+
+```js
+event.ctrlKey
+event.shiftKey
+event.altKey
+event.metaKey
+```
+
+Example:
+
+```js
+if (
+  event.shiftKey &&
+  event.key === "Enter"
+) {
+  ...
+}
+```
+
+---
+
+# 37. `event.repeat`
+
+When a key is held down, `keydown` can repeat.
+
+You can inspect:
+
+```js
+event.repeat
+```
+
+Example:
+
+```js
+document.addEventListener(
+  "keydown",
+  (event) => {
+    if (event.repeat) {
+      return;
+    }
+
+    console.log(
+      "Initial key press"
+    );
+  }
+);
+```
+
+---
+
+# 38. `input` Event
+
+The `input` event is important for form controls.
+
+It generally fires when the user changes the value.
+
+Example:
+
+```js
+input.addEventListener(
+  "input",
+  (event) => {
+    console.log(
+      event.target.value
+    );
+  }
+);
+```
+
+---
+
+# 39. Live Search
+
+A common use:
+
+```js
+search.addEventListener(
+  "input",
+  (event) => {
+    const query =
+      event.target.value;
+
+    renderResults(query);
+  }
+);
+```
+
+This allows the UI to respond while the user types.
+
+---
+
+# 40. `change` Event
+
+The `change` event represents a committed change in a form control.
+
+For example:
+
+```js
+select.addEventListener(
+  "change",
+  (event) => {
+    console.log(
+      event.target.value
+    );
+  }
+);
+```
+
+Its exact timing differs by control.
+
+---
+
+# 41. `input` vs `change`
+
+Think:
+
+```text
+input
+→ react to ongoing value changes
+
+change
+→ react when the control's value change is committed according to that control's behavior
+```
+
+For text inputs, `input` is usually what you want for live updates.
+
+---
+
+# 42. Focus Events
+
+Common focus-related events:
+
+```text
+focus
+blur
+focusin
+focusout
+```
+
+Example:
+
+```js
+input.addEventListener(
+  "focus",
+  () => {
+    console.log(
+      "Focused"
+    );
+  }
+);
+```
+
+---
+
+# 43. `focus`
+
+Runs when an element receives focus.
+
+```js
+input.addEventListener(
+  "focus",
+  () => {
+    input.classList.add(
+      "focused"
+    );
+  }
+);
+```
+
+---
+
+# 44. `blur`
+
+Runs when an element loses focus:
+
+```js
+input.addEventListener(
+  "blur",
+  () => {
+    input.classList.remove(
+      "focused"
+    );
+  }
+);
+```
+
+---
+
+# 45. `focusin` and `focusout`
+
+These events are useful when you need focus behavior that participates in propagation.
+
+This makes them especially useful for delegated form logic.
+
+---
+
+# 46. Form `submit`
+
+A form submission event:
+
+```js
+form.addEventListener(
+  "submit",
+  (event) => {
+    console.log(
+      "Submitted"
+    );
+  }
+);
+```
+
+This is generally better than listening only for a submit button's click.
+
+---
+
+# 47. Why Listen to `submit`?
+
+A form can be submitted through:
+
+```text
+Submit button
+Enter key
+Programmatic mechanisms
+Other browser behavior
+```
+
+Listening to:
+
+```js
+"submit"
+```
+
+handles the form-level action.
+
+---
+
+# 48. `preventDefault()`
+
+Many browser events have default behavior.
+
+For a form:
+
+```js
+form.addEventListener(
+  "submit",
+  (event) => {
+    event.preventDefault();
+
+    console.log(
+      "Handled by JavaScript"
+    );
+  }
+);
+```
+
+This prevents the event's default action when the event is cancelable.
+
+---
+
+# 49. Common Default Actions
+
+Examples include:
+
+```text
+Form submission
+Link navigation
+Browser context menu
+Certain drag behaviors
+```
+
+Do not prevent defaults automatically.
+
+Only prevent them when your application intentionally replaces or modifies that behavior.
+
+---
+
+# 50. Link Example
+
+```js
+link.addEventListener(
+  "click",
+  (event) => {
+    event.preventDefault();
+
+    console.log(
+      "Navigation prevented"
+    );
+  }
+);
+```
+
+This should be used deliberately.
+
+Do not disable normal link behavior simply for visual effects.
+
+---
+
+# 51. `defaultPrevented`
+
+You can check whether the default action has been prevented:
+
+```js
+if (
+  event.defaultPrevented
+) {
+  console.log(
+    "Default already prevented"
+  );
+}
+```
+
+---
+
+# 52. Event Propagation
+
+Events can travel through the DOM.
+
+For a structure:
+
+```html
+<div id="parent">
+  <button id="child">
+    Click
+  </button>
+</div>
+```
+
+a click on the button can propagate through:
+
+```text
+document
+   ↓
+parent
+   ↓
+button
+   ↑
+parent
+   ↑
+document
+```
+
+This simplified diagram represents capturing and bubbling.
+
+---
+
+# 53. Event Phases
+
+An event generally has three phases:
+
+```text
+1. Capturing phase
+2. Target phase
+3. Bubbling phase
+```
+
+Conceptually:
+
+```text
+Document
+   ↓
+Parent
+   ↓
+Target
+   ↑
+Parent
+   ↑
+Document
+```
+
+---
+
+# 54. Bubbling
+
+Most common events such as `click` bubble.
+
+Example:
+
+```js
+parent.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "Parent clicked"
+    );
+  }
+);
+```
+
+Clicking a child button can cause the parent listener to run.
+
+---
+
+# 55. Why Bubbling Is Useful
+
+Bubbling makes event delegation possible.
+
+Instead of:
+
+```text
+100 buttons
+100 listeners
+```
+
+you can often use:
+
+```text
+1 parent listener
+```
+
+and inspect which child triggered the event.
+
+---
+
+# 56. Capturing
+
+You can listen during the capturing phase:
+
+```js
+parent.addEventListener(
+  "click",
+  handleClick,
+  {
+    capture: true
+  }
+);
+```
+
+The listener runs while the event travels downward toward the target.
+
+---
+
+# 57. Capturing vs Bubbling
+
+Default:
+
+```js
+element.addEventListener(
+  "click",
+  handler
+);
+```
+
+uses:
+
+```text
+capture: false
+```
+
+so the listener normally participates in bubbling.
+
+Explicit capture:
+
+```js
+{
+  capture: true
+}
+```
+
+runs during the capturing phase.
+
+---
+
+# 58. Propagation Order
+
+Suppose:
+
+```html
+<div id="outer">
+  <div id="middle">
+    <button id="inner">
+      Click
+    </button>
+  </div>
+</div>
+```
+
+With capture listeners:
+
+```text
+outer capture
+middle capture
+inner target
+```
+
+Then bubbling listeners can run:
+
+```text
+middle bubble
+outer bubble
+```
+
+The exact sequence also depends on which listeners are registered and their phases.
+
+---
+
+# 59. `event.target` During Bubbling
+
+Suppose the button is clicked and the parent listener runs.
+
+```js
+parent.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      event.target
+    );
+  }
+);
+```
+
+The target remains:
+
+```text
+button
+```
+
+even though the listener is running on:
+
+```text
+parent
+```
+
+---
+
+# 60. `event.currentTarget` During Bubbling
+
+In the same listener:
+
+```js
+event.currentTarget
+```
+
+is:
+
+```text
+parent
+```
+
+So:
+
+```text
+target
+→ original source
+
+currentTarget
+→ current listener element
+```
+
+---
+
+# 61. `stopPropagation()`
+
+You can stop an event from continuing through propagation:
+
+```js
+event.stopPropagation();
+```
+
+Example:
+
+```js
+button.addEventListener(
+  "click",
+  (event) => {
+    event.stopPropagation();
+  }
+);
+```
+
+This prevents further propagation to other elements.
+
+It does not necessarily stop other listeners on the same element.
+
+---
+
+# 62. `stopImmediatePropagation()`
+
+This is stronger:
+
+```js
+event.stopImmediatePropagation();
+```
+
+It prevents:
+
+```text
+further propagation
++
+later listeners on the same target
+```
+
+Use it sparingly.
+
+---
+
+# 63. Do Not Overuse Propagation Stopping
+
+Avoid writing:
+
+```js
+event.stopPropagation();
+```
+
+everywhere.
+
+It can make applications difficult to understand because parent components may rely on bubbling.
+
+Prefer event design that naturally allows components to cooperate.
+
+---
+
+# 64. Event Delegation
+
+Event delegation means:
+
+> Attach one listener to a parent and handle events from its children.
+
+Example:
+
+```js
+list.addEventListener(
+  "click",
+  (event) => {
+    const button =
+      event.target.closest(
+        "button"
+      );
+
+    if (!button) {
+      return;
+    }
+
+    console.log(
+      "Button clicked"
+    );
+  }
+);
+```
+
+---
+
+# 65. Why `closest()` Is Useful
+
+Suppose:
+
+```html
+<button>
+  <span>Delete</span>
+</button>
+```
+
+If the user clicks the `<span>`, then:
+
+```js
+event.target
+```
+
+may be the span.
+
+Using:
+
+```js
+event.target.closest(
+  "button"
+);
+```
+
+finds the relevant button ancestor.
+
+---
+
+# 66. Delegation With Data Attributes
+
+HTML:
+
+```html
+<button
+  data-action="delete"
+  data-id="42">
+  Delete
+</button>
+```
+
+JavaScript:
+
+```js
+container.addEventListener(
+  "click",
+  (event) => {
+    const button =
+      event.target.closest(
+        "[data-action]"
+      );
+
+    if (!button) {
+      return;
+    }
+
+    const action =
+      button.dataset.action;
+
+    const id =
+      button.dataset.id;
+
+    console.log(
+      action,
+      id
+    );
+  }
+);
+```
+
+This is a common scalable UI pattern.
+
+---
+
+# 67. Delegation and Dynamic Elements
+
+Suppose you create buttons later:
+
+```js
+const button =
+  document.createElement(
+    "button"
+  );
+```
+
+A parent delegation listener can still handle events from the new button if the event bubbles and the selector matches.
+
+This is one of the biggest advantages of delegation.
+
+---
+
+# 68. Direct Listener vs Delegation
+
+### Direct listener
+
+```js
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+Good when:
+
+```text
+Few elements
+Element has unique behavior
+Direct ownership is clear
+```
+
+### Delegation
+
+```js
+container.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+Good when:
+
+```text
+Many similar children
+Children are dynamic
+A parent naturally owns the interaction
+```
+
+---
+
+# 69. Delegation Boundary
+
+Delegation is not always appropriate.
+
+Consider:
+
+```text
+shadow DOM
+non-bubbling events
+complex nested components
+events with special propagation behavior
+```
+
+Know the event's propagation behavior before relying on delegation.
+
+---
+
+# 70. Listener Options
+
+`addEventListener()` accepts an options object:
+
+```js
+element.addEventListener(
+  "click",
+  handler,
+  {
+    once: true
+  }
+);
+```
+
+Common options include:
+
+```text
+capture
+once
+passive
+signal
+```
+
+---
+
+# 71. `once`
+
+The listener runs once:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick,
+  {
+    once: true
+  }
+);
+```
+
+After it runs, the browser removes that listener.
+
+Useful for:
+
+```text
+one-time initialization
+welcome interactions
+single-use actions
+```
+
+---
+
+# 72. `passive`
+
+Example:
+
+```js
+window.addEventListener(
+  "scroll",
+  handleScroll,
+  {
+    passive: true
+  }
+);
+```
+
+A passive listener indicates that the handler will not call:
+
+```js
+event.preventDefault();
+```
+
+This can help the browser optimize certain input/scroll interactions.
+
+Do not use `passive: true` if the handler genuinely needs to cancel the event.
+
+---
+
+# 73. `capture`
+
+Explicit capture:
+
+```js
+element.addEventListener(
+  "click",
+  handler,
+  {
+    capture: true
+  }
+);
+```
+
+This changes which propagation phase the listener participates in.
+
+---
+
+# 74. `signal`
+
+A listener can be associated with an `AbortSignal`:
+
+```js
+const controller =
+  new AbortController();
+
+button.addEventListener(
+  "click",
+  handleClick,
+  {
+    signal:
+      controller.signal
+  }
+);
+```
+
+Later:
+
+```js
+controller.abort();
+```
+
+This removes listeners associated with that signal.
+
+This can simplify cleanup in larger applications.
+
+---
+
+# 75. AbortController and Cleanup
+
+Example:
+
+```js
+const controller =
+  new AbortController();
+
+window.addEventListener(
+  "resize",
+  handleResize,
+  {
+    signal:
+      controller.signal
+  }
+);
+
+// Later
+controller.abort();
+```
+
+This is useful when a component or feature is destroyed.
+
+---
+
+# 76. Custom Events
+
+Applications can create their own events.
+
+Example:
+
+```js
+const event =
+  new Event(
+    "profileUpdated"
+  );
+```
+
+Then:
+
+```js
+element.dispatchEvent(
+  event
+);
+```
+
+A listener can respond:
+
+```js
+element.addEventListener(
+  "profileUpdated",
+  () => {
+    console.log(
+      "Profile updated"
+    );
+  }
+);
+```
+
+---
+
+# 77. `CustomEvent`
+
+For custom data:
+
+```js
+const event =
+  new CustomEvent(
+    "profileUpdated",
+    {
+      detail: {
+        id: 42
+      }
+    }
+  );
+```
+
+Dispatch it:
+
+```js
+element.dispatchEvent(
+  event
+);
+```
+
+---
+
+# 78. Reading `detail`
+
+Listener:
+
+```js
+element.addEventListener(
+  "profileUpdated",
+  (event) => {
+    console.log(
+      event.detail.id
+    );
+  }
+);
+```
+
+Output:
+
+```text
+42
+```
+
+This provides a simple communication mechanism between parts of an application.
+
+---
+
+# 79. `bubbles` for Custom Events
+
+Custom events do not automatically behave exactly like common bubbling user events.
+
+You can configure them:
+
+```js
+const event =
+  new CustomEvent(
+    "profileUpdated",
+    {
+      bubbles: true,
+      detail: {
+        id: 42
+      }
+    }
+  );
+```
+
+Now the event can bubble through ancestors.
+
+---
+
+# 80. `cancelable` for Custom Events
+
+You can make a custom event cancelable:
+
+```js
+const event =
+  new CustomEvent(
+    "beforeSave",
+    {
+      bubbles: true,
+      cancelable: true
+    }
+  );
+```
+
+A listener can call:
+
+```js
+event.preventDefault();
+```
+
+The dispatcher can inspect:
+
+```js
+event.defaultPrevented
+```
+
+---
+
+# 81. `dispatchEvent()`
+
+To trigger an event:
+
+```js
+element.dispatchEvent(
+  event
+);
+```
+
+The browser runs listeners for that event according to the event's propagation configuration.
+
+---
+
+# 82. `dispatchEvent()` Is Synchronous
+
+When an event is dispatched:
+
+```js
+element.dispatchEvent(
+  event
+);
+```
+
+event listeners run as part of that dispatch before the call returns, subject to normal JavaScript execution rules.
+
+This matters when custom events are used for application coordination.
+
+---
+
+# 83. Browser Events vs Custom Events
+
+Browser event:
+
+```text
+click
+keydown
+submit
+```
+
+Custom event:
+
+```text
+profileUpdated
+cartChanged
+modalOpened
+```
+
+Custom events can provide a clean communication contract between components.
+
+---
+
+# 84. Pointer Events
+
+Modern pointer interactions can be handled with pointer events:
+
+```text
+pointerdown
+pointerup
+pointermove
+pointerenter
+pointerleave
+pointercancel
+```
+
+They can unify mouse, pen, and touch-style pointer input.
+
+Example:
+
+```js
+element.addEventListener(
+  "pointerdown",
+  (event) => {
+    console.log(
+      event.pointerType
+    );
+  }
+);
+```
+
+---
+
+# 85. `pointerType`
+
+It may identify the type of pointing device, such as:
+
+```text
+mouse
+pen
+touch
+```
+
+This can be useful when interaction behavior needs to account for input modality.
+
+---
+
+# 86. Pointer Coordinates
+
+Pointer events can provide:
+
+```js
+event.clientX
+event.clientY
+```
+
+These represent coordinates relative to the viewport.
+
+Other coordinate systems are available depending on the task.
+
+---
+
+# 87. Touch and Pointer Interaction
+
+For modern applications, pointer events are often a useful abstraction for cross-device pointer interactions.
+
+Do not build a mouse-only interaction and assume it automatically works well for:
+
+```text
+touch
+pen
+keyboard
+assistive technology
+```
+
+Good interaction design considers multiple input methods.
+
+---
+
+# 88. Accessibility: Buttons vs Clickable Divs
+
+Prefer:
+
+```html
+<button>
+  Save
+</button>
+```
+
+over:
+
+```html
+<div
+  onclick="save()">
+  Save
+</div>
+```
+
+The button already provides:
+
+```text
+keyboard behavior
+focus behavior
+semantic meaning
+assistive technology support
+```
+
+Do not recreate native controls unnecessarily.
+
+---
+
+# 89. Keyboard Accessibility
+
+If you use a native button:
+
+```html
+<button id="save">
+  Save
+</button>
+```
+
+you generally get keyboard activation behavior from the browser.
+
+If you create a custom interactive element, you may need to implement:
+
+```text
+focusability
+keyboard interaction
+appropriate semantics
+state
+```
+
+This is much harder than using native controls.
+
+---
+
+# 90. Avoid Click-Only UI
+
+Bad:
+
+```js
+card.addEventListener(
+  "click",
+  openCard
+);
+```
+
+when the card itself is meant to act as a control but is only a non-interactive `<div>`.
+
+Better:
+
+```html
+<button>
+  Open
+</button>
+```
+
+or:
+
+```html
+<a href="/details">
+  Open
+</a>
+```
+
+depending on the intended behavior.
+
+---
+
+# 91. Event Accessibility Principle
+
+Use the semantic HTML element that naturally represents the interaction.
+
+```text
+Action
+→ button
+
+Navigation
+→ anchor
+
+Form submission
+→ form + submit button
+
+Selection
+→ appropriate form control
+```
+
+Then enhance with JavaScript.
+
+---
+
+# 92. Form Validation Events
+
+Example:
+
+```js
+form.addEventListener(
+  "submit",
+  (event) => {
+    if (!form.checkValidity()) {
+      event.preventDefault();
+    }
+  }
+);
+```
+
+You can use native form validation APIs as part of a larger validation strategy.
+
+---
+
+# 93. `invalid` Event
+
+Controls can emit:
+
+```js
+input.addEventListener(
+  "invalid",
+  () => {
+    console.log(
+      "Invalid field"
+    );
+  }
+);
+```
+
+This can be useful when building custom validation interfaces.
+
+---
+
+# 94. `focus` for Validation UX
+
+A useful pattern is:
+
+```text
+input
+↓
+user edits
+↓
+input event
+↓
+validation state updates
+↓
+blur/submit
+↓
+show appropriate feedback
+```
+
+Avoid showing aggressive error messages before the user has had a reasonable opportunity to enter data.
+
+---
+
+# 95. Clipboard Events
+
+Common clipboard events include:
+
+```text
+copy
+cut
+paste
+```
+
+Example:
+
+```js
+input.addEventListener(
+  "paste",
+  (event) => {
+    console.log(
+      "Pasted"
+    );
+  }
+);
+```
+
+Do not interfere with normal clipboard behavior unless there is a clear reason.
+
+---
+
+# 96. Drag Events
+
+Common drag-and-drop events include:
+
+```text
+dragstart
+drag
+dragenter
+dragover
+dragleave
+drop
+dragend
+```
+
+A drag-and-drop interface often needs careful handling of:
+
+```js
+event.preventDefault();
+```
+
+especially during drag-over/drop workflows.
+
+---
+
+# 97. Window Events
+
+The window can emit events such as:
+
+```text
+resize
+scroll
+load
+beforeunload
+hashchange
+online
+offline
+```
+
+Example:
+
+```js
+window.addEventListener(
+  "resize",
+  () => {
+    console.log(
+      window.innerWidth
+    );
+  }
+);
+```
+
+---
+
+# 98. Scroll Events
+
+Example:
+
+```js
+window.addEventListener(
+  "scroll",
+  () => {
+    console.log(
+      window.scrollY
+    );
+  },
+  {
+    passive: true
+  }
+);
+```
+
+Scroll can fire frequently.
+
+Keep handlers lightweight.
+
+---
+
+# 99. Resize Events
+
+```js
+window.addEventListener(
+  "resize",
+  () => {
+    console.log(
+      window.innerWidth,
+      window.innerHeight
+    );
+  }
+);
+```
+
+For expensive calculations, consider throttling, debouncing, or modern observer APIs where appropriate.
+
+---
+
+# 100. Debouncing
+
+Debouncing waits until rapid events stop before executing the expensive operation.
+
+Example:
+
+```js
+function debounce(
+  callback,
+  delay
+) {
+  let timer;
+
+  return (...args) => {
+    clearTimeout(timer);
+
+    timer = setTimeout(
+      () => {
+        callback(...args);
+      },
+      delay
+    );
+  };
+}
+```
+
+Usage:
+
+```js
+window.addEventListener(
+  "resize",
+  debounce(
+    updateLayout,
+    200
+  )
+);
+```
+
+---
+
+# 101. Throttling
+
+Throttling limits how often a function runs during repeated events.
+
+Conceptually:
+
+```text
+Many events
+   ↓
+Limit execution frequency
+   ↓
+Controlled updates
+```
+
+This can be useful for:
+
+```text
+scroll
+pointermove
+mousemove
+resize
+```
+
+when work does not need to run for every event.
+
+---
+
+# 102. Event Performance
+
+Avoid:
+
+```js
+document.addEventListener(
+  "mousemove",
+  () => {
+    expensiveCalculation();
+    hugeDOMUpdate();
+    complexLayoutRead();
+  }
+);
+```
+
+if the event fires many times per second.
+
+Instead:
+
+```text
+Keep handler small
+↓
+Batch work
+↓
+Throttle/debounce where appropriate
+↓
+Measure performance
+```
+
+---
+
+# 103. Do Not Optimize Everything
+
+Not every event handler needs:
+
+```text
+debounce
+throttle
+requestAnimationFrame
+workers
+complex scheduling
+```
+
+Start with correct behavior.
+
+Optimize when profiling shows the need.
+
+---
+
+# 104. Event Listeners and Memory
+
+Long-lived listeners can keep references reachable.
+
+Be careful with:
+
+```text
+single-page applications
+dynamic components
+repeated initialization
+modal systems
+route changes
+```
+
+Clean up listeners when components are destroyed if they are no longer needed.
+
+---
+
+# 105. Repeated Initialization Bug
+
+A common bug:
+
+```js
+function init() {
+  button.addEventListener(
+    "click",
+    handleClick
+  );
+}
+```
+
+If:
+
+```js
+init();
+init();
+init();
+```
+
+is called repeatedly with distinct listener functions or changing setup logic, one click can result in multiple responses.
+
+Design initialization to be idempotent or provide cleanup.
+
+---
+
+# 106. Cleanup Pattern
+
+One approach:
+
+```js
+function setup() {
+  button.addEventListener(
+    "click",
+    handleClick
+  );
+
+  return () => {
+    button.removeEventListener(
+      "click",
+      handleClick
+    );
+  };
+}
+```
+
+Usage:
+
+```js
+const cleanup =
+  setup();
+
+// Later
+cleanup();
+```
+
+This is a useful component pattern.
+
+---
+
+# 107. Event Listener Ownership
+
+A strong architectural question is:
+
+> Which component owns this listener?
+
+For example:
+
+```text
+Modal
+→ owns modal buttons
+
+Form
+→ owns form submission
+
+Application shell
+→ owns global keyboard shortcuts
+```
+
+Clear ownership makes cleanup easier.
+
+---
+
+# 108. Global Listeners
+
+Avoid putting everything on:
+
+```js
+document
+```
+
+or:
+
+```js
+window
+```
+
+unless the event is genuinely global.
+
+Prefer the narrowest element that naturally owns the interaction.
+
+---
+
+# 109. Example: Button
+
+Good:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+Less ideal:
+
+```js
+document.addEventListener(
+  "click",
+  (event) => {
+    if (
+      event.target.id ===
+      "save"
+    ) {
+      handleClick();
+    }
+  }
+);
+```
+
+Use delegation when there is a real reason for it.
+
+---
+
+# 110. Event Debugging With DevTools
+
+Browser DevTools can help inspect:
+
+```text
+event listeners
+event targets
+call stacks
+DOM changes
+console output
+```
+
+Use the Elements and Sources panels to inspect interactive behavior.
+
+---
+
+# 111. Debugging: Handler Never Runs
+
+Check:
+
+```text
+1. Is the element selected?
+2. Is the event name correct?
+3. Is addEventListener() executed?
+4. Is the handler actually a function?
+5. Is another element covering the target?
+6. Is propagation being stopped?
+7. Is the element replaced later?
+8. Is the listener attached to the expected node?
+```
+
+---
+
+# 112. Debugging: Handler Runs Multiple Times
+
+Look for:
+
+```text
+Repeated initialization
+Repeated addEventListener()
+Multiple component mounts
+Multiple delegation listeners
+Different function references
+```
+
+Add:
+
+```js
+console.count(
+  "handleClick"
+);
+```
+
+to measure how often the handler runs.
+
+---
+
+# 113. Debugging `target`
+
+Use:
+
+```js
+console.log(
+  "target:",
+  event.target
+);
+
+console.log(
+  "currentTarget:",
+  event.currentTarget
+);
+```
+
+This quickly reveals delegation and bubbling mistakes.
+
+---
+
+# 114. Debugging Propagation
+
+Add listeners to multiple levels:
+
+```js
+document.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "document"
+    );
+  }
+);
+
+parent.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "parent"
+    );
+  }
+);
+
+button.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "button"
+    );
+  }
+);
+```
+
+Then click the button and observe the order.
+
+---
+
+# 115. Debugging Default Behavior
+
+If a form unexpectedly navigates or reloads:
+
+```js
+form.addEventListener(
+  "submit",
+  (event) => {
+    console.log(
+      "submit fired"
+    );
+
+    event.preventDefault();
+  }
+);
+```
+
+Confirm whether JavaScript receives the event.
+
+Then decide whether preventing the default is actually appropriate.
+
+---
+
+# 116. Debugging Dynamic Elements
+
+If:
+
+```js
+const button =
+  document.querySelector(
+    ".dynamic-button"
+  );
+```
+
+returns `null` because the button is created later, the listener cannot be attached directly at that moment.
+
+Possible solutions:
+
+```text
+Attach after creation
+Use event delegation
+Initialize component after insertion
+```
+
+---
+
+# 117. Common Mistake: Wrong Event Name
+
+Incorrect:
+
+```js
+button.addEventListener(
+  "onclick",
+  handleClick
+);
+```
+
+Correct:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+The event type for `addEventListener()` is:
+
+```text
+click
+```
+
+not:
+
+```text
+onclick
+```
+
+---
+
+# 118. Common Mistake: Inline Event Handlers
+
+HTML:
+
+```html
+<button
+  onclick="save()">
+  Save
+</button>
+```
+
+Inline handlers can work, but modern application code generally benefits from:
+
+```js
+button.addEventListener(
+  "click",
+  save
+);
+```
+
+This separates behavior from markup and scales better.
+
+---
+
+# 119. Common Mistake: Overusing `onclick`
+
+Avoid building large systems around:
+
+```js
+button.onclick =
+  handleClick;
+```
+
+`addEventListener()` is more flexible because multiple listeners can coexist and listener options are available.
+
+---
+
+# 120. `onclick` vs `addEventListener()`
+
+`onclick`:
+
+```js
+button.onclick =
+  handleClick;
+```
+
+can assign one handler property.
+
+A later assignment replaces the previous property handler.
+
+`addEventListener()`:
+
+```js
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+supports multiple listeners and listener options.
+
+---
+
+# 121. Common Mistake: Using Click for Everything
+
+Do not use:
+
+```text
+click
+```
+
+as a substitute for every interaction.
+
+Use the event that represents the actual user action:
+
+```text
+input
+submit
+change
+keydown
+focus
+pointerdown
+```
+
+when appropriate.
+
+---
+
+# 122. Common Mistake: Preventing Everything
+
+Avoid:
+
+```js
+event.preventDefault();
+event.stopPropagation();
+```
+
+without understanding why.
+
+These methods change browser behavior and event flow.
+
+Use them only when the application requires it.
+
+---
+
+# 123. Common Mistake: Ignoring Keyboard Users
+
+If a UI only works with:
+
+```text
+mouse click
+```
+
+it may fail for keyboard users.
+
+Use native interactive elements and test:
+
+```text
+Tab
+Enter
+Space
+Escape
+Arrow keys
+```
+
+when relevant to the component.
+
+---
+
+# 124. Common Mistake: Expensive Mousemove Work
+
+Avoid expensive operations in:
+
+```js
+mousemove
+pointermove
+scroll
+resize
+```
+
+without considering frequency.
+
+Use:
+
+```text
+throttle
+debounce
+requestAnimationFrame
+observers
+```
+
+when appropriate.
+
+---
+
+# 125. Practical Project 1 — Counter
+
+Build:
+
+```text
++ button
+- button
+Reset button
+Count display
+```
+
+Requirements:
+
+```text
+Click + → increase
+Click - → decrease
+Reset → 0
+```
+
+Update only the count display.
+
+---
+
+# 126. Practical Project 2 — Live Character Counter
+
+Build:
+
+```text
+Textarea
+Character count
+Maximum length
+```
+
+Use:
+
+```js
+input
+```
+
+to update:
+
+```text
+Current characters
+Remaining characters
+```
+
+Do not wait for submit.
+
+---
+
+# 127. Practical Project 3 — Form Validator
+
+Build:
+
+```text
+Name
+Email
+Password
+Submit
+```
+
+Requirements:
+
+```text
+Validate input.
+Display errors.
+Use submit event.
+Prevent submission when invalid.
+Update messages dynamically.
+Support keyboard interaction.
+```
+
+---
+
+# 128. Practical Project 4 — Todo List
+
+Build:
+
+```text
+Input
+Add button
+Todo list
+Delete buttons
+Complete buttons
+```
+
+Use event delegation for the list.
+
+Requirements:
+
+```text
+Add dynamic todos.
+Delete todos.
+Toggle completion.
+Handle dynamically created buttons.
+```
+
+---
+
+# 129. Practical Project 5 — Accordion
+
+Build:
+
+```text
+Question
+Answer
+Question
+Answer
+```
+
+Requirements:
+
+```text
+Click question → toggle answer.
+Only appropriate sections should change.
+Support keyboard access.
+Use semantic buttons.
+```
+
+---
+
+# 130. Practical Project 6 — Modal
+
+Build:
+
+```text
+Open button
+Modal
+Close button
+Backdrop
+```
+
+Handle:
+
+```text
+click
+Escape
+focus
+```
+
+Requirements:
+
+```text
+Open modal.
+Close modal.
+Escape closes it.
+Keep interaction accessible.
+Restore focus appropriately.
+```
+
+---
+
+# 131. Practical Project 7 — Tabs
+
+Build:
+
+```text
+Tab 1
+Tab 2
+Tab 3
+
+Panel 1
+Panel 2
+Panel 3
+```
+
+Use events to:
+
+```text
+switch active tab
+show correct panel
+update accessibility state
+support keyboard interaction
+```
+
+---
+
+# 132. Practical Project 8 — Search Filter
+
+Create a list of products.
+
+Use:
+
+```js
+input
+```
+
+to filter results as the user types.
+
+Requirements:
+
+```text
+Read input value.
+Filter data.
+Update list.
+Show empty state.
+Do not use unsafe HTML for user-controlled text.
+```
+
+---
+
+# 133. Practical Project 9 — Dropdown
+
+Build a custom dropdown.
+
+Handle:
+
+```text
+click
+Escape
+ArrowUp
+ArrowDown
+Enter
+focus
+```
+
+Use appropriate ARIA patterns if implementing a genuinely custom widget.
+
+First consider whether a native `<select>` is sufficient.
+
+---
+
+# 134. Practical Project 10 — Notification System
+
+Create:
+
+```js
+showNotification(
+  message,
+  type
+);
+```
+
+Dispatch a custom event:
+
+```text
+notificationShown
+```
+
+Include:
+
+```js
+detail
+```
+
+with useful metadata.
+
+---
+
+# 135. Advanced Project 1 — Event Delegation Table
+
+Build a table containing:
+
+```text
+100+ rows
+Edit button
+Delete button
+View button
+```
+
+Attach one click listener to the table.
+
+Use:
+
+```js
+event.target.closest(
+  "button"
+);
+```
+
+Determine the action using:
+
+```js
+dataset
+```
+
+---
+
+# 136. Advanced Project 2 — Component Cleanup
+
+Create a component that:
+
+```text
+Registers multiple listeners.
+Creates dynamic content.
+Uses an AbortController.
+Returns cleanup().
+```
+
+Destroy the component and verify:
+
+```text
+listeners stop responding
+references are released where appropriate
+DOM is removed
+```
+
+---
+
+# 137. Advanced Project 3 — Custom Event Architecture
+
+Create:
+
+```text
+UserProfile
+NotificationPanel
+ApplicationShell
+```
+
+When the profile changes:
+
+```text
+UserProfile
+↓
+profileUpdated
+↓
+ApplicationShell
+↓
+NotificationPanel
+```
+
+Use:
+
+```js
+CustomEvent
+```
+
+and:
+
+```js
+detail
+```
+
+to communicate the update.
+
+---
+
+# 138. Advanced Project 4 — Accessible Modal
+
+Build a production-style modal.
+
+Requirements:
+
+```text
+Open button
+Close button
+Escape support
+Focus management
+Background interaction handling
+Appropriate semantics
+Accessible labeling
+Cleanup
+```
+
+Think carefully about:
+
+```text
+focus trap
+restoring focus
+scroll behavior
+screen readers
+keyboard interaction
+```
+
+---
+
+# 139. Advanced Project 5 — Drag-and-Drop Board
+
+Build:
+
+```text
+Todo
+In Progress
+Done
+```
+
+Allow cards to move between columns.
+
+Handle:
+
+```text
+dragstart
+dragover
+drop
+dragend
+```
+
+Also consider keyboard alternatives because drag-and-drop alone is not sufficient for accessible interaction.
+
+---
+
+# 140. Advanced Project 6 — Performance Monitor
+
+Build a page that displays:
+
+```text
+mousemove count
+scroll count
+resize count
+handler execution count
+```
+
+Then implement:
+
+```text
+raw handler
+throttled handler
+debounced handler
+```
+
+Compare their behavior.
+
+---
+
+# Debugging Challenges
+
+## Challenge 1
+
+Why does this fail?
+
+```js
+button.addEventListener(
+  "click",
+  handleClick()
+);
+```
+
+---
+
+## Challenge 2
+
+Why does this not remove the listener?
+
+```js
+button.addEventListener(
+  "click",
+  () => {
+    console.log("Hi");
+  }
+);
+
+button.removeEventListener(
+  "click",
+  () => {
+    console.log("Hi");
+  }
+);
+```
+
+---
+
+## Challenge 3
+
+Why might this handler run multiple times?
+
+```js
+function init() {
+  button.addEventListener(
+    "click",
+    handleClick
+  );
+}
+```
+
+If `init()` is called repeatedly, what should you investigate?
+
+---
+
+## Challenge 4
+
+What is the difference between:
+
+```js
+event.target
+```
+
+and:
+
+```js
+event.currentTarget
+```
+
+---
+
+## Challenge 5
+
+A child button is clicked.
+
+A listener on the parent runs.
+
+Which element is:
+
+```js
+event.target
+```
+
+and which is:
+
+```js
+event.currentTarget
+```
+
+---
+
+## Challenge 6
+
+What does:
+
+```js
+event.preventDefault();
+```
+
+do?
+
+Does it stop propagation?
+
+---
+
+## Challenge 7
+
+What does:
+
+```js
+event.stopPropagation();
+```
+
+do?
+
+Does it prevent the default action?
+
+---
+
+## Challenge 8
+
+What is stronger:
+
+```js
+stopPropagation()
+```
+
+or:
+
+```js
+stopImmediatePropagation()
+```
+
+Explain the difference.
+
+---
+
+## Challenge 9
+
+Why can event delegation handle dynamically created buttons?
+
+---
+
+## Challenge 10
+
+Why is this incorrect?
+
+```js
+button.addEventListener(
+  "onclick",
+  handleClick
+);
+```
+
+---
+
+## Challenge 11
+
+What is the difference between:
+
+```js
+onclick =
+  handler
+```
+
+and:
+
+```js
+addEventListener(
+  "click",
+  handler
+);
+```
+
+---
+
+## Challenge 12
+
+When would you prefer:
+
+```js
+input
+```
+
+over:
+
+```js
+change
+```
+
+for a text field?
+
+---
+
+## Challenge 13
+
+Why should you usually listen for:
+
+```js
+"submit"
+```
+
+instead of only:
+
+```js
+"click"
+```
+
+on a submit button?
+
+---
+
+## Challenge 14
+
+What does:
+
+```js
+{
+  once: true
+}
+```
+
+do?
+
+---
+
+## Challenge 15
+
+What does:
+
+```js
+{
+  capture: true
+}
+```
+
+change?
+
+---
+
+## Challenge 16
+
+What does:
+
+```js
+{
+  passive: true
+}
+```
+
+communicate to the browser?
+
+---
+
+## Challenge 17
+
+Why should a passive listener not call:
+
+```js
+event.preventDefault();
+```
+
+?
+
+---
+
+## Challenge 18
+
+What does:
+
+```js
+controller.abort();
+```
+
+do when a listener was registered with:
+
+```js
+{
+  signal:
+    controller.signal
+}
+```
+
+?
+
+---
+
+## Challenge 19
+
+Why is this better for an action?
+
+```html
+<button>
+  Save
+</button>
+```
+
+than:
+
+```html
+<div>
+  Save
+</div>
+```
+
+with a click listener?
+
+---
+
+## Challenge 20
+
+Why can this be a performance problem?
+
+```js
+window.addEventListener(
+  "scroll",
+  expensiveFunction
+);
+```
+
+---
+
+## Challenge 21
+
+What is the purpose of debouncing?
+
+---
+
+## Challenge 22
+
+What is the purpose of throttling?
+
+---
+
+## Challenge 23
+
+When might event delegation be inappropriate?
+
+---
+
+## Challenge 24
+
+What is:
+
+```js
+new CustomEvent(
+  "cartChanged",
+  {
+    detail: {
+      total: 500
+    }
+  }
+);
+```
+
+used for?
+
+---
+
+## Challenge 25
+
+What does:
+
+```js
+element.dispatchEvent(
+  event
+);
+```
+
+do?
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+button.addEventListener(
+  "click",
+  () => {
+    console.log("Clicked");
+  }
+);
+```
+
+What happens when the button is clicked?
+
+---
+
+## Question 2
+
+```js
+button.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      event.type
+    );
+  }
+);
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+parent.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      event.target.id
+    );
+  }
+);
+```
+
+If a child with:
+
+```html
+id="child"
+```
+
+is clicked, what is printed?
+
+---
+
+## Question 4
+
+What does `currentTarget` represent when the listener is attached to `parent`?
+
+---
+
+## Question 5
+
+```js
+button.addEventListener(
+  "click",
+  () => {
+    console.log("A");
+  }
+);
+
+button.addEventListener(
+  "click",
+  () => {
+    console.log("B");
+  }
+);
+```
+
+What happens when the button is clicked?
+
+---
+
+## Question 6
+
+```js
+button.addEventListener(
+  "click",
+  handle,
+  {
+    once: true
+  }
+);
+```
+
+How many times can this particular listener run?
+
+---
+
+## Question 7
+
+```js
+input.addEventListener(
+  "input",
+  (event) => {
+    console.log(
+      event.target.value
+    );
+  }
+);
+```
+
+What does the handler print while the user types?
+
+---
+
+## Question 8
+
+```js
+form.addEventListener(
+  "submit",
+  (event) => {
+    event.preventDefault();
+
+    console.log(
+      "Handled"
+    );
+  }
+);
+```
+
+What happens to the normal submit action?
+
+---
+
+## Question 9
+
+```js
+button.addEventListener(
+  "click",
+  (event) => {
+    event.stopPropagation();
+
+    console.log(
+      "Button"
+    );
+  }
+);
+
+parent.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "Parent"
+    );
+  }
+);
+```
+
+What is printed when the button is clicked?
+
+---
+
+## Question 10
+
+```js
+const event =
+  new CustomEvent(
+    "hello",
+    {
+      detail: {
+        name: "JavaScript"
+      }
+    }
+  );
+
+element.addEventListener(
+  "hello",
+  (event) => {
+    console.log(
+      event.detail.name
+    );
+  }
+);
+
+element.dispatchEvent(
+  event
+);
+```
+
+What is printed?
+
+---
+
+## Question 11
+
+```js
+document.addEventListener(
+  "keydown",
+  (event) => {
+    console.log(
+      event.key
+    );
+  }
+);
+```
+
+What information does the handler receive?
+
+---
+
+## Question 12
+
+```js
+document.addEventListener(
+  "keydown",
+  (event) => {
+    console.log(
+      event.code
+    );
+  }
+);
+```
+
+How is this conceptually different from `event.key`?
+
+---
+
+## Question 13
+
+```js
+button.onclick =
+  first;
+
+button.onclick =
+  second;
+```
+
+Which handler is associated with the `onclick` property afterward?
+
+---
+
+## Question 14
+
+```js
+button.addEventListener(
+  "click",
+  first
+);
+
+button.addEventListener(
+  "click",
+  second
+);
+```
+
+What happens when the button is clicked?
+
+---
+
+## Question 15
+
+```js
+element.addEventListener(
+  "click",
+  handler,
+  {
+    capture: true
+  }
+);
+```
+
+During which propagation phase does this listener participate?
+
+---
+
+## Question 16
+
+```js
+const controller =
+  new AbortController();
+
+button.addEventListener(
+  "click",
+  handler,
+  {
+    signal:
+      controller.signal
+  }
+);
+
+controller.abort();
+```
+
+What happens to the registered listener?
+
+---
+
+## Question 17
+
+```js
+element.addEventListener(
+  "click",
+  () => {
+    console.log("clicked");
+  }
+);
+
+element.click();
+```
+
+What does `element.click()` cause?
+
+---
+
+## Question 18
+
+```js
+element.addEventListener(
+  "click",
+  (event) => {
+    console.log(
+      event.defaultPrevented
+    );
+  }
+);
+```
+
+What does `defaultPrevented` indicate?
+
+---
+
+## Question 19
+
+```js
+list.addEventListener(
+  "click",
+  (event) => {
+    const button =
+      event.target.closest(
+        "button"
+      );
+
+    if (button) {
+      console.log(
+        button.dataset.id
+      );
+    }
+  }
+);
+```
+
+What problem does this pattern solve?
+
+---
+
+## Question 20
+
+```js
+const event =
+  new CustomEvent(
+    "saved",
+    {
+      bubbles: true,
+      detail: {
+        id: 10
+      }
+    }
+  );
+```
+
+What does:
+
+```js
+bubbles: true
+```
+
+allow the event to do?
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="Which method is the standard way to register a DOM event listener?"
+  options={[
+    "addEventListener()",
+    "listen()",
+    "onEvent()",
+    "registerEvent()"
+  ]}
+  answer={0}
+  explanation="addEventListener() is the standard DOM API for registering event listeners."
+/>
+
+<Quiz
+  question="What is the first argument of addEventListener()?"
+  options={[
+    "The event type",
+    "The element",
+    "The return value",
+    "The event object"
+  ]}
+  answer={0}
+  explanation="The first argument specifies the event type, such as click or submit."
+/>
+
+<Quiz
+  question="What should be passed as the second argument to addEventListener()?"
+  options={[
+    "A function",
+    "A string only",
+    "A boolean only",
+    "An element"
+  ]}
+  answer={0}
+  explanation="The second argument is the event listener function."
+/>
+
+<Quiz
+  question="Why is handleClick() usually wrong as the second argument to addEventListener()?"
+  options={[
+    "It calls the function immediately",
+    "It deletes the button",
+    "It disables events",
+    "It changes CSS"
+  ]}
+  answer={0}
+  explanation="Calling handleClick() executes it immediately instead of passing the function for later execution."
+/>
+
+<Quiz
+  question="What does event.target represent?"
+  options={[
+    "The original event source",
+    "Always the document",
+    "Always the current listener",
+    "The event type"
+  ]}
+  answer={0}
+  explanation="event.target identifies the object on which the event originated."
+/>
+
+<Quiz
+  question="What does event.currentTarget represent?"
+  options={[
+    "The element whose listener is currently running",
+    "Always the original source",
+    "The document title",
+    "The event type"
+  ]}
+  answer={0}
+  explanation="currentTarget refers to the element associated with the currently executing listener."
+/>
+
+<Quiz
+  question="Which event is commonly used for button activation?"
+  options={[
+    "click",
+    "submit",
+    "resize",
+    "scroll"
+  ]}
+  answer={0}
+  explanation="click is commonly used for button activation."
+/>
+
+<Quiz
+  question="Which event is useful for reacting while a text input changes?"
+  options={[
+    "input",
+    "load",
+    "resize",
+    "mouseleave"
+  ]}
+  answer={0}
+  explanation="The input event fires as the value of a form control is edited."
+/>
+
+<Quiz
+  question="Which event is normally used to handle form submission?"
+  options={[
+    "submit",
+    "click-only",
+    "load",
+    "hover"
+  ]}
+  answer={0}
+  explanation="Listening to submit handles the form-level submission action."
+/>
+
+<Quiz
+  question="Which method prevents a cancelable event's default action?"
+  options={[
+    "preventDefault()",
+    "stopDefault()",
+    "cancelEvent()",
+    "preventAction()"
+  ]}
+  answer={0}
+  explanation="preventDefault() requests that the browser skip the event's default action when it is cancelable."
+/>
+
+<Quiz
+  question="Does preventDefault() normally stop event propagation?"
+  options={[
+    "No",
+    "Yes, always",
+    "Only during capture",
+    "Only for clicks"
+  ]}
+  answer={0}
+  explanation="preventDefault() affects the default action, not propagation."
+/>
+
+<Quiz
+  question="Which method stops propagation?"
+  options={[
+    "stopPropagation()",
+    "preventDefault()",
+    "stopEvent()",
+    "haltDefault()"
+  ]}
+  answer={0}
+  explanation="stopPropagation() prevents further propagation through the DOM."
+/>
+
+<Quiz
+  question="Which method also prevents later listeners on the same target from running?"
+  options={[
+    "stopImmediatePropagation()",
+    "preventDefault()",
+    "stopPropagation()",
+    "cancelBubble()"
+  ]}
+  answer={0}
+  explanation="stopImmediatePropagation() stops propagation and prevents later listeners on the same target from running."
+/>
+
+<Quiz
+  question="What is event bubbling?"
+  options={[
+    "Propagation from a target toward ancestors",
+    "Changing CSS colors",
+    "Creating a new event",
+    "Submitting a form"
+  ]}
+  answer={0}
+  explanation="Bubbling is the upward propagation phase through ancestor elements."
+/>
+
+<Quiz
+  question="What is event capturing?"
+  options={[
+    "Propagation from ancestors toward the target",
+    "Preventing default actions",
+    "Cloning an element",
+    "Reading input values"
+  ]}
+  answer={0}
+  explanation="Capturing is the downward propagation phase toward the target."
+/>
+
+<Quiz
+  question="Which option enables capture-phase listening?"
+  options={[
+    "{ capture: true }",
+    "{ bubble: true }",
+    "{ phase: 'up' }",
+    "{ target: true }"
+  ]}
+  answer={0}
+  explanation="capture: true registers the listener for the capture phase."
+/>
+
+<Quiz
+  question="What is event delegation?"
+  options={[
+    "Handling child events from a parent listener",
+    "Deleting events",
+    "Preventing all bubbling",
+    "Creating CSS animations"
+  ]}
+  answer={0}
+  explanation="Event delegation uses an ancestor listener to handle events from matching descendants."
+/>
+
+<Quiz
+  question="Why is event delegation useful for dynamic lists?"
+  options={[
+    "New matching children can be handled without individual listeners",
+    "It disables bubbling",
+    "It removes all DOM nodes",
+    "It prevents keyboard events"
+  ]}
+  answer={0}
+  explanation="A parent listener can handle events from dynamically added descendants when the event bubbles."
+/>
+
+<Quiz
+  question="Which method finds the nearest matching ancestor including the current element?"
+  options={[
+    "closest()",
+    "nearest()",
+    "parentMatch()",
+    "findParent()"
+  ]}
+  answer={0}
+  explanation="closest() returns the nearest ancestor matching the selector, including the element itself."
+/>
+
+<Quiz
+  question="What does the once option do?"
+  options={[
+    "Runs the listener once and then removes it",
+    "Runs it twice",
+    "Prevents bubbling",
+    "Disables the browser"
+  ]}
+  answer={0}
+  explanation="once: true automatically removes the listener after its first invocation."
+/>
+
+<Quiz
+  question="What does passive: true communicate?"
+  options={[
+    "The listener will not call preventDefault()",
+    "The listener runs only once",
+    "The listener runs during capture",
+    "The listener cannot read the event"
+  ]}
+  answer={0}
+  explanation="A passive listener indicates that it will not cancel the event using preventDefault()."
+/>
+
+<Quiz
+  question="What does AbortController help with in event listeners?"
+  options={[
+    "Cleaning up listeners registered with an AbortSignal",
+    "Creating CSS",
+    "Changing event types",
+    "Disabling JavaScript"
+  ]}
+  answer={0}
+  explanation="Listeners registered with a signal can be removed by aborting the associated controller."
+/>
+
+<Quiz
+  question="Which API creates a custom event with application data?"
+  options={[
+    "CustomEvent",
+    "AppEvent",
+    "DataEvent",
+    "UserEvent"
+  ]}
+  answer={0}
+  explanation="CustomEvent supports custom event types and a detail payload."
+/>
+
+<Quiz
+  question="Where is CustomEvent data commonly stored?"
+  options={[
+    "detail",
+    "payload",
+    "data",
+    "value"
+  ]}
+  answer={0}
+  explanation="CustomEvent exposes application-provided event data through detail."
+/>
+
+<Quiz
+  question="Which method dispatches an event?"
+  options={[
+    "dispatchEvent()",
+    "sendEvent()",
+    "emitEvent()",
+    "runEvent()"
+  ]}
+  answer={0}
+  explanation="dispatchEvent() dispatches an Event object on a target."
+/>
+
+<Quiz
+  question="Which event is commonly used for keyboard key presses?"
+  options={[
+    "keydown",
+    "keypressOnly",
+    "keyboard",
+    "key"
+  ]}
+  answer={0}
+  explanation="keydown fires when a key is pressed."
+/>
+
+<Quiz
+  question="Which property describes the interpreted key value?"
+  options={[
+    "key",
+    "code",
+    "keyValueOnly",
+    "physical"
+  ]}
+  answer={0}
+  explanation="event.key represents the key value, such as Enter or ArrowUp."
+/>
+
+<Quiz
+  question="Which property represents the physical keyboard key position?"
+  options={[
+    "code",
+    "key",
+    "position",
+    "physicalKey"
+  ]}
+  answer={0}
+  explanation="event.code identifies the physical key location."
+/>
+
+<Quiz
+  question="Which element is generally preferable for an action?"
+  options={[
+    "<button>",
+    "<div>",
+    "<span>",
+    "<p>"
+  ]}
+  answer={0}
+  explanation="A button provides native semantics, keyboard behavior, focus behavior, and accessibility support."
+/>
+
+<Quiz
+  question="Which event can fire very frequently during pointer movement?"
+  options={[
+    "mousemove",
+    "submit",
+    "load",
+    "change"
+  ]}
+  answer={0}
+  explanation="mousemove can fire frequently and therefore should be handled carefully."
+/>
+
+<Quiz
+  question="What is debouncing?"
+  options={[
+    "Waiting until rapid events stop before running work",
+    "Running code on every event",
+    "Stopping propagation",
+    "Removing all listeners"
+  ]}
+  answer={0}
+  explanation="Debouncing delays execution until the event stream has quieted for the configured interval."
+/>
+
+<Quiz
+  question="What is throttling?"
+  options={[
+    "Limiting how frequently work executes during repeated events",
+    "Waiting forever",
+    "Preventing default actions",
+    "Replacing DOM nodes"
+  ]}
+  answer={0}
+  explanation="Throttling limits execution frequency during a stream of events."
+/>
+
+<Quiz
+  question="Why can repeated initialization be a problem?"
+  options={[
+    "It can register duplicate listeners and cause repeated behavior",
+    "It always deletes the DOM",
+    "It disables CSS",
+    "It prevents form submission"
+  ]}
+  answer={0}
+  explanation="Repeated setup can register multiple listeners and cause one interaction to trigger multiple handlers."
+/>
+
+<Quiz
+  question="Which event should usually be used for a form instead of relying only on a button click?"
+  options={[
+    "submit",
+    "mousemove",
+    "mouseenter",
+    "resize"
+  ]}
+  answer={0}
+  explanation="The submit event represents the form-level submission action, including keyboard-based submission."
+/>
+
+---
+
+# Hands-On Practice
+
+Complete these exercises yourself before looking for outside solutions.
+
+## Exercise 1 — First Click
+
+Create a button.
+
+When clicked, print:
+
+```text
+Button clicked
+```
+
+Use:
+
+```js
+addEventListener()
+```
+
+---
+
+## Exercise 2 — Named Handler
+
+Create:
+
+```js
+function handleClick() {
+  ...
+}
+```
+
+Attach it to a button.
+
+Then remove it using:
+
+```js
+removeEventListener()
+```
+
+Verify that the button no longer responds.
+
+---
+
+## Exercise 3 — Event Object
+
+Log:
+
+```js
+event.type
+event.target
+event.currentTarget
+```
+
+Click the element and explain each value.
+
+---
+
+## Exercise 4 — Nested Events
+
+Create:
+
+```text
+parent
+  ↓
+child button
+```
+
+Attach click listeners to both.
+
+Click the child.
+
+Observe bubbling.
+
+---
+
+## Exercise 5 — Target vs CurrentTarget
+
+In the parent listener, print:
+
+```js
+event.target
+event.currentTarget
+```
+
+Explain why they differ.
+
+---
+
+## Exercise 6 — Stop Propagation
+
+Add:
+
+```js
+event.stopPropagation();
+```
+
+to the child listener.
+
+Observe what changes.
+
+---
+
+## Exercise 7 — Prevent Default
+
+Create a form.
+
+Listen for:
+
+```js
+submit
+```
+
+Prevent the default action.
+
+Display:
+
+```text
+Form handled by JavaScript
+```
+
+---
+
+## Exercise 8 — Live Input
+
+Create:
+
+```html
+<input>
+<p></p>
+```
+
+Update the paragraph on every:
+
+```js
+input
+```
+
+event.
+
+---
+
+## Exercise 9 — Change Event
+
+Create a `<select>`.
+
+Display the selected value whenever it changes.
+
+---
+
+## Exercise 10 — Keyboard Detector
+
+Listen for:
+
+```js
+keydown
+```
+
+Display:
+
+```text
+Key
+Code
+Ctrl
+Shift
+Alt
+Meta
+```
+
+---
+
+## Exercise 11 — Escape to Close
+
+Create a message box.
+
+Close it when:
+
+```js
+event.key === "Escape"
+```
+
+---
+
+## Exercise 12 — Once Listener
+
+Create a button whose listener runs only once.
+
+Use:
+
+```js
+{
+  once: true
+}
+```
+
+---
+
+## Exercise 13 — Event Delegation
+
+Create a list containing buttons.
+
+Attach one listener to the list.
+
+Determine which button was clicked using:
+
+```js
+event.target
+```
+
+---
+
+## Exercise 14 — `closest()`
+
+Change the list buttons so each contains:
+
+```html
+<span>
+  Delete
+</span>
+```
+
+Click the span.
+
+Use:
+
+```js
+closest("button")
+```
+
+to find the button.
+
+---
+
+## Exercise 15 — Dynamic Buttons
+
+Create a button dynamically after the page loads.
+
+Make sure your delegated parent listener can handle its click.
+
+---
+
+## Exercise 16 — Custom Event
+
+Create:
+
+```js
+CustomEvent(
+  "userLoggedIn"
+)
+```
+
+Listen for it and display a welcome message.
+
+---
+
+## Exercise 17 — Custom Event Data
+
+Dispatch:
+
+```js
+new CustomEvent(
+  "userLoggedIn",
+  {
+    detail: {
+      username: "Student"
+    }
+  }
+);
+```
+
+Read:
+
+```js
+event.detail.username
+```
+
+inside the listener.
+
+---
+
+## Exercise 18 — AbortController
+
+Create a resize listener using:
+
+```js
+AbortController
+```
+
+Abort it after a button is clicked.
+
+Verify that resizing no longer triggers the listener.
+
+---
+
+## Exercise 19 — Debounced Search
+
+Create a search input.
+
+Debounce the search operation by:
+
+```text
+300 ms
+```
+
+Display how many times the actual search function runs.
+
+---
+
+## Exercise 20 — Accessible Button
+
+Create a button that:
+
+```text
+opens a panel
+closes with Escape
+works with keyboard activation
+```
+
+Use a native `<button>` rather than a clickable `<div>`.
+
+---
+
+# Final Project — Event-Driven Task Manager
+
+Build a complete task manager using the event system.
+
+The application should include:
+
+```text
+Task input
+Add task button
+Task list
+Complete buttons
+Delete buttons
+Filter controls
+Search
+Task statistics
+Notifications
+```
+
+Your application should support:
+
+```text
+Add tasks
+Delete tasks
+Complete tasks
+Filter tasks
+Search tasks
+Clear completed tasks
+Show task counts
+Show empty state
+Show notifications
+```
+
+## Event Requirements
+
+Use:
+
+```text
+submit
+click
+input
+change
+keydown
+```
+
+where appropriate.
+
+Use event delegation for task-list actions.
+
+Do not attach a new individual listener every time a task is rendered unless there is a deliberate architectural reason.
+
+---
+
+# Advanced Event Architecture Challenge
+
+Create three modules conceptually:
+
+```text
+TaskManager
+NotificationManager
+ApplicationShell
+```
+
+When a task is added:
+
+```text
+TaskManager
+    ↓
+taskAdded custom event
+    ↓
+ApplicationShell
+    ↓
+NotificationManager
+```
+
+The custom event should contain:
+
+```js
+detail: {
+  taskId,
+  taskTitle
+}
+```
+
+Make the event bubble if your architecture benefits from ancestor-level handling.
+
+---
+
+# Advanced Accessibility Challenge
+
+Build an accessible modal.
+
+Requirements:
+
+```text
+1. Open with a native button.
+2. Close with a native button.
+3. Close with Escape.
+4. Move focus into the modal when appropriate.
+5. Restore focus to the opener when closed.
+6. Provide an accessible name.
+7. Handle keyboard interaction.
+8. Prevent accidental background interaction where appropriate.
+9. Clean up event listeners.
+10. Avoid trapping users in the interface.
+```
+
+Research the relevant WAI-ARIA modal dialog pattern before attempting a production implementation.
+
+---
+
+# Advanced Performance Challenge
+
+Create a page with:
+
+```text
+mousemove counter
+scroll counter
+resize counter
+```
+
+Implement each using three strategies:
+
+```text
+1. Raw listener
+2. Debounced listener
+3. Throttled listener
+```
+
+Compare:
+
+```text
+Number of handler executions
+Responsiveness
+CPU usage
+User experience
+```
+
+Do not assume the optimized version is automatically better.
+
+Measure.
+
+---
+
+# Event Reference
+
+## Add Listener
+
+```js
+element.addEventListener(
+  "click",
+  handler
+);
+```
+
+---
+
+## Remove Listener
+
+```js
+element.removeEventListener(
+  "click",
+  handler
+);
+```
+
+---
+
+## Event Type
+
+```js
+event.type
+```
+
+---
+
+## Event Target
+
+```js
+event.target
+```
+
+---
+
+## Current Listener Target
+
+```js
+event.currentTarget
+```
+
+---
+
+## Prevent Default
+
+```js
+event.preventDefault();
+```
+
+---
+
+## Stop Propagation
+
+```js
+event.stopPropagation();
+```
+
+---
+
+## Stop Same-Target Listeners
+
+```js
+event.stopImmediatePropagation();
+```
+
+---
+
+## One-Time Listener
+
+```js
+{
+  once: true
+}
+```
+
+---
+
+## Capture Listener
+
+```js
+{
+  capture: true
+}
+```
+
+---
+
+## Passive Listener
+
+```js
+{
+  passive: true
+}
+```
+
+---
+
+## Abortable Listener
+
+```js
+{
+  signal:
+    controller.signal
+}
+```
+
+---
+
+## Custom Event
+
+```js
+new CustomEvent(
+  "eventName",
+  {
+    detail: {}
+  }
+);
+```
+
+---
+
+## Dispatch Event
+
+```js
+element.dispatchEvent(
+  event
+);
+```
+
+---
+
+# Common Event Types
+
+| Event | Typical Purpose |
+|---|---|
+| `click` | Activation/click |
+| `dblclick` | Double click |
+| `mousedown` | Mouse button pressed |
+| `mouseup` | Mouse button released |
+| `mousemove` | Pointer movement |
+| `mouseenter` | Pointer enters |
+| `mouseleave` | Pointer leaves |
+| `keydown` | Keyboard key pressed |
+| `keyup` | Keyboard key released |
+| `input` | Form value changes while editing |
+| `change` | Committed form control change |
+| `focus` | Element receives focus |
+| `blur` | Element loses focus |
+| `focusin` | Focus event that participates in propagation |
+| `focusout` | Focus-loss event that participates in propagation |
+| `submit` | Form submission |
+| `copy` | Copy operation |
+| `cut` | Cut operation |
+| `paste` | Paste operation |
+| `pointerdown` | Pointer pressed |
+| `pointerup` | Pointer released |
+| `pointermove` | Pointer movement |
+| `scroll` | Scrolling |
+| `resize` | Viewport/window size changes |
+
+---
+
+# Key Concepts to Master
+
+## Event
+
+```text
+Something happened.
+```
+
+## Listener
+
+```text
+Function that responds.
+```
+
+## Target
+
+```text
+Where the event originated.
+```
+
+## Current Target
+
+```text
+Where the current listener is attached.
+```
+
+## Default Action
+
+```text
+Browser behavior associated with the event.
+```
+
+## Propagation
+
+```text
+How the event travels through the DOM.
+```
+
+## Bubbling
+
+```text
+Target → ancestors.
+```
+
+## Capturing
+
+```text
+Ancestors → target.
+```
+
+## Delegation
+
+```text
+Parent listener → child interactions.
+```
+
+## Custom Event
+
+```text
+Application-defined event.
+```
+
+---
+
+# Professional Best Practices
+
+## 1. Prefer `addEventListener()`
+
+Use:
+
+```js
+element.addEventListener(
+  "click",
+  handler
+);
+```
+
+for scalable event handling.
+
+---
+
+## 2. Use Semantic HTML
+
+Prefer:
+
+```html
+<button>
+```
+
+over making:
+
+```html
+<div>
+```
+
+behave like a button.
+
+---
+
+## 3. Listen to the Correct Event
+
+Use:
+
+```text
+input
+```
+
+for live input changes.
+
+Use:
+
+```text
+submit
+```
+
+for form submission.
+
+Use:
+
+```text
+keydown
+```
+
+for keyboard input.
+
+Do not force everything through `click`.
+
+---
+
+## 4. Use Delegation Intentionally
+
+Delegation is excellent for:
+
+```text
+dynamic lists
+tables
+menus
+large collections of similar controls
+```
+
+but not every event needs delegation.
+
+---
+
+## 5. Clean Up
+
+Remove listeners when components are destroyed.
+
+Consider:
+
+```js
+AbortController
+```
+
+for groups of listeners.
+
+---
+
+## 6. Keep High-Frequency Handlers Lightweight
+
+Be careful with:
+
+```text
+scroll
+mousemove
+pointermove
+resize
+```
+
+---
+
+## 7. Avoid Unnecessary Propagation Blocking
+
+Do not use:
+
+```js
+stopPropagation()
+```
+
+as a universal fix.
+
+Understand the event flow first.
+
+---
+
+## 8. Preserve Native Behavior
+
+Do not call:
+
+```js
+preventDefault()
+```
+
+unless you intentionally need to change the browser's default behavior.
+
+---
+
+## 9. Test Keyboard Interaction
+
+At minimum, test relevant interfaces with:
+
+```text
+Tab
+Enter
+Space
+Escape
+Arrow keys
+```
+
+---
+
+## 10. Design Clear Ownership
+
+Every listener should have a clear reason for existing and a clear owner.
+
+---
+
+# Final Assessment
+
+Before continuing to the next DOM lesson, make sure you can explain:
+
+```text
+What is an event?
+
+What is an event listener?
+
+How does addEventListener() work?
+
+Why should you pass a function rather than call it?
+
+How does removeEventListener() work?
+
+What is the event object?
+
+What are target and currentTarget?
+
+What is preventDefault()?
+
+What is stopPropagation()?
+
+What is stopImmediatePropagation()?
+
+What is bubbling?
+
+What is capturing?
+
+What is event delegation?
+
+Why is closest() useful?
+
+What is input?
+
+What is change?
+
+What is submit?
+
+What is the difference between key and code?
+
+What are once, capture, passive, and signal?
+
+What is CustomEvent?
+
+What is dispatchEvent()?
+
+Why should native controls be preferred?
+
+How do you clean up listeners?
+
+Why can high-frequency events cause performance problems?
+
+What are debouncing and throttling?
+```
+
+If you can confidently answer these questions and complete the practical projects, you have a strong foundation in browser event programming.
+
+---
+
+# Key Takeaways
+
+Events are the foundation of interactive web applications.
+
+Register listeners with:
+
+```js
+element.addEventListener(
+  "click",
+  handler
+);
+```
+
+Remove them with:
+
+```js
+element.removeEventListener(
+  "click",
+  handler
+);
+```
+
+Remember:
+
+```text
+event.target
+→ where the event originated
+
+event.currentTarget
+→ element whose listener is running
+```
+
+Use:
+
+```js
+event.preventDefault();
+```
+
+to cancel an appropriate default action.
+
+Use:
+
+```js
+event.stopPropagation();
+```
+
+to stop further propagation when genuinely necessary.
+
+Use:
+
+```js
+event.stopImmediatePropagation();
+```
+
+when you also need to prevent later listeners on the same target from executing.
+
+Understand:
+
+```text
+capture
+↓
+target
+↓
+bubble
+```
+
+Event delegation lets a parent handle events from its descendants:
+
+```js
+container.addEventListener(
+  "click",
+  (event) => {
+    const button =
+      event.target.closest(
+        "button"
+      );
+
+    if (!button) {
+      return;
+    }
+
+    // Handle action
+  }
+);
+```
+
+For application-level communication, custom events can provide a useful contract:
+
+```js
+const event =
+  new CustomEvent(
+    "taskAdded",
+    {
+      detail: {
+        id: 10
+      }
+    }
+  );
+
+element.dispatchEvent(
+  event
+);
+```
+
+For one-time listeners:
+
+```js
+{
+  once: true
+}
+```
+
+For capture:
+
+```js
+{
+  capture: true
+}
+```
+
+For passive input/scroll handling:
+
+```js
+{
+  passive: true
+}
+```
+
+For grouped cleanup:
+
+```js
+{
+  signal:
+    controller.signal
+}
+```
+
+Most importantly:
+
+> **Build interactions around semantic HTML and the event that actually represents the user's action.**
+
+A button should behave like a button.
+
+A form should respond to submission.
+
+A text field should respond to input.
+
+Keyboard users should receive equivalent access to important functionality.
+
+And high-frequency events should be handled with performance in mind.
+
+With these principles, JavaScript events become much more than simple click handlers: they become the communication layer between the browser, the DOM, the user, and your application's logic.

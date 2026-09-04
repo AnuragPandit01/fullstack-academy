@@ -1,0 +1,5613 @@
+---
+title: "JavaScript Errors and Debugging"
+description: "Learn JavaScript errors and debugging from absolute beginner to advanced level, including error types, syntax errors, runtime errors, logical errors, exceptions, Error objects, throw, try-catch-finally, custom errors, async errors, promises, debugging tools, stack traces, breakpoints, source maps, defensive programming, testing, production debugging, and practical challenges."
+---
+
+# JavaScript Errors and Debugging
+
+Errors are an unavoidable part of programming.
+
+Even experienced developers write code that:
+
+```text
+Does not compile
+Throws exceptions
+Produces incorrect output
+Fails only under certain conditions
+Breaks in a browser
+Breaks on a server
+Fails asynchronously
+Works locally but fails in production
+```
+
+Professional JavaScript development is not about writing code that never fails.
+
+It is about learning how to:
+
+```text
+Recognize problems
+Understand error messages
+Locate the source of a failure
+Reproduce bugs
+Inspect program state
+Fix root causes
+Handle expected failures
+Prevent repeated failures
+Test edge cases
+Debug production problems safely
+```
+
+This lesson takes you from the basics of JavaScript errors to professional debugging techniques.
+
+---
+
+# What Is an Error?
+
+An error is a condition where a program cannot correctly perform the operation that was requested or where its behavior does not match the intended behavior.
+
+Consider:
+
+```js
+console.log(user.name);
+```
+
+If `user` is not defined, JavaScript cannot execute the expression successfully.
+
+The runtime reports an error.
+
+But not every bug produces an error message.
+
+For example:
+
+```js
+const price = 100;
+const quantity = 2;
+
+const total = price + quantity;
+
+console.log(total);
+```
+
+The program runs.
+
+Output:
+
+```text
+102
+```
+
+But perhaps the developer intended:
+
+```js
+const total = price * quantity;
+```
+
+This is a **logical error**.
+
+Therefore:
+
+> A program can be wrong even when JavaScript reports no error.
+
+---
+
+# Error vs Bug
+
+These terms are related but not identical.
+
+## Error
+
+An error is a failure condition recognized by the language, runtime, environment, or application.
+
+Example:
+
+```js
+console.log(undefinedVariable);
+```
+
+This produces a runtime error.
+
+## Bug
+
+A bug is a defect in the program that causes incorrect or unexpected behavior.
+
+Example:
+
+```js
+function add(a, b) {
+  return a - b;
+}
+```
+
+The function runs but does the wrong thing.
+
+---
+
+# Three Broad Categories of Programming Problems
+
+A useful beginner-level classification is:
+
+```text
+Syntax errors
+Runtime errors
+Logical errors
+```
+
+Later we will expand this into more precise categories.
+
+---
+
+# Syntax Errors
+
+A syntax error occurs when JavaScript code does not follow the language's grammar.
+
+Example:
+
+```js
+const name = "Anurag;
+```
+
+The string is not closed.
+
+JavaScript cannot correctly parse the code.
+
+Another example:
+
+```js
+if (true {
+  console.log("Hello");
+}
+```
+
+The syntax is invalid.
+
+---
+
+# Syntax Errors Are Usually Detected Before Execution
+
+Consider:
+
+```js
+function greet() {
+  console.log("Hello"
+}
+```
+
+JavaScript cannot parse the function correctly.
+
+Therefore, execution cannot proceed normally for that script.
+
+In browser development, the console often displays a syntax error with a file and line location.
+
+---
+
+# Common Syntax Errors
+
+Common causes include:
+
+```text
+Missing quotation marks
+Missing parentheses
+Missing braces
+Missing brackets
+Unexpected tokens
+Incorrect keywords
+Invalid expressions
+Malformed function declarations
+Incorrect object syntax
+```
+
+Example:
+
+```js
+const user = {
+  name: "Alex"
+  age: 25
+};
+```
+
+The comma is missing.
+
+Correct:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+---
+
+# Syntax Errors in Modern JavaScript
+
+Syntax errors can also occur when language features are written incorrectly.
+
+For example:
+
+```js
+const numbers = [1, 2, 3;
+
+console.log(numbers);
+```
+
+The closing bracket is missing.
+
+Correct:
+
+```js
+const numbers = [1, 2, 3];
+
+console.log(numbers);
+```
+
+---
+
+# Runtime Errors
+
+A runtime error occurs while JavaScript is executing.
+
+Example:
+
+```js
+const user = null;
+
+console.log(user.name);
+```
+
+The code is syntactically valid.
+
+But at runtime, JavaScript cannot access `name` from `null`.
+
+This produces a `TypeError`.
+
+---
+
+# Logical Errors
+
+Logical errors are especially dangerous because the program may run successfully.
+
+Example:
+
+```js
+function calculateArea(width, height) {
+  return width + height;
+}
+```
+
+There is no syntax problem.
+
+There may be no runtime exception.
+
+But the mathematical logic is wrong.
+
+Correct:
+
+```js
+function calculateArea(width, height) {
+  return width * height;
+}
+```
+
+---
+
+# Why Logical Errors Are Difficult
+
+Suppose:
+
+```js
+const discount = price * 10;
+```
+
+The program runs.
+
+But if the intended discount is 10%, the correct calculation might be:
+
+```js
+const discount = price * 0.10;
+```
+
+The runtime cannot know the business requirement.
+
+This is why:
+
+```text
+Debugging
+Testing
+Code review
+Requirements analysis
+```
+
+are all important.
+
+---
+
+# JavaScript Error Objects
+
+JavaScript provides the built-in:
+
+```js
+Error
+```
+
+object.
+
+Example:
+
+```js
+const error = new Error("Something went wrong");
+
+console.log(error);
+```
+
+An Error object commonly contains useful information such as:
+
+```text
+name
+message
+stack
+```
+
+---
+
+# `Error.message`
+
+```js
+const error = new Error("Invalid user");
+
+console.log(error.message);
+```
+
+Output:
+
+```text
+Invalid user
+```
+
+The message should explain what went wrong without exposing sensitive information.
+
+---
+
+# `Error.name`
+
+```js
+const error = new Error("Invalid user");
+
+console.log(error.name);
+```
+
+Output:
+
+```text
+Error
+```
+
+Built-in subclasses have more specific names.
+
+---
+
+# `Error.stack`
+
+The stack trace provides information about where the error occurred and how execution reached that point.
+
+Example:
+
+```js
+function first() {
+  second();
+}
+
+function second() {
+  third();
+}
+
+function third() {
+  throw new Error("Failure");
+}
+
+first();
+```
+
+The stack can show a call sequence similar to:
+
+```text
+third()
+second()
+first()
+```
+
+The exact formatting depends on the JavaScript engine and environment.
+
+---
+
+# Why Stack Traces Matter
+
+A stack trace helps answer:
+
+```text
+Where did the error occur?
+Which function called that function?
+What execution path led here?
+Which source file and line are involved?
+```
+
+When debugging, read the stack trace carefully instead of looking only at the first line of the error message.
+
+---
+
+# Common JavaScript Error Types
+
+Important built-in error types include:
+
+```text
+Error
+TypeError
+ReferenceError
+SyntaxError
+RangeError
+URIError
+EvalError
+AggregateError
+```
+
+Some environments also expose specialized errors such as:
+
+```text
+DOMException
+```
+
+These represent different failure categories.
+
+---
+
+# `TypeError`
+
+A `TypeError` occurs when a value is not of an appropriate type for an operation.
+
+Example:
+
+```js
+const user = null;
+
+console.log(user.name);
+```
+
+Another example:
+
+```js
+const value = 10;
+
+value();
+```
+
+A number cannot be called like a function.
+
+---
+
+# Common TypeError Situations
+
+Examples:
+
+```js
+null.property
+undefined.property
+nonFunction()
+invalid method call
+invalid assignment to certain values
+```
+
+Example:
+
+```js
+const user = {};
+
+user.getName();
+```
+
+If `getName` does not exist, the runtime can throw a TypeError because the property is not callable.
+
+---
+
+# `ReferenceError`
+
+A `ReferenceError` occurs when JavaScript cannot resolve a variable or identifier.
+
+Example:
+
+```js
+console.log(username);
+```
+
+if `username` has not been declared.
+
+Another example:
+
+```js
+function greet() {
+  console.log(message);
+}
+
+greet();
+```
+
+if `message` does not exist in the accessible scope.
+
+---
+
+# Scope and Reference Errors
+
+Consider:
+
+```js
+function test() {
+  const secret = 123;
+}
+
+console.log(secret);
+```
+
+`secret` exists only inside the function.
+
+Trying to access it outside its scope produces a `ReferenceError`.
+
+---
+
+# Temporal Dead Zone and ReferenceError
+
+With `let` and `const`:
+
+```js
+console.log(value);
+
+const value = 10;
+```
+
+The identifier exists in the scope but cannot be accessed before initialization.
+
+This produces a `ReferenceError`.
+
+The period between entering the scope and initialization is called the **Temporal Dead Zone (TDZ)**.
+
+---
+
+# `SyntaxError`
+
+A `SyntaxError` represents invalid JavaScript syntax.
+
+Example:
+
+```js
+const = 10;
+```
+
+The parser cannot interpret this as valid JavaScript.
+
+Syntax errors can also occur dynamically when parsing strings with certain APIs, although direct script syntax errors are normally detected before execution.
+
+---
+
+# `RangeError`
+
+A `RangeError` occurs when a value is outside an allowed range.
+
+Example:
+
+```js
+const array = new Array(-1);
+```
+
+The array length cannot be negative.
+
+Another example:
+
+```js
+(10).toFixed(200);
+```
+
+The requested precision exceeds the allowed range.
+
+---
+
+# `URIError`
+
+A `URIError` can occur when URI-related functions receive malformed input.
+
+Example:
+
+```js
+decodeURIComponent("%");
+```
+
+The malformed percent encoding can cause a URIError.
+
+---
+
+# `EvalError`
+
+`EvalError` exists in the JavaScript specification but is rarely encountered in modern application code.
+
+It historically related to `eval()` behavior.
+
+You generally should not use `eval()` as a solution to ordinary programming problems.
+
+---
+
+# `AggregateError`
+
+`AggregateError` represents multiple errors as one error object.
+
+It is useful when several operations can fail independently.
+
+Example:
+
+```js
+const error = new AggregateError(
+  [
+    new Error("Database failed"),
+    new Error("Cache failed")
+  ],
+  "Multiple operations failed"
+);
+
+console.log(error);
+```
+
+`AggregateError` is also used by APIs such as:
+
+```js
+Promise.any()
+```
+
+when all supplied promises reject.
+
+---
+
+# DOMException
+
+Browser APIs can throw `DOMException` values for certain platform-level failures.
+
+Examples include failures related to:
+
+```text
+Web APIs
+Storage
+URL operations
+IndexedDB
+Abort operations
+DOM operations
+```
+
+Not every browser failure is represented by a standard `Error` subclass.
+
+---
+
+# Throwing an Error
+
+Use:
+
+```js
+throw
+```
+
+to deliberately signal a failure.
+
+Example:
+
+```js
+function withdraw(balance, amount) {
+  if (amount > balance) {
+    throw new Error("Insufficient funds");
+  }
+
+  return balance - amount;
+}
+```
+
+The function refuses to continue with invalid state.
+
+---
+
+# What `throw` Does
+
+When JavaScript executes:
+
+```js
+throw new Error("Something went wrong");
+```
+
+normal execution of the current control flow stops.
+
+The runtime searches for an appropriate exception handler.
+
+If none is found, the error becomes an uncaught exception.
+
+---
+
+# You Can Throw Any Value
+
+JavaScript technically allows:
+
+```js
+throw "Something went wrong";
+```
+
+or:
+
+```js
+throw 404;
+```
+
+or:
+
+```js
+throw { message: "Failed" };
+```
+
+But professional code should generally throw `Error` objects or subclasses.
+
+Prefer:
+
+```js
+throw new Error("Something went wrong");
+```
+
+because Error objects provide standardized error information such as stack traces.
+
+---
+
+# `try...catch`
+
+Use `try...catch` to handle exceptions.
+
+```js
+try {
+  riskyOperation();
+} catch (error) {
+  console.log("Something failed");
+}
+```
+
+If `riskyOperation()` throws, control moves to `catch`.
+
+---
+
+# Basic Example
+
+```js
+try {
+  const value = JSON.parse("invalid");
+  console.log(value);
+} catch (error) {
+  console.log("Invalid JSON");
+}
+```
+
+The program can continue after the catch block if execution is otherwise able to proceed.
+
+---
+
+# Catching the Error Object
+
+Use:
+
+```js
+try {
+  JSON.parse("invalid");
+} catch (error) {
+  console.log(error.name);
+  console.log(error.message);
+}
+```
+
+This gives useful diagnostic information.
+
+---
+
+# Do Not Hide Errors
+
+Avoid:
+
+```js
+try {
+  riskyOperation();
+} catch (error) {
+}
+```
+
+An empty catch block can make failures extremely difficult to diagnose.
+
+If an error is intentionally ignored, document why.
+
+---
+
+# Catch and Handle
+
+Good error handling does something meaningful:
+
+```js
+try {
+  loadConfiguration();
+} catch (error) {
+  console.error("Configuration failed:", error);
+  useSafeDefaults();
+}
+```
+
+The handler should have a clear responsibility.
+
+---
+
+# Catch and Rethrow
+
+Sometimes a lower-level function cannot fully handle an error.
+
+It can add context and rethrow:
+
+```js
+try {
+  loadUser();
+} catch (error) {
+  throw new Error(
+    "Unable to load user profile",
+    { cause: error }
+  );
+}
+```
+
+Modern JavaScript supports the `cause` option for preserving the original error.
+
+---
+
+# Error Causes
+
+Use:
+
+```js
+const error = new Error(
+  "Unable to load profile",
+  {
+    cause: originalError
+  }
+);
+```
+
+Then:
+
+```js
+console.log(error.cause);
+```
+
+This allows higher-level errors to provide context without discarding the original cause.
+
+---
+
+# Why Error Causes Matter
+
+Imagine:
+
+```text
+API request
+↓
+database query
+↓
+database connection
+↓
+network failure
+```
+
+A user-facing layer may need:
+
+```text
+Unable to load profile
+```
+
+while logs need the underlying:
+
+```text
+database connection failed
+```
+
+Error causes help preserve that chain.
+
+---
+
+# `finally`
+
+The `finally` block executes after `try` and `catch` processing.
+
+Example:
+
+```js
+try {
+  console.log("Working");
+} catch (error) {
+  console.log("Failed");
+} finally {
+  console.log("Cleanup");
+}
+```
+
+Typical uses include:
+
+```text
+Releasing resources
+Closing handles
+Resetting UI state
+Stopping loading indicators
+Cleaning temporary state
+```
+
+---
+
+# `finally` Runs After Successful Execution Too
+
+```js
+try {
+  console.log("Success");
+} finally {
+  console.log("Cleanup");
+}
+```
+
+Output:
+
+```text
+Success
+Cleanup
+```
+
+---
+
+# `finally` and Errors
+
+```js
+try {
+  throw new Error("Failure");
+} catch (error) {
+  console.log("Caught");
+} finally {
+  console.log("Cleanup");
+}
+```
+
+Output:
+
+```text
+Caught
+Cleanup
+```
+
+---
+
+# Avoid Returning from `finally`
+
+This is dangerous:
+
+```js
+function test() {
+  try {
+    throw new Error("Failure");
+  } finally {
+    return "Success";
+  }
+}
+```
+
+The return from `finally` can suppress the thrown error.
+
+Avoid using `return`, `throw`, or other control-flow overrides in `finally` unless you have a very specific reason.
+
+---
+
+# Nested `try...catch`
+
+You can nest error handling:
+
+```js
+try {
+  try {
+    riskyOperation();
+  } catch (error) {
+    console.log("Inner handler");
+    throw error;
+  }
+} catch (error) {
+  console.log("Outer handler");
+}
+```
+
+But excessive nesting can make control flow difficult to understand.
+
+Prefer clear boundaries.
+
+---
+
+# Error Handling Boundaries
+
+A useful architecture is to handle an error at the layer that has enough information to make a decision.
+
+For example:
+
+```text
+Low-level function
+→ adds technical context
+
+Service layer
+→ decides whether operation can be retried
+
+UI layer
+→ shows user-friendly message
+
+Logging layer
+→ records diagnostic details
+```
+
+Do not make every function catch every error.
+
+---
+
+# Expected vs Unexpected Errors
+
+This distinction is extremely important.
+
+## Expected failures
+
+Examples:
+
+```text
+Invalid form input
+Unauthorized request
+Resource not found
+Network temporarily unavailable
+User cancelled operation
+```
+
+These may be normal application outcomes.
+
+## Unexpected failures
+
+Examples:
+
+```text
+Programming bugs
+Corrupted application state
+Impossible invariants
+Unexpected null values
+Unknown runtime failures
+```
+
+These usually need investigation.
+
+---
+
+# Do Not Use Exceptions for Ordinary Control Flow
+
+Avoid:
+
+```js
+try {
+  JSON.parse(input);
+} catch {
+  // Used only to check whether input is valid
+}
+```
+
+when a non-exception validation approach is available.
+
+However, parsing APIs such as `JSON.parse()` legitimately communicate malformed input through exceptions, so catching them at a sensible boundary can be appropriate.
+
+The broader rule is:
+
+> Use exceptions for exceptional failure paths, not as a replacement for ordinary branching.
+
+---
+
+# Input Validation Prevents Errors
+
+Instead of letting invalid data travel deep into the application:
+
+```js
+function divide(a, b) {
+  return a / b;
+}
+```
+
+you can define domain rules:
+
+```js
+function divide(a, b) {
+  if (!Number.isFinite(a) ||
+      !Number.isFinite(b)) {
+    throw new TypeError(
+      "Arguments must be finite numbers"
+    );
+  }
+
+  if (b === 0) {
+    throw new RangeError(
+      "Divisor cannot be zero"
+    );
+  }
+
+  return a / b;
+}
+```
+
+The exact error type should reflect the application's semantics.
+
+---
+
+# Defensive Programming
+
+Defensive programming means designing code that handles invalid or unexpected states deliberately.
+
+Examples:
+
+```text
+Validate input
+Check required properties
+Check ranges
+Check array lengths
+Check external responses
+Handle missing data
+Set reasonable limits
+Preserve invariants
+```
+
+---
+
+# Assertions
+
+An assertion checks an assumption that should be true.
+
+Example:
+
+```js
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+```
+
+Usage:
+
+```js
+assert(
+  user !== null,
+  "User must exist"
+);
+```
+
+Assertions are especially useful for programmer-facing invariants.
+
+---
+
+# Preconditions
+
+A precondition is something that must be true before a function can operate correctly.
+
+Example:
+
+```js
+function withdraw(balance, amount) {
+  if (balance < 0) {
+    throw new RangeError(
+      "Balance cannot be negative"
+    );
+  }
+
+  if (amount <= 0) {
+    throw new RangeError(
+      "Amount must be positive"
+    );
+  }
+
+  if (amount > balance) {
+    throw new RangeError(
+      "Insufficient funds"
+    );
+  }
+
+  return balance - amount;
+}
+```
+
+---
+
+# Postconditions
+
+A postcondition describes what should be true after an operation.
+
+Example:
+
+```js
+function add(a, b) {
+  const result = a + b;
+
+  if (!Number.isFinite(result)) {
+    throw new Error(
+      "Result is not finite"
+    );
+  }
+
+  return result;
+}
+```
+
+In larger systems, postconditions can be expressed through tests and invariants rather than manually checking every result.
+
+---
+
+# Invariants
+
+An invariant is a condition that should remain true throughout a system or operation.
+
+Examples:
+
+```text
+Account balance cannot be below allowed limits
+Cart quantity cannot be negative
+Array indexes must remain valid
+User ID must always be present
+Order status must follow allowed transitions
+```
+
+Debugging often means finding the first point where an invariant becomes false.
+
+---
+
+# Debugging
+
+Debugging is the systematic process of finding and correcting defects.
+
+A strong debugging process is:
+
+```text
+1. Observe
+2. Reproduce
+3. Isolate
+4. Inspect
+5. Form a hypothesis
+6. Test the hypothesis
+7. Fix the root cause
+8. Verify
+9. Add regression protection
+```
+
+---
+
+# Step 1: Observe the Symptom
+
+Start with what actually happened.
+
+Ask:
+
+```text
+What did I expect?
+What actually happened?
+When did it happen?
+Does it happen every time?
+Which inputs trigger it?
+Which environment shows it?
+```
+
+Do not immediately start changing random lines of code.
+
+---
+
+# Step 2: Reproduce the Bug
+
+A reproducible bug is much easier to fix.
+
+Example:
+
+```text
+1. Open checkout
+2. Add two products
+3. Apply discount
+4. Change quantity
+5. Total becomes negative
+```
+
+Write the smallest reliable sequence that triggers the failure.
+
+---
+
+# Step 3: Isolate the Problem
+
+Reduce the problem.
+
+Suppose:
+
+```text
+Large application
+→ checkout
+→ discount service
+→ cart calculation
+→ tax calculation
+```
+
+Determine which component actually causes the incorrect result.
+
+Use:
+
+```text
+logging
+breakpoints
+unit tests
+minimal examples
+binary search through changes
+```
+
+---
+
+# Step 4: Inspect State
+
+Check:
+
+```text
+Variable values
+Types
+Object properties
+Array contents
+Function arguments
+Return values
+Execution path
+Network responses
+DOM state
+```
+
+For example:
+
+```js
+console.log({
+  price,
+  quantity,
+  discount,
+  total
+});
+```
+
+This is often more useful than dozens of unrelated logs.
+
+---
+
+# Step 5: Form a Hypothesis
+
+Do not simply guess.
+
+State a testable hypothesis:
+
+```text
+"The discount is being applied twice."
+```
+
+Then inspect the code and data needed to prove or disprove it.
+
+---
+
+# Step 6: Test the Hypothesis
+
+Change or instrument only what is necessary.
+
+If the discount appears twice:
+
+```js
+console.log("discount before:", discount);
+console.log("discount after:", discount);
+```
+
+Or write a focused test.
+
+---
+
+# Step 7: Fix the Root Cause
+
+Do not merely hide the symptom.
+
+Bad:
+
+```js
+if (total < 0) {
+  total = 0;
+}
+```
+
+when the actual problem is that the discount was applied twice.
+
+The fix should correct the underlying state transition or calculation.
+
+---
+
+# Step 8: Verify
+
+After fixing:
+
+```text
+Reproduce original bug
+Test normal case
+Test boundary cases
+Test invalid input
+Run automated tests
+Check related functionality
+```
+
+A bug is not fully fixed just because one example now works.
+
+---
+
+# Step 9: Add Regression Protection
+
+A regression is when a previously fixed bug returns.
+
+Add:
+
+```text
+Unit test
+Integration test
+End-to-end test
+Validation
+Assertion
+Monitoring
+```
+
+depending on the problem.
+
+---
+
+# Console Debugging
+
+The browser and Node.js consoles provide several useful methods.
+
+Common methods:
+
+```js
+console.log()
+console.error()
+console.warn()
+console.info()
+console.debug()
+console.table()
+console.dir()
+console.trace()
+```
+
+---
+
+# `console.log()`
+
+Basic diagnostic output:
+
+```js
+console.log("User:", user);
+```
+
+Useful for quick inspection.
+
+But excessive logging can make debugging harder.
+
+---
+
+# `console.error()`
+
+Use for error-related diagnostics:
+
+```js
+console.error("Request failed", error);
+```
+
+---
+
+# `console.warn()`
+
+Use for warnings:
+
+```js
+console.warn("Deprecated configuration");
+```
+
+---
+
+# `console.table()`
+
+Excellent for arrays of objects:
+
+```js
+const users = [
+  {
+    id: 1,
+    name: "A",
+    age: 20
+  },
+  {
+    id: 2,
+    name: "B",
+    age: 25
+  }
+];
+
+console.table(users);
+```
+
+This makes structured data easier to inspect.
+
+---
+
+# `console.dir()`
+
+Useful for inspecting object structures:
+
+```js
+console.dir(document.body);
+```
+
+Browser behavior varies depending on the inspected value and developer tools.
+
+---
+
+# `console.trace()`
+
+Displays a stack trace at the point where it is called.
+
+```js
+function a() {
+  b();
+}
+
+function b() {
+  console.trace("Trace");
+}
+
+a();
+```
+
+This can help identify how execution reached a function.
+
+---
+
+# Logging Multiple Values
+
+Instead of:
+
+```js
+console.log(a);
+console.log(b);
+console.log(c);
+```
+
+consider:
+
+```js
+console.log({
+  a,
+  b,
+  c
+});
+```
+
+This keeps related state together.
+
+---
+
+# Label Important Logs
+
+Instead of:
+
+```js
+console.log(value);
+```
+
+use:
+
+```js
+console.log("checkout total:", value);
+```
+
+A labeled log is much easier to interpret.
+
+---
+
+# Avoid Sensitive Data in Logs
+
+Never casually log:
+
+```text
+Passwords
+Access tokens
+Session tokens
+Credit card information
+Private personal data
+Authentication secrets
+```
+
+Production logging must follow security and privacy requirements.
+
+---
+
+# Browser Developer Tools
+
+Modern browsers provide powerful debugging tools.
+
+Important areas include:
+
+```text
+Console
+Sources
+Network
+Application
+Performance
+Memory
+Elements
+```
+
+The exact interface varies by browser.
+
+---
+
+# Sources Panel
+
+The Sources debugger can help you:
+
+```text
+Open source files
+Set breakpoints
+Step through code
+Inspect variables
+Watch expressions
+View call stacks
+Pause on exceptions
+```
+
+This is far more powerful than relying only on `console.log()`.
+
+---
+
+# Breakpoints
+
+A breakpoint pauses execution at a chosen line.
+
+Example:
+
+```js
+function calculateTotal(price, quantity) {
+  const total = price * quantity;
+
+  return total;
+}
+```
+
+Place a breakpoint on:
+
+```js
+const total = price * quantity;
+```
+
+When execution pauses, inspect:
+
+```text
+price
+quantity
+total
+call stack
+scope
+```
+
+---
+
+# Why Breakpoints Are Powerful
+
+With logs, you decide beforehand what to print.
+
+With a debugger, you can pause execution and inspect the program state interactively.
+
+You can answer:
+
+```text
+What is this variable right now?
+Which function called this?
+What does this object contain?
+What path did execution take?
+```
+
+---
+
+# Step Over
+
+Step over executes the current line and moves to the next line without entering called functions.
+
+Useful when:
+
+```text
+You trust the called function
+You want to inspect the current function's flow
+```
+
+---
+
+# Step Into
+
+Step into enters the function being called.
+
+Example:
+
+```js
+const result = calculateTotal(price, quantity);
+```
+
+Step into can take you inside:
+
+```js
+calculateTotal()
+```
+
+Useful when investigating the function itself.
+
+---
+
+# Step Out
+
+Step out finishes the current function and returns to the caller.
+
+Useful when you entered a function but discover that it is not the source of the problem.
+
+---
+
+# Continue
+
+Continue resumes execution until:
+
+```text
+Another breakpoint
+An exception
+The program finishes
+```
+
+---
+
+# Conditional Breakpoints
+
+A conditional breakpoint pauses only when a condition is true.
+
+For example:
+
+```js
+quantity < 0
+```
+
+This is extremely useful inside loops.
+
+Instead of stopping hundreds of times, stop only when the suspicious state occurs.
+
+---
+
+# Watch Expressions
+
+A debugger can watch expressions such as:
+
+```js
+cart.total
+user.role
+price * quantity
+items.length
+```
+
+This lets you track important values while execution proceeds.
+
+---
+
+# Pause on Exceptions
+
+Developer tools can often pause when an exception is thrown.
+
+This is useful when:
+
+```text
+The error is caught later
+The stack is complicated
+The failure happens deep inside a framework
+```
+
+Pausing at the throw point can reveal the original source.
+
+---
+
+# Uncaught vs Caught Exceptions
+
+An uncaught exception has no handler that successfully handles it.
+
+A caught exception may be:
+
+```js
+try {
+  riskyOperation();
+} catch (error) {
+  handle(error);
+}
+```
+
+A debugger can often be configured to pause on all thrown exceptions, including ones that are later caught.
+
+This can reveal where a failure originates.
+
+---
+
+# Call Stack
+
+The call stack represents active function calls.
+
+For example:
+
+```text
+main()
+  ↓
+loadDashboard()
+  ↓
+loadUser()
+  ↓
+fetchProfile()
+  ↓
+throw Error
+```
+
+Reading the stack from the failure outward helps reconstruct the execution path.
+
+---
+
+# Scope Inspection
+
+When paused, inspect scopes such as:
+
+```text
+Local
+Closure
+Block
+Global
+Module
+```
+
+The exact categories depend on the runtime and debugger.
+
+This helps determine:
+
+```text
+Which variable is visible?
+Which value is currently stored?
+Which closure captured the variable?
+```
+
+---
+
+# The `debugger` Statement
+
+JavaScript provides:
+
+```js
+debugger;
+```
+
+Example:
+
+```js
+function calculate(a, b) {
+  debugger;
+
+  return a + b;
+}
+```
+
+When developer tools are open, supported environments can pause at that statement.
+
+Remove or manage intentional debugger statements before shipping production code unless they are part of an explicit development workflow.
+
+---
+
+# Network Debugging
+
+Many frontend failures are not caused by JavaScript syntax.
+
+A page may fail because:
+
+```text
+API returns 404
+API returns 500
+Request is blocked
+CORS configuration fails
+Request payload is invalid
+Authentication expires
+Response shape changes
+Network is unavailable
+```
+
+Use the Network panel to inspect:
+
+```text
+Request URL
+Method
+Headers
+Request payload
+Status code
+Response body
+Timing
+```
+
+---
+
+# HTTP Status Codes and Debugging
+
+Common statuses:
+
+```text
+200 → success
+201 → created
+400 → bad request
+401 → unauthenticated
+403 → forbidden
+404 → not found
+409 → conflict
+422 → validation-related failure in many APIs
+429 → rate limited
+500 → server error
+502 → bad gateway
+503 → service unavailable
+```
+
+These are HTTP-level outcomes, not JavaScript error types.
+
+Your application should interpret them appropriately.
+
+---
+
+# Fetch and Errors
+
+A common mistake is assuming:
+
+```js
+fetch()
+```
+
+rejects for every HTTP error.
+
+It generally rejects when the request itself fails at the network/platform level, but an HTTP response such as `404` or `500` can still produce a fulfilled promise.
+
+Therefore check:
+
+```js
+const response = await fetch(url);
+
+if (!response.ok) {
+  throw new Error(
+    `Request failed: ${response.status}`
+  );
+}
+```
+
+---
+
+# Fetch Error Handling
+
+A robust pattern:
+
+```js
+async function loadUser() {
+  try {
+    const response = await fetch("/api/user");
+
+    if (!response.ok) {
+      throw new Error(
+        `HTTP ${response.status}`
+      );
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error(
+      "Unable to load user",
+      error
+    );
+
+    throw error;
+  }
+}
+```
+
+Do not catch an error merely to log it if the caller still needs to know that the operation failed.
+
+---
+
+# Promise Rejections
+
+A promise can reject:
+
+```js
+const promise = Promise.reject(
+  new Error("Failed")
+);
+```
+
+If the rejection is not handled, the environment may report an unhandled rejection.
+
+---
+
+# Handling Promise Rejections
+
+Using `.catch()`:
+
+```js
+loadUser()
+  .then(user => {
+    console.log(user);
+  })
+  .catch(error => {
+    console.error(error);
+  });
+```
+
+Or with `async/await`:
+
+```js
+try {
+  const user = await loadUser();
+  console.log(user);
+} catch (error) {
+  console.error(error);
+}
+```
+
+---
+
+# Async Debugging
+
+Asynchronous code can be harder to debug because execution is separated across:
+
+```text
+Promises
+Timers
+Events
+Network requests
+Callbacks
+Microtasks
+```
+
+A good debugger and clear logging are essential.
+
+---
+
+# Preserve Context in Async Errors
+
+Avoid:
+
+```js
+catch (error) {
+  throw new Error("Failed");
+}
+```
+
+because the original error information is lost.
+
+Prefer:
+
+```js
+catch (error) {
+  throw new Error(
+    "Failed to load profile",
+    {
+      cause: error
+    }
+  );
+}
+```
+
+---
+
+# `Promise.all()` and Errors
+
+Consider:
+
+```js
+await Promise.all([
+  loadUsers(),
+  loadProducts(),
+  loadOrders()
+]);
+```
+
+If one promise rejects, `Promise.all()` rejects.
+
+This is useful when all operations are required.
+
+But if you need to inspect every result independently, use:
+
+```js
+Promise.allSettled()
+```
+
+---
+
+# `Promise.allSettled()`
+
+Example:
+
+```js
+const results = await Promise.allSettled([
+  loadUsers(),
+  loadProducts(),
+  loadOrders()
+]);
+
+console.log(results);
+```
+
+Each result indicates:
+
+```text
+fulfilled
+rejected
+```
+
+This is useful for dashboards and batch operations where one failure should not hide the outcome of other operations.
+
+---
+
+# `Promise.any()` and `AggregateError`
+
+`Promise.any()` fulfills when the first promise fulfills.
+
+If all promises reject, it rejects with an `AggregateError`.
+
+This can be useful for:
+
+```text
+Fallback servers
+Multiple mirrors
+Alternative data sources
+```
+
+---
+
+# Abort Errors
+
+Modern web APIs support cancellation through:
+
+```js
+AbortController
+```
+
+Example:
+
+```js
+const controller = new AbortController();
+
+fetch("/api/data", {
+  signal: controller.signal
+});
+
+controller.abort();
+```
+
+The operation can reject because it was aborted.
+
+Your application may want to treat cancellation differently from a genuine failure.
+
+---
+
+# Distinguishing Cancellation
+
+Example:
+
+```js
+try {
+  await fetch(url, {
+    signal: controller.signal
+  });
+} catch (error) {
+  if (error.name === "AbortError") {
+    console.log("Request cancelled");
+    return;
+  }
+
+  throw error;
+}
+```
+
+The exact error behavior can vary by API/runtime, so use the documented cancellation semantics of the API.
+
+---
+
+# Error Handling in Event Handlers
+
+Example:
+
+```js
+button.addEventListener(
+  "click",
+  () => {
+    riskyOperation();
+  }
+);
+```
+
+If the operation throws, the event system and runtime determine how the exception is reported.
+
+For important application operations, handle errors deliberately:
+
+```js
+button.addEventListener(
+  "click",
+  async () => {
+    try {
+      await riskyOperation();
+    } catch (error) {
+      showError(error);
+    }
+  }
+);
+```
+
+---
+
+# Global Error Handling in Browsers
+
+Browsers expose mechanisms such as:
+
+```js
+window.addEventListener(
+  "error",
+  event => {
+    console.error(event.error);
+  }
+);
+```
+
+and:
+
+```js
+window.addEventListener(
+  "unhandledrejection",
+  event => {
+    console.error(event.reason);
+  }
+);
+```
+
+These are useful for top-level monitoring.
+
+They should not replace local error handling.
+
+---
+
+# Global Error Handling in Node.js
+
+Node.js provides process-level events for certain unhandled failures, such as:
+
+```js
+process.on(
+  "uncaughtException",
+  error => {
+    console.error(error);
+  }
+);
+```
+
+and:
+
+```js
+process.on(
+  "unhandledRejection",
+  reason => {
+    console.error(reason);
+  }
+);
+```
+
+Use process-level handlers carefully.
+
+They are primarily useful for last-resort reporting, cleanup, controlled shutdown, or application-specific recovery strategies.
+
+They are not a substitute for fixing the underlying bug.
+
+---
+
+# Why `uncaughtException` Is Dangerous
+
+An uncaught exception may leave the application in an uncertain state.
+
+Continuing as if nothing happened can cause:
+
+```text
+Corrupted state
+Incorrect data
+Broken resources
+Inconsistent transactions
+Further failures
+```
+
+For many server applications, a serious uncaught exception should trigger controlled shutdown and restart rather than blind continuation.
+
+The correct policy depends on the architecture.
+
+---
+
+# Custom Error Classes
+
+You can create custom errors.
+
+Example:
+
+```js
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ValidationError";
+  }
+}
+```
+
+Usage:
+
+```js
+throw new ValidationError(
+  "Email is required"
+);
+```
+
+---
+
+# Custom Error with Additional Data
+
+```js
+class ValidationError extends Error {
+  constructor(message, field) {
+    super(message);
+    this.name = "ValidationError";
+    this.field = field;
+  }
+}
+```
+
+Usage:
+
+```js
+throw new ValidationError(
+  "Email is required",
+  "email"
+);
+```
+
+Now the UI can identify the affected field.
+
+---
+
+# Custom `NotFoundError`
+
+```js
+class NotFoundError extends Error {
+  constructor(resource, id) {
+    super(`${resource} not found`);
+    this.name = "NotFoundError";
+    this.resource = resource;
+    this.id = id;
+  }
+}
+```
+
+Example:
+
+```js
+throw new NotFoundError(
+  "User",
+  userId
+);
+```
+
+Be careful about including sensitive identifiers in logs or responses.
+
+---
+
+# Custom `AuthenticationError`
+
+```js
+class AuthenticationError extends Error {
+  constructor(message = "Authentication failed") {
+    super(message);
+    this.name = "AuthenticationError";
+  }
+}
+```
+
+Application-specific error classes make handling clearer.
+
+---
+
+# `instanceof` for Error Classification
+
+Example:
+
+```js
+try {
+  riskyOperation();
+} catch (error) {
+  if (error instanceof ValidationError) {
+    console.log("Validation problem");
+  }
+}
+```
+
+This allows specialized handling.
+
+---
+
+# Error Classification
+
+A useful application may classify errors by:
+
+```text
+Type
+Severity
+Recoverability
+User impact
+Retryability
+Source
+```
+
+For example:
+
+```js
+{
+  type: "NETWORK_ERROR",
+  retryable: true,
+  severity: "warning"
+}
+```
+
+The exact structure depends on the application.
+
+---
+
+# Retryable Errors
+
+Some errors may be retried:
+
+```text
+Temporary network failure
+Rate limiting
+Transient service outage
+```
+
+Others usually should not be retried automatically:
+
+```text
+Invalid credentials
+Malformed request
+Validation failure
+Permission denied
+```
+
+Do not blindly retry every error.
+
+---
+
+# Exponential Backoff
+
+For transient failures, retries can use increasing delays.
+
+Conceptually:
+
+```text
+Attempt 1 → immediate
+Attempt 2 → short delay
+Attempt 3 → longer delay
+Attempt 4 → longer delay
+```
+
+Example:
+
+```js
+function delay(ms) {
+  return new Promise(resolve => {
+    setTimeout(resolve, ms);
+  });
+}
+
+async function retry(operation, attempts = 3) {
+  let lastError;
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      return await operation();
+    } catch (error) {
+      lastError = error;
+
+      if (attempt === attempts - 1) {
+        throw error;
+      }
+
+      const wait =
+        2 ** attempt * 250;
+
+      await delay(wait);
+    }
+  }
+
+  throw lastError;
+}
+```
+
+Production retry systems should consider:
+
+```text
+Jitter
+Maximum delay
+Maximum total duration
+Idempotency
+HTTP status
+Retry-After
+Rate limits
+```
+
+---
+
+# Never Blindly Retry Non-Idempotent Operations
+
+Imagine:
+
+```text
+POST /payments
+```
+
+A network timeout does not necessarily mean the payment was not processed.
+
+Blindly retrying could cause duplicate operations.
+
+For sensitive operations, use appropriate idempotency mechanisms and server-side guarantees.
+
+---
+
+# Logging Strategy
+
+Good logs should answer:
+
+```text
+What happened?
+When did it happen?
+Where did it happen?
+Which operation failed?
+What request or job was involved?
+Can the failure be retried?
+What was the underlying cause?
+```
+
+Use structured logging where appropriate.
+
+---
+
+# Structured Logging
+
+Instead of:
+
+```js
+console.error(
+  "Failed to process order " +
+  orderId
+);
+```
+
+a structured logging system may represent:
+
+```js
+{
+  event: "order_processing_failed",
+  orderId,
+  errorName: error.name,
+  message: error.message
+}
+```
+
+Be careful not to include sensitive information.
+
+---
+
+# Error Messages for Developers
+
+A useful developer error:
+
+```text
+Failed to parse user configuration: expected an object but received null.
+```
+
+A poor error:
+
+```text
+Error!
+```
+
+Good messages provide context without leaking secrets.
+
+---
+
+# Error Messages for Users
+
+Developer messages and user messages serve different purposes.
+
+Developer:
+
+```text
+Database connection pool exhausted.
+```
+
+User:
+
+```text
+We couldn't load your data right now. Please try again.
+```
+
+Do not expose internal implementation details unnecessarily.
+
+---
+
+# Error Codes
+
+Applications can use stable error codes:
+
+```js
+class ValidationError extends Error {
+  constructor(message, code) {
+    super(message);
+    this.name = "ValidationError";
+    this.code = code;
+  }
+}
+```
+
+Example:
+
+```js
+throw new ValidationError(
+  "Email is required",
+  "EMAIL_REQUIRED"
+);
+```
+
+Stable codes can be easier for frontend and backend systems to consume than matching error-message strings.
+
+---
+
+# Error Objects and Serialization
+
+Do not assume:
+
+```js
+JSON.stringify(new Error("Failed"))
+```
+
+will serialize the fields you expect.
+
+Error properties such as `message` and `stack` have special property characteristics.
+
+Create an explicit serializable representation:
+
+```js
+function serializeError(error) {
+  return {
+    name: error.name,
+    message: error.message,
+    stack: error.stack,
+    cause: error.cause
+  };
+}
+```
+
+In production, do not automatically expose stack traces to users.
+
+---
+
+# Error Boundaries in UI Applications
+
+Some UI frameworks provide an error-boundary concept that catches rendering or lifecycle failures within a portion of the interface.
+
+The general idea is:
+
+```text
+Component tree
+      ↓
+Error boundary
+      ↓
+Fallback interface
+```
+
+This allows a portion of the UI to fail without necessarily destroying the entire application experience.
+
+Framework-specific error boundaries should be learned separately from JavaScript's native `try...catch`.
+
+---
+
+# Debugging the DOM
+
+When a UI looks wrong, inspect:
+
+```text
+Element structure
+Classes
+Computed styles
+Event listeners
+Attributes
+Data attributes
+DOM state
+```
+
+A JavaScript bug may actually be caused by incorrect DOM assumptions.
+
+Example:
+
+```js
+const button =
+  document.querySelector(".submit");
+
+button.addEventListener("click", submit);
+```
+
+If the selector returns `null`, the event registration can throw a TypeError.
+
+---
+
+# Defensive DOM Access
+
+If an element is optional:
+
+```js
+const button =
+  document.querySelector(".optional");
+
+if (button) {
+  button.addEventListener(
+    "click",
+    handleClick
+  );
+}
+```
+
+However, do not use optional checks to hide a required UI bug.
+
+If the element must exist, fail clearly and investigate why it is missing.
+
+---
+
+# Debugging State Bugs
+
+Many difficult frontend bugs involve state rather than syntax.
+
+Example:
+
+```js
+let count = 0;
+
+function increment() {
+  count += 2;
+}
+```
+
+If the UI expects increments of one, the program still runs.
+
+Debugging state means tracking:
+
+```text
+Initial state
+State transitions
+Events
+Mutations
+Derived values
+Rendering
+```
+
+---
+
+# Avoid Unnecessary Mutation
+
+Mutation can make bugs harder to trace.
+
+For example:
+
+```js
+user.balance += amount;
+```
+
+may be difficult to debug if many functions share the same object.
+
+Depending on the architecture, immutable updates can make state transitions easier to reason about:
+
+```js
+const updatedUser = {
+  ...user,
+  balance: user.balance + amount
+};
+```
+
+Immutability is not a universal requirement, but predictable state transitions are valuable.
+
+---
+
+# Debugging Loops
+
+Suppose:
+
+```js
+for (let i = 0; i <= numbers.length; i++) {
+  console.log(numbers[i]);
+}
+```
+
+The last iteration accesses:
+
+```js
+numbers[numbers.length]
+```
+
+which is `undefined`.
+
+Depending on the operation, this can later produce an error.
+
+Use:
+
+```js
+i < numbers.length
+```
+
+and inspect boundary conditions carefully.
+
+---
+
+# Off-by-One Errors
+
+An off-by-one bug occurs when a boundary is one position too early or too late.
+
+Common areas:
+
+```text
+Loops
+Array indexes
+Pagination
+String slicing
+Date ranges
+Counters
+```
+
+Test:
+
+```text
+0 items
+1 item
+2 items
+maximum allowed items
+```
+
+---
+
+# Null and Undefined Bugs
+
+Common problem:
+
+```js
+const user = getUser();
+
+console.log(user.profile.name);
+```
+
+If any intermediate property is missing, execution may fail.
+
+Optional chaining can help when missing data is legitimate:
+
+```js
+console.log(user?.profile?.name);
+```
+
+But optional chaining should not be used blindly.
+
+If `profile` is required by your application's invariant, silently producing `undefined` may hide a deeper bug.
+
+---
+
+# Nullish Coalescing
+
+Use:
+
+```js
+??
+```
+
+when you want a fallback only for:
+
+```text
+null
+undefined
+```
+
+Example:
+
+```js
+const name =
+  user.name ?? "Guest";
+```
+
+This differs from:
+
+```js
+user.name || "Guest";
+```
+
+because `||` also treats values such as:
+
+```text
+0
+""
+false
+NaN
+```
+
+as falsy.
+
+---
+
+# Debugging Type Coercion
+
+JavaScript's coercion rules can produce surprising behavior.
+
+Example:
+
+```js
+console.log("10" + 5);
+```
+
+Output:
+
+```text
+105
+```
+
+while:
+
+```js
+console.log("10" - 5);
+```
+
+Output:
+
+```text
+5
+```
+
+When debugging, inspect both:
+
+```js
+console.log(typeof value, value);
+```
+
+---
+
+# Strict Equality
+
+Prefer:
+
+```js
+===
+```
+
+and:
+
+```js
+!==
+```
+
+for most comparisons.
+
+Example:
+
+```js
+console.log(10 === "10");
+```
+
+Output:
+
+```text
+false
+```
+
+This prevents many accidental coercion-related bugs.
+
+---
+
+# Debugging `NaN`
+
+Remember:
+
+```js
+NaN === NaN
+```
+
+is:
+
+```text
+false
+```
+
+Use:
+
+```js
+Number.isNaN(value)
+```
+
+when you need to identify the actual `NaN` value.
+
+---
+
+# Debugging Infinity
+
+A calculation can silently produce:
+
+```js
+Infinity
+```
+
+Example:
+
+```js
+const average =
+  total / count;
+```
+
+if:
+
+```js
+count === 0
+```
+
+Use:
+
+```js
+Number.isFinite(average)
+```
+
+when finite results are required.
+
+---
+
+# Debugging Floating-Point Problems
+
+This can surprise you:
+
+```js
+console.log(
+  0.1 + 0.2 === 0.3
+);
+```
+
+Use an appropriate tolerance for approximate comparisons.
+
+For example:
+
+```js
+function nearlyEqual(a, b, tolerance = 1e-10) {
+  return Math.abs(a - b) <= tolerance;
+}
+```
+
+The tolerance must match the application's numeric scale and requirements.
+
+---
+
+# Debugging Asynchronous Race Conditions
+
+A race condition occurs when the result depends on timing.
+
+Example:
+
+```text
+Request A starts
+Request B starts
+Request B finishes
+Request A finishes
+A overwrites newer B data
+```
+
+The application can display stale information.
+
+Debugging requires logging:
+
+```text
+Request ID
+Start time
+Completion time
+State version
+Current selection
+```
+
+Use deterministic tests and cancellation strategies where appropriate.
+
+---
+
+# Request IDs
+
+When debugging concurrent requests:
+
+```js
+const requestId = ++latestRequestId;
+
+console.log({
+  requestId,
+  startedAt: Date.now()
+});
+```
+
+Then log completion:
+
+```js
+console.log({
+  requestId,
+  completedAt: Date.now()
+});
+```
+
+This makes ordering problems visible.
+
+---
+
+# Debugging Event Listener Problems
+
+Common issues:
+
+```text
+Listener never attached
+Wrong selector
+Listener attached multiple times
+Wrong event type
+Handler loses expected context
+Event propagation causes duplicate actions
+```
+
+Use:
+
+```js
+console.log("listener attached");
+```
+
+during development, and inspect the event flow with browser developer tools.
+
+---
+
+# Event Bubbling Bugs
+
+Suppose:
+
+```js
+parent.addEventListener("click", handler);
+child.addEventListener("click", handler);
+```
+
+Clicking the child can trigger both because events bubble.
+
+Debug with:
+
+```js
+console.log(event.target);
+console.log(event.currentTarget);
+```
+
+These values answer different questions.
+
+---
+
+# `target` vs `currentTarget`
+
+`event.target` is the element where the event originated.
+
+`event.currentTarget` is the element whose listener is currently executing.
+
+Understanding the difference is essential for event delegation debugging.
+
+---
+
+# Debugging Event Delegation
+
+Example:
+
+```js
+list.addEventListener("click", event => {
+  const button =
+    event.target.closest("button");
+
+  if (!button) {
+    return;
+  }
+
+  console.log(
+    "Clicked:",
+    button.dataset.id
+  );
+});
+```
+
+When debugging delegation, inspect:
+
+```text
+target
+closest()
+dataset
+DOM hierarchy
+```
+
+---
+
+# Debugging Module Errors
+
+Modern JavaScript modules can fail because of:
+
+```text
+Wrong import path
+Wrong export name
+Circular dependencies
+Missing file extension in certain environments
+Incorrect module configuration
+Mixing CommonJS and ESM incorrectly
+```
+
+Example:
+
+```js
+import { add } from "./math.js";
+```
+
+If the module exports:
+
+```js
+export function sum() {}
+```
+
+the import name does not match.
+
+---
+
+# Named vs Default Export Bugs
+
+Named export:
+
+```js
+export function add() {
+}
+```
+
+Import:
+
+```js
+import { add } from "./math.js";
+```
+
+Default export:
+
+```js
+export default function add() {
+}
+```
+
+Import:
+
+```js
+import add from "./math.js";
+```
+
+Mixing these incorrectly causes module errors.
+
+---
+
+# Circular Dependencies
+
+Consider:
+
+```text
+A imports B
+B imports A
+```
+
+Circular dependencies can produce difficult initialization behavior.
+
+If debugging module initialization:
+
+```text
+Inspect dependency graph
+Identify cycle
+Determine which bindings are accessed during initialization
+Refactor shared responsibilities
+```
+
+Do not automatically assume every circular dependency is a runtime error, but treat complex cycles as a design smell.
+
+---
+
+# Source Maps
+
+Bundlers and transpilers may transform source code.
+
+The browser may execute:
+
+```text
+bundled/minified JavaScript
+```
+
+while you wrote:
+
+```text
+original source
+```
+
+Source maps allow developer tools to map generated code back to source files.
+
+They are important for debugging modern frontend applications.
+
+---
+
+# Minified Production Errors
+
+Production JavaScript may be:
+
+```text
+Bundled
+Minified
+Code-split
+Transpiled
+```
+
+An error may reference compressed code.
+
+Source maps can help map the failure back to the original source.
+
+Be careful about publicly exposing source maps if your application's security or intellectual-property requirements do not permit them.
+
+---
+
+# Debugging Production Errors
+
+Production debugging requires extra care.
+
+You may not be able to:
+
+```text
+Pause a user's browser
+Inspect their private state directly
+Reproduce their exact environment
+Log everything
+```
+
+Instead use:
+
+```text
+Structured logs
+Error monitoring
+Request IDs
+User-safe diagnostics
+Source maps
+Performance traces
+Breadcrumbs
+Reproduction information
+```
+
+---
+
+# Request Correlation IDs
+
+A request ID can connect:
+
+```text
+Frontend request
+↓
+API server
+↓
+Service
+↓
+Database
+```
+
+Example:
+
+```text
+requestId = "abc-123"
+```
+
+Logs from different services can include the same ID.
+
+This makes distributed debugging much easier.
+
+---
+
+# Breadcrumbs
+
+Breadcrumbs are small pieces of contextual information collected before an error.
+
+Example:
+
+```text
+Opened dashboard
+Viewed order 1002
+Clicked edit
+Submitted form
+API returned 500
+```
+
+They help reconstruct the user's path without recording sensitive data unnecessarily.
+
+---
+
+# Error Monitoring
+
+Production applications often use error-monitoring systems.
+
+These systems can capture:
+
+```text
+Error type
+Message
+Stack trace
+Browser/runtime
+Release version
+URL
+User-safe context
+Breadcrumbs
+```
+
+The exact tool is an architectural choice.
+
+---
+
+# Release Tracking
+
+When an error occurs, knowing the deployed version is extremely useful.
+
+Example:
+
+```text
+Application version: 2.4.1
+```
+
+Then you can ask:
+
+```text
+Did this error start after 2.4.1?
+```
+
+Release metadata can dramatically reduce debugging time.
+
+---
+
+# Regression Bugs
+
+A regression occurs when a previously working feature breaks after a change.
+
+Typical causes:
+
+```text
+Refactoring
+Dependency update
+New feature
+CSS/DOM change
+API contract change
+Configuration change
+```
+
+Prevent regressions with automated tests and controlled releases.
+
+---
+
+# Unit Tests for Bugs
+
+Suppose:
+
+```js
+function calculateDiscount(price, percentage) {
+  return price * percentage;
+}
+```
+
+A regression test can document the intended behavior:
+
+```js
+console.assert(
+  calculateDiscount(100, 0.10) === 10
+);
+```
+
+A proper test framework provides better structure, but the concept is the same.
+
+---
+
+# `console.assert()`
+
+JavaScript provides:
+
+```js
+console.assert(condition, message);
+```
+
+Example:
+
+```js
+console.assert(
+  total >= 0,
+  "Total should not be negative"
+);
+```
+
+When the condition is false, developer tools can report the assertion failure.
+
+Do not confuse this with a universal production validation mechanism.
+
+---
+
+# Debugging with Minimal Reproductions
+
+A minimal reproduction removes everything unrelated to the bug.
+
+Instead of debugging:
+
+```text
+Entire application
+```
+
+create:
+
+```text
+Small HTML file
+Small JS file
+One failing input
+One failing function
+```
+
+Minimal reproductions help identify the actual cause.
+
+---
+
+# Binary Search for Bugs
+
+If a large code path contains many transformations, inspect the state halfway through.
+
+For example:
+
+```text
+Input
+↓
+Parser
+↓
+Validation
+↓
+Transformation
+↓
+Calculation
+↓
+Output
+```
+
+Check:
+
+```text
+Input is correct
+↓
+Parser output correct
+↓
+Validation output correct
+↓
+Transformation output incorrect
+```
+
+Now you know where to focus.
+
+---
+
+# Git and Debugging
+
+Version control is a major debugging tool.
+
+When a feature worked yesterday but fails today:
+
+```text
+Compare changes
+Inspect commits
+Use git diff
+Identify likely change
+Reproduce at older version
+```
+
+Git's history can help locate the introduction of a regression.
+
+---
+
+# `git bisect` Concept
+
+For difficult regressions, `git bisect` can search commit history by repeatedly testing a midpoint.
+
+Conceptually:
+
+```text
+Known good commit
+Known bad commit
+        ↓
+Test midpoint
+        ↓
+Good? search later
+Bad? search earlier
+```
+
+This turns a large history search into a logarithmic-style investigation.
+
+---
+
+# Debugging Dependencies
+
+A bug may come from:
+
+```text
+Your code
+Dependency
+Browser
+Node.js runtime
+Operating system
+Network
+Configuration
+```
+
+Do not assume your own code is always the source.
+
+Reproduce with:
+
+```text
+Dependency version
+Runtime version
+Browser version
+Build configuration
+```
+
+---
+
+# Dependency Lockfiles
+
+Lockfiles help reproduce dependency versions.
+
+Examples include:
+
+```text
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+```
+
+The specific file depends on the package manager.
+
+When debugging environment-specific problems, verify dependency versions.
+
+---
+
+# Environment Variables
+
+A common source of "works locally" bugs is configuration.
+
+Examples:
+
+```text
+API URL
+Database connection
+Feature flags
+Authentication configuration
+Third-party keys
+Environment mode
+```
+
+Never print secrets while debugging.
+
+Instead log safe metadata such as:
+
+```text
+environment = production
+apiHost = api.example.com
+featureFlag = enabled
+```
+
+without sensitive credentials.
+
+---
+
+# Configuration Validation
+
+Validate required configuration during application startup.
+
+Example:
+
+```js
+function requireEnv(name) {
+  const value = process.env[name];
+
+  if (!value) {
+    throw new Error(
+      `Missing required configuration: ${name}`
+    );
+  }
+
+  return value;
+}
+```
+
+Do not include secret values in error messages.
+
+---
+
+# Error Handling in APIs
+
+A backend API should return predictable error structures.
+
+Conceptually:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request",
+    "fields": {
+      "email": "Email is required"
+    }
+  }
+}
+```
+
+Avoid exposing:
+
+```text
+Stack traces
+Database queries
+Passwords
+Tokens
+Internal infrastructure details
+```
+
+---
+
+# Client-Side API Error Handling
+
+The frontend can map stable error codes to user-friendly messages:
+
+```js
+if (error.code === "VALIDATION_ERROR") {
+  showValidationErrors(error.fields);
+}
+```
+
+Do not build logic around fragile natural-language error messages.
+
+---
+
+# Error Translation
+
+An application may have several layers:
+
+```text
+Database error
+↓
+Service error
+↓
+API error
+↓
+Frontend error
+↓
+User message
+```
+
+Each layer should translate the failure into an appropriate abstraction without losing important diagnostic context.
+
+---
+
+# Error Handling Anti-Pattern: Catch Everything
+
+Avoid:
+
+```js
+try {
+  doEverything();
+} catch (error) {
+  console.log("Something went wrong");
+}
+```
+
+This can hide the location and meaning of failures.
+
+Prefer smaller boundaries:
+
+```js
+try {
+  loadUser();
+} catch (error) {
+  handleUserLoadFailure(error);
+}
+```
+
+---
+
+# Error Handling Anti-Pattern: Logging and Swallowing
+
+Avoid:
+
+```js
+try {
+  await save();
+} catch (error) {
+  console.error(error);
+}
+```
+
+if the caller assumes the save succeeded.
+
+Either:
+
+```js
+throw error;
+```
+
+or return a deliberate failure result, depending on the design.
+
+---
+
+# Error Handling Anti-Pattern: Generic Error Everywhere
+
+Avoid:
+
+```js
+throw new Error("Failed");
+```
+
+for every possible condition.
+
+Use useful distinctions:
+
+```text
+ValidationError
+AuthenticationError
+AuthorizationError
+NotFoundError
+ConflictError
+NetworkError
+```
+
+when the application benefits from them.
+
+---
+
+# Error Handling Anti-Pattern: Exposing Internal Details
+
+Avoid sending:
+
+```js
+{
+  error: error.stack
+}
+```
+
+to users.
+
+A stack trace can reveal:
+
+```text
+File paths
+Internal architecture
+Code structure
+Dependency information
+Implementation details
+```
+
+Return safe messages and keep diagnostics in controlled logs.
+
+---
+
+# Error Handling Anti-Pattern: Overusing Optional Chaining
+
+This:
+
+```js
+user?.profile?.settings?.theme
+```
+
+can prevent an exception.
+
+But if all those objects are required, silently returning `undefined` may hide corrupted state.
+
+Use optional chaining when absence is valid, not merely to suppress errors.
+
+---
+
+# Error Handling Anti-Pattern: Silent Fallbacks
+
+Avoid:
+
+```js
+const value = riskyOperation() || defaultValue;
+```
+
+if the failure should be investigated.
+
+A fallback should be intentional and documented.
+
+---
+
+# Error Handling Anti-Pattern: Giant `try...catch`
+
+Avoid:
+
+```js
+try {
+  validate();
+  fetchData();
+  transform();
+  save();
+  render();
+} catch (error) {
+  showError();
+}
+```
+
+Now you may not know which stage failed.
+
+Use appropriate boundaries and contextual error handling.
+
+---
+
+# Error Handling Anti-Pattern: Fixing Symptoms
+
+Example:
+
+```js
+if (value === undefined) {
+  value = 0;
+}
+```
+
+This may hide the fact that a required calculation failed.
+
+Always ask:
+
+```text
+Why was value undefined?
+Should it be undefined?
+Where did the invalid state begin?
+```
+
+---
+
+# Error Handling Anti-Pattern: Debugging Only with Logs
+
+Logs are useful.
+
+But professional debugging also includes:
+
+```text
+Breakpoints
+Call stacks
+Network inspection
+Tests
+Version control
+Profiling
+Source maps
+Monitoring
+Reproduction
+```
+
+Use the right tool for the problem.
+
+---
+
+# Debugging Checklist
+
+When you encounter a bug:
+
+```text
+□ Read the complete error message
+□ Identify the error type
+□ Read the stack trace
+□ Locate the source line
+□ Reproduce the issue
+□ Record the exact input
+□ Inspect relevant variable types
+□ Inspect relevant variable values
+□ Check recent code changes
+□ Check network requests if relevant
+□ Check asynchronous ordering if relevant
+□ Form a hypothesis
+□ Test the hypothesis
+□ Fix the root cause
+□ Test the original case
+□ Test edge cases
+□ Add regression protection
+```
+
+---
+
+# Practical Debugging Workflow
+
+Suppose:
+
+```js
+function calculateTotal(price, quantity, discount) {
+  return price * quantity - discount;
+}
+```
+
+The UI shows:
+
+```text
+Total: -500
+```
+
+A weak approach is:
+
+```js
+return Math.max(
+  0,
+  price * quantity - discount
+);
+```
+
+A stronger approach is:
+
+```text
+1. Reproduce negative total
+2. Inspect price
+3. Inspect quantity
+4. Inspect discount
+5. Determine expected discount semantics
+6. Check where discount is calculated
+7. Check whether it is already applied
+8. Verify units and percentages
+9. Fix root cause
+10. Add a regression test
+```
+
+---
+
+# Mini Project: Form Validation Error System
+
+Build a registration form.
+
+Validate:
+
+```text
+Name
+Email
+Password
+Age
+Confirm password
+```
+
+Create custom errors:
+
+```js
+ValidationError
+```
+
+Each error should identify:
+
+```text
+Field
+Code
+Message
+```
+
+Example:
+
+```js
+{
+  field: "email",
+  code: "EMAIL_REQUIRED",
+  message: "Email is required"
+}
+```
+
+Requirements:
+
+```text
+Client-side validation
+Clear user messages
+No sensitive logging
+Multiple field errors
+Server-error handling
+Loading-state cleanup
+```
+
+---
+
+# Mini Project: API Error Handler
+
+Build a small API client.
+
+Requirements:
+
+```text
+Fetch data
+Check response.ok
+Parse response
+Handle network failures
+Handle HTTP failures
+Handle invalid JSON
+Handle cancellation
+Preserve original causes
+```
+
+Create:
+
+```js
+ApiError
+```
+
+with:
+
+```text
+status
+code
+cause
+```
+
+Then display appropriate UI messages.
+
+---
+
+# Mini Project: Debuggable Shopping Cart
+
+Create a cart with:
+
+```text
+Add item
+Remove item
+Change quantity
+Apply discount
+Calculate subtotal
+Calculate tax
+Calculate total
+```
+
+Introduce intentional bugs:
+
+```text
+Quantity can become negative
+Discount applied twice
+Numeric sorting fails
+Empty cart produces NaN
+Tax calculated from wrong amount
+```
+
+Use the debugging workflow to find and fix each bug.
+
+---
+
+# Mini Project: Async Request Manager
+
+Build an interface that loads:
+
+```text
+Users
+Products
+Orders
+```
+
+Requirements:
+
+```text
+Loading state
+Success state
+Error state
+Retry button
+Cancellation
+Request IDs
+Race-condition protection
+```
+
+Then intentionally create:
+
+```text
+Out-of-order responses
+Network failures
+HTTP 500
+HTTP 404
+Aborted requests
+Malformed JSON
+```
+
+Debug each case.
+
+---
+
+# Mini Project: Error Logger
+
+Build:
+
+```js
+logError(error, context)
+```
+
+It should record:
+
+```text
+Error name
+Message
+Safe context
+Timestamp
+Application version
+Operation
+```
+
+Do not record:
+
+```text
+Passwords
+Tokens
+Payment credentials
+Sensitive personal information
+```
+
+Then design a structured JSON representation.
+
+---
+
+# Mini Project: Global Error Monitor
+
+Build a browser demonstration using:
+
+```js
+window.addEventListener("error", ...);
+window.addEventListener("unhandledrejection", ...);
+```
+
+Display:
+
+```text
+Error type
+Message
+Source
+Line
+Column
+Stack
+```
+
+Then add:
+
+```text
+Filtering
+Deduplication
+Release version
+Safe metadata
+```
+
+Do not expose sensitive data.
+
+---
+
+# Advanced Project: Custom Error Architecture
+
+Create:
+
+```text
+AppError
+ValidationError
+AuthenticationError
+AuthorizationError
+NotFoundError
+ConflictError
+NetworkError
+```
+
+Each should support:
+
+```text
+code
+message
+cause
+metadata
+```
+
+Then create a centralized error handler that decides:
+
+```text
+What to log
+What to retry
+What to show the user
+What HTTP status to return
+```
+
+---
+
+# Advanced Project: Production-Style Error Pipeline
+
+Design:
+
+```text
+User action
+    ↓
+UI
+    ↓
+API client
+    ↓
+HTTP API
+    ↓
+Service
+    ↓
+Database
+```
+
+Introduce failures at every level.
+
+Track:
+
+```text
+request ID
+operation
+error code
+error cause
+retryability
+severity
+release version
+```
+
+Then produce safe user-facing messages.
+
+---
+
+# Advanced Challenge: Root Cause Analysis
+
+You receive:
+
+```text
+"Checkout sometimes shows an old total."
+```
+
+There is no exception.
+
+Investigate the possibility of:
+
+```text
+Race condition
+Stale state
+Duplicate event listeners
+Caching
+Out-of-order API responses
+Incorrect mutation
+Incorrect derived state
+```
+
+Create a reproducible example and document the debugging process.
+
+---
+
+# Advanced Challenge: Error Cause Chain
+
+Create:
+
+```text
+DatabaseError
+↓
+UserRepositoryError
+↓
+UserServiceError
+↓
+ApiError
+```
+
+Each layer should preserve the previous error as:
+
+```js
+cause
+```
+
+Then print the complete error chain during development.
+
+The goal is to understand how abstraction layers can add context without destroying the original cause.
+
+---
+
+# Advanced Challenge: Retry Policy
+
+Create:
+
+```js
+shouldRetry(error)
+```
+
+Rules:
+
+```text
+Retry temporary network failures
+Retry selected 5xx responses
+Respect 429
+Do not retry validation errors
+Do not retry authentication failures
+Do not blindly retry non-idempotent operations
+```
+
+Then implement:
+
+```text
+Exponential backoff
+Jitter
+Maximum attempts
+Maximum delay
+```
+
+---
+
+# Advanced Challenge: Debug a Race Condition
+
+Build:
+
+```js
+let latestRequestId = 0;
+
+async function search(query) {
+  const requestId = ++latestRequestId;
+
+  const response = await fakeRequest(query);
+
+  if (requestId !== latestRequestId) {
+    return;
+  }
+
+  renderResults(response);
+}
+```
+
+Then remove the request ID protection and create out-of-order responses.
+
+Observe how stale results overwrite newer results.
+
+---
+
+# Advanced Challenge: Debug a Memory Leak
+
+Create a component-like function that repeatedly attaches event listeners:
+
+```js
+function setup() {
+  button.addEventListener(
+    "click",
+    handleClick
+  );
+}
+```
+
+Call:
+
+```js
+setup();
+setup();
+setup();
+```
+
+Observe how one click can trigger the handler multiple times.
+
+Fix the lifecycle problem.
+
+Then investigate:
+
+```text
+Event listener cleanup
+Timers
+Intervals
+Observers
+Subscriptions
+Detached DOM nodes
+```
+
+---
+
+# Advanced Challenge: Debug Infinite Loops
+
+Consider:
+
+```js
+let count = 0;
+
+while (count < 10) {
+  console.log(count);
+}
+```
+
+The condition never changes.
+
+Fix it:
+
+```js
+let count = 0;
+
+while (count < 10) {
+  console.log(count);
+  count++;
+}
+```
+
+Then learn to identify:
+
+```text
+Non-changing loop conditions
+Wrong increment
+Wrong decrement
+Unexpected input
+Recursive calls without base cases
+```
+
+---
+
+# Advanced Challenge: Recursive Stack Overflow
+
+Consider:
+
+```js
+function count() {
+  count();
+}
+
+count();
+```
+
+There is no terminating condition.
+
+The call stack grows until the runtime throws an error such as:
+
+```text
+RangeError
+```
+
+Fix it with a base case:
+
+```js
+function count(value) {
+  if (value <= 0) {
+    return;
+  }
+
+  console.log(value);
+
+  count(value - 1);
+}
+
+count(5);
+```
+
+---
+
+# Debugging Recursion
+
+When debugging recursive functions, inspect:
+
+```text
+Current argument
+Base-case condition
+Depth
+Return value
+State changes
+```
+
+A useful technique is to log:
+
+```js
+console.log({
+  depth,
+  value
+});
+```
+
+Do not leave excessive recursive logging enabled in production.
+
+---
+
+# Advanced Challenge: Find the First Invalid State
+
+Given:
+
+```js
+function processOrder(order) {
+  validateOrder(order);
+  applyDiscount(order);
+  calculateTax(order);
+  calculateTotal(order);
+  saveOrder(order);
+}
+```
+
+If the final total is incorrect, inspect each stage.
+
+Create assertions:
+
+```js
+assert(order.items.length > 0);
+assert(order.subtotal >= 0);
+assert(order.tax >= 0);
+assert(order.total >= 0);
+```
+
+Find the first assertion that fails.
+
+This teaches an important debugging principle:
+
+> Find where the state first becomes invalid, not merely where the final symptom appears.
+
+---
+
+# Knowledge Check
+
+<Quiz
+  question="Which type of problem occurs when JavaScript code violates the language grammar?"
+  options={[
+    "Logical error",
+    "SyntaxError",
+    "Network error",
+    "Data error"
+  ]}
+  answer={1}
+  explanation="A SyntaxError occurs when JavaScript code cannot be parsed according to the language grammar."
+/>
+
+<Quiz
+  question="Which error commonly occurs when accessing a property from null?"
+  options={[
+    "ReferenceError",
+    "TypeError",
+    "SyntaxError",
+    "URIError"
+  ]}
+  answer={1}
+  explanation="Attempting to use null as though it were an object commonly results in a TypeError."
+/>
+
+<Quiz
+  question="Which error commonly occurs when an identifier cannot be resolved?"
+  options={[
+    "ReferenceError",
+    "RangeError",
+    "TypeError",
+    "AggregateError"
+  ]}
+  answer={0}
+  explanation="ReferenceError indicates that JavaScript cannot resolve the referenced identifier."
+/>
+
+<Quiz
+  question="Which keyword deliberately throws an exception?"
+  options={[
+    "error",
+    "throw",
+    "catch",
+    "raise"
+  ]}
+  answer={1}
+  explanation="JavaScript uses the throw statement to deliberately throw an exception."
+/>
+
+<Quiz
+  question="Which block is used to handle an exception?"
+  options={[
+    "catch",
+    "handle",
+    "except",
+    "recover"
+  ]}
+  answer={0}
+  explanation="The catch block receives an exception thrown from the associated try block."
+/>
+
+<Quiz
+  question="When does finally normally execute?"
+  options={[
+    "Only when an error occurs",
+    "Only when try succeeds",
+    "After try/catch processing",
+    "Only when catch is present"
+  ]}
+  answer={2}
+  explanation="finally is intended for cleanup and normally executes after try/catch processing."
+/>
+
+<Quiz
+  question="What is a logical error?"
+  options={[
+    "Invalid JavaScript grammar",
+    "A bug where code runs but produces incorrect behavior",
+    "A network timeout",
+    "A missing semicolon"
+  ]}
+  answer={1}
+  explanation="Logical errors can produce incorrect results even though the program executes without throwing."
+/>
+
+<Quiz
+  question="Which property contains an error's human-readable description?"
+  options={[
+    "description",
+    "message",
+    "text",
+    "reason"
+  ]}
+  answer={1}
+  explanation="The Error.message property contains the error message."
+/>
+
+<Quiz
+  question="What is a stack trace useful for?"
+  options={[
+    "Formatting CSS",
+    "Showing how execution reached an error",
+    "Encrypting data",
+    "Sorting arrays"
+  ]}
+  answer={1}
+  explanation="A stack trace provides the call path associated with the error."
+/>
+
+<Quiz
+  question="Why is an empty catch block usually dangerous?"
+  options={[
+    "It always crashes JavaScript",
+    "It hides failures and diagnostic information",
+    "It disables the browser",
+    "It converts errors into strings"
+  ]}
+  answer={1}
+  explanation="Silently swallowing errors can make failures difficult to diagnose and may allow invalid state to continue."
+/>
+
+<Quiz
+  question="What is a good reason to use a custom Error subclass?"
+  options={[
+    "To make code longer",
+    "To classify application-specific failures",
+    "To avoid all testing",
+    "To replace every if statement"
+  ]}
+  answer={1}
+  explanation="Custom Error subclasses can represent meaningful application-specific failure categories."
+/>
+
+<Quiz
+  question="What does the cause option allow an Error to preserve?"
+  options={[
+    "CSS state",
+    "The original underlying error",
+    "The user's password",
+    "The browser history"
+  ]}
+  answer={1}
+  explanation="Error.cause allows higher-level errors to retain the original underlying error."
+/>
+
+<Quiz
+  question="What should a debugging process begin with?"
+  options={[
+    "Random code changes",
+    "Observation and reproduction",
+    "Deleting code",
+    "Restarting the computer"
+  ]}
+  answer={1}
+  explanation="Observe the symptom and reproduce it reliably before forming and testing hypotheses."
+/>
+
+<Quiz
+  question="What does a breakpoint do?"
+  options={[
+    "Deletes a function",
+    "Pauses program execution at a selected point",
+    "Prevents compilation",
+    "Encrypts source code"
+  ]}
+  answer={1}
+  explanation="A breakpoint pauses execution so the developer can inspect program state."
+/>
+
+<Quiz
+  question="What does Step Into do in a debugger?"
+  options={[
+    "Leaves the current function",
+    "Enters a called function",
+    "Stops the program permanently",
+    "Deletes the current line"
+  ]}
+  answer={1}
+  explanation="Step Into enters the function called by the current line when possible."
+/>
+
+<Quiz
+  question="What does fetch() generally NOT do automatically for an HTTP 404?"
+  options={[
+    "Return a Response",
+    "Provide status information",
+    "Reject solely because the HTTP status is 404",
+    "Allow response.ok to be checked"
+  ]}
+  answer={2}
+  explanation="fetch() generally fulfills with a Response for HTTP error statuses such as 404; application code should check response.ok or status."
+/>
+
+<Quiz
+  question="Which API can report the outcome of multiple promises without failing fast on the first rejection?"
+  options={[
+    "Promise.allSettled()",
+    "Promise.single()",
+    "Promise.collect()",
+    "Promise.resolveAll()"
+  ]}
+  answer={0}
+  explanation="Promise.allSettled() waits for all supplied promises and reports each outcome."
+/>
+
+<Quiz
+  question="What error is associated with Promise.any() when every input promise rejects?"
+  options={[
+    "TypeError",
+    "AggregateError",
+    "SyntaxError",
+    "ReferenceError"
+  ]}
+  answer={1}
+  explanation="Promise.any() rejects with an AggregateError when all supplied promises reject."
+/>
+
+<Quiz
+  question="Why should production error responses avoid stack traces?"
+  options={[
+    "Stack traces are always empty",
+    "They can expose internal implementation details",
+    "They prevent JavaScript execution",
+    "They cannot be logged"
+  ]}
+  answer={1}
+  explanation="Stack traces can expose file paths, code structure, dependencies, and other internal details."
+/>
+
+<Quiz
+  question="What is a regression?"
+  options={[
+    "A new feature",
+    "A previously working behavior becoming broken",
+    "A syntax keyword",
+    "A browser refresh"
+  ]}
+  answer={1}
+  explanation="A regression occurs when a change causes previously working behavior to fail."
+/>
+
+<Quiz
+  question="Why are minimal reproductions useful?"
+  options={[
+    "They make applications larger",
+    "They remove unrelated complexity and isolate the bug",
+    "They disable debugging",
+    "They automatically fix every bug"
+  ]}
+  answer={1}
+  explanation="A minimal reproduction focuses investigation on the smallest set of conditions required to reproduce the problem."
+/>
+
+<Quiz
+  question="What is an invariant?"
+  options={[
+    "A condition that should remain true",
+    "A random variable",
+    "A syntax rule",
+    "A browser extension"
+  ]}
+  answer={0}
+  explanation="An invariant is a condition or property that should remain true throughout a defined operation or state."
+/>
+
+<Quiz
+  question="Which is generally safer for ordinary JavaScript comparisons?"
+  options={[
+    "=",
+    "==",
+    "===",
+    "=>"
+  ]}
+  answer={2}
+  explanation="Strict equality === avoids implicit type coercion and is generally preferred for ordinary comparisons."
+/>
+
+<Quiz
+  question="Why should errors generally be thrown as Error objects rather than strings?"
+  options={[
+    "Strings cannot be printed",
+    "Error objects provide standardized error information such as stack traces",
+    "Strings are illegal JavaScript",
+    "Error objects never fail"
+  ]}
+  answer={1}
+  explanation="Error objects provide useful standardized information such as name, message, and stack."
+/>
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+try {
+  throw new Error("Failed");
+} catch (error) {
+  console.log(error.message);
+}
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+try {
+  console.log("A");
+} finally {
+  console.log("B");
+}
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+const value = null;
+
+try {
+  console.log(value.name);
+} catch (error) {
+  console.log(error.name);
+}
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+console.log(
+  Number.isNaN(Number("hello"))
+);
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+try {
+  JSON.parse("{");
+  console.log("A");
+} catch {
+  console.log("B");
+}
+```
+
+What is printed?
+
+---
+
+## Question 6
+
+```js
+const numbers = [10, 2, 30];
+
+numbers.sort();
+
+console.log(numbers);
+```
+
+What is printed?
+
+Explain why this is related to debugging rather than merely memorizing output.
+
+---
+
+## Question 7
+
+```js
+function test() {
+  try {
+    return "A";
+  } finally {
+    return "B";
+  }
+}
+
+console.log(test());
+```
+
+What is printed?
+
+Why should returning from `finally` generally be avoided?
+
+---
+
+## Question 8
+
+```js
+console.log(
+  10 === "10"
+);
+```
+
+What is printed?
+
+---
+
+## Question 9
+
+```js
+const error = new Error("Database failed");
+
+const wrapped = new Error(
+  "Could not load user",
+  {
+    cause: error
+  }
+);
+
+console.log(wrapped.message);
+console.log(wrapped.cause.message);
+```
+
+What is printed?
+
+---
+
+## Question 10
+
+```js
+Promise.reject(
+  new Error("Failed")
+).catch(error => {
+  console.log(error.message);
+});
+```
+
+What is printed?
+
+---
+
+# Debugging Tasks
+
+## Debugging Task 1: Missing Variable
+
+Find the problem:
+
+```js
+function greet() {
+  console.log(username);
+}
+
+greet();
+```
+
+Determine:
+
+```text
+Error type
+Cause
+Correct fix
+```
+
+Do not simply declare a random variable to silence the error.
+
+---
+
+## Debugging Task 2: Null Property
+
+Fix:
+
+```js
+const user = null;
+
+console.log(user.profile.name);
+```
+
+First decide whether:
+
+```text
+user can legitimately be null
+```
+
+or:
+
+```text
+user is required and null indicates a bug
+```
+
+Choose an appropriate solution based on that decision.
+
+---
+
+## Debugging Task 3: Wrong Calculation
+
+Find the logical error:
+
+```js
+function calculateTotal(price, quantity) {
+  return price + quantity;
+}
+```
+
+The intended behavior is:
+
+```text
+price × quantity
+```
+
+Write a regression test for the fix.
+
+---
+
+## Debugging Task 4: Hidden Error
+
+Improve:
+
+```js
+try {
+  saveUser(user);
+} catch (error) {
+}
+```
+
+Make the failure observable and ensure callers do not incorrectly assume the save succeeded.
+
+---
+
+## Debugging Task 5: Incorrect Fetch Handling
+
+Fix:
+
+```js
+async function loadData() {
+  const response = await fetch("/api/data");
+
+  return response.json();
+}
+```
+
+The application must treat HTTP 404 and 500 responses as failures.
+
+---
+
+## Debugging Task 6: Lost Error Cause
+
+Improve:
+
+```js
+try {
+  await loadProfile();
+} catch (error) {
+  throw new Error("Profile failed");
+}
+```
+
+Preserve the original error while adding useful context.
+
+---
+
+## Debugging Task 7: Empty Array Average
+
+Fix:
+
+```js
+function average(values) {
+  const total = values.reduce(
+    (sum, value) => sum + value,
+    0
+  );
+
+  return total / values.length;
+}
+```
+
+Define the expected behavior for:
+
+```js
+average([]);
+```
+
+---
+
+## Debugging Task 8: Infinite Loop
+
+Fix:
+
+```js
+let i = 0;
+
+while (i < 10) {
+  console.log(i);
+}
+```
+
+Explain why the loop never terminates.
+
+---
+
+## Debugging Task 9: Event Listener Duplication
+
+Find why the handler executes multiple times:
+
+```js
+function setup() {
+  button.addEventListener(
+    "click",
+    handleClick
+  );
+}
+
+setup();
+setup();
+setup();
+```
+
+Design a lifecycle-safe solution.
+
+---
+
+## Debugging Task 10: Stale Async Result
+
+Two search requests are sent:
+
+```text
+Request A: "java"
+Request B: "javascript"
+```
+
+Request B finishes first.
+
+Request A finishes later and overwrites the UI.
+
+Design a solution using:
+
+```text
+Request IDs
+Cancellation
+or another appropriate concurrency strategy
+```
+
+---
+
+## Debugging Task 11: Unsafe Retry
+
+A payment request times out.
+
+The code automatically retries:
+
+```js
+await retry(createPayment, 3);
+```
+
+Explain why this can be dangerous.
+
+Design a safer strategy using:
+
+```text
+Idempotency
+Server-side guarantees
+Retry classification
+```
+
+---
+
+## Debugging Task 12: Sensitive Logging
+
+Find the security problem:
+
+```js
+console.log({
+  email,
+  password,
+  accessToken
+});
+```
+
+Design a safe debugging representation.
+
+---
+
+# Final Error and Debugging Checklist
+
+You should now be able to:
+
+- Explain what an error is.
+- Explain what a bug is.
+- Distinguish errors from bugs.
+- Distinguish syntax, runtime, and logical errors.
+- Understand `Error`.
+- Understand `TypeError`.
+- Understand `ReferenceError`.
+- Understand `SyntaxError`.
+- Understand `RangeError`.
+- Understand `URIError`.
+- Understand `EvalError`.
+- Understand `AggregateError`.
+- Recognize `DOMException`.
+- Read an error message.
+- Read a stack trace.
+- Use `throw`.
+- Throw Error objects.
+- Use `try`.
+- Use `catch`.
+- Use `finally`.
+- Understand error propagation.
+- Understand error boundaries.
+- Preserve error causes.
+- Create custom Error classes.
+- Classify application errors.
+- Distinguish expected and unexpected failures.
+- Validate input.
+- Use assertions and invariants.
+- Understand defensive programming.
+- Debug systematically.
+- Reproduce bugs.
+- Isolate failures.
+- Form testable hypotheses.
+- Inspect variables and state.
+- Use console debugging.
+- Use `console.table()`.
+- Use `console.trace()`.
+- Use browser developer tools.
+- Set breakpoints.
+- Use conditional breakpoints.
+- Step into functions.
+- Step over statements.
+- Step out of functions.
+- Continue execution.
+- Inspect scopes.
+- Inspect call stacks.
+- Pause on exceptions.
+- Use the `debugger` statement.
+- Debug DOM problems.
+- Debug event handlers.
+- Debug event bubbling.
+- Debug event delegation.
+- Debug network requests.
+- Understand HTTP failures.
+- Handle `fetch()` correctly.
+- Handle promise rejections.
+- Debug `async/await`.
+- Use `Promise.all()`.
+- Use `Promise.allSettled()`.
+- Understand `Promise.any()`.
+- Understand `AggregateError`.
+- Handle cancellation.
+- Distinguish cancellation from failure.
+- Handle global browser errors.
+- Understand Node.js process-level error handling.
+- Understand why uncaught exceptions are dangerous.
+- Build custom error classes.
+- Use `instanceof`.
+- Design error codes.
+- Preserve error causes.
+- Serialize error information safely.
+- Separate developer messages from user messages.
+- Avoid leaking stack traces.
+- Design retry policies.
+- Understand exponential backoff.
+- Consider jitter.
+- Avoid unsafe retries.
+- Understand idempotency.
+- Use structured logging.
+- Avoid logging secrets.
+- Use request IDs.
+- Understand breadcrumbs.
+- Understand production error monitoring.
+- Track application releases.
+- Diagnose regressions.
+- Write regression tests.
+- Build minimal reproductions.
+- Use version control while debugging.
+- Understand `git bisect`.
+- Debug dependency problems.
+- Debug configuration problems.
+- Debug race conditions.
+- Debug memory leaks.
+- Debug infinite loops.
+- Debug recursive stack overflows.
+- Find the first invalid state.
+- Fix root causes rather than symptoms.
+
+---
+
+# Final Reflection
+
+Answer these questions before moving forward:
+
+```text
+1. What is the difference between an error and a bug?
+
+2. What is the difference between a syntax error, runtime error, and logical error?
+
+3. What is a TypeError?
+
+4. What is a ReferenceError?
+
+5. What is a RangeError?
+
+6. What information can an Error object contain?
+
+7. What does a stack trace tell you?
+
+8. What happens when JavaScript executes throw?
+
+9. Why should you generally throw Error objects instead of strings?
+
+10. What is the purpose of try...catch?
+
+11. What is finally used for?
+
+12. Why can returning from finally be dangerous?
+
+13. When should an error be caught?
+
+14. When should an error be rethrown?
+
+15. What is the purpose of Error.cause?
+
+16. Why are custom Error classes useful?
+
+17. What is the difference between expected and unexpected errors?
+
+18. What is defensive programming?
+
+19. What is an invariant?
+
+20. What is a precondition?
+
+21. What is a postcondition?
+
+22. What is the correct order of a professional debugging workflow?
+
+23. Why is reproducing a bug important?
+
+24. Why is a minimal reproduction useful?
+
+25. What is a breakpoint?
+
+26. What is the difference between Step Into, Step Over, and Step Out?
+
+27. What is a conditional breakpoint?
+
+28. What is the purpose of the call stack?
+
+29. How can console.table() help debugging?
+
+30. Why should sensitive information not be logged?
+
+31. Why does fetch() not automatically reject for HTTP 404 or 500?
+
+32. How should HTTP failures be handled after fetch()?
+
+33. What is an unhandled promise rejection?
+
+34. What does Promise.allSettled() provide?
+
+35. When can Promise.any() produce AggregateError?
+
+36. Why can blindly retrying a payment request be dangerous?
+
+37. What is exponential backoff?
+
+38. Why is idempotency important for retries?
+
+39. What is a race condition?
+
+40. How can request IDs help debug asynchronous races?
+
+41. What is a regression?
+
+42. Why should a fixed bug receive regression protection?
+
+43. Why are source maps useful?
+
+44. Why can production debugging be harder than local debugging?
+
+45. What is structured logging?
+
+46. What is a request correlation ID?
+
+47. Why should production systems avoid exposing stack traces to users?
+
+48. Why can global error handlers not replace local error handling?
+
+49. Why is catching and swallowing every error dangerous?
+
+50. Why can excessive optional chaining hide bugs?
+
+51. How would you debug a feature that works locally but fails in production?
+
+52. How would you find the first point where application state becomes invalid?
+
+53. How would you design a custom error architecture for a full-stack application?
+
+54. How would you distinguish retryable from non-retryable errors?
+
+55. How would you debug an asynchronous race condition?
+
+56. How would you debug a memory leak caused by event listeners?
+
+57. How would you protect a payment system from duplicate requests after network timeouts?
+
+58. How would you design an error pipeline from database → backend → API → frontend → user?
+
+59. What information should be logged when an error occurs?
+
+60. What information should never be logged?
+```
+
+---
+
+# The Professional Debugging Mindset
+
+The most important lesson is not a particular error class or debugging API.
+
+It is the mindset.
+
+When something breaks, do not immediately think:
+
+```text
+"How do I hide this error?"
+```
+
+Think:
+
+```text
+"What happened?"
+"Can I reproduce it?"
+"Where did the state first become incorrect?"
+"What evidence do I have?"
+"What hypothesis explains the evidence?"
+"How can I test that hypothesis?"
+"What is the root cause?"
+"How can I prevent it from happening again?"
+```
+
+Professional debugging is an evidence-driven process.
+
+The strongest developers are not the developers who never encounter errors.
+
+They are the developers who can move from:
+
+```text
+Symptom
+↓
+Evidence
+↓
+Hypothesis
+↓
+Isolation
+↓
+Root cause
+↓
+Correct fix
+↓
+Regression protection
+```
+
+with confidence.
+
+---
+
+# Next Lesson
+
+Continue to the next JavaScript lesson to build on:
+
+```text
+Values
+Types
+Strings
+Numbers
+Errors
+Debugging
+```
+
+and begin combining these fundamentals into larger application-level JavaScript concepts.

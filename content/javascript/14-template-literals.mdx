@@ -1,0 +1,3866 @@
+---
+title: "JavaScript Template Literals"
+description: "Learn JavaScript template literals from absolute beginner to advanced level, including interpolation, expressions, multiline strings, tagged templates, escaping, nesting, formatting, dynamic HTML, security considerations, debugging, practical projects, exercises, quizzes, and advanced challenges."
+---
+
+# JavaScript Template Literals
+
+Template literals are a modern way to create strings in JavaScript.
+
+Before template literals, developers commonly built dynamic strings using:
+
+```js
+const name = "Anurag";
+const age = 25;
+
+const message =
+  "My name is " + name + " and I am " + age + " years old.";
+```
+
+Template literals make this easier to read:
+
+```js
+const name = "Anurag";
+const age = 25;
+
+const message =
+  `My name is ${name} and I am ${age} years old.`;
+```
+
+Template literals are especially useful when working with:
+
+```text
+Dynamic text
+Variables
+Expressions
+Multiline strings
+HTML templates
+URLs
+SQL-like text
+Configuration strings
+Messages
+Logging
+Tagged templates
+```
+
+This lesson progresses from the basics to advanced template-literal techniques.
+
+---
+
+# What Is a Template Literal?
+
+A template literal is a JavaScript string written using backticks:
+
+```js
+`Hello World`
+```
+
+The backtick character is:
+
+```text
+`
+```
+
+It is different from:
+
+```js
+"Hello World"
+```
+
+and:
+
+```js
+'Hello World'
+```
+
+---
+
+# Basic Example
+
+```js
+const message = `Hello World`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Hello World
+```
+
+The result is still a JavaScript string.
+
+```js
+console.log(typeof message);
+```
+
+Output:
+
+```text
+string
+```
+
+---
+
+# Single Quotes vs Double Quotes vs Backticks
+
+JavaScript supports several string syntaxes.
+
+```js
+const a = "Hello";
+const b = 'Hello';
+const c = `Hello`;
+```
+
+All three create strings.
+
+The major advantage of template literals is that they support:
+
+```text
+Interpolation
+Multiline text
+Tagged templates
+```
+
+---
+
+# Why Were Template Literals Introduced?
+
+Before template literals, dynamic strings often required concatenation:
+
+```js
+const product = "Laptop";
+const price = 50000;
+
+const message =
+  "The " + product + " costs ₹" + price + ".";
+```
+
+This becomes harder to read as the string grows.
+
+Template literals provide:
+
+```js
+const message =
+  `The ${product} costs ₹${price}.`;
+```
+
+---
+
+# Template Literal Syntax
+
+The basic structure is:
+
+```js
+`text`
+```
+
+Dynamic values use:
+
+```js
+`${expression}`
+```
+
+Example:
+
+```js
+const name = "Rahul";
+
+console.log(`Hello, ${name}!`);
+```
+
+Output:
+
+```text
+Hello, Rahul!
+```
+
+---
+
+# What Is Interpolation?
+
+Interpolation means inserting the result of an expression into a string.
+
+Example:
+
+```js
+const name = "Anurag";
+
+const message = `Hello ${name}`;
+```
+
+The expression:
+
+```js
+name
+```
+
+is evaluated and its result is inserted into the string.
+
+---
+
+# Basic Variable Interpolation
+
+```js
+const firstName = "Anurag";
+const lastName = "Pandit";
+
+const fullName =
+  `${firstName} ${lastName}`;
+
+console.log(fullName);
+```
+
+Output:
+
+```text
+Anurag Pandit
+```
+
+---
+
+# Multiple Interpolations
+
+```js
+const name = "Anurag";
+const age = 25;
+const city = "Prayagraj";
+
+const message =
+  `${name} is ${age} years old and lives in ${city}.`;
+
+console.log(message);
+```
+
+Each `${...}` is evaluated independently.
+
+---
+
+# Interpolation Works With Expressions
+
+You are not limited to variables.
+
+```js
+const a = 10;
+const b = 20;
+
+console.log(`Total: ${a + b}`);
+```
+
+Output:
+
+```text
+Total: 30
+```
+
+---
+
+# Arithmetic Expressions
+
+```js
+const price = 1000;
+const quantity = 3;
+
+console.log(
+  `Total: ₹${price * quantity}`
+);
+```
+
+Output:
+
+```text
+Total: ₹3000
+```
+
+---
+
+# Function Calls Inside Template Literals
+
+```js
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+const message =
+  `Message: ${greet("Anurag")}`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Message: Hello, Anurag!
+```
+
+Any valid JavaScript expression can appear inside `${...}`.
+
+---
+
+# Method Calls
+
+```js
+const name = "javascript";
+
+console.log(
+  `Language: ${name.toUpperCase()}`
+);
+```
+
+Output:
+
+```text
+Language: JAVASCRIPT
+```
+
+---
+
+# Conditional Expressions
+
+You can use the ternary operator:
+
+```js
+const age = 20;
+
+const message =
+  `Status: ${age >= 18 ? "Adult" : "Minor"}`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Status: Adult
+```
+
+---
+
+# Logical Expressions
+
+```js
+const isLoggedIn = true;
+
+console.log(
+  `User status: ${isLoggedIn && "Logged in"}`
+);
+```
+
+Output:
+
+```text
+User status: Logged in
+```
+
+Be careful with logical operators when values such as `false`, `0`, or an empty string are meaningful.
+
+---
+
+# Object Property Access
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+
+console.log(
+  `Name: ${user.name}, Age: ${user.age}`
+);
+```
+
+---
+
+# Array Access
+
+```js
+const languages = [
+  "C",
+  "C++",
+  "JavaScript"
+];
+
+console.log(
+  `My favorite language is ${languages[2]}`
+);
+```
+
+---
+
+# Nested Expressions
+
+Expressions can contain multiple operations:
+
+```js
+const price = 500;
+const quantity = 4;
+const discount = 10;
+
+const total =
+  price * quantity * (1 - discount / 100);
+
+console.log(`Final total: ₹${total}`);
+```
+
+Keep complex expressions readable. If an expression becomes difficult to understand, calculate it before the template literal.
+
+Prefer:
+
+```js
+const total =
+  price * quantity * (1 - discount / 100);
+
+const message =
+  `Final total: ₹${total}`;
+```
+
+over a huge interpolation expression.
+
+---
+
+# Calling a Function With Multiple Arguments
+
+```js
+function formatPrice(price, currency) {
+  return `${currency}${price.toFixed(2)}`;
+}
+
+const price = 999;
+
+console.log(
+  `Price: ${formatPrice(price, "₹")}`
+);
+```
+
+---
+
+# What Happens to Non-String Values?
+
+Template literal interpolation converts the resulting value into a string representation.
+
+Example:
+
+```js
+console.log(`Value: ${100}`);
+```
+
+Output:
+
+```text
+Value: 100
+```
+
+---
+
+# Boolean Interpolation
+
+```js
+const isActive = true;
+
+console.log(
+  `Active: ${isActive}`
+);
+```
+
+Output:
+
+```text
+Active: true
+```
+
+---
+
+# Null Interpolation
+
+```js
+const value = null;
+
+console.log(
+  `Value: ${value}`
+);
+```
+
+Output:
+
+```text
+Value: null
+```
+
+---
+
+# Undefined Interpolation
+
+```js
+const value = undefined;
+
+console.log(
+  `Value: ${value}`
+);
+```
+
+Output:
+
+```text
+Value: undefined
+```
+
+---
+
+# Object Interpolation
+
+Consider:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+console.log(`User: ${user}`);
+```
+
+The result is generally based on the object's string conversion:
+
+```text
+User: [object Object]
+```
+
+If you want readable object data, use:
+
+```js
+console.log(
+  `User: ${JSON.stringify(user)}`
+);
+```
+
+---
+
+# Array Interpolation
+
+```js
+const numbers = [10, 20, 30];
+
+console.log(
+  `Numbers: ${numbers}`
+);
+```
+
+Arrays are converted to strings according to their string conversion behavior.
+
+For explicit formatting:
+
+```js
+console.log(
+  `Numbers: ${numbers.join(", ")}`
+);
+```
+
+---
+
+# Template Literals Return Strings
+
+Even when the interpolation contains a number:
+
+```js
+const value = 10;
+
+const result = `${value}`;
+```
+
+`result` is a string:
+
+```js
+console.log(typeof result);
+```
+
+Output:
+
+```text
+string
+```
+
+---
+
+# Template Literals and Type Conversion
+
+Compare:
+
+```js
+const value = 10;
+
+const a = value + 5;
+const b = `${value}5`;
+
+console.log(a);
+console.log(b);
+```
+
+Output:
+
+```text
+15
+105
+```
+
+Why?
+
+```js
+value + 5
+```
+
+performs numeric addition.
+
+But:
+
+```js
+`${value}5`
+```
+
+creates a string.
+
+---
+
+# Multiline Strings
+
+One of the major benefits of template literals is native multiline text.
+
+```js
+const message = `Hello Anurag,
+Welcome to JavaScript.
+Keep learning!`;
+
+console.log(message);
+```
+
+The line breaks are preserved.
+
+---
+
+# Multiline Strings Before Template Literals
+
+Before template literals, multiline strings were more awkward.
+
+Developers might use:
+
+```js
+const message =
+  "Hello\n" +
+  "Welcome to JavaScript\n" +
+  "Keep learning!";
+```
+
+Template literals are much cleaner:
+
+```js
+const message = `Hello
+Welcome to JavaScript
+Keep learning!`;
+```
+
+---
+
+# Preserving Whitespace
+
+Template literals preserve characters such as:
+
+```text
+Spaces
+Line breaks
+Indentation
+```
+
+Example:
+
+```js
+const text = `
+  Hello
+  World
+`;
+
+console.log(text);
+```
+
+Notice that the initial newline and indentation are part of the string.
+
+This matters when creating:
+
+```text
+HTML
+Markdown
+Code
+Preformatted text
+Emails
+Configuration
+```
+
+---
+
+# Accidental Indentation
+
+Consider:
+
+```js
+function getMessage() {
+  return `
+    Hello
+    World
+  `;
+}
+```
+
+The returned string contains the indentation.
+
+If exact whitespace matters, inspect the string carefully.
+
+---
+
+# Trimming Template Literal Output
+
+If surrounding whitespace is unwanted:
+
+```js
+const message = `
+  Hello
+  World
+`.trim();
+
+console.log(message);
+```
+
+This removes whitespace from the beginning and end.
+
+It does not remove intentional indentation from every internal line.
+
+---
+
+# Multiline HTML
+
+Template literals are commonly used to create HTML strings:
+
+```js
+const card = `
+  <article>
+    <h2>JavaScript</h2>
+    <p>Learn template literals.</p>
+  </article>
+`;
+```
+
+This is convenient, but dynamically inserting untrusted values requires security consideration.
+
+---
+
+# Dynamic HTML
+
+```js
+const title = "JavaScript";
+const description =
+  "Learn modern string techniques.";
+
+const card = `
+  <article class="card">
+    <h2>${title}</h2>
+    <p>${description}</p>
+  </article>
+`;
+```
+
+The values are inserted into the string before the result is assigned.
+
+---
+
+# Template Literals Do Not Automatically Escape HTML
+
+This is extremely important.
+
+Consider:
+
+```js
+const username =
+  '<img src=x onerror="alert(1)">';
+
+const html =
+  `<p>Hello ${username}</p>`;
+```
+
+The template literal itself does not sanitize or escape the value.
+
+If this string is inserted using:
+
+```js
+element.innerHTML = html;
+```
+
+untrusted content can create a security vulnerability.
+
+---
+
+# Safer DOM Rendering
+
+When displaying untrusted text, prefer DOM APIs such as:
+
+```js
+element.textContent = username;
+```
+
+rather than constructing HTML and assigning:
+
+```js
+element.innerHTML = username;
+```
+
+Use HTML generation only when you understand the trust boundary and escaping requirements.
+
+---
+
+# Template Literals Are Not a Templating Engine
+
+A template literal is a JavaScript language feature.
+
+It does not automatically provide:
+
+```text
+Escaping
+Validation
+Sanitization
+Component lifecycle
+HTML safety
+Template caching
+```
+
+Frameworks and dedicated template systems may provide additional features.
+
+---
+
+# Nested Template Literals
+
+Template literals can be nested.
+
+Example:
+
+```js
+const name = "Anurag";
+
+const message =
+  `Hello ${`Mr. ${name}`}`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Hello Mr. Anurag
+```
+
+Nested template literals can become difficult to read, so use them selectively.
+
+---
+
+# Template Literal Inside a Function
+
+```js
+function createMessage(name, score) {
+  return `
+    Student: ${name}
+    Score: ${score}
+  `;
+}
+
+console.log(
+  createMessage("Anurag", 95)
+);
+```
+
+---
+
+# Template Literals With Arrays
+
+A useful pattern is combining:
+
+```js
+map()
+```
+
+with:
+
+```js
+join("")
+```
+
+Example:
+
+```js
+const names = [
+  "Anurag",
+  "Rahul",
+  "Priya"
+];
+
+const list = names
+  .map(name => `<li>${name}</li>`)
+  .join("");
+
+console.log(list);
+```
+
+This creates:
+
+```html
+<li>Anurag</li><li>Rahul</li><li>Priya</li>
+```
+
+---
+
+# Building a Complete List
+
+```js
+const names = [
+  "Anurag",
+  "Rahul",
+  "Priya"
+];
+
+const list = `
+  <ul>
+    ${names
+      .map(name => `<li>${name}</li>`)
+      .join("")}
+  </ul>
+`;
+
+console.log(list);
+```
+
+This is a common pattern in simple JavaScript applications.
+
+Again, values must be escaped if they are untrusted.
+
+---
+
+# Conditional HTML
+
+```js
+const isLoggedIn = true;
+
+const html = `
+  <nav>
+    ${
+      isLoggedIn
+        ? "<button>Logout</button>"
+        : "<button>Login</button>"
+    }
+  </nav>
+`;
+```
+
+This works because the expression inside `${...}` can contain a conditional expression.
+
+---
+
+# Dynamic Classes
+
+```js
+const isActive = true;
+
+const html = `
+  <button class="${isActive ? "active" : "inactive"}">
+    Submit
+  </button>
+`;
+```
+
+---
+
+# Dynamic Attributes
+
+```js
+const imageUrl = "/images/logo.png";
+const altText = "Company logo";
+
+const html = `
+  <img
+    src="${imageUrl}"
+    alt="${altText}"
+  >
+`;
+```
+
+When values come from untrusted sources, attribute-context escaping is required.
+
+---
+
+# Dynamic URLs
+
+```js
+const userId = 42;
+
+const url =
+  `/users/${userId}/profile`;
+
+console.log(url);
+```
+
+Template literals are convenient for constructing URLs.
+
+But URL components may need encoding.
+
+Use:
+
+```js
+encodeURIComponent()
+```
+
+for values inserted into URL components.
+
+Example:
+
+```js
+const username = "John Doe";
+
+const url =
+  `/users/${encodeURIComponent(username)}`;
+```
+
+---
+
+# Template Literals and JSON
+
+Template literals can construct JSON-like text:
+
+```js
+const name = "Anurag";
+const age = 25;
+
+const text = `{
+  "name": "${name}",
+  "age": ${age}
+}`;
+```
+
+However, manually constructing JSON can fail when values contain special characters.
+
+Prefer:
+
+```js
+const text = JSON.stringify({
+  name,
+  age
+});
+```
+
+Use template literals for human-readable text, not as a replacement for serialization.
+
+---
+
+# Template Literals and Regular Expressions
+
+Template literals can help build regular expression strings:
+
+```js
+const word = "javascript";
+
+const pattern =
+  `^${word}$`;
+
+const regex =
+  new RegExp(pattern, "i");
+```
+
+But dynamic regular-expression content must be escaped appropriately if it is not trusted or not already valid regex syntax.
+
+---
+
+# Escape Sequences in Template Literals
+
+Template literals still support escape sequences.
+
+Example:
+
+```js
+const message =
+  `Line 1\nLine 2`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Line 1
+Line 2
+```
+
+---
+
+# Common Escape Sequences
+
+Examples include:
+
+```text
+\n → newline
+\t → tab
+\\ → backslash
+\` → backtick
+\$ → dollar sign in relevant contexts
+```
+
+Example:
+
+```js
+const text =
+  `Hello\nWorld`;
+
+console.log(text);
+```
+
+---
+
+# Escaping a Backtick
+
+Because backticks delimit template literals, escape them when necessary:
+
+```js
+const text =
+  `Use a \`backtick\` character.`;
+
+console.log(text);
+```
+
+Output:
+
+```text
+Use a `backtick` character.
+```
+
+---
+
+# Escaping `${`
+
+Normally:
+
+```js
+const value = 10;
+
+console.log(`Value: ${value}`);
+```
+
+interpolates `value`.
+
+If you need the literal characters `${`, escape the dollar sign:
+
+```js
+console.log(`\${value}`);
+```
+
+Output:
+
+```text
+${value}
+```
+
+---
+
+# Raw Template Literal Syntax
+
+Template literals also support:
+
+```js
+String.raw
+```
+
+Example:
+
+```js
+const path =
+  String.raw`C:\Users\Anurag\Documents`;
+
+console.log(path);
+```
+
+`String.raw` is useful when you want the raw template characters without normal escape processing for the cooked string.
+
+---
+
+# Why `String.raw` Exists
+
+Compare:
+
+```js
+const normal = `A\nB`;
+const raw = String.raw`A\nB`;
+
+console.log(normal);
+console.log(raw);
+```
+
+The first contains an actual newline.
+
+The second preserves the backslash and `n` characters in the resulting string.
+
+---
+
+# Useful Cases for `String.raw`
+
+Potential uses include:
+
+```text
+Windows paths
+Regular-expression patterns
+Text containing backslashes
+Generated source code
+Debugging escape sequences
+```
+
+Use it only when raw text is actually required.
+
+---
+
+# Expressions Can Have Side Effects
+
+Consider:
+
+```js
+let count = 0;
+
+const message =
+  `Count: ${++count}`;
+
+console.log(message);
+```
+
+Output:
+
+```text
+Count: 1
+```
+
+The expression executes while the template literal is evaluated.
+
+Avoid surprising side effects inside templates.
+
+Prefer:
+
+```js
+count++;
+
+const message =
+  `Count: ${count}`;
+```
+
+when clarity matters.
+
+---
+
+# Evaluation Order
+
+Template literal expressions are evaluated from left to right.
+
+Example:
+
+```js
+let value = 0;
+
+const text =
+  `${value++} ${value++} ${value++}`;
+
+console.log(text);
+console.log(value);
+```
+
+The expressions execute sequentially.
+
+Output:
+
+```text
+0 1 2
+3
+```
+
+Understanding evaluation order helps debug complex templates.
+
+---
+
+# Function Calls Execute Immediately
+
+```js
+function getName() {
+  console.log("Function called");
+  return "Anurag";
+}
+
+const message =
+  `Hello ${getName()}`;
+```
+
+The function executes while the template literal is evaluated.
+
+---
+
+# Avoid Heavy Computation Inside Templates
+
+This:
+
+```js
+const message =
+  `Total: ${calculateComplexTotal(data)}`;
+```
+
+may be acceptable.
+
+But if the calculation is complicated, prefer:
+
+```js
+const total =
+  calculateComplexTotal(data);
+
+const message =
+  `Total: ${total}`;
+```
+
+This makes debugging and testing easier.
+
+---
+
+# Template Literals and `toString()`
+
+Interpolation converts values using JavaScript's string conversion behavior.
+
+Objects can customize this through:
+
+```js
+toString()
+```
+
+Example:
+
+```js
+const user = {
+  name: "Anurag",
+
+  toString() {
+    return this.name;
+  }
+};
+
+console.log(`User: ${user}`);
+```
+
+Output:
+
+```text
+User: Anurag
+```
+
+---
+
+# Template Literals With Symbols
+
+Symbols cannot be implicitly converted to strings in every ordinary concatenation context.
+
+However, interpolation has specific language semantics around string conversion.
+
+Do not rely on implicit conversion for unusual types.
+
+Prefer explicit conversion where necessary:
+
+```js
+String(symbolValue)
+```
+
+This makes intent clearer.
+
+---
+
+# Template Literals and BigInt
+
+BigInt values can be interpolated:
+
+```js
+const value = 123n;
+
+console.log(`Value: ${value}`);
+```
+
+Output:
+
+```text
+Value: 123
+```
+
+Remember that BigInt cannot be mixed directly with Number in arithmetic:
+
+```js
+1n + 1
+```
+
+throws a TypeError.
+
+The issue is arithmetic type mixing, not template literal interpolation.
+
+---
+
+# Template Literals and Dates
+
+```js
+const date = new Date();
+
+console.log(
+  `Current date: ${date}`
+);
+```
+
+For consistent application output, explicitly format dates rather than depending on the default representation.
+
+Example:
+
+```js
+console.log(
+  `Date: ${date.toISOString()}`
+);
+```
+
+---
+
+# Template Literals and Numbers
+
+Formatting numbers before interpolation is often clearer.
+
+```js
+const price = 123456.789;
+
+const message =
+  `Price: ₹${price.toFixed(2)}`;
+
+console.log(message);
+```
+
+For locale-aware formatting:
+
+```js
+const formatted =
+  new Intl.NumberFormat(
+    "en-IN",
+    {
+      style: "currency",
+      currency: "INR"
+    }
+  ).format(price);
+
+console.log(`Price: ${formatted}`);
+```
+
+---
+
+# Template Literals and Localization
+
+Do not assume that assembling sentences with template literals is sufficient for internationalization.
+
+This:
+
+```js
+`Hello ${name}, you have ${count} messages.`
+```
+
+may become difficult to translate because languages can have different:
+
+```text
+Word order
+Plural rules
+Grammar
+Gender
+Number formatting
+```
+
+Use internationalization tools for serious multilingual applications.
+
+---
+
+# Template Literals and `Intl`
+
+You can format values before interpolation:
+
+```js
+const number =
+  new Intl.NumberFormat(
+    "en-IN"
+  ).format(1234567);
+
+console.log(
+  `Population: ${number}`
+);
+```
+
+---
+
+# Tagged Template Literals
+
+One of the advanced features of template literals is **tagged templates**.
+
+Instead of:
+
+```js
+`Hello ${name}`
+```
+
+you can write:
+
+```js
+tag`Hello ${name}`;
+```
+
+Here:
+
+```js
+tag
+```
+
+is a function.
+
+---
+
+# Basic Tagged Template
+
+```js
+function tag(strings, ...values) {
+  console.log(strings);
+  console.log(values);
+}
+
+const name = "Anurag";
+
+tag`Hello ${name}!`;
+```
+
+The tag function receives:
+
+```text
+Static string portions
+Interpolated values
+```
+
+---
+
+# Understanding the `strings` Array
+
+Consider:
+
+```js
+function tag(strings) {
+  console.log(strings);
+}
+
+tag`Hello ${"Anurag"}!`;
+```
+
+The static portions are separated around the interpolation.
+
+Conceptually:
+
+```js
+[
+  "Hello ",
+  "!"
+]
+```
+
+The array also contains a special `raw` property for raw string segments.
+
+---
+
+# Understanding `values`
+
+Example:
+
+```js
+function tag(strings, ...values) {
+  console.log(values);
+}
+
+const name = "Anurag";
+const age = 25;
+
+tag`Name: ${name}, Age: ${age}`;
+```
+
+`values` receives:
+
+```js
+["Anurag", 25]
+```
+
+---
+
+# Reconstructing a Tagged Template
+
+```js
+function tag(strings, ...values) {
+  let result = strings[0];
+
+  for (let i = 0; i < values.length; i++) {
+    result += values[i];
+    result += strings[i + 1];
+  }
+
+  return result;
+}
+
+const name = "Anurag";
+
+console.log(
+  tag`Hello ${name}!`
+);
+```
+
+Output:
+
+```text
+Hello Anurag!
+```
+
+This demonstrates how tagged templates can control interpolation behavior.
+
+---
+
+# Why Tagged Templates Matter
+
+Tagged templates can be used for:
+
+```text
+Escaping
+Localization
+SQL query construction
+HTML templating
+Styling systems
+DSLs
+Logging
+Formatting
+Validation
+```
+
+However, they do not automatically make unsafe input safe.
+
+The tag function must implement the required security behavior correctly.
+
+---
+
+# Tagged Template for Debugging
+
+```js
+function debugTag(strings, ...values) {
+  console.log({
+    strings,
+    values
+  });
+
+  return strings.reduce(
+    (result, string, index) => {
+      return result +
+        string +
+        (values[index] ?? "");
+    },
+    ""
+  );
+}
+
+const name = "Anurag";
+const score = 95;
+
+const message =
+  debugTag`Name: ${name}, Score: ${score}`;
+
+console.log(message);
+```
+
+This can help you understand how tagged templates receive data.
+
+---
+
+# Tagged Template and Escaping
+
+A tag can escape HTML values.
+
+Conceptually:
+
+```js
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+```
+
+Then a tag can decide which interpolated values need escaping.
+
+Security requires context-aware handling; HTML text, HTML attributes, URLs, CSS, and JavaScript contexts have different escaping requirements.
+
+---
+
+# Safe HTML Tag Concept
+
+A simplified demonstration:
+
+```js
+function html(strings, ...values) {
+  return strings.reduce(
+    (result, string, index) => {
+      const value =
+        index < values.length
+          ? escapeHTML(values[index])
+          : "";
+
+      return result + string + value;
+    },
+    ""
+  );
+}
+```
+
+Then:
+
+```js
+const username =
+  '<script>alert("x")</script>';
+
+const output =
+  html`<p>Hello ${username}</p>`;
+```
+
+The value is escaped before being inserted into the generated HTML string.
+
+This is an educational demonstration, not a complete production-grade HTML sanitizer.
+
+---
+
+# Why Context Matters for Security
+
+Escaping HTML text is not the same as safely handling:
+
+```text
+HTML attributes
+URLs
+CSS
+JavaScript source
+SQL
+Shell commands
+```
+
+Never assume one escaping function is safe for every output context.
+
+---
+
+# Tagged Templates and SQL
+
+Some database libraries expose tagged-template APIs.
+
+Conceptually:
+
+```js
+sql`SELECT * FROM users WHERE id = ${userId}`
+```
+
+A secure database library can treat the interpolated value as a parameter rather than concatenating it into SQL text.
+
+The security comes from the library's parameterization behavior, not from template literals themselves.
+
+---
+
+# Never Assume a Template Literal Prevents SQL Injection
+
+This is unsafe:
+
+```js
+const query =
+  `SELECT * FROM users WHERE id = ${userId}`;
+```
+
+A template literal is just string construction.
+
+Use your database library's parameterized query API.
+
+---
+
+# Template Literals and CSS
+
+Template literals can create CSS text:
+
+```js
+const size = 20;
+
+const css = `
+  .title {
+    font-size: ${size}px;
+  }
+`;
+```
+
+If values are externally controlled, validate them according to the CSS context.
+
+---
+
+# Template Literals and Markdown
+
+Template literals are convenient for generating Markdown:
+
+```js
+const title = "JavaScript";
+const author = "Anurag";
+
+const markdown = `
+# ${title}
+
+Written by **${author}**.
+`;
+```
+
+Again, escape or sanitize values if they come from untrusted sources and the Markdown will later be rendered as HTML.
+
+---
+
+# Template Literals and URLs
+
+```js
+const page = 2;
+const limit = 20;
+
+const url =
+  `/api/users?page=${page}&limit=${limit}`;
+```
+
+For query strings, prefer:
+
+```js
+const params = new URLSearchParams({
+  page: String(page),
+  limit: String(limit)
+});
+
+const url =
+  `/api/users?${params}`;
+```
+
+This avoids many manual encoding mistakes.
+
+---
+
+# Template Literals and File Paths
+
+Template literals can improve readability:
+
+```js
+const directory = "documents";
+const filename = "notes.txt";
+
+const path =
+  `${directory}/${filename}`;
+```
+
+But path handling should use the appropriate path utilities on the target platform when filesystem correctness matters.
+
+---
+
+# Template Literals and Logging
+
+Template literals are convenient:
+
+```js
+const userId = 42;
+
+console.log(
+  `Processing user ${userId}`
+);
+```
+
+For structured application logs, however, an object can be better:
+
+```js
+console.log({
+  event: "processing_user",
+  userId
+});
+```
+
+Structured data is easier to search and analyze.
+
+---
+
+# Debugging Template Literals
+
+Common problems include:
+
+```text
+Missing backtick
+Missing }
+Wrong expression
+Unexpected newline assumptions
+Accidental whitespace
+Unescaped backtick
+Incorrect HTML escaping
+Unexpected type conversion
+```
+
+---
+
+# Debugging a Missing Brace
+
+This is invalid:
+
+```js
+const name = "Anurag";
+
+const message =
+  `Hello ${name`;
+```
+
+The interpolation is not closed.
+
+Correct:
+
+```js
+const message =
+  `Hello ${name}`;
+```
+
+---
+
+# Debugging a Missing Backtick
+
+Invalid:
+
+```js
+const message =
+  `Hello ${name};
+```
+
+Correct:
+
+```js
+const message =
+  `Hello ${name}`;
+```
+
+---
+
+# Debugging Unexpected Whitespace
+
+Consider:
+
+```js
+const text = `
+  Hello
+  World
+`;
+
+console.log(text);
+```
+
+If the output contains unexpected blank lines or spaces, inspect:
+
+```text
+Opening newline
+Closing newline
+Indentation
+```
+
+Use `.trim()` only when removing surrounding whitespace is actually intended.
+
+---
+
+# Debugging Type Conversion
+
+Consider:
+
+```js
+const value = 10;
+
+const result =
+  `Value: ${value + 5}`;
+
+console.log(result);
+```
+
+This produces:
+
+```text
+Value: 15
+```
+
+But:
+
+```js
+const result =
+  `Value: ${value}5`;
+```
+
+produces:
+
+```text
+Value: 105
+```
+
+Inspect the expression boundaries carefully.
+
+---
+
+# Debugging Object Output
+
+If you see:
+
+```text
+[object Object]
+```
+
+you probably interpolated an object directly.
+
+Instead:
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+
+console.log(
+  `User: ${JSON.stringify(user)}`
+);
+```
+
+Or better, for debugging:
+
+```js
+console.log(user);
+```
+
+---
+
+# Debugging Function Calls
+
+If a function unexpectedly changes state:
+
+```js
+const message =
+  `Total: ${calculateTotal()}`;
+```
+
+remember that:
+
+```js
+calculateTotal()
+```
+
+runs immediately.
+
+Inspect the function and its arguments.
+
+---
+
+# Debugging Tagged Templates
+
+When a tagged template behaves unexpectedly, inspect:
+
+```js
+function tag(strings, ...values) {
+  console.log("strings:", strings);
+  console.log("values:", values);
+}
+```
+
+This quickly reveals the exact input received by the tag.
+
+---
+
+# Template Literal Performance
+
+For ordinary application strings, template literals are generally straightforward and efficient.
+
+Do not prematurely optimize string concatenation.
+
+Focus first on:
+
+```text
+Correctness
+Readability
+Maintainability
+Security
+```
+
+Only optimize string construction when profiling demonstrates a real bottleneck.
+
+---
+
+# Template Literals in Loops
+
+Example:
+
+```js
+let output = "";
+
+for (let i = 0; i < 100; i++) {
+  output += `<li>${i}</li>`;
+}
+```
+
+This may be perfectly adequate for many small tasks.
+
+For large DOM updates, consider the overall rendering strategy rather than assuming template literals themselves are the performance bottleneck.
+
+---
+
+# Template Literals and DOM Updates
+
+Avoid repeatedly updating:
+
+```js
+element.innerHTML
+```
+
+inside a large loop.
+
+Instead build the result:
+
+```js
+let html = "";
+
+for (const item of items) {
+  html += `<li>${item}</li>`;
+}
+
+element.innerHTML = html;
+```
+
+But remember the security implications of inserting untrusted values.
+
+---
+
+# Template Literals and Whitespace-Sensitive Data
+
+Be careful when generating:
+
+```text
+CSV
+JSON
+YAML
+Source code
+SQL
+Markdown
+Configuration
+```
+
+Whitespace and escaping may have semantic meaning.
+
+Use dedicated serializers or builders when the format has strict grammar requirements.
+
+---
+
+# Template Literals vs Concatenation
+
+Concatenation:
+
+```js
+const message =
+  "Hello " + name + ", score: " + score;
+```
+
+Template literal:
+
+```js
+const message =
+  `Hello ${name}, score: ${score}`;
+```
+
+For dynamic strings, the template literal is usually easier to read.
+
+---
+
+# Template Literals vs `String()`
+
+This:
+
+```js
+const text = String(value);
+```
+
+explicitly converts one value into a string.
+
+This:
+
+```js
+const text = `${value}`;
+```
+
+also produces a string while allowing surrounding text and additional expressions.
+
+Use the clearest form for the task.
+
+---
+
+# Template Literals vs `Array.join()`
+
+For joining values:
+
+```js
+const names = [
+  "Anurag",
+  "Rahul",
+  "Priya"
+];
+
+const text =
+  names.join(", ");
+```
+
+is usually clearer than:
+
+```js
+`${names[0]}, ${names[1]}, ${names[2]}`
+```
+
+Use the data structure's appropriate operation.
+
+---
+
+# Template Literals and Readability
+
+Good:
+
+```js
+const message =
+  `Welcome ${user.name}!`;
+```
+
+Less readable:
+
+```js
+const message =
+  `Welcome ${
+    formatName(
+      normalizeName(
+        getUserName(user)
+      )
+    )
+  }!`;
+```
+
+Refactor:
+
+```js
+const name =
+  getUserName(user);
+
+const normalized =
+  normalizeName(name);
+
+const formatted =
+  formatName(normalized);
+
+const message =
+  `Welcome ${formatted}!`;
+```
+
+---
+
+# Template Literals and Separation of Concerns
+
+Do not make a template responsible for:
+
+```text
+Fetching data
+Business calculations
+Validation
+Complex transformation
+Rendering
+Error handling
+```
+
+Prepare the data first:
+
+```js
+const total = calculateTotal(cart);
+const title = formatTitle(product);
+
+const html = `
+  <h2>${title}</h2>
+  <p>Total: ${total}</p>
+`;
+```
+
+This makes the template easier to understand.
+
+---
+
+# Practical Project: User Profile Card
+
+Create a function:
+
+```js
+createUserCard(user)
+```
+
+Input:
+
+```js
+{
+  name: "Anurag",
+  role: "Developer",
+  location: "Prayagraj",
+  isOnline: true
+}
+```
+
+Output HTML:
+
+```html
+<article class="user-card">
+  ...
+</article>
+```
+
+Requirements:
+
+```text
+Dynamic name
+Dynamic role
+Dynamic location
+Online/offline indicator
+Accessible markup
+Clean formatting
+```
+
+---
+
+# Practical Project: Product Card Generator
+
+Create:
+
+```js
+createProductCard(product)
+```
+
+Data:
+
+```js
+{
+  name: "Laptop",
+  price: 65000,
+  rating: 4.5,
+  inStock: true
+}
+```
+
+Display:
+
+```text
+Product name
+Price
+Rating
+Stock status
+Buy button
+```
+
+Use a template literal.
+
+Then create a second version that safely handles untrusted product names.
+
+---
+
+# Practical Project: Navigation Generator
+
+Create a navigation array:
+
+```js
+const links = [
+  {
+    label: "Home",
+    url: "/"
+  },
+  {
+    label: "Courses",
+    url: "/courses"
+  },
+  {
+    label: "Contact",
+    url: "/contact"
+  }
+];
+```
+
+Generate:
+
+```html
+<nav>
+  <ul>
+    ...
+  </ul>
+</nav>
+```
+
+Use:
+
+```js
+map()
+```
+
+and:
+
+```js
+join("")
+```
+
+---
+
+# Practical Project: Invoice Generator
+
+Create an invoice from:
+
+```js
+const invoice = {
+  customer: "Anurag",
+  items: [
+    {
+      name: "Laptop",
+      price: 50000,
+      quantity: 1
+    },
+    {
+      name: "Mouse",
+      price: 1000,
+      quantity: 2
+    }
+  ]
+};
+```
+
+Generate a formatted invoice using template literals.
+
+Calculate:
+
+```text
+Subtotal
+Tax
+Grand total
+```
+
+Keep calculations outside the template where possible.
+
+---
+
+# Practical Project: Email Template
+
+Create:
+
+```js
+createWelcomeEmail(user)
+```
+
+Generate:
+
+```text
+Greeting
+Account information
+Welcome message
+Call to action
+Footer
+```
+
+Use a multiline template literal.
+
+Think carefully about:
+
+```text
+Whitespace
+Escaping
+Untrusted user data
+HTML vs plain text
+```
+
+---
+
+# Practical Project: API URL Builder
+
+Create:
+
+```js
+buildUsersUrl({
+  page,
+  limit,
+  search
+})
+```
+
+Return a URL such as:
+
+```text
+/api/users?page=2&limit=20&search=javascript
+```
+
+Use:
+
+```js
+URLSearchParams
+```
+
+for proper encoding.
+
+Template literals should be used only for the final composition where appropriate.
+
+---
+
+# Practical Project: Markdown Report
+
+Create:
+
+```js
+createReport(data)
+```
+
+Generate:
+
+```md
+# Report
+
+## Summary
+
+...
+
+## Statistics
+
+...
+
+## Conclusion
+
+...
+```
+
+Use a multiline template literal.
+
+Then test:
+
+```text
+Empty data
+Special characters
+Very long values
+Missing fields
+```
+
+---
+
+# Advanced Project: HTML Tagged Template
+
+Implement a simple educational HTML tag:
+
+```js
+html`<p>${value}</p>`
+```
+
+Requirements:
+
+```text
+Static HTML remains unchanged
+Interpolated text is escaped
+Multiple values work
+Arrays can be handled intentionally
+```
+
+Then test with:
+
+```js
+const value =
+  `<script>alert("x")</script>`;
+```
+
+Verify that it appears as text rather than executable HTML.
+
+---
+
+# Advanced Project: Localization Tag
+
+Design a tagged template:
+
+```js
+t`Hello ${name}, welcome!`
+```
+
+The tag should:
+
+```text
+Receive static segments
+Receive dynamic values
+Look up a translation
+Return the localized result
+```
+
+Then consider:
+
+```text
+Pluralization
+Number formatting
+Date formatting
+Missing translations
+Language switching
+```
+
+---
+
+# Advanced Project: SQL Parameterization Concept
+
+Study how a safe SQL tagged-template API can conceptually separate:
+
+```text
+SQL structure
+Parameter values
+```
+
+Compare:
+
+```js
+const unsafe =
+  `SELECT * FROM users WHERE id = ${id}`;
+```
+
+with the concept:
+
+```js
+sql`SELECT * FROM users WHERE id = ${id}`
+```
+
+Explain why the second is safe only when `sql` is implemented by a library that correctly parameterizes values.
+
+---
+
+# Advanced Project: Debugging Template Generator
+
+Build:
+
+```js
+debugTemplate(strings, ...values)
+```
+
+It should print:
+
+```text
+Static parts
+Interpolated values
+Types
+Final result
+```
+
+Example:
+
+```js
+const name = "Anurag";
+const age = 25;
+
+debugTemplate`
+  Name: ${name}
+  Age: ${age}
+`;
+```
+
+This project reinforces tagged-template mechanics.
+
+---
+
+# Exercises
+
+## Exercise 1: Basic Interpolation
+
+Create:
+
+```js
+const name = "Anurag";
+const course = "JavaScript";
+```
+
+Produce:
+
+```text
+Anurag is learning JavaScript.
+```
+
+using a template literal.
+
+---
+
+## Exercise 2: Arithmetic
+
+Given:
+
+```js
+const price = 500;
+const quantity = 4;
+```
+
+Generate:
+
+```text
+Total: 2000
+```
+
+using interpolation.
+
+---
+
+## Exercise 3: Function Call
+
+Create:
+
+```js
+function getFullName(firstName, lastName) {
+  // ...
+}
+```
+
+Use it inside a template literal.
+
+---
+
+## Exercise 4: Conditional Text
+
+Given:
+
+```js
+const score = 75;
+```
+
+Generate:
+
+```text
+Result: Pass
+```
+
+when the score is at least 40.
+
+---
+
+## Exercise 5: Multiline Message
+
+Create a three-line student report using a template literal.
+
+---
+
+## Exercise 6: Array List
+
+Given:
+
+```js
+const languages = [
+  "C",
+  "C++",
+  "JavaScript",
+  "Python"
+];
+```
+
+Generate an HTML list.
+
+---
+
+## Exercise 7: Object Formatting
+
+Given:
+
+```js
+const user = {
+  name: "Anurag",
+  age: 25
+};
+```
+
+Generate:
+
+```text
+Name: Anurag
+Age: 25
+```
+
+---
+
+## Exercise 8: Currency
+
+Given:
+
+```js
+const price = 12500.5;
+```
+
+Generate a message with exactly two decimal places.
+
+---
+
+## Exercise 9: URL
+
+Given:
+
+```js
+const userId = 42;
+```
+
+Generate:
+
+```text
+/users/42/profile
+```
+
+---
+
+## Exercise 10: Safe Search URL
+
+Given:
+
+```js
+const search = "JavaScript basics";
+```
+
+Create a properly encoded query URL using:
+
+```js
+URLSearchParams
+```
+
+and a template literal.
+
+---
+
+## Exercise 11: Whitespace
+
+Create a multiline template literal and use `.trim()` to remove unwanted surrounding whitespace.
+
+---
+
+## Exercise 12: Escape Backtick
+
+Create a template literal containing the sentence:
+
+```text
+Use `const` for values that should not be reassigned.
+```
+
+---
+
+## Exercise 13: Literal `${}`
+
+Create a template literal that prints:
+
+```text
+The syntax is ${value}.
+```
+
+without interpolating `value`.
+
+---
+
+## Exercise 14: Tagged Template
+
+Create:
+
+```js
+function tag(strings, ...values) {
+  // ...
+}
+```
+
+and use it with two interpolated values.
+
+---
+
+## Exercise 15: HTML Escaping
+
+Implement a basic educational HTML escaping function and use it with a tagged template.
+
+Test it with:
+
+```html
+<img src=x onerror="alert(1)">
+```
+
+---
+
+# Debugging Tasks
+
+## Debugging Task 1
+
+Find the syntax error:
+
+```js
+const name = "Anurag";
+
+const message =
+  `Hello ${name";
+```
+
+---
+
+## Debugging Task 2
+
+Find the missing closing brace:
+
+```js
+const age = 25;
+
+const message =
+  `Age: ${age`;
+```
+
+---
+
+## Debugging Task 3
+
+Why does this produce:
+
+```text
+105
+```
+
+?
+
+```js
+const value = 10;
+
+console.log(`${value}5`);
+```
+
+Explain the difference between:
+
+```js
+`${value}5`
+```
+
+and:
+
+```js
+`${value + 5}`
+```
+
+---
+
+## Debugging Task 4
+
+Explain why this may produce:
+
+```text
+[object Object]
+```
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+console.log(`User: ${user}`);
+```
+
+Provide two better debugging approaches.
+
+---
+
+## Debugging Task 5
+
+Find the whitespace issue:
+
+```js
+const message = `
+  Hello
+  World
+  `;
+
+console.log(message);
+```
+
+Determine exactly what whitespace is part of the string.
+
+---
+
+## Debugging Task 6
+
+Identify the security problem:
+
+```js
+const username =
+  getUserInput();
+
+const html =
+  `<p>Hello ${username}</p>`;
+
+element.innerHTML = html;
+```
+
+Explain how the code could be redesigned.
+
+---
+
+## Debugging Task 7
+
+Identify the unnecessary complexity:
+
+```js
+const message =
+  `Total: ${
+    calculateTax(
+      calculateDiscount(
+        calculateSubtotal(cart)
+      )
+    )
+  }`;
+```
+
+Refactor the calculations into meaningful variables.
+
+---
+
+## Debugging Task 8
+
+What happens here?
+
+```js
+let count = 0;
+
+const message =
+  `${++count} ${++count}`;
+
+console.log(message);
+```
+
+Explain evaluation order.
+
+---
+
+## Debugging Task 9
+
+Find the URL problem:
+
+```js
+const search = "JavaScript basics";
+
+const url =
+  `/search?q=${search}`;
+```
+
+Explain why explicit URL encoding is preferable.
+
+---
+
+## Debugging Task 10
+
+Identify the security misconception:
+
+```js
+const userId = getUserInput();
+
+const query =
+  `SELECT * FROM users WHERE id = ${userId}`;
+```
+
+Explain why using a template literal does not make SQL construction safe.
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+const name = "Anurag";
+
+console.log(`Hello ${name}`);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+const a = 10;
+const b = 20;
+
+console.log(`Total: ${a + b}`);
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+const value = 10;
+
+console.log(`${value}5`);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+const value = 10;
+
+console.log(`${value + 5}`);
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+console.log(`A
+B`);
+```
+
+What is printed?
+
+---
+
+## Question 6
+
+```js
+const value = null;
+
+console.log(`Value: ${value}`);
+```
+
+What is printed?
+
+---
+
+## Question 7
+
+```js
+const numbers = [1, 2, 3];
+
+console.log(`Numbers: ${numbers}`);
+```
+
+What is printed?
+
+---
+
+## Question 8
+
+```js
+let count = 0;
+
+const text =
+  `${count++} ${count++} ${count++}`;
+
+console.log(text);
+console.log(count);
+```
+
+What is printed?
+
+---
+
+## Question 9
+
+```js
+function greet() {
+  return "Hello";
+}
+
+console.log(`${greet()} World`);
+```
+
+What is printed?
+
+---
+
+## Question 10
+
+```js
+const name = "Anurag";
+
+console.log(`\${name}`);
+```
+
+What is printed?
+
+---
+
+## Question 11
+
+```js
+const text =
+  String.raw`A\nB`;
+
+console.log(text);
+```
+
+What is printed?
+
+---
+
+## Question 12
+
+```js
+function tag(strings, ...values) {
+  console.log(strings.length);
+  console.log(values.length);
+}
+
+const name = "Anurag";
+const age = 25;
+
+tag`Name: ${name}, Age: ${age}`;
+```
+
+What two numbers are printed?
+
+---
+
+## Question 13
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+console.log(
+  `Name: ${user.name}`
+);
+```
+
+What is printed?
+
+---
+
+## Question 14
+
+```js
+const age = 17;
+
+console.log(
+  `Status: ${age >= 18 ? "Adult" : "Minor"}`
+);
+```
+
+What is printed?
+
+---
+
+## Question 15
+
+```js
+const a = 5;
+
+console.log(
+  `Result: ${a * 2 + 10}`
+);
+```
+
+What is printed?
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="Which character starts a JavaScript template literal?"
+  options={[
+    "Single quote",
+    "Double quote",
+    "Backtick",
+    "Slash"
+  ]}
+  answer={2}
+  explanation="Template literals are delimited by backticks."
+/>
+
+<Quiz
+  question="Which syntax is used for interpolation?"
+  options={[
+    "{value}",
+    "${value}",
+    "#value",
+    "@value"
+  ]}
+  answer={1}
+  explanation="JavaScript template literals use ${expression} for interpolation."
+/>
+
+<Quiz
+  question="What type does a template literal produce?"
+  options={[
+    "Number",
+    "Object",
+    "String",
+    "Array"
+  ]}
+  answer={2}
+  explanation="A normal template literal evaluates to a string."
+/>
+
+<Quiz
+  question="Which feature allows line breaks directly inside a string?"
+  options={[
+    "Template literals",
+    "Variables",
+    "Arrow functions",
+    "Destructuring"
+  ]}
+  answer={0}
+  explanation="Template literals support multiline strings without manually adding newline escape sequences."
+/>
+
+<Quiz
+  question="Can a JavaScript expression be used inside ${...}?"
+  options={[
+    "No",
+    "Only variables",
+    "Yes",
+    "Only numbers"
+  ]}
+  answer={2}
+  explanation="The interpolation expression can contain valid JavaScript expressions."
+/>
+
+<Quiz
+  question="What does ${a + b} insert into a template literal?"
+  options={[
+    "The text a + b",
+    "The result of a + b",
+    "Only a",
+    "Only b"
+  ]}
+  answer={1}
+  explanation="The expression is evaluated first, and its result is converted for insertion into the string."
+/>
+
+<Quiz
+  question="Which object can be used for explicit URL query construction?"
+  options={[
+    "URLSearchParams",
+    "URLBuilder",
+    "QueryStringLiteral",
+    "RouteParams"
+  ]}
+  answer={0}
+  explanation="URLSearchParams provides a standard API for constructing and encoding URL query parameters."
+/>
+
+<Quiz
+  question="Do template literals automatically escape HTML?"
+  options={[
+    "Yes",
+    "Only in browsers",
+    "Only in Node.js",
+    "No"
+  ]}
+  answer={3}
+  explanation="Template literals are string syntax and do not automatically sanitize or escape HTML."
+/>
+
+<Quiz
+  question="Which method is generally safer for displaying untrusted text in a DOM element?"
+  options={[
+    "innerHTML",
+    "textContent",
+    "document.write",
+    "eval"
+  ]}
+  answer={1}
+  explanation="textContent treats the value as text rather than parsing it as HTML."
+/>
+
+<Quiz
+  question="What is a tagged template?"
+  options={[
+    "A template literal preceded by a tag function",
+    "A template with HTML tags",
+    "A template stored in an array",
+    "A CSS template"
+  ]}
+  answer={0}
+  explanation="A tagged template invokes a function using template-literal syntax such as tag`Hello ${name}`."
+/>
+
+<Quiz
+  question="What does a tag function receive as its first argument?"
+  options={[
+    "Only the final string",
+    "The static string segments",
+    "Only the first interpolated value",
+    "The source file"
+  ]}
+  answer={1}
+  explanation="The tag function receives the template's static string segments as its first argument."
+/>
+
+<Quiz
+  question="Where are interpolated values received in a common tag signature?"
+  options={[
+    "strings.values",
+    "arguments",
+    "...values",
+    "template.values"
+  ]}
+  answer={2}
+  explanation="A common tag signature is function tag(strings, ...values), where values contains the interpolation results."
+/>
+
+<Quiz
+  question="What does String.raw help preserve?"
+  options={[
+    "Raw template characters such as backslashes",
+    "DOM elements",
+    "Numbers as numbers",
+    "Objects as objects"
+  ]}
+  answer={0}
+  explanation="String.raw provides the raw string portions, avoiding normal processing of escape sequences in the resulting string."
+/>
+
+<Quiz
+  question="How can a literal ${ be written inside a template literal?"
+  options={[
+    "\\${",
+    "\\${",
+    "\\$\\{",
+    "Both A and C are always identical"
+  ]}
+  answer={0}
+  explanation="Escaping the dollar sign as \\${ prevents interpolation and produces the literal characters ${."
+/>
+
+<Quiz
+  question="What does .trim() do to a template literal result?"
+  options={[
+    "Removes all spaces",
+    "Removes leading and trailing whitespace",
+    "Removes all newlines",
+    "Converts it to uppercase"
+  ]}
+  answer={1}
+  explanation="trim() removes whitespace from the beginning and end of the string."
+/>
+
+<Quiz
+  question="Which is usually clearer for complex calculations?"
+  options={[
+    "Put everything inside ${...}",
+    "Calculate values before building the template",
+    "Use eval()",
+    "Convert everything to strings first"
+  ]}
+  answer={1}
+  explanation="Preparing values before interpolation improves readability, debugging, and separation of concerns."
+/>
+
+<Quiz
+  question="Does a template literal protect against SQL injection by itself?"
+  options={[
+    "Yes",
+    "No",
+    "Only for numbers",
+    "Only in browsers"
+  ]}
+  answer={1}
+  explanation="Template literals only construct strings. SQL safety requires parameterized queries or another secure database API."
+/>
+
+<Quiz
+  question="Which API should be preferred for displaying untrusted plain text?"
+  options={[
+    "innerHTML",
+    "textContent",
+    "eval",
+    "document.write"
+  ]}
+  answer={1}
+  explanation="textContent inserts data as text without interpreting it as HTML."
+/>
+
+<Quiz
+  question="What is one reason to use Intl.NumberFormat before interpolation?"
+  options={[
+    "To convert HTML to CSS",
+    "To format numbers appropriately",
+    "To create functions",
+    "To avoid strings"
+  ]}
+  answer={1}
+  explanation="Intl.NumberFormat provides locale-aware number and currency formatting before the value is inserted into text."
+/>
+
+<Quiz
+  question="What happens when an object is directly interpolated without custom string conversion?"
+  options={[
+    "It always becomes JSON",
+    "It may produce [object Object]",
+    "It becomes an array",
+    "It causes a SyntaxError"
+  ]}
+  answer={1}
+  explanation="Ordinary object string conversion commonly produces [object Object]."
+/>
+
+<Quiz
+  question="Which operation is appropriate for joining an array of names with commas?"
+  options={[
+    "join()",
+    "split()",
+    "slice()",
+    "reduceRight() only"
+  ]}
+  answer={0}
+  explanation="Array.prototype.join() is designed to combine array elements with a separator."
+/>
+
+<Quiz
+  question="Why should complex business logic generally stay outside a template?"
+  options={[
+    "Templates cannot contain expressions",
+    "It improves readability and separation of concerns",
+    "It makes strings shorter automatically",
+    "It prevents all runtime errors"
+  ]}
+  answer={1}
+  explanation="Keeping business logic outside templates makes code easier to understand, test, and debug."
+/>
+
+<Quiz
+  question="What does a multiline template literal preserve?"
+  options={[
+    "Only numbers",
+    "Line breaks and relevant whitespace",
+    "Only tabs",
+    "Nothing"
+  ]}
+  answer={1}
+  explanation="Template literals preserve line breaks and whitespace present in their source text."
+/>
+
+<Quiz
+  question="Which character must be escaped when it needs to appear literally inside a template literal?"
+  options={[
+    "`",
+    "@",
+    "#",
+    "%"
+  ]}
+  answer={0}
+  explanation="The backtick terminates a template literal, so a literal backtick inside it can be escaped."
+/>
+
+<Quiz
+  question="What does ${++count} do inside a template literal?"
+  options={[
+    "Only reads count",
+    "Increments count and inserts the new value",
+    "Creates a function",
+    "Creates an object"
+  ]}
+  answer={1}
+  explanation="The expression is evaluated as normal JavaScript, so ++count changes count before its result is inserted."
+/>
+
+<Quiz
+  question="Which is better for structured application logging?"
+  options={[
+    "Only long template strings",
+    "Structured objects when supported by the logging system",
+    "eval()",
+    "HTML templates"
+  ]}
+  answer={1}
+  explanation="Structured logs are easier to search, filter, analyze, and process programmatically."
+/>
+
+<Quiz
+  question="What does a tagged template allow a function to control?"
+  options={[
+    "How template segments and interpolated values are processed",
+    "The JavaScript engine",
+    "The operating system",
+    "The browser's source code"
+  ]}
+  answer={0}
+  explanation="A tag function receives template segments and values and can transform or validate them according to its implementation."
+/>
+
+---
+
+# Final Checklist
+
+You should now be able to:
+
+- Explain what a template literal is.
+- Write strings using backticks.
+- Explain the difference between quotes and backticks.
+- Use variable interpolation.
+- Use expressions inside `${...}`.
+- Perform arithmetic inside templates.
+- Call functions inside templates.
+- Access object properties.
+- Access array elements.
+- Use conditional expressions.
+- Use logical expressions.
+- Understand interpolation of numbers.
+- Understand interpolation of booleans.
+- Understand interpolation of null and undefined.
+- Understand object string conversion.
+- Understand array string conversion.
+- Build multiline strings.
+- Understand preserved whitespace.
+- Use `.trim()` appropriately.
+- Build dynamic HTML strings.
+- Understand that template literals do not sanitize HTML.
+- Use `textContent` for untrusted plain text.
+- Understand HTML escaping.
+- Understand URL encoding.
+- Use `encodeURIComponent()`.
+- Use `URLSearchParams`.
+- Construct dynamic URLs.
+- Understand JSON serialization.
+- Understand why manual JSON construction is fragile.
+- Use escape sequences.
+- Escape backticks.
+- Escape literal `${`.
+- Use `String.raw`.
+- Understand evaluation order.
+- Understand side effects inside interpolation.
+- Understand `toString()` behavior.
+- Interpolate Date values.
+- Format numbers before interpolation.
+- Use `Intl.NumberFormat`.
+- Understand localization limitations.
+- Use template literals with arrays.
+- Use `map()` and `join()`.
+- Build conditional HTML.
+- Build dynamic attributes.
+- Understand security contexts.
+- Understand tagged templates.
+- Understand the `strings` parameter.
+- Understand interpolated `values`.
+- Build a simple tag function.
+- Understand `String.raw` in tagged templates.
+- Understand tagged-template security responsibilities.
+- Understand SQL parameterization concepts.
+- Understand that template literals do not prevent SQL injection.
+- Generate Markdown with template literals.
+- Generate CSS text carefully.
+- Generate email templates.
+- Build API URLs safely.
+- Debug template-literal syntax errors.
+- Debug unexpected whitespace.
+- Debug unexpected type conversion.
+- Debug `[object Object]`.
+- Debug tagged templates.
+- Separate business logic from presentation.
+- Build reusable template functions.
+- Think about security before inserting dynamic content.
+
+---
+
+# Final Practice Challenge
+
+Build a **Student Dashboard Generator**.
+
+Create a function:
+
+```js
+createStudentDashboard(student)
+```
+
+Input:
+
+```js
+const student = {
+  name: "Anurag",
+  course: "Full Stack Development",
+  progress: 78,
+  skills: [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  isActive: true,
+  scores: {
+    html: 92,
+    css: 88,
+    javascript: 85
+  }
+};
+```
+
+Generate a complete HTML dashboard containing:
+
+```text
+Student name
+Course
+Progress percentage
+Active/inactive status
+Skills list
+Score table
+Overall score
+Progress message
+```
+
+Requirements:
+
+```text
+1. Use template literals.
+2. Use map() and join() for lists.
+3. Keep calculations outside the HTML template where practical.
+4. Use conditional expressions where appropriate.
+5. Format numeric values clearly.
+6. Keep the generated markup readable.
+7. Think about HTML escaping.
+8. Do not use eval().
+9. Test missing skills.
+10. Test a progress value of 0.
+11. Test a progress value of 100.
+12. Test inactive students.
+13. Test special characters in the student's name.
+14. Explain which values are trusted and which are untrusted.
+```
+
+Then create an advanced version using a tagged template:
+
+```js
+html`...`
+```
+
+The tagged template should safely handle interpolated text.
+
+---
+
+# Final Reflection
+
+Answer these questions before moving to the next lesson:
+
+```text
+1. What is a template literal?
+
+2. Which character is used to delimit template literals?
+
+3. What is interpolation?
+
+4. How do you interpolate a variable?
+
+5. Can expressions be used inside ${...}?
+
+6. Can functions be called inside template literals?
+
+7. What happens when a number is interpolated?
+
+8. What happens when an object is directly interpolated?
+
+9. Why might [object Object] appear?
+
+10. How do template literals support multiline strings?
+
+11. Why can indentation become a problem?
+
+12. What does trim() do?
+
+13. How do you escape a backtick?
+
+14. How do you print a literal ${ sequence?
+
+15. What is String.raw?
+
+16. What is a tagged template?
+
+17. What arguments does a tag function receive?
+
+18. What are the static string segments?
+
+19. What are the interpolated values?
+
+20. Why are tagged templates powerful?
+
+21. Do template literals automatically escape HTML?
+
+22. Why can innerHTML be dangerous with untrusted values?
+
+23. When should textContent be preferred?
+
+24. Why does a template literal not prevent SQL injection?
+
+25. Why should database parameters be handled by a database API?
+
+26. How can URLSearchParams improve dynamic URL construction?
+
+27. Why should complex calculations usually happen outside templates?
+
+28. How can template literals be used with map() and join()?
+
+29. What is a tagged template useful for?
+
+30. How would you design an HTML-escaping tag?
+
+31. Why is one generic escaping function not automatically safe for every context?
+
+32. How would you debug an unexpected newline?
+
+33. How would you debug [object Object]?
+
+34. How would you debug a tagged template?
+
+35. When should you use a dedicated serializer instead of a template literal?
+
+36. How can template literals improve readability?
+
+37. What security risks can appear when generating HTML dynamically?
+
+38. How would you safely generate a user profile card?
+
+39. How would you generate a localized message?
+
+40. How would you build a safe dynamic API URL?
+```
+
+---
+
+# Key Takeaway
+
+Template literals are much more than a convenient replacement for string concatenation.
+
+They provide a readable way to combine:
+
+```text
+Static text
++
+Dynamic values
++
+JavaScript expressions
+```
+
+They also support:
+
+```text
+Multiline strings
+Tagged templates
+Raw string handling
+Dynamic markup
+Formatted output
+```
+
+But remember:
+
+> Template literals create strings. They do not automatically make those strings safe.
+
+Professional JavaScript development requires you to combine template literals with:
+
+```text
+Validation
+Encoding
+Escaping
+Serialization
+Parameterized APIs
+Separation of concerns
+Testing
+Debugging
+Security awareness
+```
+
+Once you understand these principles, template literals become a powerful tool for building readable, maintainable JavaScript applications.

@@ -137,7 +137,7 @@ export default async function LearningCategoryPage({
                 color: category.accent,
               }}
             >
-              What you'll learn
+              What you will learn
             </p>
 
             <div className="mt-7 grid gap-3 sm:grid-cols-2">

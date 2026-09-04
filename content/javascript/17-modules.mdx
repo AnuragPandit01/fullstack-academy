@@ -1,0 +1,5142 @@
+---
+title: "JavaScript Modules"
+description: "Learn JavaScript modules from absolute beginner to advanced level, including ES modules, import/export, default and named exports, dynamic imports, module execution, live bindings, CommonJS interoperability, Node.js modules, browser modules, package boundaries, circular dependencies, architecture, debugging, testing, and professional project patterns."
+---
+
+# JavaScript Modules
+
+As JavaScript applications grow, putting everything into one file becomes difficult.
+
+A small program might begin like this:
+
+```js
+console.log("Hello");
+```
+
+Then it grows:
+
+```text
+variables
+functions
+classes
+utilities
+API calls
+validation
+database code
+UI code
+authentication
+configuration
+tests
+```
+
+Eventually, one file becomes difficult to understand and maintain.
+
+Modules solve this problem.
+
+A **module** is a JavaScript file whose code can be organized into a separate scope and explicitly shared with other modules.
+
+Instead of writing:
+
+```text
+one huge JavaScript file
+```
+
+we can create:
+
+```text
+math.js
+user.js
+api.js
+validation.js
+app.js
+```
+
+and connect them using:
+
+```js
+import
+export
+```
+
+Modern JavaScript modules are commonly called **ECMAScript Modules**, or **ES Modules (ESM)**.
+
+---
+
+# Why Modules Matter
+
+Modules help us organize applications into meaningful units.
+
+For example:
+
+```text
+src/
+├── app.js
+├── math.js
+├── user.js
+├── api.js
+└── validation.js
+```
+
+Each file can have a focused responsibility.
+
+For example:
+
+```js
+// math.js
+
+export function add(a, b) {
+  return a + b;
+}
+```
+
+Then:
+
+```js
+// app.js
+
+import { add } from "./math.js";
+
+console.log(add(10, 20));
+```
+
+The application becomes easier to:
+
+```text
+Read
+Test
+Debug
+Reuse
+Maintain
+Scale
+Refactor
+```
+
+---
+
+# What Is a Module?
+
+A module is a JavaScript unit with its own module scope.
+
+For example:
+
+```js
+const secret = "12345";
+
+export const username = "Anurag";
+```
+
+Another file cannot automatically access:
+
+```js
+secret
+```
+
+just because it exists in the module.
+
+Only explicitly exported values can be imported.
+
+This creates a useful boundary.
+
+---
+
+# Module Scope
+
+Consider:
+
+```js
+// one.js
+
+const message = "Hello";
+```
+
+and:
+
+```js
+// two.js
+
+console.log(message);
+```
+
+The second module does not automatically get access to `message`.
+
+Modules provide separate scopes.
+
+This prevents unrelated files from accidentally sharing every variable.
+
+---
+
+# First Export
+
+Create:
+
+```js
+// math.js
+
+export const pi = 3.14159;
+```
+
+Now another module can import it:
+
+```js
+// app.js
+
+import { pi } from "./math.js";
+
+console.log(pi);
+```
+
+---
+
+# Named Exports
+
+A module can export multiple named values:
+
+```js
+export const pi = 3.14159;
+
+export function add(a, b) {
+  return a + b;
+}
+
+export function subtract(a, b) {
+  return a - b;
+}
+```
+
+Import them:
+
+```js
+import {
+  pi,
+  add,
+  subtract
+} from "./math.js";
+```
+
+---
+
+# Exporting After Declaration
+
+You do not have to put `export` directly on the declaration.
+
+This is also valid:
+
+```js
+const pi = 3.14159;
+
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+export {
+  pi,
+  add,
+  subtract
+};
+```
+
+This can be useful when you want to keep declarations visually separate from the module's public API.
+
+---
+
+# Importing Named Exports
+
+If a module has:
+
+```js
+export function add(a, b) {
+  return a + b;
+}
+
+export function subtract(a, b) {
+  return a - b;
+}
+```
+
+you can write:
+
+```js
+import {
+  add,
+  subtract
+} from "./math.js";
+```
+
+The imported names normally correspond to the exported names.
+
+---
+
+# Renaming an Import
+
+You can rename an imported binding:
+
+```js
+import {
+  add as sum
+} from "./math.js";
+
+console.log(sum(10, 20));
+```
+
+The original module exports:
+
+```text
+add
+```
+
+but this module uses:
+
+```text
+sum
+```
+
+---
+
+# Renaming an Export
+
+You can also rename while exporting:
+
+```js
+function add(a, b) {
+  return a + b;
+}
+
+export {
+  add as sum
+};
+```
+
+Another module imports:
+
+```js
+import {
+  sum
+} from "./math.js";
+```
+
+---
+
+# Default Exports
+
+A module can have one default export.
+
+Example:
+
+```js
+export default function greet(name) {
+  return `Hello, ${name}`;
+}
+```
+
+Import it:
+
+```js
+import greet from "./greet.js";
+
+console.log(
+  greet("Anurag")
+);
+```
+
+Notice there are no curly braces around a default import.
+
+---
+
+# Default Export Example
+
+```js
+// calculator.js
+
+export default function calculate(a, b) {
+  return a + b;
+}
+```
+
+Import:
+
+```js
+import calculate from "./calculator.js";
+```
+
+The importing file can choose a local name:
+
+```js
+import addNumbers from "./calculator.js";
+```
+
+The default export itself does not require the importer to use the original declaration name.
+
+---
+
+# Named vs Default Exports
+
+Named:
+
+```js
+export function add() {}
+```
+
+Import:
+
+```js
+import { add } from "./math.js";
+```
+
+Default:
+
+```js
+export default function add() {}
+```
+
+Import:
+
+```js
+import add from "./math.js";
+```
+
+A useful distinction:
+
+```text
+Named export → identified by exported name
+Default export → module's primary default value
+```
+
+---
+
+# Can a Module Have Multiple Named Exports?
+
+Yes.
+
+```js
+export const a = 1;
+export const b = 2;
+export const c = 3;
+```
+
+---
+
+# Can a Module Have Multiple Default Exports?
+
+No.
+
+This is invalid:
+
+```js
+export default 1;
+export default 2;
+```
+
+A module can have only one default export.
+
+---
+
+# Named and Default Together
+
+A module may have one default export plus multiple named exports:
+
+```js
+export default function calculate() {
+  // ...
+}
+
+export function add(a, b) {
+  return a + b;
+}
+
+export function subtract(a, b) {
+  return a - b;
+}
+```
+
+Import:
+
+```js
+import calculate, {
+  add,
+  subtract
+} from "./calculator.js";
+```
+
+---
+
+# Import Everything as a Namespace
+
+You can import a module namespace:
+
+```js
+import * as math from "./math.js";
+```
+
+Then:
+
+```js
+console.log(
+  math.add(10, 20)
+);
+
+console.log(
+  math.subtract(20, 10)
+);
+```
+
+The `math` object represents the module namespace.
+
+---
+
+# Namespace Imports
+
+This pattern is useful when:
+
+```text
+A module has many related exports.
+You want a clear namespace.
+Name collisions would otherwise occur.
+```
+
+Example:
+
+```js
+import * as validation
+  from "./validation.js";
+
+validation.isEmail(...);
+validation.isRequired(...);
+```
+
+---
+
+# Importing for Side Effects
+
+Sometimes you import a module without importing a specific binding:
+
+```js
+import "./analytics.js";
+```
+
+This means:
+
+```text
+Load and evaluate the module.
+```
+
+The import is performed for its side effects.
+
+Examples might include:
+
+```text
+Registering a custom element
+Installing a polyfill
+Initializing a logging system
+Registering plugins
+Loading CSS through a bundler
+```
+
+Use side-effect imports intentionally.
+
+---
+
+# Module Execution
+
+When a module is imported, its top-level code can execute.
+
+Example:
+
+```js
+// logger.js
+
+console.log("Logger module loaded");
+
+export function log(message) {
+  console.log(message);
+}
+```
+
+Then:
+
+```js
+import { log } from "./logger.js";
+```
+
+The top-level:
+
+```js
+console.log("Logger module loaded");
+```
+
+can run during module evaluation.
+
+---
+
+# Modules Are Evaluated Once Per Module Record
+
+If multiple modules import the same module, the module is not normally evaluated from scratch for every import.
+
+For example:
+
+```text
+app.js ───────┐
+              ├── math.js
+utils.js ─────┘
+```
+
+`math.js` is treated as one module in the module graph.
+
+Its initialization is performed according to module loading and evaluation semantics.
+
+---
+
+# Module Graph
+
+Modules form a dependency graph.
+
+Example:
+
+```text
+app.js
+ ├── ui.js
+ │    └── format.js
+ └── api.js
+      └── auth.js
+```
+
+The application is no longer just a list of files.
+
+It is a graph of dependencies.
+
+Understanding this graph becomes increasingly important in large applications.
+
+---
+
+# Import Paths
+
+Browser ESM commonly uses relative paths such as:
+
+```js
+import { add }
+  from "./math.js";
+```
+
+or:
+
+```js
+import { add }
+  from "../utils/math.js";
+```
+
+The path is resolved according to the environment's module resolution rules.
+
+---
+
+# File Extensions in Browser ESM
+
+When using native browser modules, it is common to write:
+
+```js
+import { add }
+  from "./math.js";
+```
+
+rather than:
+
+```js
+import { add }
+  from "./math";
+```
+
+Do not assume browser module resolution behaves exactly like a bundler or Node.js configuration.
+
+---
+
+# Absolute Module URLs
+
+Browsers can also load modules from URLs:
+
+```js
+import {
+  something
+} from "https://example.com/module.js";
+```
+
+Remote modules introduce additional concerns:
+
+```text
+Network availability
+Security
+CORS
+Integrity
+Versioning
+Supply-chain risk
+Caching
+```
+
+Do not import arbitrary remote code without understanding these risks.
+
+---
+
+# Relative vs Bare Specifiers
+
+Relative:
+
+```js
+import x from "./module.js";
+```
+
+Parent-relative:
+
+```js
+import x from "../module.js";
+```
+
+Bare:
+
+```js
+import x from "some-package";
+```
+
+Bare specifiers are commonly resolved by package-aware environments such as Node.js and build tools.
+
+Native browser imports generally require a URL-like specifier unless import maps or another mechanism provides resolution.
+
+---
+
+# HTML and JavaScript Modules
+
+Browser modules are enabled with:
+
+```html
+<script type="module" src="./app.js"></script>
+```
+
+Example:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Modules</title>
+</head>
+<body>
+
+  <script
+    type="module"
+    src="./app.js"
+  ></script>
+
+</body>
+</html>
+```
+
+---
+
+# Why `type="module"` Matters
+
+Without:
+
+```html
+type="module"
+```
+
+the browser does not treat the script as an ES module.
+
+This affects:
+
+```text
+import
+export
+module scope
+loading behavior
+top-level await
+strict mode semantics
+```
+
+---
+
+# Module Scripts Are Strict
+
+ES modules are automatically strict mode.
+
+You do not need:
+
+```js
+"use strict";
+```
+
+inside every module.
+
+This means certain sloppy-mode behaviors are not available.
+
+For example, accidental assignment to an undeclared variable throws an error.
+
+---
+
+# Modules and the Global Scope
+
+Top-level declarations in a module do not become ordinary global variables.
+
+For example:
+
+```js
+const message = "Hello";
+```
+
+inside a module does not behave like a classic script declaration attached to the global environment.
+
+This helps prevent global namespace pollution.
+
+---
+
+# Import Bindings Are Read-Only
+
+Suppose:
+
+```js
+// math.js
+
+export let count = 0;
+
+export function increment() {
+  count++;
+}
+```
+
+Then:
+
+```js
+// app.js
+
+import {
+  count,
+  increment
+} from "./math.js";
+```
+
+You cannot directly reassign the imported binding:
+
+```js
+count = 100;
+```
+
+That is not allowed.
+
+The imported binding is read-only from the importing module.
+
+---
+
+# Live Bindings
+
+ES modules use **live bindings**.
+
+Consider:
+
+```js
+// counter.js
+
+export let count = 0;
+
+export function increment() {
+  count++;
+}
+```
+
+Then:
+
+```js
+// app.js
+
+import {
+  count,
+  increment
+} from "./counter.js";
+
+console.log(count);
+
+increment();
+
+console.log(count);
+```
+
+The imported `count` reflects the current exported binding.
+
+Conceptually:
+
+```text
+count
+  ↓
+exported binding
+  ↓
+imported live view
+```
+
+This is different from simply copying a primitive value at import time.
+
+---
+
+# Live Binding Example
+
+```js
+// state.js
+
+export let status = "idle";
+
+export function start() {
+  status = "running";
+}
+```
+
+Another module:
+
+```js
+import {
+  status,
+  start
+} from "./state.js";
+
+console.log(status);
+
+start();
+
+console.log(status);
+```
+
+The second read observes the updated exported binding.
+
+---
+
+# Imported Bindings Cannot Be Mutated Locally
+
+This is invalid:
+
+```js
+import { count } from "./counter.js";
+
+count++;
+```
+
+The importing module cannot assign to the imported binding.
+
+The exporting module controls its own exported binding.
+
+---
+
+# Why Live Bindings Matter
+
+Live bindings make module relationships powerful.
+
+They are useful for:
+
+```text
+Shared state modules
+Configuration
+Registries
+Plugin systems
+Circular dependency semantics
+Re-exporting
+```
+
+But shared mutable exports should be used carefully because they can make program flow harder to reason about.
+
+---
+
+# Prefer Encapsulation for Mutable State
+
+Instead of exposing:
+
+```js
+export let state = {};
+```
+
+a module might expose controlled functions:
+
+```js
+let state = {};
+
+export function getState() {
+  return state;
+}
+
+export function updateState(next) {
+  state = next;
+}
+```
+
+Or better, return appropriately controlled data rather than exposing mutable internal structures directly.
+
+---
+
+# Re-Exports
+
+A module can re-export values from another module.
+
+Example:
+
+```js
+export {
+  add,
+  subtract
+} from "./math.js";
+```
+
+Now another module can import from this module:
+
+```js
+import {
+  add,
+  subtract
+} from "./index.js";
+```
+
+This is useful for creating public entry points.
+
+---
+
+# Re-Export Everything
+
+You can write:
+
+```js
+export * from "./math.js";
+```
+
+This re-exports the module's eligible named exports.
+
+It does not simply mean:
+
+```text
+copy every possible property.
+```
+
+Module export semantics are more precise than object spreading.
+
+---
+
+# Re-Export Default
+
+Default exports require special syntax when re-exporting.
+
+For example:
+
+```js
+export {
+  default
+} from "./calculator.js";
+```
+
+You can also rename it:
+
+```js
+export {
+  default as calculator
+} from "./calculator.js";
+```
+
+---
+
+# Barrel Files
+
+A file such as:
+
+```text
+index.js
+```
+
+can collect exports:
+
+```js
+export { add } from "./math.js";
+export { formatDate } from "./date.js";
+export { validateEmail } from "./validation.js";
+```
+
+This is sometimes called a **barrel** or **barrel file**.
+
+Consumers can then write:
+
+```js
+import {
+  add,
+  formatDate,
+  validateEmail
+} from "./index.js";
+```
+
+---
+
+# Barrel File Trade-Offs
+
+Barrel files can improve:
+
+```text
+Import ergonomics
+Public API organization
+Package boundaries
+```
+
+But overuse can introduce:
+
+```text
+Harder dependency tracing
+Circular dependency risks
+Unexpected module initialization
+Potential bundler complications
+```
+
+Use barrels intentionally.
+
+---
+
+# Package Public API
+
+A package may expose:
+
+```text
+public functions
+public classes
+public constants
+```
+
+while keeping internal modules private.
+
+For example:
+
+```text
+src/
+├── index.js
+├── math.js
+├── validation.js
+└── internal/
+    ├── parser.js
+    └── helpers.js
+```
+
+The package entry point can expose only the supported API.
+
+---
+
+# Dynamic Import
+
+Static import:
+
+```js
+import {
+  heavyFeature
+} from "./heavy-feature.js";
+```
+
+is resolved as part of the module graph.
+
+Dynamic import:
+
+```js
+const module =
+  await import(
+    "./heavy-feature.js"
+  );
+```
+
+loads a module asynchronously and returns a Promise.
+
+---
+
+# Dynamic Import Example
+
+```js
+async function loadFeature() {
+  const module =
+    await import("./feature.js");
+
+  module.run();
+}
+```
+
+This is useful when a feature is needed only at runtime.
+
+---
+
+# Dynamic Import With Destructuring
+
+You can write:
+
+```js
+const {
+  run
+} = await import(
+  "./feature.js"
+);
+
+run();
+```
+
+This combines:
+
+```text
+dynamic import
+object destructuring
+```
+
+---
+
+# Dynamic Import for Code Splitting
+
+Large applications can load features only when needed.
+
+For example:
+
+```js
+button.addEventListener(
+  "click",
+  async () => {
+    const { openEditor } =
+      await import("./editor.js");
+
+    openEditor();
+  }
+);
+```
+
+This can reduce initial loading work when supported by the surrounding build strategy.
+
+---
+
+# Dynamic Import and Error Handling
+
+Dynamic imports can reject.
+
+Use:
+
+```js
+try {
+  const module =
+    await import("./feature.js");
+
+  module.run();
+} catch (error) {
+  console.error(
+    "Failed to load feature:",
+    error
+  );
+}
+```
+
+Production applications should decide how to handle:
+
+```text
+Network failures
+Missing modules
+Chunk loading failures
+Unsupported environments
+Runtime initialization errors
+```
+
+---
+
+# Importing Based on Runtime Conditions
+
+Dynamic import can be used conditionally:
+
+```js
+if (user.isAdmin) {
+  const admin =
+    await import("./admin.js");
+
+  admin.start();
+}
+```
+
+This is different from conditional static imports, which are not allowed in ordinary module syntax.
+
+---
+
+# Static Imports Must Be Top-Level
+
+This is invalid:
+
+```js
+if (condition) {
+  import "./module.js";
+}
+```
+
+Static `import` declarations are not ordinary runtime statements.
+
+Use dynamic import:
+
+```js
+if (condition) {
+  await import("./module.js");
+}
+```
+
+when runtime loading is required.
+
+---
+
+# Exporting Functions
+
+A common module pattern:
+
+```js
+export function formatCurrency(
+  amount
+) {
+  return `$${amount.toFixed(2)}`;
+}
+```
+
+Then:
+
+```js
+import {
+  formatCurrency
+} from "./currency.js";
+
+console.log(
+  formatCurrency(100)
+);
+```
+
+---
+
+# Exporting Classes
+
+```js
+export class User {
+  constructor(name) {
+    this.name = name;
+  }
+
+  greet() {
+    return `Hello ${this.name}`;
+  }
+}
+```
+
+Import:
+
+```js
+import { User }
+  from "./User.js";
+
+const user =
+  new User("Anurag");
+```
+
+---
+
+# Exporting Constants
+
+```js
+export const API_VERSION =
+  "v1";
+
+export const MAX_RETRIES =
+  3;
+```
+
+Consumers:
+
+```js
+import {
+  API_VERSION,
+  MAX_RETRIES
+} from "./config.js";
+```
+
+---
+
+# Exporting Objects
+
+```js
+export const config = {
+  timeout: 5000,
+  retries: 3
+};
+```
+
+Be careful with exported mutable objects.
+
+An importer may be able to mutate the object's properties even though it cannot reassign the imported binding.
+
+For example:
+
+```js
+config.timeout = 10000;
+```
+
+can mutate the shared object if it is not frozen or otherwise protected.
+
+---
+
+# Protecting Module State
+
+If consumers should not mutate an object directly, consider exposing functions:
+
+```js
+const config = {
+  timeout: 5000
+};
+
+export function getConfig() {
+  return {
+    ...config
+  };
+}
+```
+
+The returned copy prevents direct mutation of the module's original top-level object.
+
+Remember that this is still a shallow copy.
+
+---
+
+# Module Factory Pattern
+
+A module can export a function that creates isolated state:
+
+```js
+export function createCounter() {
+  let count = 0;
+
+  return {
+    increment() {
+      count++;
+    },
+
+    getCount() {
+      return count;
+    }
+  };
+}
+```
+
+Then:
+
+```js
+const a =
+  createCounter();
+
+const b =
+  createCounter();
+```
+
+Each counter has independent state.
+
+---
+
+# Module Singleton Pattern
+
+A module can also naturally provide shared singleton-like state because the module is evaluated once per module graph/environment.
+
+Example:
+
+```js
+let connection = null;
+
+export function connect() {
+  if (!connection) {
+    connection = createConnection();
+  }
+
+  return connection;
+}
+```
+
+This can be useful for:
+
+```text
+Connection managers
+Caches
+Registries
+Configuration
+Logging
+```
+
+But shared module state should be designed carefully, especially in server environments.
+
+---
+
+# Modules in Node.js
+
+Node.js supports both:
+
+```text
+CommonJS
+ES Modules
+```
+
+CommonJS historically uses:
+
+```js
+require()
+module.exports
+exports
+```
+
+ES Modules use:
+
+```js
+import
+export
+```
+
+Do not assume the two systems are identical.
+
+---
+
+# CommonJS Example
+
+Traditional CommonJS:
+
+```js
+// math.cjs
+
+function add(a, b) {
+  return a + b;
+}
+
+module.exports = {
+  add
+};
+```
+
+Import:
+
+```js
+const {
+  add
+} = require("./math.cjs");
+```
+
+---
+
+# ES Module Example in Node.js
+
+```js
+// math.js
+
+export function add(a, b) {
+  return a + b;
+}
+```
+
+Then:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+The exact way Node identifies `.js` files as ESM depends on the package configuration and file extension.
+
+---
+
+# `.mjs` and `.cjs`
+
+Node.js provides explicit extensions:
+
+```text
+.mjs → ES Module
+.cjs → CommonJS
+```
+
+For example:
+
+```text
+math.mjs
+legacy.cjs
+```
+
+This can make module intent explicit.
+
+---
+
+# Package Configuration and `"type"`
+
+A Node.js package can use:
+
+```json
+{
+  "type": "module"
+}
+```
+
+Then `.js` files in that package are generally treated as ES modules.
+
+With:
+
+```json
+{
+  "type": "commonjs"
+}
+```
+
+`.js` files are treated as CommonJS by default.
+
+Always understand the package boundary and nearest relevant configuration.
+
+---
+
+# CommonJS vs ESM
+
+| Feature | ESM | CommonJS |
+|---|---|---|
+| Import syntax | `import` | `require()` |
+| Export syntax | `export` | `module.exports` |
+| Static analysis | Strong | More dynamic |
+| Dynamic loading | `import()` | `require()` |
+| Browser native support | Yes | No |
+| Top-level await | Supported | Not in the same ESM sense |
+| Module bindings | Live | Different semantics |
+| Historical Node.js usage | Modern standard | Older Node ecosystem |
+
+This is a conceptual comparison; interoperability has additional rules.
+
+---
+
+# Mixing CommonJS and ESM
+
+Modern Node.js can interoperate between systems in supported ways, but conversion is not always one-to-one.
+
+For example:
+
+```text
+ESM importing CommonJS
+CommonJS loading ESM
+```
+
+can have different restrictions and behavior.
+
+Do not treat:
+
+```js
+require()
+```
+
+and:
+
+```js
+import
+```
+
+as interchangeable syntax.
+
+---
+
+# Package Entry Points
+
+A package can define public entry points through package metadata.
+
+Modern packages may use fields such as:
+
+```json
+{
+  "exports": {
+    ".": "./src/index.js"
+  }
+}
+```
+
+This helps define what consumers are allowed to import.
+
+A package can expose:
+
+```text
+package-name
+package-name/utils
+package-name/client
+```
+
+while keeping internal implementation files private.
+
+---
+
+# Why Package Boundaries Matter
+
+Without a clear public API, consumers may import internal files:
+
+```js
+import helper
+  from "package/internal/helper.js";
+```
+
+Then changing that file can unexpectedly break consumers.
+
+A controlled export map can establish:
+
+```text
+Public API
+Internal implementation
+Supported subpaths
+```
+
+---
+
+# Module Architecture
+
+A scalable application might look like:
+
+```text
+src/
+├── app/
+│   ├── bootstrap.js
+│   └── config.js
+│
+├── domain/
+│   ├── user.js
+│   ├── product.js
+│   └── order.js
+│
+├── services/
+│   ├── auth-service.js
+│   └── payment-service.js
+│
+├── infrastructure/
+│   ├── api-client.js
+│   └── storage.js
+│
+├── utils/
+│   ├── format.js
+│   └── validation.js
+│
+└── index.js
+```
+
+The exact structure depends on the application.
+
+The important principle is to create useful boundaries.
+
+---
+
+# Single Responsibility for Modules
+
+Avoid:
+
+```text
+everything.js
+```
+
+containing:
+
+```text
+UI
+database
+authentication
+formatting
+validation
+HTTP
+logging
+```
+
+Instead, separate meaningful responsibilities.
+
+For example:
+
+```text
+auth-service.js
+validation.js
+api-client.js
+format.js
+```
+
+---
+
+# Avoid Tiny Modules Without Purpose
+
+Do not split every two-line operation into a separate file merely because modules exist.
+
+Bad:
+
+```text
+add.js
+subtract.js
+multiply.js
+divide.js
+```
+
+when the application would be clearer with:
+
+```text
+math.js
+```
+
+Module boundaries should reflect meaningful concepts.
+
+---
+
+# Cohesion
+
+A good module usually contains things that belong together.
+
+For example:
+
+```text
+date.js
+```
+
+may contain:
+
+```text
+formatDate
+parseDate
+isValidDate
+```
+
+if those functions form a coherent API.
+
+---
+
+# Coupling
+
+A module should avoid unnecessary knowledge about unrelated modules.
+
+Bad architecture:
+
+```text
+A depends on B
+B depends on C
+C depends on A
+D depends on everything
+```
+
+This can make changes difficult.
+
+Prefer clear dependency direction.
+
+---
+
+# Circular Dependencies
+
+A circular dependency occurs when modules depend on each other.
+
+Example:
+
+```text
+a.js → b.js
+b.js → a.js
+```
+
+Or indirectly:
+
+```text
+a.js → b.js → c.js → a.js
+```
+
+Circular dependencies can be valid in some cases, but they increase complexity and can expose partially initialized bindings depending on evaluation order.
+
+---
+
+# Circular Dependency Example
+
+```js
+// a.js
+
+import { valueB }
+  from "./b.js";
+
+export const valueA =
+  valueB + 1;
+```
+
+and:
+
+```js
+// b.js
+
+import { valueA }
+  from "./a.js";
+
+export const valueB =
+  valueA + 1;
+```
+
+This creates a cycle.
+
+Depending on how initialization occurs, accessing an uninitialized lexical binding can produce a runtime error such as a `ReferenceError`.
+
+---
+
+# Avoiding Circular Dependencies
+
+Possible strategies:
+
+```text
+Extract shared logic.
+Move common constants to a third module.
+Reverse dependency direction.
+Introduce an interface module.
+Use dependency injection.
+Reduce responsibilities.
+```
+
+For example:
+
+```text
+a.js ──┐
+       ↓
+   shared.js
+       ↑
+b.js ──┘
+```
+
+---
+
+# Top-Level Code
+
+Avoid unnecessary work at module top level:
+
+```js
+const data =
+  fetchEverythingImmediately();
+```
+
+Top-level initialization can make importing the module cause unexpected work.
+
+Prefer explicit initialization when appropriate:
+
+```js
+export async function initialize() {
+  // ...
+}
+```
+
+---
+
+# Top-Level Await
+
+ES modules can use:
+
+```js
+const response =
+  await fetch("/config.json");
+
+export const config =
+  await response.json();
+```
+
+This is called **top-level await**.
+
+It allows module initialization to await asynchronous operations.
+
+---
+
+# Top-Level Await Trade-Offs
+
+Top-level await can be useful for:
+
+```text
+Configuration loading
+Initialization
+Resource setup
+Environment-dependent imports
+```
+
+But it can also delay dependent modules.
+
+Use it deliberately.
+
+A module that cannot finish evaluation until an asynchronous operation completes can affect modules that depend on it.
+
+---
+
+# Top-Level Await and Error Handling
+
+If top-level initialization rejects:
+
+```js
+const data =
+  await loadConfig();
+```
+
+then importing modules can fail.
+
+This means top-level await can move failure into module loading itself.
+
+For critical applications, decide whether initialization should happen:
+
+```text
+During module loading
+or
+Through an explicit startup function
+```
+
+---
+
+# Dynamic Import and Feature Detection
+
+Example:
+
+```js
+async function loadOptionalFeature() {
+  try {
+    const module =
+      await import("./optional.js");
+
+    return module;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+```
+
+This pattern can support optional functionality.
+
+Do not use dynamic import as a substitute for understanding dependency architecture.
+
+---
+
+# Modules and Tree Shaking
+
+Build tools can analyze static ESM imports and exports.
+
+For example:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+If a module exports many functions but the application only uses `add`, a bundler may be able to eliminate unused code.
+
+This optimization is commonly called **tree shaking**.
+
+The effectiveness depends on:
+
+```text
+Bundler
+Code structure
+Side effects
+Package metadata
+Build mode
+Dynamic behavior
+```
+
+---
+
+# Why Static ESM Helps Tooling
+
+Static imports provide information before runtime.
+
+For example:
+
+```js
+import { add } from "./math.js";
+```
+
+clearly identifies:
+
+```text
+dependency
+source module
+imported binding
+```
+
+This helps tools perform:
+
+```text
+Dependency analysis
+Tree shaking
+Code splitting
+Validation
+Refactoring
+Autocomplete
+Type analysis
+```
+
+---
+
+# Side Effects and Tree Shaking
+
+Consider:
+
+```js
+console.log("Module initialized");
+
+export function add(a, b) {
+  return a + b;
+}
+```
+
+The module has top-level side effects.
+
+A bundler cannot always safely remove a module just because its exported function is unused.
+
+Good package design should make side effects intentional and documented.
+
+---
+
+# `package.json` Side Effects
+
+Some ecosystems allow package metadata to describe side-effect behavior.
+
+For example, bundler-specific conventions can communicate that modules are side-effect free.
+
+Do not blindly mark a module as side-effect free if importing it actually performs required initialization.
+
+Incorrect side-effect metadata can break applications.
+
+---
+
+# Module Testing
+
+Modules make unit testing easier.
+
+Example:
+
+```js
+// math.js
+
+export function add(a, b) {
+  return a + b;
+}
+```
+
+Test:
+
+```js
+import {
+  add
+} from "./math.js";
+
+console.assert(
+  add(2, 3) === 5
+);
+```
+
+A module's exported functions become explicit testing targets.
+
+---
+
+# Dependency Injection With Modules
+
+Instead of importing a concrete dependency deep inside a function:
+
+```js
+import {
+  sendEmail
+} from "./email.js";
+
+export function registerUser(user) {
+  // ...
+  sendEmail(user);
+}
+```
+
+you can design a function to receive the dependency:
+
+```js
+export function createUserService(
+  emailService
+) {
+  return {
+    registerUser(user) {
+      return emailService.send(user);
+    }
+  };
+}
+```
+
+This can make testing easier.
+
+Modules still provide the default application wiring at a higher level.
+
+---
+
+# Module Composition
+
+Suppose:
+
+```text
+validation.js
+api.js
+format.js
+```
+
+A service can compose them:
+
+```js
+import {
+  validateUser
+} from "./validation.js";
+
+import {
+  createUser
+} from "./api.js";
+
+import {
+  formatUser
+} from "./format.js";
+
+export async function register(
+  input
+) {
+  validateUser(input);
+
+  const user =
+    await createUser(input);
+
+  return formatUser(user);
+}
+```
+
+This is module composition.
+
+---
+
+# Public API Design
+
+A module should expose only what consumers need.
+
+Instead of:
+
+```js
+export const internalCache = {};
+export function internalHelper() {}
+export function publicFunction() {}
+```
+
+consider keeping implementation details private:
+
+```js
+const internalCache = {};
+
+function internalHelper() {}
+
+export function publicFunction() {
+  // ...
+}
+```
+
+This creates a smaller public API.
+
+---
+
+# Why Smaller APIs Matter
+
+Every public export becomes a potential dependency.
+
+If ten modules depend on:
+
+```js
+internalHelper
+```
+
+changing it becomes harder.
+
+If only:
+
+```js
+publicFunction
+```
+
+is exposed, internal implementation can evolve more freely.
+
+A useful principle:
+
+> **Expose behavior, hide implementation details.**
+
+---
+
+# Module Naming
+
+Use clear names:
+
+```text
+user-service.js
+api-client.js
+date-utils.js
+validation.js
+config.js
+```
+
+Avoid vague names:
+
+```text
+stuff.js
+misc.js
+helpers.js
+common.js
+```
+
+unless the scope is genuinely clear.
+
+---
+
+# File Organization
+
+Keep related modules close together.
+
+For example:
+
+```text
+features/
+└── users/
+    ├── user-service.js
+    ├── user-validation.js
+    ├── user-api.js
+    └── index.js
+```
+
+This can scale better than one enormous global `utils/` directory.
+
+---
+
+# Feature-Based Architecture
+
+A larger application might use:
+
+```text
+src/
+├── features/
+│   ├── auth/
+│   │   ├── auth-service.js
+│   │   ├── auth-api.js
+│   │   └── index.js
+│   │
+│   ├── users/
+│   │   ├── user-service.js
+│   │   ├── user-api.js
+│   │   └── index.js
+│   │
+│   └── products/
+│       ├── product-service.js
+│       ├── product-api.js
+│       └── index.js
+│
+└── app.js
+```
+
+This keeps feature-specific code together.
+
+---
+
+# Module Boundaries in Full-Stack Applications
+
+A full-stack project may have:
+
+```text
+frontend/
+├── components/
+├── services/
+├── state/
+└── utils/
+
+backend/
+├── controllers/
+├── services/
+├── repositories/
+├── models/
+└── utils/
+```
+
+Do not share code between browser and server simply because both use JavaScript.
+
+Shared modules should be designed for compatible environments.
+
+---
+
+# Environment-Specific Modules
+
+Browser code may depend on:
+
+```text
+window
+document
+localStorage
+```
+
+Node.js code may depend on:
+
+```text
+process
+fs
+path
+streams
+server APIs
+```
+
+A module designed for one environment may not work in the other.
+
+---
+
+# Shared Modules
+
+Pure modules are often easier to share:
+
+```js
+export function calculateTotal(
+  price,
+  quantity
+) {
+  return price * quantity;
+}
+```
+
+Such code has no browser- or server-specific dependency.
+
+This can be useful in full-stack projects.
+
+---
+
+# Module Contracts
+
+Think of each module as a contract.
+
+For example:
+
+```js
+export function validateEmail(
+  email
+) {
+  // ...
+}
+```
+
+The module contract includes:
+
+```text
+Function name
+Arguments
+Return value
+Errors
+Side effects
+Assumptions
+```
+
+Document important contracts.
+
+---
+
+# Avoid Hidden Side Effects
+
+A function like:
+
+```js
+export function calculateTotal(
+  price,
+  quantity
+) {
+  database.save(...);
+  return price * quantity;
+}
+```
+
+has surprising behavior.
+
+Calculation modules should ideally perform calculations.
+
+Side effects should belong in modules designed for those responsibilities.
+
+---
+
+# Module-Level Constants
+
+Constants can be module-scoped:
+
+```js
+const TAX_RATE = 0.18;
+
+export function calculateTax(
+  amount
+) {
+  return amount * TAX_RATE;
+}
+```
+
+`TAX_RATE` does not need to be exported if consumers do not need it.
+
+This is encapsulation.
+
+---
+
+# Private Module State
+
+You can keep state private:
+
+```js
+let requestCount = 0;
+
+export function recordRequest() {
+  requestCount++;
+}
+
+export function getRequestCount() {
+  return requestCount;
+}
+```
+
+Consumers cannot directly assign:
+
+```js
+requestCount = 100;
+```
+
+because it is not exported.
+
+---
+
+# Module-Level Caches
+
+A module can maintain a private cache:
+
+```js
+const cache = new Map();
+
+export function getCached(key) {
+  return cache.get(key);
+}
+
+export function setCached(
+  key,
+  value
+) {
+  cache.set(key, value);
+}
+```
+
+Consider:
+
+```text
+Memory growth
+Invalidation
+Concurrency
+Server process lifetime
+Testing isolation
+```
+
+when using module-level caches.
+
+---
+
+# Server-Side Module State
+
+A module-level variable in a long-running Node.js server process can live for the lifetime of that process.
+
+Therefore:
+
+```js
+let currentUser = null;
+```
+
+is usually not an appropriate way to store per-request user state.
+
+Request-specific state should be attached to appropriate request context.
+
+This is an important full-stack architecture lesson.
+
+---
+
+# Modules and Security
+
+Modules provide code organization, not security boundaries.
+
+Do not assume:
+
+```js
+const secret = "...";
+```
+
+is protected merely because it is not exported.
+
+If the module is bundled into client-side JavaScript, its code can potentially be delivered to the browser.
+
+Never put server-only secrets in frontend modules.
+
+---
+
+# Frontend Environment Variables
+
+Build tools may expose selected environment variables to frontend code.
+
+Only values intended for public exposure should be included.
+
+Never treat frontend module scope as a secure place for:
+
+```text
+Database passwords
+Private API keys
+Signing secrets
+Session secrets
+Internal credentials
+```
+
+---
+
+# Module Loading Errors
+
+Common errors include:
+
+```text
+Cannot find module
+Failed to resolve module
+The requested module does not provide an export
+Unexpected token export
+Cannot use import statement outside a module
+```
+
+The exact message depends on the environment.
+
+---
+
+# Error: Cannot Use Import Outside a Module
+
+Example:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+If the environment treats the file as a classic script, the import can fail.
+
+Browser:
+
+```html
+<script type="module"
+        src="./app.js"></script>
+```
+
+Node.js:
+
+```text
+Use appropriate ESM configuration or .mjs.
+```
+
+---
+
+# Error: Named Export Not Found
+
+Suppose:
+
+```js
+// math.js
+
+export function add() {}
+```
+
+But:
+
+```js
+import {
+  sum
+} from "./math.js";
+```
+
+This fails because:
+
+```text
+sum
+```
+
+was not exported.
+
+Fix:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+or rename deliberately:
+
+```js
+import {
+  add as sum
+} from "./math.js";
+```
+
+---
+
+# Error: Default vs Named Export
+
+If:
+
+```js
+export default function greet() {}
+```
+
+this is correct:
+
+```js
+import greet
+  from "./greet.js";
+```
+
+This is not the same:
+
+```js
+import {
+  greet
+} from "./greet.js";
+```
+
+The curly-brace form requests a named export.
+
+---
+
+# Error: Wrong File Path
+
+If:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+but the file is:
+
+```text
+utils/math.js
+```
+
+the path is wrong.
+
+Correct:
+
+```js
+import {
+  add
+} from "./utils/math.js";
+```
+
+Always check:
+
+```text
+Current file location
+Target file location
+Relative path
+Filename
+Extension
+Case sensitivity
+```
+
+---
+
+# Error: Case Sensitivity
+
+A path such as:
+
+```js
+import {
+  add
+} from "./Math.js";
+```
+
+may work on one filesystem and fail on another if the actual file is:
+
+```text
+math.js
+```
+
+Use consistent naming and casing.
+
+---
+
+# Error: Circular Initialization
+
+A circular dependency can produce:
+
+```text
+ReferenceError
+undefined values
+partially initialized modules
+unexpected evaluation order
+```
+
+Debug the dependency graph rather than treating the error as an isolated line problem.
+
+---
+
+# Debugging the Module Graph
+
+When a module fails:
+
+```text
+1. Identify the failing module.
+2. Identify its imports.
+3. Check each imported export.
+4. Check file paths.
+5. Check ESM/CommonJS mode.
+6. Check circular dependencies.
+7. Check top-level initialization.
+8. Check dynamic import failures.
+9. Check environment configuration.
+10. Check whether the dependency is browser/server compatible.
+```
+
+---
+
+# Practical Project: Math Module
+
+Create:
+
+```text
+math/
+├── math.js
+└── app.js
+```
+
+`math.js` should export:
+
+```js
+add
+subtract
+multiply
+divide
+```
+
+`app.js` should import and test all four.
+
+Requirements:
+
+```text
+Use named exports.
+Handle division by zero.
+Keep internal helper functions private.
+```
+
+---
+
+# Practical Project: Utility Package
+
+Create:
+
+```text
+utils/
+├── array.js
+├── string.js
+├── number.js
+└── index.js
+```
+
+Export useful functions.
+
+Then create:
+
+```js
+index.js
+```
+
+as the public entry point.
+
+Practice:
+
+```js
+import {
+  capitalize,
+  chunk,
+  clamp
+} from "./utils/index.js";
+```
+
+---
+
+# Practical Project: User Service
+
+Create:
+
+```text
+users/
+├── validation.js
+├── user-service.js
+├── user-api.js
+└── index.js
+```
+
+`validation.js`:
+
+```text
+validateName
+validateEmail
+```
+
+`user-api.js`:
+
+```text
+createUser
+fetchUser
+```
+
+`user-service.js`:
+
+```text
+registerUser
+getUser
+```
+
+`index.js` exposes only the public API.
+
+---
+
+# Practical Project: Dynamic Feature Loader
+
+Create:
+
+```text
+features/
+├── editor.js
+├── reports.js
+└── loader.js
+```
+
+Implement:
+
+```js
+loadFeature(name)
+```
+
+that dynamically imports:
+
+```text
+editor
+reports
+```
+
+Handle unknown features.
+
+Handle loading failures.
+
+---
+
+# Practical Project: Plugin System
+
+Create:
+
+```text
+plugins/
+├── logger.js
+├── analytics.js
+└── registry.js
+```
+
+The registry should allow:
+
+```js
+registerPlugin(plugin)
+getPlugin(name)
+```
+
+Keep the registry's internal state private.
+
+Then load plugins dynamically.
+
+---
+
+# Practical Project: Configuration Module
+
+Create:
+
+```text
+config/
+├── defaults.js
+├── environment.js
+├── validation.js
+└── index.js
+```
+
+The public module should expose:
+
+```js
+getConfig()
+```
+
+rather than allowing arbitrary consumers to mutate internal configuration.
+
+---
+
+# Practical Project: Browser Application
+
+Build:
+
+```text
+src/
+├── app.js
+├── dom.js
+├── state.js
+├── api.js
+└── validation.js
+```
+
+Use native browser modules.
+
+HTML:
+
+```html
+<script
+  type="module"
+  src="./src/app.js"
+></script>
+```
+
+Build a small form application where:
+
+```text
+validation.js validates input
+api.js simulates API calls
+state.js manages state
+dom.js updates the UI
+app.js coordinates everything
+```
+
+---
+
+# Practical Project: Full-Stack Shared Module
+
+Create:
+
+```text
+shared/
+└── pricing.js
+```
+
+Export:
+
+```js
+export function calculateTotal(
+  price,
+  quantity,
+  taxRate
+) {
+  return (
+    price * quantity
+  ) * (1 + taxRate);
+}
+```
+
+Use the same pure module from compatible frontend and backend environments.
+
+Then verify that it has no environment-specific dependencies.
+
+---
+
+# Advanced Project: Dependency Injection
+
+Create:
+
+```text
+services/
+├── user-service.js
+├── email-service.js
+├── database.js
+└── app.js
+```
+
+Implement:
+
+```js
+createUserService({
+  database,
+  email
+})
+```
+
+The service should not directly depend on concrete infrastructure inside its business logic.
+
+Test it using fake dependencies.
+
+---
+
+# Advanced Project: Circular Dependency Refactoring
+
+Create intentionally:
+
+```text
+a.js → b.js
+b.js → c.js
+c.js → a.js
+```
+
+Observe the behavior.
+
+Then refactor to:
+
+```text
+a.js → shared.js
+b.js → shared.js
+c.js → shared.js
+```
+
+Document why the new dependency graph is easier to understand.
+
+---
+
+# Advanced Project: Module State Manager
+
+Create:
+
+```text
+state.js
+actions.js
+selectors.js
+index.js
+```
+
+Keep internal state private.
+
+Export:
+
+```text
+dispatch
+getState
+subscribe
+```
+
+Then build:
+
+```js
+increment
+decrement
+reset
+```
+
+actions.
+
+Investigate:
+
+```text
+Live bindings
+Private module state
+Immutable updates
+Subscribers
+Testing
+```
+
+---
+
+# Advanced Project: ESM Package
+
+Build a small package:
+
+```text
+my-utils/
+├── package.json
+├── src/
+│   ├── math.js
+│   ├── string.js
+│   └── index.js
+└── test/
+    └── index.test.js
+```
+
+Expose only:
+
+```text
+add
+subtract
+capitalize
+```
+
+Keep internal helpers private.
+
+Configure a public package entry point.
+
+Then test importing the package from another project.
+
+---
+
+# Advanced Project: Code-Splitting Demo
+
+Build a browser application with:
+
+```text
+main.js
+dashboard.js
+editor.js
+reports.js
+```
+
+Load:
+
+```text
+dashboard immediately
+editor on button click
+reports when requested
+```
+
+Use dynamic import.
+
+Measure the difference in initial loading behavior using your build tooling.
+
+---
+
+# Advanced Project: Module Dependency Analyzer
+
+Create a small tool that reads JavaScript source files and extracts static import/export statements.
+
+Given:
+
+```js
+import {
+  add
+} from "./math.js";
+
+import {
+  format
+} from "./format.js";
+```
+
+produce:
+
+```text
+Dependencies:
+- ./math.js
+- ./format.js
+```
+
+Then extend it to display:
+
+```text
+module → dependencies
+```
+
+and build a simple dependency graph.
+
+---
+
+# Debugging Tasks
+
+## Debugging Task 1: Missing Export
+
+```js
+// math.js
+export function add(a, b) {
+  return a + b;
+}
+
+// app.js
+import {
+  sum
+} from "./math.js";
+```
+
+Find the problem.
+
+---
+
+## Debugging Task 2: Default Import
+
+```js
+// greet.js
+export default function greet() {
+  return "Hello";
+}
+
+// app.js
+import {
+  greet
+} from "./greet.js";
+```
+
+Fix the import.
+
+---
+
+## Debugging Task 3: Missing Module Type
+
+```html
+<script src="./app.js"></script>
+```
+
+`app.js` contains:
+
+```js
+import { add }
+  from "./math.js";
+```
+
+Why can this fail in the browser?
+
+---
+
+## Debugging Task 4: Wrong Relative Path
+
+```text
+src/
+├── app.js
+└── utils/
+    └── math.js
+```
+
+But:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+Fix it.
+
+---
+
+## Debugging Task 5: Restoring Export Name
+
+```js
+// math.js
+export {
+  add as sum
+};
+```
+
+But:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+What is wrong?
+
+---
+
+## Debugging Task 6: Import Reassignment
+
+```js
+import {
+  count
+} from "./counter.js";
+
+count = 10;
+```
+
+Why is this invalid?
+
+---
+
+## Debugging Task 7: Shared Mutable Object
+
+```js
+// config.js
+export const config = {
+  debug: false
+};
+```
+
+Another module:
+
+```js
+import {
+  config
+} from "./config.js";
+
+config.debug = true;
+```
+
+Why can this mutation occur even though the imported binding cannot be reassigned?
+
+---
+
+## Debugging Task 8: Circular Dependency
+
+Create:
+
+```text
+a.js → b.js
+b.js → a.js
+```
+
+Make both modules access each other's top-level initialized values.
+
+Observe the failure.
+
+Then refactor.
+
+---
+
+## Debugging Task 9: Dynamic Import Failure
+
+```js
+const module =
+  await import("./missing.js");
+```
+
+Add appropriate error handling.
+
+---
+
+## Debugging Task 10: CommonJS/ESM Confusion
+
+```js
+const {
+  add
+} = require("./math.js");
+```
+
+while `math.js` uses:
+
+```js
+export function add() {}
+```
+
+Explain why this can fail depending on the environment.
+
+---
+
+## Debugging Task 11: Top-Level Await
+
+A module performs:
+
+```js
+const config =
+  await loadConfig();
+```
+
+and many modules import it.
+
+Investigate how the asynchronous initialization affects dependent modules.
+
+---
+
+## Debugging Task 12: Server State Leak
+
+```js
+// session.js
+export let currentUser = null;
+```
+
+A Node.js server sets:
+
+```js
+currentUser = user;
+```
+
+Why is this dangerous for multiple users or requests?
+
+Design a request-safe alternative.
+
+---
+
+## Debugging Task 13: Frontend Secret
+
+```js
+export const DATABASE_PASSWORD =
+  "secret";
+```
+
+This module is imported by frontend code.
+
+Why is this insecure?
+
+---
+
+## Debugging Task 14: Side Effect
+
+```js
+// analytics.js
+startAnalytics();
+
+export function track() {
+  // ...
+}
+```
+
+Another module imports:
+
+```js
+import {
+  track
+} from "./analytics.js";
+```
+
+What happens during import?
+
+Is that behavior desirable?
+
+---
+
+## Debugging Task 15: Barrel Cycle
+
+Create:
+
+```text
+index.js
+  ↓
+a.js
+  ↓
+index.js
+```
+
+Investigate the circular dependency.
+
+Refactor the barrel architecture.
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+// math.js
+export const value = 10;
+```
+
+```js
+// app.js
+import { value }
+  from "./math.js";
+
+console.log(value);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+// counter.js
+export let count = 0;
+
+export function increment() {
+  count++;
+}
+```
+
+```js
+import {
+  count,
+  increment
+} from "./counter.js";
+
+console.log(count);
+increment();
+console.log(count);
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+// math.js
+export function add(a, b) {
+  return a + b;
+}
+```
+
+```js
+import {
+  add as sum
+} from "./math.js";
+
+console.log(
+  sum(2, 3)
+);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+// greet.js
+export default function () {
+  return "Hello";
+}
+```
+
+```js
+import greet
+  from "./greet.js";
+
+console.log(greet());
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+// math.js
+export const a = 10;
+export const b = 20;
+```
+
+```js
+import * as math
+  from "./math.js";
+
+console.log(
+  math.a + math.b
+);
+```
+
+What is printed?
+
+---
+
+## Question 6
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+export default user;
+```
+
+```js
+import person
+  from "./user.js";
+
+person.name = "Rahul";
+
+console.log(person.name);
+```
+
+What is printed?
+
+---
+
+## Question 7
+
+```js
+// counter.js
+export let count = 0;
+
+export function increment() {
+  count++;
+}
+```
+
+```js
+import {
+  count,
+  increment
+} from "./counter.js";
+
+increment();
+
+console.log(count);
+```
+
+What is printed?
+
+---
+
+## Question 8
+
+```js
+// module.js
+console.log("loaded");
+
+export const value = 10;
+```
+
+If another module imports:
+
+```js
+import {
+  value
+} from "./module.js";
+```
+
+what is printed during module evaluation?
+
+---
+
+## Question 9
+
+```js
+const values = {
+  a: 10,
+  b: 20
+};
+
+export {
+  values
+};
+```
+
+```js
+import {
+  values
+} from "./data.js";
+
+console.log(
+  values.a
+);
+```
+
+What is printed?
+
+---
+
+## Question 10
+
+```js
+const module =
+  await import("./math.js");
+
+console.log(
+  typeof module.add
+);
+```
+
+If `math.js` exports:
+
+```js
+export function add() {}
+```
+
+what type is printed?
+
+---
+
+## Question 11
+
+```js
+const {
+  add
+} = await import(
+  "./math.js"
+);
+
+console.log(
+  add(2, 3)
+);
+```
+
+What is printed if `add` returns `a + b`?
+
+---
+
+## Question 12
+
+```js
+export const value = 10;
+```
+
+Then:
+
+```js
+import {
+  value
+} from "./module.js";
+
+value = 20;
+```
+
+What happens?
+
+---
+
+## Question 13
+
+```js
+// config.js
+export const config = {
+  debug: false
+};
+```
+
+```js
+import {
+  config
+} from "./config.js";
+
+config.debug = true;
+
+console.log(
+  config.debug
+);
+```
+
+What is printed?
+
+---
+
+## Question 14
+
+```js
+// a.js
+export const value = 10;
+```
+
+```js
+// index.js
+export {
+  value
+} from "./a.js";
+```
+
+```js
+// app.js
+import {
+  value
+} from "./index.js";
+
+console.log(value);
+```
+
+What is printed?
+
+---
+
+## Question 15
+
+```js
+// module.js
+console.log("A");
+
+export const value = 10;
+
+console.log("B");
+```
+
+When the module is successfully evaluated, in what order are the messages printed?
+
+---
+
+## Question 16
+
+```js
+// feature.js
+export const name = "Editor";
+```
+
+```js
+async function load() {
+  const module =
+    await import("./feature.js");
+
+  console.log(module.name);
+}
+
+load();
+```
+
+What is printed?
+
+---
+
+## Question 17
+
+```js
+// math.js
+export function add(a, b) {
+  return a + b;
+}
+```
+
+```js
+import {
+  add
+} from "./math.js";
+
+console.log(
+  typeof add
+);
+```
+
+What is printed?
+
+---
+
+## Question 18
+
+```js
+const data = {
+  count: 1
+};
+
+export default data;
+```
+
+```js
+import data
+  from "./data.js";
+
+const copy = {
+  ...data
+};
+
+copy.count = 2;
+
+console.log(data.count);
+console.log(copy.count);
+```
+
+What is printed?
+
+---
+
+## Question 19
+
+```js
+// state.js
+export let status = "idle";
+
+export function start() {
+  status = "running";
+}
+```
+
+```js
+import {
+  status,
+  start
+} from "./state.js";
+
+console.log(status);
+
+start();
+
+console.log(status);
+```
+
+What is printed?
+
+---
+
+## Question 20
+
+```js
+// math.js
+export const values = [1, 2, 3];
+```
+
+```js
+import {
+  values
+} from "./math.js";
+
+values.push(4);
+
+console.log(values);
+```
+
+What is printed?
+
+What does this teach about imported bindings and object mutation?
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="What is an ES module?"
+  options={[
+    "A CSS file",
+    "A JavaScript file with module semantics",
+    "A database table",
+    "A browser extension"
+  ]}
+  answer={1}
+  explanation="An ES module is JavaScript code evaluated with ECMAScript module semantics and explicit imports/exports."
+/>
+
+<Quiz
+  question="Which keyword exports a named binding?"
+  options={[
+    "share",
+    "public",
+    "export",
+    "module"
+  ]}
+  answer={2}
+  explanation="The export keyword makes declarations or bindings available through the module's public exports."
+/>
+
+<Quiz
+  question="How is a named export normally imported?"
+  options={[
+    "import add from './math.js'",
+    "import { add } from './math.js'",
+    "require add from './math.js'",
+    "include add from './math.js'"
+  ]}
+  answer={1}
+  explanation="Named imports use curly braces around the imported export names."
+/>
+
+<Quiz
+  question="How is a default export normally imported?"
+  options={[
+    "import { value } from './module.js'",
+    "import value from './module.js'",
+    "require { value }",
+    "include value"
+  ]}
+  answer={1}
+  explanation="Default imports do not use curly braces."
+/>
+
+<Quiz
+  question="How many default exports can a module have?"
+  options={[
+    "Zero or one",
+    "Exactly two",
+    "Unlimited",
+    "Only ten"
+  ]}
+  answer={0}
+  explanation="A module can have at most one default export."
+/>
+
+<Quiz
+  question="Can a module have multiple named exports?"
+  options={[
+    "No",
+    "Yes",
+    "Only in Node.js",
+    "Only in browsers"
+  ]}
+  answer={1}
+  explanation="A module can expose many named exports."
+/>
+
+<Quiz
+  question="What does import * as math do?"
+  options={[
+    "Imports one default value",
+    "Imports a module namespace",
+    "Imports CSS",
+    "Deletes exports"
+  ]}
+  answer={1}
+  explanation="Namespace import creates a local binding representing the module namespace."
+/>
+
+<Quiz
+  question="What does import './analytics.js' mean?"
+  options={[
+    "Import only the default export",
+    "Load the module for its side effects",
+    "Import a CSS file",
+    "Skip module evaluation"
+  ]}
+  answer={1}
+  explanation="A side-effect import loads and evaluates the module without importing bindings."
+/>
+
+<Quiz
+  question="What enables native ES modules in a browser script?"
+  options={[
+    "type='module'",
+    "type='javascript'",
+    "module='true'",
+    "async='module'"
+  ]}
+  answer={0}
+  explanation="Browser HTML uses script type='module' for native module scripts."
+/>
+
+<Quiz
+  question="Are ES modules strict mode automatically?"
+  options={[
+    "Yes",
+    "No",
+    "Only in Node.js",
+    "Only when using classes"
+  ]}
+  answer={0}
+  explanation="ES modules are always evaluated under strict mode semantics."
+/>
+
+<Quiz
+  question="Can an importing module reassign an imported binding?"
+  options={[
+    "Yes",
+    "No",
+    "Only for constants",
+    "Only in browsers"
+  ]}
+  answer={1}
+  explanation="Imported bindings are read-only from the perspective of the importing module."
+/>
+
+<Quiz
+  question="What are ESM imports known for using?"
+  options={[
+    "Live bindings",
+    "Copied database rows",
+    "Global variables",
+    "CSS selectors"
+  ]}
+  answer={0}
+  explanation="ES module imports refer to live bindings of exported module values."
+/>
+
+<Quiz
+  question="What does export * from './math.js' do?"
+  options={[
+    "Re-exports eligible named exports",
+    "Copies all source code",
+    "Exports only the default",
+    "Deletes math.js"
+  ]}
+  answer={0}
+  explanation="It re-exports the module's eligible named exports."
+/>
+
+<Quiz
+  question="What does dynamic import() return?"
+  options={[
+    "A module namespace promise",
+    "A string",
+    "A CSS object",
+    "A synchronous function"
+  ]}
+  answer={0}
+  explanation="import() returns a Promise that fulfills with the module namespace object."
+/>
+
+<Quiz
+  question="Why is dynamic import useful?"
+  options={[
+    "For runtime asynchronous module loading",
+    "For changing CSS colors",
+    "For declaring variables",
+    "For deleting dependencies"
+  ]}
+  answer={0}
+  explanation="Dynamic import allows modules to be loaded asynchronously when needed."
+/>
+
+<Quiz
+  question="Can static import normally appear inside an if block?"
+  options={[
+    "Yes",
+    "No",
+    "Only in strict mode",
+    "Only in Node.js"
+  ]}
+  answer={1}
+  explanation="Static import declarations are part of module syntax and are not ordinary conditional statements."
+/>
+
+<Quiz
+  question="What is a circular dependency?"
+  options={[
+    "A module with no exports",
+    "A dependency graph containing a cycle",
+    "A module with only constants",
+    "A package with two files"
+  ]}
+  answer={1}
+  explanation="A circular dependency occurs when dependency paths eventually lead back to an earlier module."
+/>
+
+<Quiz
+  question="Which is one strategy for breaking a circular dependency?"
+  options={[
+    "Add more imports",
+    "Extract shared logic into another module",
+    "Make every value global",
+    "Duplicate every function"
+  ]}
+  answer={1}
+  explanation="Moving genuinely shared functionality into a third module can break the cycle."
+/>
+
+<Quiz
+  question="What does object spread do to a module's exported object?"
+  options={[
+    "It recursively clones everything",
+    "It creates a shallow copy",
+    "It converts it to a string",
+    "It removes the prototype only from the original"
+  ]}
+  answer={1}
+  explanation="Object spread creates a shallow copy of enumerable own properties."
+/>
+
+<Quiz
+  question="Does object spread preserve a class prototype?"
+  options={[
+    "Yes",
+    "No",
+    "Only for default exports",
+    "Only in CommonJS"
+  ]}
+  answer={1}
+  explanation="Spread creates a plain object and does not recreate the source prototype."
+/>
+
+<Quiz
+  question="Which Node.js extension explicitly indicates an ES module?"
+  options={[
+    ".cjs",
+    ".mjs",
+    ".module",
+    ".esmjs"
+  ]}
+  answer={1}
+  explanation=".mjs explicitly identifies an ES module in Node.js."
+/>
+
+<Quiz
+  question="Which Node.js extension explicitly indicates CommonJS?"
+  options={[
+    ".cjs",
+    ".mjs",
+    ".common",
+    ".nodejs"
+  ]}
+  answer={0}
+  explanation=".cjs explicitly identifies a CommonJS module."
+/>
+
+<Quiz
+  question="What is a barrel file?"
+  options={[
+    "A file that collects and re-exports modules",
+    "A database file",
+    "A CSS reset",
+    "A binary executable"
+  ]}
+  answer={0}
+  explanation="A barrel commonly serves as a convenient public entry point by collecting exports."
+/>
+
+<Quiz
+  question="Why can excessive barrel files be problematic?"
+  options={[
+    "They can complicate dependency tracing",
+    "They disable JavaScript",
+    "They cannot contain exports",
+    "They always improve performance"
+  ]}
+  answer={0}
+  explanation="Large or interconnected barrels can make dependency relationships and circular imports harder to reason about."
+/>
+
+<Quiz
+  question="What is tree shaking?"
+  options={[
+    "Removing unused code during bundling",
+    "Sorting JavaScript files",
+    "Encrypting modules",
+    "Running code repeatedly"
+  ]}
+  answer={0}
+  explanation="Tree shaking is an optimization that can eliminate unused code when tooling can prove it is safe."
+/>
+
+<Quiz
+  question="Why does static ESM help build tools?"
+  options={[
+    "Dependencies are more statically analyzable",
+    "It removes all runtime errors",
+    "It prevents all side effects",
+    "It makes all code synchronous"
+  ]}
+  answer={0}
+  explanation="Static import/export syntax provides dependency information that tools can analyze."
+/>
+
+<Quiz
+  question="What can top-level await do?"
+  options={[
+    "Await a Promise during module evaluation",
+    "Make all functions synchronous",
+    "Disable imports",
+    "Create CSS modules"
+  ]}
+  answer={0}
+  explanation="Top-level await allows module evaluation to wait for an asynchronous operation."
+/>
+
+<Quiz
+  question="What is a risk of module-level mutable state in a server?"
+  options={[
+    "It can accidentally be shared across requests",
+    "It cannot be accessed",
+    "It always causes syntax errors",
+    "It automatically encrypts data"
+  ]}
+  answer={0}
+  explanation="Long-lived server modules can retain state across requests, so request-specific data should not be stored there casually."
+/>
+
+<Quiz
+  question="Are modules a security boundary?"
+  options={[
+    "Yes, always",
+    "No",
+    "Only in browsers",
+    "Only with default exports"
+  ]}
+  answer={1}
+  explanation="Modules provide organization and encapsulation, not a security boundary."
+/>
+
+<Quiz
+  question="Where should a database password for a server normally remain?"
+  options={[
+    "Frontend module",
+    "Server-side secret configuration",
+    "Public HTML",
+    "Client-side bundle"
+  ]}
+  answer={1}
+  explanation="Server secrets must remain on trusted server infrastructure and should not be shipped to clients."
+/>
+
+<Quiz
+  question="What does a smaller public module API provide?"
+  options={[
+    "Less coupling to implementation details",
+    "More global variables",
+    "Automatic encryption",
+    "Automatic database access"
+  ]}
+  answer={0}
+  explanation="A smaller public API gives consumers fewer implementation details to depend upon."
+/>
+
+---
+
+# Professional Module Design Principles
+
+When designing modules for production applications, ask:
+
+```text
+1. What responsibility does this module own?
+
+2. What does it need from other modules?
+
+3. What should remain private?
+
+4. What should be public?
+
+5. Does importing it cause side effects?
+
+6. Does it maintain mutable state?
+
+7. Is that state intentionally shared?
+
+8. Could it create a circular dependency?
+
+9. Is it browser-specific or server-specific?
+
+10. Does it expose sensitive information?
+
+11. Does it need synchronous or dynamic loading?
+
+12. Does it need top-level await?
+
+13. Does its public API remain stable?
+
+14. Can it be tested independently?
+
+15. Can its dependencies be replaced during tests?
+
+16. Is the module too large?
+
+17. Is the module too small?
+
+18. Does its name communicate its responsibility?
+
+19. Does it depend on implementation details of another module?
+
+20. Can the dependency direction be simplified?
+```
+
+---
+
+# Module Design Anti-Patterns
+
+Avoid a module that becomes:
+
+```text
+God module
+```
+
+where everything depends on it.
+
+Avoid:
+
+```text
+global-state.js
+```
+
+holding unrelated application state.
+
+Avoid:
+
+```text
+utils.js
+```
+
+containing hundreds of unrelated functions.
+
+Avoid exposing:
+
+```text
+internalCache
+internalDatabase
+internalHelpers
+```
+
+when consumers do not need them.
+
+Avoid circular dependency chains.
+
+Avoid putting secrets in browser modules.
+
+Avoid unnecessary top-level side effects.
+
+Avoid dynamic import everywhere without a reason.
+
+---
+
+# Module Dependency Direction
+
+A useful architecture might be:
+
+```text
+UI
+ ↓
+Application Services
+ ↓
+Domain Logic
+ ↓
+Infrastructure
+```
+
+The exact architecture can vary, but the dependency direction should be intentional.
+
+For example:
+
+```text
+ui.js
+  ↓
+user-service.js
+  ↓
+user-api.js
+```
+
+is easier to reason about than arbitrary two-way dependencies.
+
+---
+
+# Module Facades
+
+A facade module can provide a simpler interface:
+
+```js
+import {
+  createUser
+} from "./user-api.js";
+
+import {
+  validateUser
+} from "./validation.js";
+
+export async function registerUser(
+  input
+) {
+  validateUser(input);
+
+  return createUser(input);
+}
+```
+
+Consumers only need:
+
+```js
+import {
+  registerUser
+} from "./user-service.js";
+```
+
+The facade hides internal coordination.
+
+---
+
+# Module Adapter Pattern
+
+Suppose an external API has:
+
+```js
+externalClient.createCustomer()
+```
+
+but your application wants:
+
+```js
+customerRepository.create()
+```
+
+Create an adapter:
+
+```js
+export function createCustomerRepository(
+  externalClient
+) {
+  return {
+    create(data) {
+      return externalClient
+        .createCustomer(data);
+    }
+  };
+}
+```
+
+Now the application does not depend directly on the external API's naming and shape.
+
+---
+
+# Module Strategy Pattern
+
+Different implementations can be exported:
+
+```js
+export function createStripePayment() {
+  // ...
+}
+
+export function createMockPayment() {
+  // ...
+}
+```
+
+The application can select a strategy at composition time.
+
+This becomes especially useful in testing.
+
+---
+
+# Module Registry
+
+A registry can use private state:
+
+```js
+const plugins = new Map();
+
+export function register(
+  name,
+  plugin
+) {
+  plugins.set(name, plugin);
+}
+
+export function get(name) {
+  return plugins.get(name);
+}
+```
+
+Then:
+
+```js
+import {
+  register,
+  get
+} from "./registry.js";
+```
+
+This demonstrates module encapsulation.
+
+---
+
+# Modules and Dependency Injection
+
+Instead of:
+
+```js
+import database
+  from "./database.js";
+```
+
+inside every business module, an application composition layer can provide:
+
+```js
+createUserService({
+  database
+});
+```
+
+This reduces hard-coded infrastructure dependencies.
+
+---
+
+# Composition Root
+
+A **composition root** is the place where major application dependencies are assembled.
+
+For example:
+
+```js
+import {
+  createUserService
+} from "./user-service.js";
+
+import database
+  from "./database.js";
+
+import email
+  from "./email.js";
+
+const userService =
+  createUserService({
+    database,
+    email
+  });
+```
+
+This keeps dependency wiring near the application boundary.
+
+---
+
+# Modules and Testing Architecture
+
+A testable module often:
+
+```text
+Has clear inputs
+Has clear outputs
+Has controlled side effects
+Accepts replaceable dependencies
+Keeps internal state private
+Exports focused behavior
+```
+
+This makes it easier to test without booting the entire application.
+
+---
+
+# Modules and Maintainability
+
+Good module architecture reduces the size of the mental model required to understand a change.
+
+Instead of understanding:
+
+```text
+50,000 lines
+```
+
+a developer can focus on:
+
+```text
+module
+  ↓
+dependencies
+  ↓
+public API
+```
+
+That is one of the biggest reasons modular architecture matters.
+
+---
+
+# Final Checklist
+
+You should now be able to:
+
+- Explain what a JavaScript module is.
+- Explain module scope.
+- Explain ES Modules.
+- Use `export`.
+- Use named exports.
+- Use default exports.
+- Use multiple named exports.
+- Combine default and named exports.
+- Import named exports.
+- Import default exports.
+- Rename imports.
+- Rename exports.
+- Import a namespace.
+- Import modules for side effects.
+- Explain module evaluation.
+- Explain module graphs.
+- Understand module paths.
+- Understand browser module scripts.
+- Use `type="module"`.
+- Explain module strict mode.
+- Understand module global-scope behavior.
+- Understand imported bindings.
+- Explain live bindings.
+- Understand why imported bindings cannot be reassigned.
+- Understand mutable exported objects.
+- Use re-exports.
+- Use `export *`.
+- Re-export defaults.
+- Build barrel files.
+- Understand barrel-file trade-offs.
+- Design package public APIs.
+- Use dynamic `import()`.
+- Handle dynamic import errors.
+- Use dynamic imports for runtime features.
+- Understand static vs dynamic imports.
+- Export functions.
+- Export classes.
+- Export constants.
+- Export objects.
+- Protect internal module state.
+- Build module factories.
+- Build module-level singletons carefully.
+- Understand Node.js ESM.
+- Understand CommonJS.
+- Understand `.mjs`.
+- Understand `.cjs`.
+- Understand the package `"type"` field.
+- Understand ESM/CommonJS interoperability conceptually.
+- Understand package entry points.
+- Use the `exports` package boundary concept.
+- Design cohesive modules.
+- Reduce coupling.
+- Detect circular dependencies.
+- Refactor circular dependencies.
+- Understand top-level code.
+- Understand top-level await.
+- Understand top-level-await trade-offs.
+- Understand tree shaking conceptually.
+- Understand side effects and bundling.
+- Test module exports.
+- Use dependency injection.
+- Compose modules.
+- Design public APIs.
+- Hide implementation details.
+- Create feature-based module structures.
+- Separate browser and server concerns.
+- Create shared pure modules.
+- Avoid frontend secrets.
+- Debug module-loading errors.
+- Debug missing exports.
+- Debug default/named import mistakes.
+- Debug path errors.
+- Debug ESM/CommonJS confusion.
+- Debug circular dependencies.
+- Debug dynamic import failures.
+- Debug server-side shared state.
+- Debug side-effect imports.
+- Debug barrel cycles.
+- Build a utility package.
+- Build a dynamic feature loader.
+- Build a plugin system.
+- Build a configuration module.
+- Build a full-stack shared module.
+- Build a dependency-injected service.
+- Build an ESM package.
+- Build a code-splitting demo.
+- Analyze module dependency graphs.
+
+---
+
+# Final Practice Project
+
+Build a **Modular Full-Stack Academy Dashboard**.
+
+Organize the project as:
+
+```text
+src/
+├── app/
+│   ├── bootstrap.js
+│   └── config.js
+│
+├── auth/
+│   ├── validation.js
+│   ├── auth-service.js
+│   └── index.js
+│
+├── users/
+│   ├── user-api.js
+│   ├── user-service.js
+│   └── index.js
+│
+├── courses/
+│   ├── course-api.js
+│   ├── course-service.js
+│   └── index.js
+│
+├── ui/
+│   ├── dom.js
+│   ├── navigation.js
+│   └── notifications.js
+│
+├── utils/
+│   ├── format.js
+│   └── validation.js
+│
+└── app.js
+```
+
+## Requirements
+
+### Authentication
+
+Implement:
+
+```js
+login()
+logout()
+isAuthenticated()
+```
+
+Keep authentication state controlled.
+
+---
+
+### Users
+
+Implement:
+
+```js
+getUser()
+updateUser()
+```
+
+Keep API details separate from business logic.
+
+---
+
+### Courses
+
+Implement:
+
+```js
+getCourses()
+getCourse()
+enrollCourse()
+```
+
+Use a service layer.
+
+---
+
+### UI
+
+Implement:
+
+```js
+renderUser()
+renderCourses()
+showNotification()
+navigate()
+```
+
+Do not place API logic directly inside DOM functions.
+
+---
+
+### Configuration
+
+Create:
+
+```js
+getConfig()
+```
+
+Keep internal configuration private.
+
+---
+
+### Public Entry Points
+
+Each feature should expose only what the rest of the application needs.
+
+For example:
+
+```js
+export {
+  login,
+  logout,
+  isAuthenticated
+} from "./auth-service.js";
+```
+
+---
+
+### Dynamic Loading
+
+Load an advanced analytics feature only when requested:
+
+```js
+const analytics =
+  await import(
+    "./analytics/index.js"
+  );
+```
+
+Handle loading failures.
+
+---
+
+### Testing
+
+Test:
+
+```text
+Authentication
+User service
+Course service
+Validation
+Formatting
+Dynamic loading
+Configuration
+```
+
+Use dependency injection where useful.
+
+---
+
+# Final Architecture Challenge
+
+After completing the project, intentionally introduce:
+
+```text
+1. A circular dependency.
+2. A missing export.
+3. A default/named import mismatch.
+4. A wrong relative path.
+5. A mutable singleton state bug.
+6. A frontend secret.
+7. An unnecessary side effect.
+8. An oversized module.
+9. An unnecessary barrel file.
+10. A dynamic import failure.
+```
+
+Then debug and refactor each problem.
+
+For every issue, document:
+
+```text
+What caused it?
+How did you detect it?
+Why did it happen?
+How did you fix it?
+What architectural principle prevents it?
+```
+
+---
+
+# Final Reflection
+
+Answer these questions before moving to the next lesson:
+
+```text
+1. What is a JavaScript module?
+
+2. Why do applications need modules?
+
+3. What is module scope?
+
+4. What is an ES Module?
+
+5. What does export do?
+
+6. What is a named export?
+
+7. What is a default export?
+
+8. How are named exports imported?
+
+9. How are default exports imported?
+
+10. Can a module have multiple named exports?
+
+11. Can a module have multiple default exports?
+
+12. Can named and default exports exist together?
+
+13. How can an import be renamed?
+
+14. How can an export be renamed?
+
+15. What does import * as namespace do?
+
+16. What is a side-effect import?
+
+17. When does module top-level code execute?
+
+18. What is a module graph?
+
+19. How are browser module scripts enabled?
+
+20. Why is type="module" important?
+
+21. Are ES modules strict mode?
+
+22. Do module variables automatically become global variables?
+
+23. What are live bindings?
+
+24. Why can't an importing module reassign an imported binding?
+
+25. Can an imported object still be mutated?
+
+26. How can module state be encapsulated?
+
+27. What is a re-export?
+
+28. What is a barrel file?
+
+29. What are the benefits of barrel files?
+
+30. What are the risks of excessive barrel files?
+
+31. What is dynamic import?
+
+32. What does dynamic import return?
+
+33. Why is dynamic import useful for feature loading?
+
+34. How should dynamic import failures be handled?
+
+35. Why can't static imports normally be conditional?
+
+36. What is CommonJS?
+
+37. How does CommonJS differ from ESM?
+
+38. What are .mjs and .cjs?
+
+39. What does package.json "type" influence?
+
+40. Why is ESM/CommonJS interoperability not simply syntax replacement?
+
+41. What is a package public API?
+
+42. Why are package export boundaries useful?
+
+43. What is a circular dependency?
+
+44. Why can circular dependencies cause runtime problems?
+
+45. How can circular dependencies be refactored?
+
+46. What is top-level await?
+
+47. What are the benefits of top-level await?
+
+48. What are the risks of top-level await?
+
+49. What is tree shaking?
+
+50. Why does static ESM help bundlers?
+
+51. What are module side effects?
+
+52. Why can side effects affect tree shaking?
+
+53. Why should public APIs be small?
+
+54. What is dependency injection?
+
+55. How does dependency injection improve testing?
+
+56. What is a composition root?
+
+57. Why should browser and server modules be separated?
+
+58. Why should frontend modules never contain server secrets?
+
+59. Why can module-level mutable state be dangerous on servers?
+
+60. How would you design a production-quality module architecture?
+```
+
+---
+
+# Key Takeaway
+
+Modules are not simply a way to split one large file into several smaller files.
+
+They are a way to establish **boundaries**.
+
+A good module answers:
+
+```text
+What does this module do?
+
+What does it expose?
+
+What does it hide?
+
+What does it depend on?
+
+What side effects does it have?
+
+Who is allowed to depend on it?
+```
+
+The essential syntax is:
+
+```js
+export function add(a, b) {
+  return a + b;
+}
+```
+
+and:
+
+```js
+import {
+  add
+} from "./math.js";
+```
+
+Default exports use:
+
+```js
+export default function greet() {
+  return "Hello";
+}
+```
+
+and:
+
+```js
+import greet
+  from "./greet.js";
+```
+
+Dynamic loading uses:
+
+```js
+const module =
+  await import("./feature.js");
+```
+
+Re-exporting uses:
+
+```js
+export {
+  add
+} from "./math.js";
+```
+
+The professional goal is not:
+
+```text
+Create as many files as possible.
+```
+
+It is:
+
+```text
+Create meaningful boundaries.
+Keep responsibilities cohesive.
+Minimize unnecessary coupling.
+Expose small public APIs.
+Hide implementation details.
+Control mutable state.
+Avoid circular dependencies.
+Separate environments.
+Handle loading failures.
+Design for testing.
+```
+
+Once these ideas become natural, modules become the foundation for organizing serious JavaScript applications—from small browser projects to large full-stack systems and publishable npm packages.

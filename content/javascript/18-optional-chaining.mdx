@@ -1,0 +1,5683 @@
+---
+title: "JavaScript Optional Chaining"
+description: "Learn JavaScript optional chaining from absolute beginner to advanced level, including ?. with objects, arrays, functions, nullish values, method calls, computed properties, grouping, combinations with nullish coalescing, debugging, practical projects, output prediction, quizzes, and professional usage patterns."
+---
+
+# JavaScript Optional Chaining
+
+Modern JavaScript applications constantly work with data that may or may not exist.
+
+For example:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+console.log(user.profile.bio);
+```
+
+This can throw an error because:
+
+```text
+user.profile
+```
+
+does not exist.
+
+JavaScript provides **optional chaining** to safely access properties, methods, and other values when part of a chain may be `null` or `undefined`.
+
+The operator is:
+
+```js
+?.
+```
+
+Example:
+
+```js
+console.log(user.profile?.bio);
+```
+
+Instead of throwing because `profile` is missing, the expression produces:
+
+```js
+undefined
+```
+
+Optional chaining is one of the most useful features for working with:
+
+```text
+Objects
+API responses
+Nested data
+Arrays
+Optional functions
+Configuration
+DOM elements
+Database results
+User-generated data
+```
+
+---
+
+# Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain optional chaining.
+- Understand the `?.` operator.
+- Safely access nested object properties.
+- Safely access array elements.
+- Safely call optional functions.
+- Use computed property access with optional chaining.
+- Understand `null` and `undefined`.
+- Combine optional chaining with `??`.
+- Understand the difference between `?.` and `.`.
+- Understand the difference between `?.` and `&&`.
+- Understand short-circuiting.
+- Understand continuous optional chains.
+- Understand grouped expressions.
+- Debug optional-chaining mistakes.
+- Use optional chaining with API data.
+- Use optional chaining with DOM APIs.
+- Use optional chaining with configuration objects.
+- Use optional chaining in full-stack applications.
+- Avoid hiding genuine programming errors.
+- Recognize situations where explicit validation is better.
+- Apply optional chaining professionally.
+
+---
+
+# 1. The Problem Optional Chaining Solves
+
+Suppose:
+
+```js
+const user = {
+  name: "Anurag",
+  address: {
+    city: "Prayagraj"
+  }
+};
+```
+
+This works:
+
+```js
+console.log(user.name);
+```
+
+This works:
+
+```js
+console.log(user.address.city);
+```
+
+But:
+
+```js
+console.log(user.address.country.name);
+```
+
+fails because:
+
+```js
+user.address.country
+```
+
+is `undefined`.
+
+JavaScript then tries to access:
+
+```js
+undefined.name
+```
+
+which throws a `TypeError`.
+
+---
+
+# 2. Traditional Defensive Checking
+
+Before optional chaining, developers often wrote:
+
+```js
+if (
+  user &&
+  user.address &&
+  user.address.country
+) {
+  console.log(
+    user.address.country.name
+  );
+}
+```
+
+Or:
+
+```js
+const countryName =
+  user &&
+  user.address &&
+  user.address.country &&
+  user.address.country.name;
+```
+
+This works, but it can become difficult to read.
+
+---
+
+# 3. Optional Chaining Solution
+
+Optional chaining simplifies the same idea:
+
+```js
+const countryName =
+  user.address?.country?.name;
+```
+
+If `country` does not exist:
+
+```js
+countryName
+```
+
+becomes:
+
+```js
+undefined
+```
+
+instead of throwing an error.
+
+---
+
+# 4. Basic Syntax
+
+The basic form is:
+
+```js
+object?.property
+```
+
+Example:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+console.log(
+  user?.name
+);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+---
+
+# 5. Missing Property
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+console.log(
+  user?.age
+);
+```
+
+Output:
+
+```text
+undefined
+```
+
+Notice that the property itself does not exist.
+
+Optional chaining does not create the property.
+
+It simply prevents an error when the value before `?.` is `null` or `undefined`.
+
+---
+
+# 6. Nested Optional Chaining
+
+Consider:
+
+```js
+const user = {
+  name: "Anurag",
+  address: {
+    city: "Prayagraj"
+  }
+};
+```
+
+Use:
+
+```js
+console.log(
+  user.address?.city
+);
+```
+
+Output:
+
+```text
+Prayagraj
+```
+
+For deeper data:
+
+```js
+console.log(
+  user.address?.country?.name
+);
+```
+
+If either:
+
+```text
+country
+```
+
+or:
+
+```text
+name
+```
+
+cannot be reached because the preceding value is nullish, the result can be `undefined`.
+
+---
+
+# 7. What Does "Nullish" Mean?
+
+Optional chaining short-circuits when the value immediately before it is:
+
+```js
+null
+```
+
+or:
+
+```js
+undefined
+```
+
+These are called **nullish values**.
+
+Example:
+
+```js
+const user = null;
+
+console.log(
+  user?.name
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+---
+
+# 8. `null` Example
+
+```js
+const profile = null;
+
+console.log(
+  profile?.name
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+No `TypeError` is thrown.
+
+---
+
+# 9. `undefined` Example
+
+```js
+let profile;
+
+console.log(
+  profile?.name
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+---
+
+# 10. Optional Chaining Does Not Mean Falsy
+
+This is extremely important.
+
+Optional chaining does **not** stop because a value is:
+
+```text
+false
+0
+""
+NaN
+```
+
+It stops only for:
+
+```text
+null
+undefined
+```
+
+For example:
+
+```js
+const data = {
+  count: 0
+};
+
+console.log(
+  data?.count
+);
+```
+
+Output:
+
+```text
+0
+```
+
+---
+
+# 11. Empty String
+
+```js
+const user = {
+  name: ""
+};
+
+console.log(
+  user?.name
+);
+```
+
+Output:
+
+```text
+""
+```
+
+Optional chaining does not replace falsy values.
+
+---
+
+# 12. Boolean False
+
+```js
+const settings = {
+  enabled: false
+};
+
+console.log(
+  settings?.enabled
+);
+```
+
+Output:
+
+```text
+false
+```
+
+---
+
+# 13. Optional Chaining vs Logical AND
+
+Before optional chaining, developers often used:
+
+```js
+user &&
+user.address &&
+user.address.city
+```
+
+Optional chaining is clearer:
+
+```js
+user?.address?.city
+```
+
+But they are not exactly equivalent in all situations.
+
+The `&&` operator reacts to all falsy values.
+
+Optional chaining reacts specifically to:
+
+```text
+null
+undefined
+```
+
+---
+
+# 14. Example Showing the Difference
+
+Consider:
+
+```js
+const user = {
+  address: 0
+};
+```
+
+Using:
+
+```js
+console.log(
+  user.address &&
+  user.address.city
+);
+```
+
+The expression stops at:
+
+```js
+0
+```
+
+because `0` is falsy.
+
+But:
+
+```js
+console.log(
+  user.address?.city
+);
+```
+
+tries to access:
+
+```js
+0.city
+```
+
+Property access on a number primitive is boxed/coerced for ordinary property access, so the result is generally:
+
+```text
+undefined
+```
+
+The important conceptual difference is that `?.` only treats `null` and `undefined` as absent.
+
+---
+
+# 15. Optional Chaining With Arrays
+
+Optional chaining can safely access array elements.
+
+```js
+const users = null;
+
+console.log(
+  users?.[0]
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+---
+
+# 16. Array Element Access
+
+```js
+const users = [
+  "Anurag",
+  "Rahul"
+];
+
+console.log(
+  users?.[0]
+);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+---
+
+# 17. Missing Array Element
+
+```js
+const users = [
+  "Anurag"
+];
+
+console.log(
+  users?.[10]
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+Even without optional chaining, an out-of-range array element normally produces `undefined`.
+
+The useful case is when the array itself may be `null` or `undefined`.
+
+---
+
+# 18. Dynamic Array Index
+
+```js
+const users = [
+  "Anurag",
+  "Rahul",
+  "Priya"
+];
+
+const index = 1;
+
+console.log(
+  users?.[index]
+);
+```
+
+Output:
+
+```text
+Rahul
+```
+
+---
+
+# 19. Optional Chaining With Computed Properties
+
+Optional chaining supports computed property access:
+
+```js
+object?.[expression]
+```
+
+Example:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const key = "name";
+
+console.log(
+  user?.[key]
+);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+---
+
+# 20. Dynamic Object Keys
+
+```js
+const profile = {
+  username: "anurag",
+  role: "student"
+};
+
+const field = "role";
+
+console.log(
+  profile?.[field]
+);
+```
+
+Output:
+
+```text
+student
+```
+
+---
+
+# 21. Null Object With Computed Property
+
+```js
+const profile = null;
+
+const field = "role";
+
+console.log(
+  profile?.[field]
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+---
+
+# 22. Optional Method Calls
+
+Optional chaining can safely call a method when the method may not exist.
+
+Syntax:
+
+```js
+object.method?.()
+```
+
+Example:
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+user.login?.();
+```
+
+If:
+
+```js
+login
+```
+
+does not exist, the call is skipped and the expression produces:
+
+```text
+undefined
+```
+
+---
+
+# 23. Optional Callback Invocation
+
+This is a very common pattern.
+
+Suppose:
+
+```js
+function processUser(
+  user,
+  onComplete
+) {
+  // work
+  onComplete?.(user);
+}
+```
+
+If a callback is provided:
+
+```js
+processUser(
+  { name: "Anurag" },
+  user => {
+    console.log(user.name);
+  }
+);
+```
+
+the callback runs.
+
+If no callback is provided:
+
+```js
+processUser({
+  name: "Anurag"
+});
+```
+
+the program does not fail merely because `onComplete` is `undefined`.
+
+---
+
+# 24. Optional Callback Pattern
+
+```js
+function saveUser(
+  user,
+  callback
+) {
+  console.log(
+    "Saving user..."
+  );
+
+  callback?.(user);
+}
+```
+
+Use:
+
+```js
+saveUser(
+  { name: "Anurag" },
+  user => {
+    console.log(
+      "Saved:",
+      user.name
+    );
+  }
+);
+```
+
+Or:
+
+```js
+saveUser({
+  name: "Anurag"
+});
+```
+
+---
+
+# 25. Optional Method With Arguments
+
+```js
+logger?.log(
+  "Application started"
+);
+```
+
+If `logger` is `null` or `undefined`, the call is skipped.
+
+But be careful:
+
+```js
+logger.log?.(
+  "Application started"
+);
+```
+
+checks whether:
+
+```js
+logger.log
+```
+
+is nullish.
+
+These two expressions protect different parts of the chain.
+
+---
+
+# 26. `object?.method()` vs `object.method?.()`
+
+This distinction matters.
+
+### Form 1
+
+```js
+object?.method();
+```
+
+This protects:
+
+```js
+object
+```
+
+If `object` is nullish, the call is skipped.
+
+But if `object` exists and `method` is not callable, a `TypeError` can still occur.
+
+### Form 2
+
+```js
+object.method?.();
+```
+
+This protects:
+
+```js
+object.method
+```
+
+If `method` is nullish, the call is skipped.
+
+But if `object` itself is nullish, accessing:
+
+```js
+object.method
+```
+
+can still throw.
+
+---
+
+# 27. Protecting Both
+
+If both the object and method may be missing:
+
+```js
+object?.method?.();
+```
+
+This safely handles either:
+
+```text
+object === null
+object === undefined
+method === null
+method === undefined
+```
+
+---
+
+# 28. Optional Chaining and Non-Functions
+
+Optional call checks for a nullish value, not arbitrary non-callable values.
+
+Example:
+
+```js
+const user = {
+  login: "yes"
+};
+
+user.login?.();
+```
+
+`login` exists, but it is a string.
+
+Calling it is invalid.
+
+The result is a `TypeError`.
+
+Therefore:
+
+```js
+?.()
+```
+
+means roughly:
+
+```text
+If the value is nullish, skip the call.
+Otherwise attempt to call it.
+```
+
+It does not mean:
+
+```text
+If the value is any kind of invalid value, skip the call.
+```
+
+---
+
+# 29. Optional Chaining With Function Variables
+
+```js
+let callback;
+
+callback?.("Hello");
+```
+
+Nothing happens.
+
+If:
+
+```js
+callback = message => {
+  console.log(message);
+};
+```
+
+then:
+
+```js
+callback?.("Hello");
+```
+
+prints:
+
+```text
+Hello
+```
+
+---
+
+# 30. API Response Example
+
+Imagine an API returns:
+
+```js
+const response = {
+  data: {
+    user: {
+      profile: {
+        name: "Anurag"
+      }
+    }
+  }
+};
+```
+
+Access:
+
+```js
+const name =
+  response.data?.user?.profile?.name;
+```
+
+---
+
+# 31. Missing API Data
+
+Suppose:
+
+```js
+const response = {
+  data: {
+    user: {}
+  }
+};
+```
+
+Then:
+
+```js
+const name =
+  response.data?.user?.profile?.name;
+```
+
+produces:
+
+```text
+undefined
+```
+
+This is much cleaner than writing many nested checks.
+
+---
+
+# 32. Optional Chaining With `fetch()`
+
+Suppose:
+
+```js
+const response =
+  await fetch("/api/user");
+
+const data =
+  await response.json();
+
+const city =
+  data?.user?.address?.city;
+```
+
+If the API response does not contain:
+
+```text
+user
+address
+```
+
+the expression safely produces:
+
+```text
+undefined
+```
+
+However, optional chaining does **not** handle:
+
+```text
+Network errors
+HTTP errors
+Invalid JSON
+Authentication failures
+```
+
+Those still require proper error handling.
+
+---
+
+# 33. Optional Chaining Is Not Error Handling
+
+This is an important professional distinction.
+
+This:
+
+```js
+data?.user?.name
+```
+
+handles missing/nullish values.
+
+It does not handle:
+
+```js
+try {
+  // network request
+}
+catch (error) {
+  // network failure
+}
+```
+
+You still need appropriate error handling for operations that can throw or reject.
+
+---
+
+# 34. Combining `?.` With `??`
+
+Optional chaining frequently works with nullish coalescing.
+
+Example:
+
+```js
+const name =
+  user?.profile?.name
+  ?? "Guest";
+```
+
+If the name is:
+
+```text
+null
+undefined
+```
+
+the fallback becomes:
+
+```text
+Guest
+```
+
+---
+
+# 35. `?.` + `??` Example
+
+```js
+const user = {};
+
+const name =
+  user.profile?.name
+  ?? "Guest";
+
+console.log(name);
+```
+
+Output:
+
+```text
+Guest
+```
+
+---
+
+# 36. Why `??` Instead of `||`?
+
+Consider:
+
+```js
+const user = {
+  profile: {
+    name: ""
+  }
+};
+```
+
+Using:
+
+```js
+const name =
+  user.profile?.name
+  || "Guest";
+```
+
+returns:
+
+```text
+Guest
+```
+
+because an empty string is falsy.
+
+Using:
+
+```js
+const name =
+  user.profile?.name
+  ?? "Guest";
+```
+
+returns:
+
+```text
+""
+```
+
+because an empty string is not nullish.
+
+This distinction is extremely useful.
+
+---
+
+# 37. Zero and Nullish Coalescing
+
+```js
+const settings = {
+  volume: 0
+};
+
+const volume =
+  settings?.volume
+  ?? 50;
+
+console.log(volume);
+```
+
+Output:
+
+```text
+0
+```
+
+Using `||` would incorrectly replace `0` with `50`.
+
+---
+
+# 38. False and Nullish Coalescing
+
+```js
+const settings = {
+  darkMode: false
+};
+
+const enabled =
+  settings?.darkMode
+  ?? true;
+
+console.log(enabled);
+```
+
+Output:
+
+```text
+false
+```
+
+This preserves the intentional boolean value.
+
+---
+
+# 39. Combining Optional Chaining and Default Values
+
+A common pattern:
+
+```js
+const city =
+  user?.address?.city
+  ?? "Unknown";
+```
+
+This means:
+
+```text
+Try to get city.
+If the chain produces null or undefined,
+use "Unknown".
+```
+
+---
+
+# 40. Optional Chaining With Methods
+
+```js
+const user = {
+  profile: {
+    getName() {
+      return "Anurag";
+    }
+  }
+};
+
+const name =
+  user.profile?.getName?.();
+
+console.log(name);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+---
+
+# 41. Optional Chaining With Arrays of Objects
+
+```js
+const users = [
+  {
+    profile: {
+      name: "Anurag"
+    }
+  }
+];
+
+console.log(
+  users?.[0]?.profile?.name
+);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+---
+
+# 42. Missing Array Object
+
+```js
+const users = [];
+
+console.log(
+  users?.[0]?.profile?.name
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+The array exists, but index `0` does not contain an object.
+
+---
+
+# 43. Null Array
+
+```js
+const users = null;
+
+console.log(
+  users?.[0]?.profile?.name
+);
+```
+
+Result:
+
+```text
+undefined
+```
+
+---
+
+# 44. Optional Chaining With Maps
+
+```js
+const users = new Map([
+  ["u1", { name: "Anurag" }]
+]);
+
+console.log(
+  users.get("u1")?.name
+);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+If:
+
+```js
+users.get("u2")
+```
+
+returns `undefined`, the chain safely returns `undefined`.
+
+---
+
+# 45. Optional Chaining With DOM Elements
+
+Suppose:
+
+```js
+const button =
+  document.querySelector(
+    "#submit"
+  );
+```
+
+If the element does not exist:
+
+```js
+button?.addEventListener(
+  "click",
+  handleSubmit
+);
+```
+
+The method call is skipped.
+
+This is useful for optional UI elements.
+
+---
+
+# 46. DOM Property Example
+
+```js
+const title =
+  document.querySelector(
+    "#title"
+  );
+
+console.log(
+  title?.textContent
+);
+```
+
+If `title` is missing:
+
+```text
+undefined
+```
+
+---
+
+# 47. DOM Value Example
+
+```js
+const email =
+  document.querySelector(
+    "#email"
+  );
+
+const value =
+  email?.value
+  ?? "";
+
+console.log(value);
+```
+
+This provides an empty-string fallback.
+
+---
+
+# 48. Optional Chaining With Configuration
+
+Consider:
+
+```js
+const config = {
+  api: {
+    timeout: 5000
+  }
+};
+```
+
+Use:
+
+```js
+const timeout =
+  config.api?.timeout
+  ?? 3000;
+```
+
+If `api` is missing:
+
+```text
+3000
+```
+
+is used.
+
+---
+
+# 49. Configuration With Feature Flags
+
+```js
+const config = {
+  features: {
+    analytics: true
+  }
+};
+
+if (
+  config.features?.analytics
+) {
+  startAnalytics();
+}
+```
+
+This safely handles missing `features`.
+
+---
+
+# 50. Optional Chaining With Environment Data
+
+Suppose a server configuration object may contain:
+
+```js
+config.database?.host
+```
+
+This can prevent crashes while inspecting optional configuration.
+
+However, do not use optional chaining to silently ignore a required production configuration value.
+
+If a database host is mandatory, validate it explicitly.
+
+---
+
+# 51. Optional Chaining in Validation
+
+Optional chaining can help when inspecting optional input:
+
+```js
+const phone =
+  formData?.contact?.phone;
+```
+
+But validation should still distinguish:
+
+```text
+Missing field
+Invalid field
+Unexpected field type
+Valid field
+```
+
+Do not let `undefined` silently pass through business rules that require the field.
+
+---
+
+# 52. Optional Chaining and Type Safety
+
+JavaScript is dynamically typed.
+
+This means:
+
+```js
+user?.profile?.name
+```
+
+only protects against:
+
+```text
+null
+undefined
+```
+
+It does not prove that:
+
+```text
+profile
+```
+
+is actually an object.
+
+Suppose:
+
+```js
+const user = {
+  profile: "hello"
+};
+```
+
+Then:
+
+```js
+user?.profile?.name
+```
+
+does not validate the data schema.
+
+Optional chaining is not a substitute for runtime validation or static typing.
+
+---
+
+# 53. Optional Chaining Does Not Validate Types
+
+This:
+
+```js
+response?.data?.items
+```
+
+does not guarantee:
+
+```js
+items
+```
+
+is an array.
+
+You may still need:
+
+```js
+Array.isArray(
+  response?.data?.items
+);
+```
+
+when the data type matters.
+
+---
+
+# 54. Optional Chaining and `typeof`
+
+Suppose:
+
+```js
+const value =
+  maybeObject?.property;
+```
+
+You can inspect:
+
+```js
+typeof value
+```
+
+But remember:
+
+```js
+typeof undefined
+```
+
+is:
+
+```text
+undefined
+```
+
+Optional chaining may therefore intentionally produce `undefined`, and your code should interpret that result correctly.
+
+---
+
+# 55. Optional Chaining and Property Existence
+
+These are not the same:
+
+```js
+object?.property
+```
+
+and:
+
+```js
+"property" in object
+```
+
+Optional chaining retrieves a value safely.
+
+The `in` operator checks whether a property exists.
+
+For example:
+
+```js
+const obj = {
+  value: undefined
+};
+```
+
+Then:
+
+```js
+obj?.value
+```
+
+returns:
+
+```text
+undefined
+```
+
+But:
+
+```js
+"value" in obj
+```
+
+is:
+
+```text
+true
+```
+
+Optional chaining alone does not tell you whether the property is absent or explicitly set to `undefined`.
+
+---
+
+# 56. Optional Chaining and `hasOwn`
+
+Similarly:
+
+```js
+obj?.value
+```
+
+does not tell you whether `value` is an own property.
+
+If that distinction matters, use an explicit property-existence check.
+
+---
+
+# 57. Short-Circuiting
+
+Optional chaining short-circuits when it encounters:
+
+```text
+null
+undefined
+```
+
+Example:
+
+```js
+const user = null;
+
+const result =
+  user?.profile.name;
+```
+
+Because `user` is nullish, the optional chain short-circuits before attempting to access:
+
+```js
+profile
+```
+
+The expression returns:
+
+```text
+undefined
+```
+
+---
+
+# 58. Continuous Chain
+
+Consider:
+
+```js
+user?.profile?.address?.city
+```
+
+This is a continuous optional chain.
+
+If:
+
+```text
+user
+profile
+address
+```
+
+is nullish at the appropriate optional boundary, the chain stops.
+
+---
+
+# 59. Grouping Can Change the Behavior
+
+This is very important.
+
+Consider:
+
+```js
+(user?.profile).name
+```
+
+This is not equivalent to:
+
+```js
+user?.profile?.name
+```
+
+The first expression ends the optional chain at the closing parenthesis.
+
+If:
+
+```js
+user
+```
+
+is `null`, then:
+
+```js
+user?.profile
+```
+
+produces:
+
+```text
+undefined
+```
+
+and then:
+
+```js
+undefined.name
+```
+
+throws a `TypeError`.
+
+---
+
+# 60. Correct Continuous Chain
+
+Prefer:
+
+```js
+user?.profile?.name
+```
+
+when the entire path is optional.
+
+---
+
+# 61. Grouping Example
+
+Bad:
+
+```js
+const name =
+  (user?.profile).name;
+```
+
+Safer:
+
+```js
+const name =
+  user?.profile?.name;
+```
+
+The parentheses are not harmless here because they terminate the optional chain.
+
+---
+
+# 62. Optional Chaining With Function Results
+
+Suppose:
+
+```js
+function getUser() {
+  return null;
+}
+```
+
+Then:
+
+```js
+const name =
+  getUser()?.profile?.name;
+```
+
+returns:
+
+```text
+undefined
+```
+
+This is useful when a function may return a nullish result.
+
+---
+
+# 63. Optional Chaining After Method Calls
+
+```js
+const city =
+  getUser()
+    ?.getProfile()
+    ?.getAddress()
+    ?.getCity();
+```
+
+Each `?.` creates an optional boundary.
+
+This can be powerful but can also become difficult to understand if a chain becomes excessively long.
+
+---
+
+# 64. Readability Matters
+
+This:
+
+```js
+user?.profile?.address?.country?.region?.city?.name
+```
+
+may be technically safe but difficult to understand.
+
+For important business logic, consider breaking it apart:
+
+```js
+const profile =
+  user?.profile;
+
+const address =
+  profile?.address;
+
+const city =
+  address?.city;
+```
+
+Or validate the expected structure explicitly.
+
+Optional chaining should improve readability, not merely shorten code.
+
+---
+
+# 65. Optional Chaining in Business Logic
+
+Avoid:
+
+```js
+if (
+  order?.customer?.account
+    ?.subscription?.plan
+    ?.features?.premium
+) {
+  // ...
+}
+```
+
+if `subscription` and `plan` are required by your domain.
+
+Instead, consider validating the order and then using normal property access where the data is guaranteed.
+
+Optional chaining is most useful at boundaries where absence is expected.
+
+---
+
+# 66. Good Boundary Usage
+
+Good:
+
+```js
+const avatar =
+  apiResponse?.user?.profile?.avatar
+  ?? defaultAvatar;
+```
+
+The API response may legitimately omit optional profile data.
+
+---
+
+# 67. Poor Domain Usage
+
+Potentially poor:
+
+```js
+const total =
+  order?.invoice?.payment
+    ?.transaction?.amount
+    ?? 0;
+```
+
+If every valid order must have:
+
+```text
+invoice
+payment
+transaction
+amount
+```
+
+then returning `0` could hide a serious data-integrity bug.
+
+Better:
+
+```js
+if (!order.invoice) {
+  throw new Error(
+    "Order invoice is missing"
+  );
+}
+```
+
+Then use normal access.
+
+---
+
+# 68. Optional Chaining Should Not Hide Bugs
+
+Suppose you accidentally misspelled:
+
+```js
+user?.proifle?.name
+```
+
+JavaScript can quietly produce:
+
+```text
+undefined
+```
+
+instead of alerting you that:
+
+```text
+profile
+```
+
+was misspelled.
+
+This is one reason to avoid excessive optional chaining.
+
+---
+
+# 69. Optional Chaining at Data Boundaries
+
+Use it especially when interacting with:
+
+```text
+External APIs
+Optional configuration
+DOM elements
+Optional callbacks
+User-generated structures
+Third-party libraries
+Partial database results
+```
+
+At these boundaries, absence may be legitimate.
+
+---
+
+# 70. Optional Chaining With Event Handlers
+
+A component may accept:
+
+```js
+props.onSubmit
+```
+
+Use:
+
+```js
+props.onSubmit?.(
+  formData
+);
+```
+
+This is common in component-style architecture.
+
+---
+
+# 71. Optional Chaining With React-Like Props
+
+Conceptually:
+
+```js
+function Button(props) {
+  function handleClick() {
+    props.onClick?.();
+  }
+
+  // ...
+}
+```
+
+The callback is optional.
+
+The exact framework behavior depends on the framework, but the JavaScript optional-call pattern is the same.
+
+---
+
+# 72. Optional Chaining With Classes
+
+```js
+class User {
+  constructor(profile) {
+    this.profile = profile;
+  }
+
+  getCity() {
+    return this.profile
+      ?.address
+      ?.city;
+  }
+}
+```
+
+This is useful when class instances can be created with partial data.
+
+---
+
+# 73. Optional Chaining With Private Fields
+
+Optional chaining cannot be used to bypass private-field syntax rules.
+
+For example:
+
+```js
+object?.#privateField
+```
+
+is not a general way to access another class's private field.
+
+Private fields have strict lexical access rules.
+
+---
+
+# 74. Optional Chaining With `new`
+
+Optional chaining cannot be used directly as a constructor form such as:
+
+```js
+new Foo?.();
+```
+
+This is invalid syntax.
+
+If construction is optional, use explicit logic:
+
+```js
+const instance =
+  Foo
+    ? new Foo()
+    : null;
+```
+
+---
+
+# 75. Optional Chaining With Assignment
+
+You cannot use an optional chain as the left-hand side of an assignment.
+
+Invalid:
+
+```js
+user?.name = "Anurag";
+```
+
+Why?
+
+Because:
+
+```js
+user?.name
+```
+
+is a safe read/access expression, not an assignable reference in this form.
+
+Use explicit checks:
+
+```js
+if (user) {
+  user.name = "Anurag";
+}
+```
+
+---
+
+# 76. Optional Chaining With Increment
+
+Invalid:
+
+```js
+user?.count++;
+```
+
+Optional chaining cannot be used as the target of an increment operation.
+
+Use:
+
+```js
+if (user) {
+  user.count++;
+}
+```
+
+or design the update through a function.
+
+---
+
+# 77. Optional Chaining and `delete`
+
+Optional chaining can be used with `delete`.
+
+Example:
+
+```js
+delete user?.temporaryValue;
+```
+
+When the base is nullish, the operation can safely result in `true` rather than throwing because of the missing base.
+
+Still, explicit deletion should be used only when it is actually intended.
+
+---
+
+# 78. Optional Chaining With Proxies
+
+Optional chaining still follows normal JavaScript property-access behavior when the base is a non-nullish object.
+
+If that object is a `Proxy`, proxy traps can still run.
+
+Optional chaining does not bypass:
+
+```text
+get traps
+method behavior
+side effects
+property access semantics
+```
+
+It only short-circuits for nullish values.
+
+---
+
+# 79. Optional Chaining and Getters
+
+Consider:
+
+```js
+const user = {
+  get profile() {
+    console.log(
+      "profile accessed"
+    );
+
+    return {
+      name: "Anurag"
+    };
+  }
+};
+
+console.log(
+  user?.profile?.name
+);
+```
+
+Because `user` exists, accessing `profile` can invoke the getter.
+
+Optional chaining does not mean "no code executes."
+
+---
+
+# 80. Optional Chaining and Side Effects
+
+Suppose:
+
+```js
+function getKey() {
+  console.log("key");
+  return "name";
+}
+```
+
+Then:
+
+```js
+const user = null;
+
+user?.[getKey()];
+```
+
+The computed property expression may not be evaluated because the optional chain short-circuits.
+
+This is an important part of short-circuiting behavior.
+
+---
+
+# 81. Debugging Short-Circuiting
+
+When debugging:
+
+```js
+obj?.[expensiveOperation()]
+```
+
+ask:
+
+```text
+Is obj nullish?
+If yes, the optional chain can stop before evaluating the property expression.
+```
+
+This matters when property expressions have side effects.
+
+---
+
+# 82. Optional Chaining With `??`
+
+A highly practical pattern is:
+
+```js
+const value =
+  object?.nested?.value
+  ?? defaultValue;
+```
+
+Example:
+
+```js
+const settings = {};
+
+const language =
+  settings?.locale?.language
+  ?? "en";
+```
+
+---
+
+# 83. Optional Chaining With `||`
+
+You can combine them:
+
+```js
+const name =
+  user?.name || "Guest";
+```
+
+But understand the semantics.
+
+`||` uses the fallback for:
+
+```text
+false
+0
+""
+NaN
+null
+undefined
+```
+
+`??` uses the fallback only for:
+
+```text
+null
+undefined
+```
+
+---
+
+# 84. Choosing `??`
+
+Prefer:
+
+```js
+value ?? fallback
+```
+
+when:
+
+```text
+0
+false
+""
+```
+
+are valid values that should be preserved.
+
+Example:
+
+```js
+const pageSize =
+  config?.pageSize
+  ?? 20;
+```
+
+If:
+
+```js
+pageSize = 0
+```
+
+is meaningful, `??` preserves it.
+
+---
+
+# 85. Choosing `||`
+
+Use:
+
+```js
+value || fallback
+```
+
+when all falsy values should be treated as missing.
+
+For example, if a label should always contain non-empty text:
+
+```js
+const label =
+  user?.displayName
+  || "Anonymous";
+```
+
+Depending on your application, an empty string may reasonably be treated as absent.
+
+---
+
+# 86. Operator Precedence
+
+Be careful when combining:
+
+```js
+?.
+?? 
+|| 
+&&
+```
+
+Use parentheses when they improve clarity.
+
+For example:
+
+```js
+const value =
+  (user?.name ?? "Guest")
+  .trim();
+```
+
+Here, the fallback is selected before calling:
+
+```js
+trim()
+```
+
+---
+
+# 87. Method Call After Fallback
+
+Consider:
+
+```js
+const name =
+  (user?.name ?? "Guest")
+    .trim();
+```
+
+This is different from:
+
+```js
+user?.name?.trim()
+```
+
+The first guarantees a string fallback.
+
+The second returns `undefined` if the name is nullish.
+
+---
+
+# 88. Example
+
+```js
+const user = {
+  name: null
+};
+
+const a =
+  user?.name?.trim();
+
+const b =
+  (user?.name ?? "Guest")
+    .trim();
+
+console.log(a);
+console.log(b);
+```
+
+Results:
+
+```text
+undefined
+Guest
+```
+
+---
+
+# 89. Optional Chaining and Method Return Values
+
+Suppose:
+
+```js
+const user = {
+  getProfile() {
+    return null;
+  }
+};
+```
+
+Then:
+
+```js
+const name =
+  user
+    ?.getProfile()
+    ?.name;
+```
+
+The first optional chain safely calls `getProfile` if `user` exists.
+
+The second optional chain safely accesses `name` if the returned profile is not nullish.
+
+---
+
+# 90. Optional Chaining and Promise Results
+
+Optional chaining does not automatically await a Promise.
+
+Suppose:
+
+```js
+const result =
+  fetchUser();
+```
+
+Then:
+
+```js
+result?.user
+```
+
+does not access the resolved response.
+
+You need:
+
+```js
+const result =
+  await fetchUser();
+
+const user =
+  result?.user;
+```
+
+Optional chaining and asynchronous control flow solve different problems.
+
+---
+
+# 91. Optional Chaining With `await`
+
+Valid:
+
+```js
+const user =
+  (await fetchUser())
+    ?.profile;
+```
+
+This means:
+
+```text
+Await the Promise.
+Then safely access profile if the result is nullish-safe.
+```
+
+---
+
+# 92. Optional Chaining and `try/catch`
+
+Use both when appropriate.
+
+```js
+try {
+  const response =
+    await fetchUser();
+
+  const city =
+    response?.profile?.address?.city;
+} catch (error) {
+  console.error(error);
+}
+```
+
+Optional chaining handles missing values.
+
+`try/catch` handles thrown or rejected operations.
+
+---
+
+# 93. Optional Chaining in API Normalization
+
+Suppose an external API returns inconsistent structures.
+
+You can normalize:
+
+```js
+function normalizeUser(data) {
+  return {
+    name:
+      data?.user?.name
+      ?? "Unknown",
+
+    city:
+      data?.user?.address?.city
+      ?? "Unknown",
+
+    avatar:
+      data?.user?.profile?.avatar
+      ?? "/default-avatar.png"
+  };
+}
+```
+
+This is a useful boundary pattern.
+
+---
+
+# 94. Optional Chaining in Serialization
+
+Before serializing a value:
+
+```js
+const metadata =
+  response?.data?.metadata;
+```
+
+You can conditionally include it:
+
+```js
+const output = {
+  id: response?.data?.id,
+  metadata
+};
+```
+
+But remember that JSON serialization has its own handling for `undefined`.
+
+Do not confuse optional chaining with serialization rules.
+
+---
+
+# 95. Optional Chaining With Database Results
+
+Suppose a database lookup returns:
+
+```js
+const user =
+  await findUserById(id);
+```
+
+If no record is found and the API returns `null`:
+
+```js
+const city =
+  user?.address?.city;
+```
+
+This safely handles the absence.
+
+But if the user is required:
+
+```js
+if (!user) {
+  throw new Error(
+    "User not found"
+  );
+}
+```
+
+Then use:
+
+```js
+user.address.city
+```
+
+only when the application has established the required invariant.
+
+---
+
+# 96. Optional Chaining in Express-Like Request Objects
+
+A request may contain optional information:
+
+```js
+const userId =
+  req?.user?.id;
+```
+
+This can be useful for optional authentication middleware.
+
+But if a protected route requires authentication, silently accepting:
+
+```js
+undefined
+```
+
+may be a bug.
+
+Prefer explicit authorization checks:
+
+```js
+if (!req.user) {
+  throw new Error(
+    "Unauthorized"
+  );
+}
+```
+
+---
+
+# 97. Optional Chaining in Logging
+
+Optional chaining is useful when logging optional diagnostics:
+
+```js
+console.log(
+  error?.response?.data?.message
+);
+```
+
+You can then use:
+
+```js
+const message =
+  error?.response?.data?.message
+  ?? error?.message
+  ?? "Unknown error";
+```
+
+This creates a fallback chain.
+
+---
+
+# 98. Error Handling Pattern
+
+```js
+try {
+  await saveUser();
+} catch (error) {
+  const message =
+    error?.response?.data?.message
+    ?? error?.message
+    ?? "Something went wrong";
+
+  console.error(message);
+}
+```
+
+This is a practical use of:
+
+```text
+Optional chaining
+Nullish coalescing
+Error handling
+```
+
+---
+
+# 99. Optional Chaining With Third-Party Data
+
+Third-party libraries may return optional structures:
+
+```js
+const token =
+  result?.credentials?.accessToken;
+```
+
+This prevents crashes when optional fields are absent.
+
+However, validate required values before performing sensitive operations.
+
+---
+
+# 100. Optional Chaining and Security
+
+Optional chaining does not make untrusted data safe.
+
+This:
+
+```js
+input?.user?.name
+```
+
+only avoids nullish access errors.
+
+You still need:
+
+```text
+Validation
+Authorization
+Sanitization where appropriate
+Schema checks
+Business rules
+```
+
+---
+
+# 101. Optional Chaining With JSON
+
+After:
+
+```js
+const data =
+  JSON.parse(text);
+```
+
+you might use:
+
+```js
+const name =
+  data?.user?.profile?.name;
+```
+
+But:
+
+```js
+JSON.parse()
+```
+
+can throw.
+
+So:
+
+```js
+try {
+  const data =
+    JSON.parse(text);
+
+  const name =
+    data?.user?.name;
+} catch (error) {
+  console.error(error);
+}
+```
+
+is still necessary if invalid JSON is possible.
+
+---
+
+# 102. Optional Chaining With Local Storage
+
+Suppose:
+
+```js
+const raw =
+  localStorage.getItem(
+    "settings"
+  );
+```
+
+`getItem()` returns:
+
+```text
+string
+or
+null
+```
+
+Optional chaining can help after parsing/normalizing the data:
+
+```js
+const settings =
+  raw ? JSON.parse(raw) : null;
+
+const theme =
+  settings?.theme
+  ?? "light";
+```
+
+Again, JSON parsing errors require separate handling.
+
+---
+
+# 103. Optional Chaining With `Map.get()`
+
+```js
+const user =
+  users.get(id);
+
+const name =
+  user?.name
+  ?? "Unknown";
+```
+
+This is cleaner than:
+
+```js
+if (user) {
+  // ...
+}
+```
+
+when all you need is an optional value.
+
+---
+
+# 104. Optional Chaining With `WeakMap`
+
+The same idea applies:
+
+```js
+const metadata =
+  metadataMap.get(element)
+    ?.metadata;
+```
+
+If the lookup returns `undefined`, the chain stops.
+
+---
+
+# 105. Optional Chaining With Nested Arrays
+
+```js
+const matrix = [
+  [
+    {
+      value: 42
+    }
+  ]
+];
+
+console.log(
+  matrix?.[0]?.[0]?.value
+);
+```
+
+Output:
+
+```text
+42
+```
+
+---
+
+# 106. Deep Optional Chains
+
+Example:
+
+```js
+const value =
+  response
+    ?.data
+    ?.results
+    ?.[0]
+    ?.user
+    ?.profile
+    ?.settings
+    ?.theme;
+```
+
+This is syntactically valid when formatted appropriately.
+
+But a very deep chain should make you question whether the data should first be validated or normalized.
+
+---
+
+# 107. Optional Chaining and Data Transformation
+
+Instead of repeatedly writing:
+
+```js
+user?.profile?.name
+user?.profile?.email
+user?.profile?.avatar
+```
+
+you can normalize once:
+
+```js
+const profile =
+  user?.profile;
+
+const name =
+  profile?.name;
+
+const email =
+  profile?.email;
+
+const avatar =
+  profile?.avatar;
+```
+
+This can improve readability.
+
+---
+
+# 108. Optional Chaining in Object Construction
+
+```js
+const summary = {
+  name:
+    user?.name
+    ?? "Unknown",
+
+  city:
+    user?.address?.city
+    ?? "Unknown",
+
+  phone:
+    user?.contact?.phone
+    ?? "Not provided"
+};
+```
+
+This is common when creating view models.
+
+---
+
+# 109. Optional Chaining in Destructuring
+
+Optional chaining cannot be directly used inside an object destructuring pattern like:
+
+```js
+const {
+  user?.name
+} = data;
+```
+
+That is invalid.
+
+Instead:
+
+```js
+const name =
+  data?.user?.name;
+```
+
+or first normalize:
+
+```js
+const user =
+  data?.user ?? {};
+
+const {
+  name
+} = user;
+```
+
+---
+
+# 110. Optional Chaining in Function Parameters
+
+You cannot write:
+
+```js
+function greet(
+  user?.name
+) {
+  // ...
+}
+```
+
+Instead:
+
+```js
+function greet(user) {
+  const name =
+    user?.name
+    ?? "Guest";
+}
+```
+
+---
+
+# 111. Optional Chaining in Template Literals
+
+You can use it inside template expressions:
+
+```js
+const user = {};
+
+const message =
+  `Hello ${user?.name ?? "Guest"}`;
+```
+
+Output:
+
+```text
+Hello Guest
+```
+
+This combines:
+
+```text
+Template literals
+Optional chaining
+Nullish coalescing
+```
+
+---
+
+# 112. Optional Chaining With String Methods
+
+```js
+const user = {
+  name: null
+};
+
+const normalized =
+  user?.name?.trim()
+    ?.toLowerCase();
+
+console.log(normalized);
+```
+
+Result:
+
+```text
+undefined
+```
+
+Each optional boundary handles a potentially nullish result.
+
+---
+
+# 113. Optional Chaining With Array Methods
+
+```js
+const users = null;
+
+const names =
+  users?.map(
+    user => user.name
+  );
+
+console.log(names);
+```
+
+Result:
+
+```text
+undefined
+```
+
+This is useful when the array itself is optional.
+
+---
+
+# 114. Defaulting an Optional Array
+
+```js
+const users = null;
+
+const names =
+  users?.map(
+    user => user.name
+  ) ?? [];
+
+console.log(names);
+```
+
+Result:
+
+```text
+[]
+```
+
+---
+
+# 115. Optional Chaining With `filter`
+
+```js
+const users =
+  data?.users
+  ?? [];
+
+const activeUsers =
+  users.filter(
+    user => user.active
+  );
+```
+
+This is often cleaner than:
+
+```js
+data?.users?.filter(...)
+```
+
+when you know that after normalization, `users` should always be an array.
+
+---
+
+# 116. Normalize Early
+
+A strong professional pattern is:
+
+```js
+const users =
+  response?.data?.users
+  ?? [];
+```
+
+Then:
+
+```js
+users.map(...)
+users.filter(...)
+users.length
+```
+
+This reduces repeated optional chaining throughout the rest of the function.
+
+---
+
+# 117. Optional Chaining and API Normalization
+
+Instead of:
+
+```js
+function renderUsers(data) {
+  return data?.response?.payload
+    ?.users?.map(...);
+}
+```
+
+prefer:
+
+```js
+function renderUsers(data) {
+  const users =
+    data?.response?.payload
+      ?.users
+      ?? [];
+
+  return users.map(...);
+}
+```
+
+The second version establishes a local invariant.
+
+---
+
+# 118. Optional Chaining in UI Rendering
+
+A UI can safely display:
+
+```js
+title.textContent =
+  product?.name
+  ?? "Unnamed product";
+```
+
+or:
+
+```js
+image.src =
+  product?.image?.url
+  ?? "/placeholder.png";
+```
+
+---
+
+# 119. Optional Chaining With Attributes
+
+```js
+const href =
+  link?.getAttribute?.("href")
+  ?? "#";
+```
+
+Here:
+
+```js
+link?.getAttribute?.()
+```
+
+protects both:
+
+```text
+link
+getAttribute
+```
+
+---
+
+# 120. Optional Chaining With Event Targets
+
+An event may provide:
+
+```js
+event.target
+```
+
+Then:
+
+```js
+const value =
+  event.target?.value
+  ?? "";
+```
+
+This can be convenient in generic handlers.
+
+However, if a handler expects a particular target type, explicit assumptions or validation may be clearer.
+
+---
+
+# 121. Optional Chaining With `dataset`
+
+```js
+const action =
+  event.target
+    ?.dataset
+    ?.action;
+```
+
+If any optional layer is absent:
+
+```text
+undefined
+```
+
+is returned.
+
+---
+
+# 122. Optional Chaining With `classList`
+
+```js
+element
+  ?.classList
+  ?.add("active");
+```
+
+Usually, if `element` exists, `classList` is present for normal DOM elements.
+
+You may only need:
+
+```js
+element?.classList.add("active");
+```
+
+Avoid adding unnecessary `?.` when the property is guaranteed.
+
+---
+
+# 123. Do Not Overuse `?.`
+
+This:
+
+```js
+user
+  ?.profile
+  ?.address
+  ?.country
+  ?.region
+  ?.city
+  ?.name
+```
+
+may be reasonable for truly optional API data.
+
+But this:
+
+```js
+document
+  ?.body
+  ?.classList
+  ?.add(...)
+```
+
+is often unnecessary in normal browser code because `document.body` and `classList` have established guarantees in the relevant context.
+
+Use the operator where uncertainty actually exists.
+
+---
+
+# 124. Optional Chaining as Documentation
+
+A useful benefit of `?.` is that it communicates:
+
+> This value may legitimately be absent.
+
+Compare:
+
+```js
+user.profile.name
+```
+
+with:
+
+```js
+user.profile?.name
+```
+
+The second tells future readers that `profile` may be optional.
+
+Use that meaning intentionally.
+
+---
+
+# 125. Optional Chaining as a Design Signal
+
+If you repeatedly write:
+
+```js
+object?.a?.b?.c
+```
+
+ask:
+
+```text
+Why is this structure so uncertain?
+
+Should it be normalized?
+
+Should the API schema be improved?
+
+Should a validator run first?
+
+Should this function receive a stronger type?
+```
+
+Optional chaining can reveal architectural problems.
+
+---
+
+# 126. Optional Chaining With TypeScript
+
+TypeScript supports optional chaining.
+
+For example:
+
+```ts
+interface User {
+  profile?: {
+    name?: string;
+  };
+}
+
+const name =
+  user.profile?.name;
+```
+
+TypeScript can then understand that:
+
+```text
+name may be undefined
+```
+
+Optional chaining and static typing work together.
+
+---
+
+# 127. Optional Chaining Is Runtime Behavior
+
+Even with TypeScript:
+
+```ts
+user.profile?.name
+```
+
+still executes JavaScript runtime behavior after compilation.
+
+TypeScript's type system does not make runtime external data trustworthy.
+
+API responses still need validation when required.
+
+---
+
+# 128. Optional Chaining With Schema Validation
+
+For untrusted external data, a strong architecture can be:
+
+```text
+Receive data
+    ↓
+Validate schema
+    ↓
+Normalize
+    ↓
+Business logic
+```
+
+Optional chaining is most useful before or during the boundary transformation.
+
+After validation, normal property access can often be clearer.
+
+---
+
+# 129. Practical Project: User Profile Card
+
+Build a function:
+
+```js
+function renderUserCard(user) {
+  const name =
+    user?.profile?.name
+    ?? "Anonymous";
+
+  const city =
+    user?.profile?.address?.city
+    ?? "Unknown";
+
+  const avatar =
+    user?.profile?.avatar
+    ?? "/default-avatar.png";
+
+  return {
+    name,
+    city,
+    avatar
+  };
+}
+```
+
+Test with:
+
+```js
+renderUserCard({
+  profile: {
+    name: "Anurag",
+    address: {
+      city: "Prayagraj"
+    }
+  }
+});
+```
+
+Then test:
+
+```js
+renderUserCard({});
+renderUserCard(null);
+renderUserCard(undefined);
+```
+
+---
+
+# 130. Practical Project: API Response Formatter
+
+Create:
+
+```js
+function formatApiResponse(response) {
+  return {
+    id:
+      response?.data?.user?.id
+      ?? null,
+
+    name:
+      response?.data?.user?.name
+      ?? "Unknown",
+
+    email:
+      response?.data?.user?.contact?.email
+      ?? "Not provided",
+
+    city:
+      response?.data?.user?.address?.city
+      ?? "Unknown"
+  };
+}
+```
+
+Then create several malformed and partial API responses.
+
+---
+
+# 131. Practical Project: Optional Callback Utility
+
+Create:
+
+```js
+function performTask(
+  task,
+  onSuccess,
+  onError
+) {
+  try {
+    const result = task();
+
+    onSuccess?.(result);
+  } catch (error) {
+    onError?.(error);
+  }
+}
+```
+
+Test:
+
+```js
+performTask(
+  () => 10 + 20,
+  result => {
+    console.log(
+      "Success:",
+      result
+    );
+  }
+);
+```
+
+Then test without callbacks.
+
+---
+
+# 132. Practical Project: DOM Form
+
+Create:
+
+```html
+<form id="profileForm">
+  <input
+    id="name"
+    type="text"
+  >
+
+  <input
+    id="email"
+    type="email"
+  >
+
+  <button type="submit">
+    Save
+  </button>
+</form>
+```
+
+Use:
+
+```js
+const form =
+  document.querySelector(
+    "#profileForm"
+  );
+
+form?.addEventListener(
+  "submit",
+  handleSubmit
+);
+```
+
+Inside the handler:
+
+```js
+const name =
+  event.target
+    ?.querySelector?.("#name")
+    ?.value
+    ?? "";
+```
+
+Then improve the implementation so that you do not use unnecessary optional chaining where the DOM structure is guaranteed.
+
+---
+
+# 133. Practical Project: Configuration Reader
+
+Create:
+
+```js
+function getAppConfig(config) {
+  return {
+    apiUrl:
+      config?.api?.url
+      ?? "http://localhost:3000",
+
+    timeout:
+      config?.api?.timeout
+      ?? 5000,
+
+    theme:
+      config?.ui?.theme
+      ?? "light",
+
+    analytics:
+      config?.features?.analytics
+      ?? false
+  };
+}
+```
+
+Test:
+
+```js
+getAppConfig({});
+getAppConfig(null);
+getAppConfig({
+  api: {
+    timeout: 10000
+  }
+});
+```
+
+---
+
+# 134. Practical Project: Product Renderer
+
+Given:
+
+```js
+const product = {
+  name: "Laptop",
+  pricing: {
+    current: 65000
+  },
+  images: [
+    {
+      url: "/laptop.jpg"
+    }
+  ]
+};
+```
+
+Create:
+
+```js
+function renderProduct(product) {
+  return {
+    name:
+      product?.name
+      ?? "Unnamed",
+
+    price:
+      product?.pricing?.current
+      ?? 0,
+
+    image:
+      product?.images?.[0]?.url
+      ?? "/placeholder.jpg"
+  };
+}
+```
+
+Then test:
+
+```js
+renderProduct({});
+renderProduct(null);
+renderProduct({
+  images: []
+});
+```
+
+---
+
+# 135. Practical Project: Error Message Extractor
+
+Build:
+
+```js
+function getErrorMessage(error) {
+  return (
+    error?.response?.data?.message
+    ?? error?.message
+    ?? "Unknown error"
+  );
+}
+```
+
+Test with:
+
+```js
+new Error("Network failed")
+```
+
+and:
+
+```js
+{
+  response: {
+    data: {
+      message: "Invalid credentials"
+    }
+  }
+}
+```
+
+Then test:
+
+```js
+null
+undefined
+{}
+```
+
+---
+
+# 136. Advanced Project: API Normalization Layer
+
+Create:
+
+```text
+api/
+├── client.js
+├── normalize-user.js
+└── user-service.js
+```
+
+The normalization layer should convert inconsistent external responses into a stable internal shape.
+
+External:
+
+```js
+{
+  data: {
+    account: {
+      profile: {
+        display_name: "Anurag"
+      }
+    }
+  }
+}
+```
+
+Internal:
+
+```js
+{
+  name: "Anurag"
+}
+```
+
+Use optional chaining at the external boundary.
+
+---
+
+# 137. Advanced Project: Configuration Validation
+
+Build:
+
+```text
+config/
+├── read.js
+├── normalize.js
+└── validate.js
+```
+
+Use optional chaining in:
+
+```text
+read
+normalize
+```
+
+Then explicitly validate required values.
+
+For example:
+
+```js
+const databaseUrl =
+  config?.database?.url;
+
+if (!databaseUrl) {
+  throw new Error(
+    "Database URL is required"
+  );
+}
+```
+
+This demonstrates the difference between:
+
+```text
+optional data
+```
+
+and:
+
+```text
+required configuration
+```
+
+---
+
+# 138. Advanced Project: Optional Plugin API
+
+Create:
+
+```js
+function runPlugin(
+  plugin,
+  context
+) {
+  return plugin
+    ?.hooks
+    ?.beforeRun
+    ?.(
+      context
+    );
+}
+```
+
+Then support plugins with:
+
+```text
+no hooks
+beforeRun only
+afterRun only
+multiple hooks
+```
+
+Refactor the design to avoid excessively deep chains.
+
+---
+
+# 139. Advanced Project: Full-Stack Request Normalizer
+
+Create a function:
+
+```js
+normalizeRequest(req)
+```
+
+that safely extracts:
+
+```text
+user ID
+authorization information
+request ID
+query parameters
+pagination values
+```
+
+Then validate required values explicitly.
+
+Example:
+
+```js
+const userId =
+  req?.user?.id;
+
+const requestId =
+  req?.headers?.["x-request-id"];
+```
+
+Do not allow optional chaining to bypass authorization rules.
+
+---
+
+# 140. Advanced Project: Optional Feature Configuration
+
+Build:
+
+```js
+function isFeatureEnabled(
+  config,
+  featureName
+) {
+  return (
+    config
+      ?.features
+      ?.[featureName]
+      ?? false
+  );
+}
+```
+
+Test:
+
+```js
+isFeatureEnabled(
+  {
+    features: {
+      analytics: true
+    }
+  },
+  "analytics"
+);
+```
+
+Then test missing feature collections.
+
+---
+
+# 141. Debugging Task 1
+
+What is wrong?
+
+```js
+const user = null;
+
+console.log(
+  user.profile?.name
+);
+```
+
+Fix it.
+
+---
+
+# 142. Debugging Task 2
+
+What is wrong?
+
+```js
+const user = null;
+
+console.log(
+  (user?.profile).name
+);
+```
+
+Explain why optional chaining did not protect the entire expression.
+
+---
+
+# 143. Debugging Task 3
+
+Find the issue:
+
+```js
+const user = {
+  login: "yes"
+};
+
+user.login?.();
+```
+
+Why does this still produce an error?
+
+---
+
+# 144. Debugging Task 4
+
+Fix:
+
+```js
+let user;
+
+user?.name = "Anurag";
+```
+
+Explain why optional chaining cannot be used as the assignment target.
+
+---
+
+# 145. Debugging Task 5
+
+Fix:
+
+```js
+let count = 0;
+
+count?.++;
+```
+
+Explain the language restriction.
+
+---
+
+# 146. Debugging Task 6
+
+Consider:
+
+```js
+const data = {
+  value: 0
+};
+
+const result =
+  data?.value || 100;
+```
+
+The developer expected:
+
+```text
+0
+```
+
+but gets:
+
+```text
+100
+```
+
+Explain the issue and provide the correct expression.
+
+---
+
+# 147. Debugging Task 7
+
+Consider:
+
+```js
+const user = {
+  name: ""
+};
+
+const name =
+  user?.name || "Guest";
+```
+
+The developer wants to preserve an empty string.
+
+Fix the code.
+
+---
+
+# 148. Debugging Task 8
+
+Consider:
+
+```js
+const response = null;
+
+const result =
+  response?.data.items;
+```
+
+Explain whether the chain is safe and why.
+
+---
+
+# 149. Debugging Task 9
+
+Consider:
+
+```js
+const response = {
+  data: null
+};
+
+const result =
+  response?.data.items;
+```
+
+Will this safely return `undefined`?
+
+If not, fix it.
+
+---
+
+# 150. Debugging Task 10
+
+Consider:
+
+```js
+const users = null;
+
+const names =
+  users?.map(
+    user => user.name
+  );
+```
+
+The application expects an array.
+
+Change the code so the result is always an array.
+
+---
+
+# 151. Debugging Task 11
+
+Consider:
+
+```js
+const config = {
+  database: {}
+};
+
+const url =
+  config?.database?.url
+  ?? "localhost";
+```
+
+Is this appropriate if `database.url` is required in production?
+
+Explain your answer.
+
+---
+
+# 152. Debugging Task 12
+
+Consider:
+
+```js
+const error = {};
+
+const message =
+  error?.response?.data?.message
+  ?? "Unknown error";
+```
+
+Is this an example of error handling by itself?
+
+Explain what it does and what it does not do.
+
+---
+
+# 153. Debugging Task 13
+
+Consider:
+
+```js
+const data = {
+  users: "not an array"
+};
+
+const users =
+  data?.users
+  ?? [];
+
+users.map(
+  user => user.name
+);
+```
+
+Why does this still fail?
+
+How should the data be validated?
+
+---
+
+# 154. Debugging Task 14
+
+Consider:
+
+```js
+const profile = {
+  name: null
+};
+
+const name =
+  profile?.name?.trim()
+  ?? "Guest";
+```
+
+Explain the result.
+
+Then compare it with:
+
+```js
+const name =
+  (profile?.name ?? "Guest")
+    .trim();
+```
+
+---
+
+# 155. Debugging Task 15
+
+Consider:
+
+```js
+const user = {
+  profile: {
+    name: "Anurag"
+  }
+};
+
+console.log(
+  user?.profile.name
+);
+```
+
+Is this fully optional?
+
+What happens if:
+
+```js
+user.profile
+```
+
+is `null`?
+
+Fix it if necessary.
+
+---
+
+# 156. Debugging Task 16
+
+Consider:
+
+```js
+const obj = null;
+
+obj?.[getKey()];
+```
+
+Will `getKey()` necessarily run?
+
+Explain optional chaining short-circuiting.
+
+---
+
+# 157. Debugging Task 17
+
+Consider:
+
+```js
+const object = {
+  method: null
+};
+
+object?.method();
+```
+
+Will this safely skip the method call?
+
+Fix the expression if the method is optional.
+
+---
+
+# 158. Debugging Task 18
+
+Consider:
+
+```js
+const object = null;
+
+object.method?.();
+```
+
+Why can this still throw?
+
+How do you protect both the object and the method?
+
+---
+
+# 159. Debugging Task 19
+
+Consider:
+
+```js
+const req = {};
+
+const userId =
+  req?.user?.id
+  ?? "guest";
+```
+
+Why might this be dangerous in a protected route?
+
+What should be done instead?
+
+---
+
+# 160. Debugging Task 20
+
+Consider:
+
+```js
+const order = {};
+
+const total =
+  order?.invoice?.payment?.amount
+  ?? 0;
+```
+
+If a valid order must always contain a payment amount, explain why this can hide a data-integrity bug.
+
+---
+
+# 161. Guess the Output
+
+## Question 1
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+console.log(
+  user?.name
+);
+```
+
+---
+
+## Question 2
+
+```js
+const user = {};
+
+console.log(
+  user?.name
+);
+```
+
+---
+
+## Question 3
+
+```js
+const user = null;
+
+console.log(
+  user?.name
+);
+```
+
+---
+
+## Question 4
+
+```js
+const user = {
+  profile: {
+    city: "Prayagraj"
+  }
+};
+
+console.log(
+  user?.profile?.city
+);
+```
+
+---
+
+## Question 5
+
+```js
+const user = {
+  profile: null
+};
+
+console.log(
+  user?.profile?.city
+);
+```
+
+---
+
+## Question 6
+
+```js
+const values = [
+  "A",
+  "B"
+];
+
+console.log(
+  values?.[1]
+);
+```
+
+---
+
+## Question 7
+
+```js
+const values = null;
+
+console.log(
+  values?.[1]
+);
+```
+
+---
+
+## Question 8
+
+```js
+const user = {
+  name: ""
+};
+
+console.log(
+  user?.name
+);
+```
+
+---
+
+## Question 9
+
+```js
+const user = {
+  age: 0
+};
+
+console.log(
+  user?.age
+);
+```
+
+---
+
+## Question 10
+
+```js
+const settings = {
+  enabled: false
+};
+
+console.log(
+  settings?.enabled
+);
+```
+
+---
+
+## Question 11
+
+```js
+const user = {};
+
+console.log(
+  user?.name ?? "Guest"
+);
+```
+
+---
+
+## Question 12
+
+```js
+const user = {
+  name: ""
+};
+
+console.log(
+  user?.name ?? "Guest"
+);
+```
+
+---
+
+## Question 13
+
+```js
+const user = {
+  name: ""
+};
+
+console.log(
+  user?.name || "Guest"
+);
+```
+
+---
+
+## Question 14
+
+```js
+const config = {
+  volume: 0
+};
+
+console.log(
+  config?.volume ?? 50
+);
+```
+
+---
+
+## Question 15
+
+```js
+const config = {
+  volume: 0
+};
+
+console.log(
+  config?.volume || 50
+);
+```
+
+---
+
+## Question 16
+
+```js
+const user = {
+  getName() {
+    return "Anurag";
+  }
+};
+
+console.log(
+  user.getName?.()
+);
+```
+
+---
+
+## Question 17
+
+```js
+const user = {};
+
+console.log(
+  user.getName?.()
+);
+```
+
+---
+
+## Question 18
+
+```js
+const user = null;
+
+console.log(
+  user?.getName?.()
+);
+```
+
+---
+
+## Question 19
+
+```js
+const users = [];
+
+console.log(
+  users?.[0]?.name
+);
+```
+
+---
+
+## Question 20
+
+```js
+const users = [
+  {
+    name: "Anurag"
+  }
+];
+
+console.log(
+  users?.[0]?.name
+);
+```
+
+---
+
+## Question 21
+
+```js
+const user = null;
+
+console.log(
+  user?.profile?.name
+);
+```
+
+---
+
+## Question 22
+
+```js
+const user = {
+  profile: {
+    name: "Anurag"
+  }
+};
+
+console.log(
+  (user?.profile).name
+);
+```
+
+---
+
+## Question 23
+
+```js
+const user = {
+  profile: null
+};
+
+console.log(
+  user?.profile?.name
+);
+```
+
+---
+
+## Question 24
+
+```js
+const user = {
+  profile: null
+};
+
+console.log(
+  (user?.profile).name
+);
+```
+
+Does this print `undefined` or throw?
+
+---
+
+## Question 25
+
+```js
+const data = null;
+
+console.log(
+  data?.[console.log("Hello")]
+);
+```
+
+Does `"Hello"` necessarily print?
+
+Explain the short-circuiting behavior.
+
+---
+
+## Question 26
+
+```js
+const data = {
+  count: 0
+};
+
+console.log(
+  data?.count ?? 10
+);
+```
+
+---
+
+## Question 27
+
+```js
+const data = {
+  count: 0
+};
+
+console.log(
+  data?.count || 10
+);
+```
+
+---
+
+## Question 28
+
+```js
+const result = {
+  value: null
+};
+
+console.log(
+  result?.value?.toString()
+);
+```
+
+---
+
+## Question 29
+
+```js
+const result = {
+  value: 10
+};
+
+console.log(
+  result?.value?.toString()
+);
+```
+
+---
+
+## Question 30
+
+```js
+const callback = undefined;
+
+console.log(
+  callback?.("Hello")
+);
+```
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="What operator is used for optional chaining?"
+  options={[
+    "??",
+    "?.",
+    "!!",
+    "::"
+  ]}
+  answer={1}
+  explanation="Optional chaining uses the ?."
+/>
+
+<Quiz
+  question="Which values cause an optional chain to short-circuit?"
+  options={[
+    "All falsy values",
+    "Only 0",
+    "null and undefined",
+    "Only false"
+  ]}
+  answer={2}
+  explanation="Optional chaining specifically checks for nullish values: null and undefined."
+/>
+
+<Quiz
+  question="What does user?.name return when user is null?"
+  options={[
+    "null",
+    "undefined",
+    "false",
+    "An exception always occurs"
+  ]}
+  answer={1}
+  explanation="The optional chain short-circuits and produces undefined."
+/>
+
+<Quiz
+  question="Which expression safely accesses a nested optional property?"
+  options={[
+    "user.profile.name",
+    "user?.profile?.name",
+    "user??profile??name",
+    "user::profile::name"
+  ]}
+  answer={1}
+  explanation="Each ?. creates an optional boundary for the potentially nullish value."
+/>
+
+<Quiz
+  question="Which syntax safely accesses an array element when the array may be nullish?"
+  options={[
+    "users?.[0]",
+    "users?[0]",
+    "users.[0]",
+    "users??[0]"
+  ]}
+  answer={0}
+  explanation="Optional element access uses ?. followed by bracket notation."
+/>
+
+<Quiz
+  question="Which syntax safely calls an optional callback?"
+  options={[
+    "callback?.()",
+    "callback.?()",
+    "callback??()",
+    "callback::()"
+  ]}
+  answer={0}
+  explanation="Optional call syntax uses ?.()"
+ />
+
+<Quiz
+  question="What does object.method?.() protect?"
+  options={[
+    "The object only",
+    "The method value if it is nullish",
+    "All runtime errors",
+    "Network failures"
+  ]}
+  answer={1}
+  explanation="The optional call checks whether object.method is nullish before attempting the call."
+/>
+
+<Quiz
+  question="How do you protect both an object and its optional method?"
+  options={[
+    "object.method?.()",
+    "object?.method?.()",
+    "object??method()",
+    "object?.method()??"
+  ]}
+  answer={1}
+  explanation="The first ?. protects the object and the second protects the method call."
+/>
+
+<Quiz
+  question="Does optional chaining treat an empty string as nullish?"
+  options={[
+    "Yes",
+    "No",
+    "Only in browsers",
+    "Only in Node.js"
+  ]}
+  answer={1}
+  explanation="Empty strings are falsy but not nullish. Optional chaining only short-circuits for null and undefined."
+/>
+
+<Quiz
+  question="Does optional chaining treat 0 as nullish?"
+  options={[
+    "Yes",
+    "No",
+    "Only with arrays",
+    "Only with functions"
+  ]}
+  answer={1}
+  explanation="Zero is not nullish."
+/>
+
+<Quiz
+  question="Which expression is best when zero should be preserved as a valid value?"
+  options={[
+    "value || 10",
+    "value ?? 10",
+    "value && 10",
+    "value ? 10 : 0"
+  ]}
+  answer={1}
+  explanation="Nullish coalescing only replaces null and undefined."
+/>
+
+<Quiz
+  question="What does user?.name ?? 'Guest' do?"
+  options={[
+    "Uses Guest only when name is nullish",
+    "Uses Guest for every falsy name",
+    "Always returns Guest",
+    "Throws when user is null"
+  ]}
+  answer={0}
+  explanation="The ?? operator falls back only when the left side is null or undefined."
+/>
+
+<Quiz
+  question="What is a major difference between ?. and &&?"
+  options={[
+    "&& is always faster",
+    "?. only short-circuits for nullish values",
+    "?. only works with arrays",
+    "&& only works with objects"
+  ]}
+  answer={1}
+  explanation="Logical AND reacts to all falsy values, while optional chaining targets null and undefined."
+/>
+
+<Quiz
+  question="Is optional chaining itself an error-handling mechanism for fetch failures?"
+  options={[
+    "Yes",
+    "No",
+    "Only for GET requests",
+    "Only in Node.js"
+  ]}
+  answer={1}
+  explanation="Optional chaining handles nullish property access; it does not handle rejected network requests or HTTP errors."
+/>
+
+<Quiz
+  question="Can optional chaining be used directly as an assignment target?"
+  options={[
+    "Yes",
+    "No",
+    "Only for objects",
+    "Only for arrays"
+  ]}
+  answer={1}
+  explanation="Expressions such as user?.name = 'x' are invalid."
+/>
+
+<Quiz
+  question="Which expression can be used for an optional callback?"
+  options={[
+    "callback?.(value)",
+    "callback?.value",
+    "callback??(value)",
+    "callback?(value)"
+  ]}
+  answer={0}
+  explanation="Optional call syntax can safely invoke a callback when the callback is nullish."
+/>
+
+<Quiz
+  question="What can happen with (user?.profile).name when user is null?"
+  options={[
+    "It always returns null",
+    "It can throw because the optional chain ends at the parenthesis",
+    "It always returns an empty string",
+    "It calls name as a function"
+  ]}
+  answer={1}
+  explanation="Grouping ends the optional chain. The resulting undefined value can then be accessed with .name."
+/>
+
+<Quiz
+  question="What does user?.profile?.name communicate to readers?"
+  options={[
+    "Profile is guaranteed",
+    "The chain may encounter nullish values",
+    "Name is always a string",
+    "User is a class"
+  ]}
+  answer={1}
+  explanation="Optional chaining communicates that one or more values may legitimately be absent."
+/>
+
+<Quiz
+  question="Does optional chaining validate an API response schema?"
+  options={[
+    "Yes",
+    "No",
+    "Only for JSON",
+    "Only with TypeScript"
+  ]}
+  answer={1}
+  explanation="It safely accesses nullish values but does not establish that the data has the expected type or schema."
+/>
+
+<Quiz
+  question="Which is a good use of optional chaining?"
+  options={[
+    "Ignoring a required database field",
+    "Reading an optional API profile field",
+    "Bypassing authorization",
+    "Hiding all programming errors"
+  ]}
+  answer={1}
+  explanation="Optional API fields are a common and appropriate use case."
+/>
+
+<Quiz
+  question="Which is potentially a poor use of optional chaining?"
+  options={[
+    "Optional UI element",
+    "Optional callback",
+    "Required production database configuration",
+    "Optional API avatar"
+  ]}
+  answer={2}
+  explanation="Using ?. on required configuration can hide a real configuration error."
+/>
+
+<Quiz
+  question="What does users?.map(...) return if users is null?"
+  options={[
+    "[]",
+    "undefined",
+    "null",
+    "false"
+  ]}
+  answer={1}
+  explanation="The optional chain short-circuits and produces undefined. Use ?? [] if an array is required."
+/>
+
+<Quiz
+  question="How can you make an optional array operation produce an array fallback?"
+  options={[
+    "users?.map(...) ?? []",
+    "users?.map(...) || null",
+    "users?.map(...) && false",
+    "users??map(...)"
+  ]}
+  answer={0}
+  explanation="Nullish coalescing can normalize an undefined result to an empty array."
+/>
+
+<Quiz
+  question="Can optional chaining prevent JSON.parse from throwing?"
+  options={[
+    "Yes",
+    "No",
+    "Only for valid JSON",
+    "Only in browsers"
+  ]}
+  answer={1}
+  explanation="JSON.parse is a separate operation that can throw. Optional chaining does not catch it."
+/>
+
+<Quiz
+  question="Can optional chaining prevent a Promise rejection?"
+  options={[
+    "Yes",
+    "No",
+    "Only with await",
+    "Only in Node.js"
+  ]}
+  answer={1}
+  explanation="Promise rejection requires appropriate async error handling."
+/>
+
+<Quiz
+  question="What does optional chaining return when an optional property is missing?"
+  options={[
+    "undefined",
+    "false",
+    "0",
+    "null"
+  ]}
+  answer={0}
+  explanation="A short-circuited optional chain produces undefined."
+/>
+
+<Quiz
+  question="Can optional chaining be used with computed property access?"
+  options={[
+    "Yes",
+    "No",
+    "Only with arrays",
+    "Only with functions"
+  ]}
+  answer={0}
+  explanation="Syntax such as object?.[key] supports computed property access."
+/>
+
+<Quiz
+  question="What is a good professional pattern for deeply nested external data?"
+  options={[
+    "Repeat 20 optional chains everywhere",
+    "Normalize the data at the boundary",
+    "Make every property global",
+    "Ignore validation"
+  ]}
+  answer={1}
+  explanation="Normalization creates stable internal structures and reduces repeated defensive access."
+/>
+
+<Quiz
+  question="Does optional chaining bypass Proxy get traps?"
+  options={[
+    "Yes",
+    "No",
+    "Only in Node.js",
+    "Only for arrays"
+  ]}
+  answer={1}
+  explanation="For non-nullish objects, normal property access semantics still apply, including Proxy behavior."
+/>
+
+<Quiz
+  question="Can optional chaining invoke a getter?"
+  options={[
+    "Yes",
+    "No",
+    "Only with functions",
+    "Only with arrays"
+  ]}
+  answer={0}
+  explanation="If the base exists, accessing a property can invoke its getter normally."
+/>
+
+<Quiz
+  question="What should you do when a value is required by the domain?"
+  options={[
+    "Always use ?. and ??",
+    "Validate the invariant explicitly",
+    "Convert it to global state",
+    "Ignore missing values"
+  ]}
+  answer={1}
+  explanation="Required domain data should be validated so missing data does not silently become undefined or a misleading fallback."
+/>
+
+---
+
+# Professional Decision Guide
+
+Use optional chaining when:
+
+```text
+The value may legitimately be absent.
+The source is external or partially shaped.
+A DOM element is optional.
+A callback is optional.
+A configuration section is optional.
+A third-party result may omit fields.
+```
+
+Avoid or reconsider it when:
+
+```text
+The value is required by the domain.
+Missing data indicates a programming error.
+A fallback would hide data corruption.
+You need explicit validation.
+The chain is so deep that it harms readability.
+```
+
+---
+
+# Optional Chaining vs Explicit Validation
+
+## Optional chaining
+
+```js
+const city =
+  response?.user?.address?.city;
+```
+
+Good when absence is expected.
+
+## Explicit validation
+
+```js
+if (!response.user) {
+  throw new Error(
+    "User data is missing"
+  );
+}
+
+const city =
+  response.user.address.city;
+```
+
+Good when the user is required.
+
+---
+
+# Optional Chaining vs Defaulting
+
+Optional chaining:
+
+```js
+const name =
+  user?.profile?.name;
+```
+
+returns:
+
+```text
+undefined
+```
+
+when the chain is nullish.
+
+Optional chaining plus nullish coalescing:
+
+```js
+const name =
+  user?.profile?.name
+  ?? "Guest";
+```
+
+provides a default.
+
+---
+
+# Optional Chaining vs `&&`
+
+Traditional:
+
+```js
+const city =
+  user &&
+  user.address &&
+  user.address.city;
+```
+
+Modern:
+
+```js
+const city =
+  user?.address?.city;
+```
+
+The modern version communicates the intent more directly.
+
+But remember:
+
+```text
+&& → falsy short-circuiting
+?. → nullish short-circuiting
+```
+
+---
+
+# Optional Chaining vs `||`
+
+Do not confuse:
+
+```js
+user?.name || "Guest"
+```
+
+with:
+
+```js
+user?.name ?? "Guest"
+```
+
+The first treats all falsy values as absent.
+
+The second treats only:
+
+```text
+null
+undefined
+```
+
+as absent.
+
+---
+
+# Optional Chaining and API Design
+
+A strong API should not force every consumer to write:
+
+```js
+response?.data?.payload?.result?.user
+```
+
+If your team controls the API, consider designing predictable response structures.
+
+Good API design reduces the need for defensive access.
+
+---
+
+# Optional Chaining and Database Design
+
+If your application frequently needs:
+
+```js
+record?.customer?.account?.profile?.settings
+```
+
+consider whether your domain model has too many optional relationships.
+
+Optional chaining is useful, but it should not compensate for poor data modeling.
+
+---
+
+# Optional Chaining and Component Design
+
+Components often receive optional props:
+
+```js
+props?.avatar?.url
+```
+
+But component APIs should clearly define:
+
+```text
+Required props
+Optional props
+Default values
+Expected types
+```
+
+Good component contracts reduce defensive code.
+
+---
+
+# Optional Chaining and Defaults
+
+Prefer normalizing defaults early:
+
+```js
+const options = {
+  timeout:
+    config?.timeout
+    ?? 5000,
+
+  retries:
+    config?.retries
+    ?? 3
+};
+```
+
+Then the rest of the function can use:
+
+```js
+options.timeout
+options.retries
+```
+
+without repeatedly chaining.
+
+---
+
+# Optional Chaining and Readability
+
+Compare:
+
+```js
+const result =
+  api?.response?.data?.payload
+    ?.user?.profile?.address
+    ?.city;
+```
+
+with:
+
+```js
+const user =
+  api?.response?.data?.payload?.user;
+
+const address =
+  user?.profile?.address;
+
+const city =
+  address?.city;
+```
+
+The second version may be easier to debug.
+
+---
+
+# Optional Chaining and Debugging
+
+When you unexpectedly get:
+
+```text
+undefined
+```
+
+from an optional chain, inspect each boundary.
+
+For:
+
+```js
+response?.data?.user?.profile?.name
+```
+
+check:
+
+```js
+console.log(response);
+console.log(response?.data);
+console.log(response?.data?.user);
+console.log(response?.data?.user?.profile);
+console.log(response?.data?.user?.profile?.name);
+```
+
+This identifies where the chain becomes nullish.
+
+---
+
+# Debugging Strategy
+
+When optional chaining produces unexpected `undefined`:
+
+```text
+1. Identify the entire chain.
+2. Break it into smaller expressions.
+3. Inspect each intermediate value.
+4. Determine whether null/undefined is expected.
+5. If expected, provide an appropriate fallback.
+6. If unexpected, validate or throw an error.
+7. Avoid adding more ?. blindly.
+```
+
+---
+
+# Production Checklist
+
+Before using optional chaining, ask:
+
+```text
+1. Can this value legitimately be absent?
+
+2. Is null expected?
+
+3. Is undefined expected?
+
+4. Would undefined be meaningful to the caller?
+
+5. Should a default be provided?
+
+6. Should the operation throw instead?
+
+7. Is this external data?
+
+8. Is the value required by the domain?
+
+9. Am I hiding a programming mistake?
+
+10. Is the chain readable?
+
+11. Should I normalize the data first?
+
+12. Should I validate the data first?
+
+13. Would TypeScript help communicate the optionality?
+
+14. Does the expression contain a side effect?
+
+15. Is the optional call protecting the correct value?
+
+16. Have I accidentally ended the chain with parentheses?
+
+17. Am I confusing ?. with ?? or ||?
+
+18. Am I assuming optional chaining performs error handling?
+
+19. Does the surrounding application need an array/object fallback?
+
+20. Is the resulting code easier to understand?
+```
+
+---
+
+# Final Challenge
+
+Build a **Robust User Dashboard Data Layer**.
+
+The dashboard receives API responses that can have any of these forms:
+
+```js
+{
+  data: {
+    user: {
+      profile: {
+        name: "Anurag",
+        address: {
+          city: "Prayagraj"
+        }
+      }
+    }
+  }
+}
+```
+
+or:
+
+```js
+{
+  data: {
+    user: {}
+  }
+}
+```
+
+or:
+
+```js
+{
+  data: null
+}
+```
+
+or:
+
+```js
+{}
+```
+
+or:
+
+```js
+null
+```
+
+Create:
+
+```js
+function normalizeDashboardData(
+  response
+) {
+  // ...
+}
+```
+
+It must return:
+
+```js
+{
+  name: string,
+  city: string,
+  avatar: string,
+  notifications: number,
+  isPremium: boolean
+}
+```
+
+Use appropriate combinations of:
+
+```text
+?.
+??
+Array access
+Explicit validation
+Normalization
+```
+
+Then extend the project to include:
+
+```text
+1. Optional callback support.
+2. Optional DOM elements.
+3. Optional feature flags.
+4. Error message extraction.
+5. API failure handling.
+6. Required authentication validation.
+7. Required configuration validation.
+```
+
+The final implementation should demonstrate that you understand not only **how** optional chaining works, but also **when not to use it**.
+
+---
+
+# Final Summary
+
+Optional chaining uses:
+
+```js
+?.
+```
+
+to safely access a property, element, or callable value when the relevant value may be:
+
+```js
+null
+```
+
+or:
+
+```js
+undefined
+```
+
+Basic property access:
+
+```js
+user?.name
+```
+
+Nested access:
+
+```js
+user?.profile?.name
+```
+
+Array access:
+
+```js
+users?.[0]
+```
+
+Computed property access:
+
+```js
+user?.[key]
+```
+
+Optional function call:
+
+```js
+callback?.()
+```
+
+Optional method:
+
+```js
+user?.login?.()
+```
+
+Default value:
+
+```js
+user?.profile?.name
+  ?? "Guest"
+```
+
+The most important distinction is:
+
+```text
+?. → safely handles null/undefined access
+?? → provides a fallback for null/undefined
+|| → provides a fallback for any falsy value
+```
+
+Remember:
+
+```js
+0
+false
+""
+```
+
+are not nullish.
+
+Also remember:
+
+```js
+user?.profile
+```
+
+does not validate that `profile` has the correct type.
+
+It does not:
+
+```text
+Catch exceptions
+Catch Promise rejections
+Validate API schemas
+Provide security
+Guarantee required data
+```
+
+Use optional chaining at appropriate boundaries, especially with:
+
+```text
+API responses
+Optional configuration
+Optional UI elements
+Optional callbacks
+Partial data
+Third-party results
+```
+
+For required business data, prefer explicit validation.
+
+The professional goal is not:
+
+```text
+Add ?. everywhere.
+```
+
+The goal is:
+
+```text
+Represent genuine optionality clearly.
+Handle expected absence safely.
+Normalize external data.
+Validate required invariants.
+Avoid hiding real bugs.
+Keep the code readable.
+```
+
+Optional chaining is therefore not merely a shorter syntax for defensive programming.
+
+It is a tool for expressing **intentional uncertainty in JavaScript code**.

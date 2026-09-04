@@ -1,0 +1,6023 @@
+---
+title: "JavaScript Nullish Coalescing"
+description: "Learn JavaScript nullish coalescing from absolute beginner to advanced level, including ??, null and undefined, fallback values, comparison with ||, interaction with optional chaining, operator restrictions, assignment with ??=, practical applications, debugging, quizzes, output prediction, and full-stack patterns."
+---
+
+# JavaScript Nullish Coalescing
+
+Modern applications constantly work with values that may be missing.
+
+For example:
+
+```js
+const username = user.name;
+```
+
+What happens if:
+
+```js
+user.name
+```
+
+is:
+
+```js
+undefined
+```
+
+You may want to provide a default value:
+
+```js
+const username =
+  user.name ?? "Guest";
+```
+
+This uses the **nullish coalescing operator**:
+
+```js
+??
+```
+
+The operator provides the value on the right only when the value on the left is:
+
+```text
+null
+```
+
+or:
+
+```text
+undefined
+```
+
+This is different from:
+
+```js
+||
+```
+
+because `||` treats many other values as missing, including:
+
+```text
+0
+false
+""
+NaN
+```
+
+Understanding this difference is essential for writing reliable JavaScript.
+
+---
+
+# Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain nullish coalescing.
+- Use the `??` operator correctly.
+- Understand nullish values.
+- Distinguish `null` from `undefined`.
+- Compare `??` with `||`.
+- Preserve valid falsy values.
+- Use `??` with optional chaining.
+- Understand short-circuit evaluation.
+- Understand operator precedence.
+- Understand why `??` cannot be mixed directly with `&&` or `||` without grouping.
+- Use the nullish assignment operator `??=`.
+- Understand the difference between `??` and ternary expressions.
+- Use `??` with API responses.
+- Use `??` with configuration.
+- Use `??` with form data.
+- Use `??` with database results.
+- Use `??` with arrays and objects.
+- Avoid masking required-data errors.
+- Debug incorrect fallback logic.
+- Design robust normalization functions.
+- Apply nullish coalescing in full-stack JavaScript applications.
+
+---
+
+# 1. What Is Nullish Coalescing?
+
+Nullish coalescing is an operator that selects a fallback value when the left-hand value is:
+
+```js
+null
+```
+
+or:
+
+```js
+undefined
+```
+
+Syntax:
+
+```js
+left ?? right
+```
+
+Meaning:
+
+```text
+If left is not null or undefined:
+    use left
+Otherwise:
+    use right
+```
+
+---
+
+# 2. Basic Example
+
+```js
+const username =
+  undefined ?? "Guest";
+
+console.log(username);
+```
+
+Output:
+
+```text
+Guest
+```
+
+Because the left side is:
+
+```js
+undefined
+```
+
+---
+
+# 3. `null` Example
+
+```js
+const username =
+  null ?? "Guest";
+
+console.log(username);
+```
+
+Output:
+
+```text
+Guest
+```
+
+Because:
+
+```js
+null
+```
+
+is nullish.
+
+---
+
+# 4. Normal Value
+
+```js
+const username =
+  "Anurag" ?? "Guest";
+
+console.log(username);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+The right side is not used.
+
+---
+
+# 5. The Core Rule
+
+Remember:
+
+```js
+value ?? fallback
+```
+
+uses:
+
+```text
+fallback
+```
+
+only when:
+
+```js
+value === null
+```
+
+or:
+
+```js
+value === undefined
+```
+
+Conceptually:
+
+```js
+value !== null &&
+value !== undefined
+  ? value
+  : fallback;
+```
+
+This is a conceptual explanation of the behavior, not a recommendation to replace every `??` with a ternary.
+
+---
+
+# 6. Nullish Values
+
+There are exactly two nullish values in JavaScript:
+
+```js
+null
+undefined
+```
+
+They are different values, but both are treated as nullish by `??`.
+
+---
+
+# 7. `null`
+
+`null` usually represents an intentional absence of a value.
+
+Example:
+
+```js
+let selectedUser = null;
+```
+
+This can communicate:
+
+```text
+There is currently no selected user.
+```
+
+Then:
+
+```js
+const user =
+  selectedUser ?? "Guest";
+```
+
+returns:
+
+```text
+Guest
+```
+
+---
+
+# 8. `undefined`
+
+`undefined` commonly represents:
+
+```text
+A missing property
+An uninitialized variable
+A function with no return value
+A missing argument
+An absent array element
+```
+
+Example:
+
+```js
+let username;
+
+console.log(
+  username ?? "Guest"
+);
+```
+
+Output:
+
+```text
+Guest
+```
+
+---
+
+# 9. Empty String Is Not Nullish
+
+This is one of the most important concepts.
+
+```js
+const value = "";
+
+console.log(
+  value ?? "Default"
+);
+```
+
+Output:
+
+```text
+""
+```
+
+The empty string is falsy, but it is not nullish.
+
+---
+
+# 10. Zero Is Not Nullish
+
+```js
+const count = 0;
+
+console.log(
+  count ?? 100
+);
+```
+
+Output:
+
+```text
+0
+```
+
+This is often exactly what you want.
+
+For example:
+
+```js
+const quantity =
+  cartItem.quantity ?? 1;
+```
+
+If quantity is legitimately:
+
+```text
+0
+```
+
+it should not automatically become:
+
+```text
+1
+```
+
+---
+
+# 11. False Is Not Nullish
+
+```js
+const enabled = false;
+
+console.log(
+  enabled ?? true
+);
+```
+
+Output:
+
+```text
+false
+```
+
+The user intentionally disabled the feature.
+
+`??` preserves that decision.
+
+---
+
+# 12. `NaN` Is Not Nullish
+
+```js
+const value = NaN;
+
+console.log(
+  value ?? 100
+);
+```
+
+Output:
+
+```text
+NaN
+```
+
+`NaN` is not nullish.
+
+If `NaN` should be treated as invalid, validate it separately.
+
+---
+
+# 13. Comparison With `||`
+
+Consider:
+
+```js
+const count = 0;
+
+console.log(
+  count || 10
+);
+```
+
+Output:
+
+```text
+10
+```
+
+Why?
+
+Because:
+
+```js
+0
+```
+
+is falsy.
+
+Now:
+
+```js
+console.log(
+  count ?? 10
+);
+```
+
+Output:
+
+```text
+0
+```
+
+Because `0` is not nullish.
+
+---
+
+# 14. Falsy Values
+
+JavaScript has several commonly encountered falsy values:
+
+```text
+false
+0
+-0
+0n
+""
+null
+undefined
+NaN
+```
+
+`||` treats falsy values as a reason to use the right side.
+
+`??` treats only:
+
+```text
+null
+undefined
+```
+
+as a reason to use the right side.
+
+---
+
+# 15. Comparison Table
+
+| Value | `value || "fallback"` | `value ?? "fallback"` |
+|---|---|---|
+| `null` | `"fallback"` | `"fallback"` |
+| `undefined` | `"fallback"` | `"fallback"` |
+| `false` | `"fallback"` | `false` |
+| `0` | `"fallback"` | `0` |
+| `""` | `"fallback"` | `""` |
+| `NaN` | `"fallback"` | `NaN` |
+| `"hello"` | `"hello"` | `"hello"` |
+| `42` | `42` | `42` |
+
+This table is worth memorizing.
+
+---
+
+# 16. Why `??` Was Introduced
+
+Before `??`, developers frequently used:
+
+```js
+const value =
+  input || defaultValue;
+```
+
+But this can be wrong when:
+
+```text
+0
+false
+""
+```
+
+are legitimate values.
+
+Example:
+
+```js
+const timeout =
+  userTimeout || 5000;
+```
+
+If:
+
+```js
+userTimeout = 0;
+```
+
+the fallback becomes:
+
+```text
+5000
+```
+
+Maybe that is not what the developer intended.
+
+With:
+
+```js
+const timeout =
+  userTimeout ?? 5000;
+```
+
+zero is preserved.
+
+---
+
+# 17. Configuration Example
+
+```js
+const config = {
+  retries: 0
+};
+
+const retries =
+  config.retries ?? 3;
+
+console.log(retries);
+```
+
+Output:
+
+```text
+0
+```
+
+If the application allows zero retries, this is correct.
+
+---
+
+# 18. Boolean Configuration
+
+```js
+const config = {
+  analytics: false
+};
+
+const analytics =
+  config.analytics ?? true;
+
+console.log(analytics);
+```
+
+Output:
+
+```text
+false
+```
+
+This respects the explicit configuration.
+
+---
+
+# 19. Empty String Configuration
+
+```js
+const config = {
+  prefix: ""
+};
+
+const prefix =
+  config.prefix ?? "APP";
+```
+
+Result:
+
+```text
+""
+```
+
+If an empty prefix should instead mean "not configured", use explicit validation or a different fallback condition.
+
+---
+
+# 20. Object Property Example
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+const name =
+  user.name ?? "Guest";
+```
+
+Result:
+
+```text
+Anurag
+```
+
+---
+
+# 21. Missing Object Property
+
+```js
+const user = {};
+
+const name =
+  user.name ?? "Guest";
+```
+
+Result:
+
+```text
+Guest
+```
+
+Because:
+
+```js
+user.name
+```
+
+is `undefined`.
+
+---
+
+# 22. Explicit `undefined`
+
+```js
+const user = {
+  name: undefined
+};
+
+const name =
+  user.name ?? "Guest";
+```
+
+Result:
+
+```text
+Guest
+```
+
+Both missing and explicitly undefined properties trigger the fallback.
+
+---
+
+# 23. Explicit `null`
+
+```js
+const user = {
+  name: null
+};
+
+const name =
+  user.name ?? "Guest";
+```
+
+Result:
+
+```text
+Guest
+```
+
+---
+
+# 24. Empty String Property
+
+```js
+const user = {
+  name: ""
+};
+
+const name =
+  user.name ?? "Guest";
+```
+
+Result:
+
+```text
+""
+```
+
+This is a major difference from:
+
+```js
+user.name || "Guest"
+```
+
+---
+
+# 25. Array Example
+
+```js
+const values = [
+  0,
+  null,
+  undefined,
+  5
+];
+
+console.log(
+  values[0] ?? 100
+);
+
+console.log(
+  values[1] ?? 100
+);
+
+console.log(
+  values[2] ?? 100
+);
+
+console.log(
+  values[3] ?? 100
+);
+```
+
+Output:
+
+```text
+0
+100
+100
+5
+```
+
+---
+
+# 26. Missing Array Element
+
+```js
+const values = [
+  "A"
+];
+
+console.log(
+  values[10] ?? "Not found"
+);
+```
+
+Output:
+
+```text
+Not found
+```
+
+An out-of-range array access returns:
+
+```js
+undefined
+```
+
+which triggers `??`.
+
+---
+
+# 27. Array With Empty String
+
+```js
+const values = [
+  ""
+];
+
+console.log(
+  values[0] ?? "Default"
+);
+```
+
+Output:
+
+```text
+""
+```
+
+---
+
+# 28. Array With Zero
+
+```js
+const values = [
+  0
+];
+
+console.log(
+  values[0] ?? 100
+);
+```
+
+Output:
+
+```text
+0
+```
+
+---
+
+# 29. Function Return Value
+
+```js
+function getName() {
+  return undefined;
+}
+
+const name =
+  getName() ?? "Guest";
+
+console.log(name);
+```
+
+Output:
+
+```text
+Guest
+```
+
+---
+
+# 30. Function Returning Null
+
+```js
+function getUser() {
+  return null;
+}
+
+const user =
+  getUser() ?? {};
+
+console.log(user);
+```
+
+Output:
+
+```text
+{}
+```
+
+---
+
+# 31. Function Returning Zero
+
+```js
+function getCount() {
+  return 0;
+}
+
+const count =
+  getCount() ?? 10;
+
+console.log(count);
+```
+
+Output:
+
+```text
+0
+```
+
+---
+
+# 32. Function Returning False
+
+```js
+function isEnabled() {
+  return false;
+}
+
+const enabled =
+  isEnabled() ?? true;
+
+console.log(enabled);
+```
+
+Output:
+
+```text
+false
+```
+
+---
+
+# 33. Function Returning Empty String
+
+```js
+function getLabel() {
+  return "";
+}
+
+const label =
+  getLabel() ?? "Default";
+
+console.log(label);
+```
+
+Output:
+
+```text
+""
+```
+
+---
+
+# 34. Short-Circuit Evaluation
+
+`??` is a short-circuiting operator.
+
+Consider:
+
+```js
+const value =
+  "Hello" ?? getFallback();
+```
+
+Since the left side is not nullish:
+
+```js
+getFallback()
+```
+
+does not need to execute.
+
+---
+
+# 35. Demonstrating Short-Circuiting
+
+```js
+function fallback() {
+  console.log(
+    "Fallback executed"
+  );
+
+  return "Default";
+}
+
+const value =
+  "Hello" ?? fallback();
+
+console.log(value);
+```
+
+Output:
+
+```text
+Hello
+```
+
+The fallback function is not called.
+
+---
+
+# 36. When the Fallback Executes
+
+```js
+function fallback() {
+  console.log(
+    "Fallback executed"
+  );
+
+  return "Default";
+}
+
+const value =
+  null ?? fallback();
+
+console.log(value);
+```
+
+Output:
+
+```text
+Fallback executed
+Default
+```
+
+The right side is evaluated because the left side is nullish.
+
+---
+
+# 37. Short-Circuiting Matters
+
+The right side of:
+
+```js
+left ?? right
+```
+
+is evaluated only when:
+
+```js
+left
+```
+
+is nullish.
+
+This can improve performance and avoid unnecessary work.
+
+But do not rely on side effects in fallback expressions unless that behavior is intentional and clear.
+
+---
+
+# 38. Optional Chaining + Nullish Coalescing
+
+One of the most useful combinations is:
+
+```js
+user?.profile?.name
+  ?? "Guest";
+```
+
+This means:
+
+```text
+Safely access the nested value.
+If the result is null or undefined,
+use Guest.
+```
+
+---
+
+# 39. API Example
+
+```js
+const response = {
+  data: {
+    user: {
+      name: "Anurag"
+    }
+  }
+};
+
+const name =
+  response?.data?.user?.name
+  ?? "Guest";
+```
+
+Result:
+
+```text
+Anurag
+```
+
+---
+
+# 40. Missing API Field
+
+```js
+const response = {
+  data: {
+    user: {}
+  }
+};
+
+const name =
+  response?.data?.user?.name
+  ?? "Guest";
+```
+
+Result:
+
+```text
+Guest
+```
+
+---
+
+# 41. Null API Response
+
+```js
+const response = null;
+
+const name =
+  response?.data?.user?.name
+  ?? "Guest";
+```
+
+Result:
+
+```text
+Guest
+```
+
+This combines:
+
+```text
+Optional chaining
+Nullish coalescing
+```
+
+---
+
+# 42. Preserving Zero From an API
+
+Suppose:
+
+```js
+const response = {
+  data: {
+    cart: {
+      itemCount: 0
+    }
+  }
+};
+```
+
+Use:
+
+```js
+const count =
+  response?.data?.cart?.itemCount
+  ?? 10;
+```
+
+Result:
+
+```text
+0
+```
+
+Using:
+
+```js
+||
+```
+
+would produce:
+
+```text
+10
+```
+
+---
+
+# 43. Preserving False From an API
+
+```js
+const response = {
+  data: {
+    user: {
+      isVerified: false
+    }
+  }
+};
+
+const verified =
+  response?.data?.user?.isVerified
+  ?? true;
+```
+
+Result:
+
+```text
+false
+```
+
+---
+
+# 44. Preserving Empty String From an API
+
+```js
+const response = {
+  data: {
+    user: {
+      nickname: ""
+    }
+  }
+};
+
+const nickname =
+  response?.data?.user?.nickname
+  ?? "Anonymous";
+```
+
+Result:
+
+```text
+""
+```
+
+---
+
+# 45. When Empty String Should Be Replaced
+
+If the application wants an empty string to count as missing, `??` is not enough.
+
+Use explicit logic:
+
+```js
+const nickname =
+  response?.data?.user?.nickname;
+
+const displayName =
+  nickname === ""
+    ? "Anonymous"
+    : nickname ?? "Anonymous";
+```
+
+Or, if treating all falsy values as missing is genuinely intended:
+
+```js
+const displayName =
+  response?.data?.user?.nickname
+  || "Anonymous";
+```
+
+Choose based on requirements, not habit.
+
+---
+
+# 46. `??` With Strings
+
+```js
+const firstName = null;
+const lastName = "Pandit";
+
+const name =
+  firstName ?? lastName;
+
+console.log(name);
+```
+
+Output:
+
+```text
+Pandit
+```
+
+---
+
+# 47. Multiple Nullish Fallbacks
+
+You can chain:
+
+```js
+const name =
+  primaryName
+  ?? secondaryName
+  ?? defaultName;
+```
+
+The first non-nullish value wins.
+
+---
+
+# 48. Example
+
+```js
+const primaryName = null;
+const secondaryName = undefined;
+const defaultName = "Guest";
+
+const name =
+  primaryName
+  ?? secondaryName
+  ?? defaultName;
+
+console.log(name);
+```
+
+Output:
+
+```text
+Guest
+```
+
+---
+
+# 49. Multiple Fallback Sources
+
+A practical pattern:
+
+```js
+const language =
+  user?.language
+  ?? profile?.language
+  ?? settings?.language
+  ?? "en";
+```
+
+This says:
+
+```text
+Use user language if available.
+Otherwise profile language.
+Otherwise settings language.
+Otherwise English.
+```
+
+---
+
+# 50. Fallback Chains
+
+Fallback chains can be useful, but keep them readable.
+
+This:
+
+```js
+const value =
+  a ?? b ?? c ?? d ?? e;
+```
+
+may be fine.
+
+A chain with complex expressions may be harder to understand:
+
+```js
+const value =
+  getA()?.x?.y
+  ?? getB()?.data?.result
+  ?? transform(
+    getC()
+  )
+  ?? getD();
+```
+
+Consider breaking complicated logic into named steps.
+
+---
+
+# 51. `??` and Ternary
+
+You can express simple nullish fallback with:
+
+```js
+value ?? fallback
+```
+
+rather than:
+
+```js
+value == null
+  ? fallback
+  : value
+```
+
+The `??` operator is clearer when the intent is specifically nullish fallback.
+
+---
+
+# 52. Why `== null` Is Sometimes Seen
+
+You may encounter:
+
+```js
+if (value == null) {
+  // null or undefined
+}
+```
+
+The loose equality comparison:
+
+```js
+value == null
+```
+
+matches both:
+
+```js
+null
+undefined
+```
+
+in JavaScript.
+
+However, many codebases prefer explicit comparisons or `??` for clarity.
+
+Do not blindly copy unfamiliar style without understanding it.
+
+---
+
+# 53. `??` Does Not Treat All Missing-Like Values the Same
+
+Suppose:
+
+```js
+const value = "";
+```
+
+Then:
+
+```js
+value ?? "Default"
+```
+
+returns:
+
+```text
+""
+```
+
+If your business rule says:
+
+```text
+empty string means missing
+```
+
+you need a different condition.
+
+The operator follows JavaScript's nullish definition, not your application's semantic definition of "missing."
+
+---
+
+# 54. Operator Precedence
+
+Nullish coalescing has its own precedence rules.
+
+One especially important restriction is that you cannot directly mix:
+
+```js
+??
+```
+
+with:
+
+```js
+||
+```
+
+or:
+
+```js
+&&
+```
+
+without parentheses.
+
+For example, this is invalid:
+
+```js
+a ?? b || c
+```
+
+You must write:
+
+```js
+(a ?? b) || c
+```
+
+or:
+
+```js
+a ?? (b || c)
+```
+
+depending on the intended logic.
+
+---
+
+# 55. Why the Restriction Exists
+
+The restriction prevents confusing expressions where developers may disagree about the intended grouping.
+
+Instead of relying on implicit interpretation, JavaScript requires explicit parentheses when mixing:
+
+```text
+??
+&&
+||
+```
+
+This makes the intended evaluation order visible.
+
+---
+
+# 56. Valid Grouping
+
+```js
+const result =
+  (a ?? b) || c;
+```
+
+Or:
+
+```js
+const result =
+  a ?? (b || c);
+```
+
+These can produce different results.
+
+---
+
+# 57. Another Example
+
+Invalid:
+
+```js
+const result =
+  a || b ?? c;
+```
+
+Valid:
+
+```js
+const result =
+  (a || b) ?? c;
+```
+
+or:
+
+```js
+const result =
+  a || (b ?? c);
+```
+
+Choose according to the desired semantics.
+
+---
+
+# 58. `??` and Comparison Operators
+
+You can use comparisons around a nullish expression:
+
+```js
+const age =
+  user?.age ?? 0;
+
+if (age >= 18) {
+  console.log(
+    "Adult"
+  );
+}
+```
+
+This can be clearer than repeating the chain.
+
+---
+
+# 59. `??` and Arithmetic
+
+Be careful with arithmetic.
+
+```js
+const quantity =
+  cart?.quantity ?? 0;
+
+const total =
+  quantity * price;
+```
+
+This is preferable to:
+
+```js
+const total =
+  cart?.quantity * price
+  ?? 0;
+```
+
+The second expression may not do what you intend because arithmetic occurs before the nullish fallback.
+
+Normalize values before performing business calculations.
+
+---
+
+# 60. Example With Price
+
+```js
+const product = {
+  price: null
+};
+
+const price =
+  product?.price ?? 0;
+
+const total =
+  price * 2;
+
+console.log(total);
+```
+
+Output:
+
+```text
+0
+```
+
+---
+
+# 61. Do Not Confuse `??` With Mathematical Logic
+
+This:
+
+```js
+price ?? 0
+```
+
+does not mean:
+
+```text
+price is numerically invalid
+```
+
+It means:
+
+```text
+price is null or undefined
+```
+
+A value such as:
+
+```js
+NaN
+```
+
+is not replaced.
+
+If numerical validity matters, validate separately.
+
+---
+
+# 62. `??` and `NaN`
+
+```js
+const price = NaN;
+
+const result =
+  price ?? 100;
+
+console.log(result);
+```
+
+Output:
+
+```text
+NaN
+```
+
+If you need:
+
+```text
+NaN → fallback
+```
+
+use an explicit check:
+
+```js
+const result =
+  Number.isNaN(price)
+    ? 100
+    : price;
+```
+
+---
+
+# 63. `??` and Infinity
+
+```js
+const value =
+  Infinity ?? 100;
+
+console.log(value);
+```
+
+Output:
+
+```text
+Infinity
+```
+
+Infinity is not nullish.
+
+---
+
+# 64. `??` and BigInt
+
+```js
+const value =
+  0n ?? 10n;
+
+console.log(value);
+```
+
+Output:
+
+```text
+0n
+```
+
+The BigInt zero is not nullish.
+
+---
+
+# 65. `??` With Objects
+
+Objects are not nullish unless the value itself is:
+
+```js
+null
+```
+
+or:
+
+```js
+undefined
+```
+
+Example:
+
+```js
+const user = {};
+
+const result =
+  user ?? {
+    name: "Guest"
+  };
+```
+
+Result:
+
+```js
+{}
+```
+
+An empty object is still a real object.
+
+---
+
+# 66. `??` With Empty Arrays
+
+```js
+const users = [];
+
+const result =
+  users ?? ["Guest"];
+```
+
+Result:
+
+```js
+[]
+```
+
+An empty array is not nullish.
+
+This is different from many beginners' expectations.
+
+---
+
+# 67. Empty Collections
+
+These are all non-nullish:
+
+```js
+{}
+[]
+new Map()
+new Set()
+""
+```
+
+Therefore:
+
+```js
+value ?? fallback
+```
+
+does not replace them.
+
+---
+
+# 68. Normalizing Arrays
+
+Suppose:
+
+```js
+const users =
+  response?.data?.users
+  ?? [];
+```
+
+This is an excellent pattern when the application expects an array.
+
+After this:
+
+```js
+users.map(...)
+users.filter(...)
+users.length
+```
+
+can be used without repeatedly checking the API structure.
+
+---
+
+# 69. Normalizing Objects
+
+Similarly:
+
+```js
+const options =
+  response?.data?.options
+  ?? {};
+```
+
+Then:
+
+```js
+options.theme
+options.timeout
+```
+
+can be accessed normally.
+
+But make sure an empty object is actually an acceptable fallback.
+
+---
+
+# 70. Normalizing Configuration
+
+```js
+function normalizeConfig(config) {
+  return {
+    port:
+      config?.port ?? 3000,
+
+    host:
+      config?.host ?? "localhost",
+
+    retries:
+      config?.retries ?? 3,
+
+    debug:
+      config?.debug ?? false
+  };
+}
+```
+
+This creates stable internal configuration.
+
+---
+
+# 71. Required Configuration
+
+Do not use a default merely because `??` makes it convenient.
+
+For example:
+
+```js
+const databaseUrl =
+  config?.databaseUrl
+  ?? "localhost";
+```
+
+may be dangerous if a production database URL is required.
+
+Instead:
+
+```js
+const databaseUrl =
+  config?.databaseUrl;
+
+if (databaseUrl == null) {
+  throw new Error(
+    "DATABASE_URL is required"
+  );
+}
+```
+
+The important question is:
+
+```text
+Is the value optional or required?
+```
+
+---
+
+# 72. Optional vs Required Data
+
+Use:
+
+```js
+value ?? fallback
+```
+
+when:
+
+```text
+Missing data is expected.
+A fallback is valid.
+The fallback does not hide an error.
+```
+
+Use explicit validation when:
+
+```text
+The value is mandatory.
+Missing data indicates corruption.
+A fallback could cause incorrect behavior.
+Security depends on the value.
+```
+
+---
+
+# 73. Form Data
+
+Suppose:
+
+```js
+const form = {
+  age: 0
+};
+
+const age =
+  form.age ?? 18;
+```
+
+Result:
+
+```text
+0
+```
+
+This preserves a supplied zero.
+
+---
+
+# 74. Query Parameters
+
+Suppose a request contains:
+
+```js
+const page =
+  req.query.page ?? 1;
+```
+
+If `page` is missing:
+
+```text
+1
+```
+
+is used.
+
+However, query parameters are often strings.
+
+So:
+
+```js
+req.query.page
+```
+
+may be:
+
+```text
+"0"
+```
+
+You still need parsing and validation.
+
+---
+
+# 75. Query Parameter Normalization
+
+A stronger pattern:
+
+```js
+const rawPage =
+  req.query?.page;
+
+const page =
+  rawPage == null
+    ? 1
+    : Number(rawPage);
+```
+
+Then validate:
+
+```js
+if (
+  !Number.isInteger(page) ||
+  page < 1
+) {
+  throw new Error(
+    "Invalid page"
+  );
+}
+```
+
+`??` does not perform type conversion or validation.
+
+---
+
+# 76. Environment Variables
+
+Environment variables are commonly strings.
+
+Suppose:
+
+```js
+const rawPort =
+  process.env.PORT;
+```
+
+You might use:
+
+```js
+const port =
+  rawPort ?? "3000";
+```
+
+Then convert:
+
+```js
+const numericPort =
+  Number(port);
+```
+
+And validate the result.
+
+---
+
+# 77. Empty Environment Variables
+
+Be careful:
+
+```js
+process.env.PORT
+```
+
+may contain:
+
+```text
+""
+```
+
+An empty string is not nullish.
+
+Therefore:
+
+```js
+process.env.PORT ?? "3000"
+```
+
+does not replace an empty string.
+
+If an empty string is invalid, validate it explicitly.
+
+---
+
+# 78. Database Results
+
+Suppose:
+
+```js
+const user =
+  await findUser(id);
+```
+
+If the database layer returns:
+
+```js
+null
+```
+
+you can write:
+
+```js
+const name =
+  user?.name
+  ?? "Unknown";
+```
+
+But if the user must exist:
+
+```js
+if (user == null) {
+  throw new Error(
+    "User not found"
+  );
+}
+```
+
+Then use:
+
+```js
+user.name
+```
+
+This makes domain requirements explicit.
+
+---
+
+# 79. API Response Normalization
+
+A practical function:
+
+```js
+function normalizeUser(response) {
+  return {
+    name:
+      response?.data?.user?.name
+      ?? "Unknown",
+
+    age:
+      response?.data?.user?.age
+      ?? 0,
+
+    city:
+      response?.data?.user?.address?.city
+      ?? "Unknown",
+
+    tags:
+      response?.data?.user?.tags
+      ?? []
+  };
+}
+```
+
+This creates a predictable internal shape.
+
+---
+
+# 80. Why Normalization Helps
+
+Without normalization:
+
+```js
+user?.profile?.settings?.theme
+user?.profile?.settings?.language
+user?.profile?.settings?.timezone
+```
+
+may appear everywhere.
+
+With normalization:
+
+```js
+const settings =
+  normalizeSettings(
+    response
+  );
+```
+
+the rest of the application can rely on:
+
+```js
+settings.theme
+settings.language
+settings.timezone
+```
+
+when those defaults are guaranteed.
+
+---
+
+# 81. `??` and Functions
+
+Suppose:
+
+```js
+function getLimit() {
+  return undefined;
+}
+```
+
+Use:
+
+```js
+const limit =
+  getLimit() ?? 50;
+```
+
+Result:
+
+```text
+50
+```
+
+---
+
+# 82. Function That Returns False
+
+```js
+function isAdmin() {
+  return false;
+}
+
+const admin =
+  isAdmin() ?? false;
+```
+
+Result:
+
+```text
+false
+```
+
+No fallback replacement occurs.
+
+---
+
+# 83. Function That Returns Empty Array
+
+```js
+function getUsers() {
+  return [];
+}
+
+const users =
+  getUsers() ?? ["Guest"];
+```
+
+Result:
+
+```js
+[]
+```
+
+The empty array is considered a real value.
+
+---
+
+# 84. Function That Returns Null
+
+```js
+function getUsers() {
+  return null;
+}
+
+const users =
+  getUsers() ?? [];
+```
+
+Result:
+
+```js
+[]
+```
+
+---
+
+# 85. `??` With Promises
+
+Suppose:
+
+```js
+const result =
+  await getUser();
+
+const name =
+  result?.name ?? "Guest";
+```
+
+This is appropriate if the awaited result may be nullish.
+
+But:
+
+```js
+getUser() ?? fallback
+```
+
+does not wait for the Promise.
+
+A Promise object itself is not nullish simply because it may later reject.
+
+---
+
+# 86. Promise Rejection
+
+This:
+
+```js
+const user =
+  await getUser();
+```
+
+can throw/reject.
+
+`??` does not catch that.
+
+You may need:
+
+```js
+try {
+  const user =
+    await getUser();
+
+  const name =
+    user?.name
+    ?? "Guest";
+} catch (error) {
+  console.error(error);
+}
+```
+
+---
+
+# 87. `??` Is Not Error Handling
+
+Nullish coalescing does not catch:
+
+```text
+TypeError
+SyntaxError
+Network errors
+Promise rejections
+Database exceptions
+JSON parsing errors
+```
+
+It only chooses between values according to nullish semantics.
+
+---
+
+# 88. `??` Is Not Validation
+
+This:
+
+```js
+const age =
+  user?.age ?? 18;
+```
+
+does not guarantee that:
+
+```js
+age
+```
+
+is a valid age.
+
+The API could return:
+
+```js
+{
+  age: "banana"
+}
+```
+
+Then:
+
+```js
+age
+```
+
+becomes:
+
+```text
+banana
+```
+
+because the value is not nullish.
+
+Validation is separate.
+
+---
+
+# 89. `??` Is Not Type Conversion
+
+This:
+
+```js
+const page =
+  query.page ?? 1;
+```
+
+does not convert:
+
+```text
+"5"
+```
+
+to:
+
+```text
+5
+```
+
+You still need:
+
+```js
+Number(query.page)
+```
+
+when appropriate.
+
+---
+
+# 90. `??` and TypeScript
+
+TypeScript understands nullish coalescing.
+
+For example:
+
+```ts
+let name:
+  string | undefined;
+
+const displayName =
+  name ?? "Guest";
+```
+
+After the expression, TypeScript can infer a non-nullish result according to the types involved.
+
+This can make code easier to reason about.
+
+---
+
+# 91. TypeScript Does Not Validate Runtime Data
+
+Even if TypeScript says:
+
+```ts
+age: number
+```
+
+external JSON may contain:
+
+```json
+{
+  "age": "not a number"
+}
+```
+
+Runtime validation is still needed at untrusted boundaries.
+
+`??` does not solve this problem.
+
+---
+
+# 92. Nullish Assignment Operator
+
+JavaScript also provides:
+
+```js
+??=
+```
+
+This is the **nullish assignment operator**.
+
+Example:
+
+```js
+let username;
+
+username ??= "Guest";
+
+console.log(username);
+```
+
+Output:
+
+```text
+Guest
+```
+
+---
+
+# 93. Basic `??=` Meaning
+
+Conceptually:
+
+```js
+value ??= fallback;
+```
+
+means:
+
+```text
+Assign fallback only if value is nullish.
+```
+
+It is useful when you want to mutate the existing variable or property.
+
+---
+
+# 94. `??=` With Existing Value
+
+```js
+let username =
+  "Anurag";
+
+username ??= "Guest";
+
+console.log(username);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+The existing value is preserved.
+
+---
+
+# 95. `??=` With Zero
+
+```js
+let count = 0;
+
+count ??= 10;
+
+console.log(count);
+```
+
+Output:
+
+```text
+0
+```
+
+Zero is not nullish.
+
+---
+
+# 96. `??=` With False
+
+```js
+let enabled = false;
+
+enabled ??= true;
+
+console.log(enabled);
+```
+
+Output:
+
+```text
+false
+```
+
+---
+
+# 97. `??=` With Empty String
+
+```js
+let label = "";
+
+label ??= "Default";
+
+console.log(label);
+```
+
+Output:
+
+```text
+""
+```
+
+---
+
+# 98. `??=` With Null
+
+```js
+let value = null;
+
+value ??= 100;
+
+console.log(value);
+```
+
+Output:
+
+```text
+100
+```
+
+---
+
+# 99. `??=` With Object Properties
+
+```js
+const user = {};
+
+user.name ??= "Guest";
+
+console.log(user.name);
+```
+
+Output:
+
+```text
+Guest
+```
+
+---
+
+# 100. Existing Object Property
+
+```js
+const user = {
+  name: "Anurag"
+};
+
+user.name ??= "Guest";
+
+console.log(user.name);
+```
+
+Output:
+
+```text
+Anurag
+```
+
+---
+
+# 101. `??=` vs `||=`
+
+Compare:
+
+```js
+let count = 0;
+
+count ||= 10;
+```
+
+Result:
+
+```text
+10
+```
+
+But:
+
+```js
+let count = 0;
+
+count ??= 10;
+```
+
+Result:
+
+```text
+0
+```
+
+The same falsy/nullish distinction applies.
+
+---
+
+# 102. `??=` vs `=`
+
+Normal assignment:
+
+```js
+value = fallback;
+```
+
+always assigns.
+
+Nullish assignment:
+
+```js
+value ??= fallback;
+```
+
+assigns only when the current value is nullish.
+
+---
+
+# 103. `??=` With Nested Objects
+
+Suppose:
+
+```js
+const config = {
+  server: {}
+};
+
+config.server.port ??= 3000;
+```
+
+Result:
+
+```js
+{
+  server: {
+    port: 3000
+  }
+}
+```
+
+But if `server` itself might be nullish:
+
+```js
+config.server?.port ??= 3000;
+```
+
+is not a valid general solution because optional chaining cannot be used as the assignment target.
+
+Instead:
+
+```js
+config.server ??= {};
+
+config.server.port ??= 3000;
+```
+
+This is a useful pattern.
+
+---
+
+# 104. Building Defaults With `??=`
+
+```js
+function normalizeConfig(config) {
+  config ??= {};
+
+  config.port ??= 3000;
+  config.host ??= "localhost";
+  config.retries ??= 3;
+  config.debug ??= false;
+
+  return config;
+}
+```
+
+This mutates the supplied object.
+
+If mutation is undesirable, return a new object instead:
+
+```js
+function normalizeConfig(config) {
+  return {
+    port:
+      config?.port ?? 3000,
+
+    host:
+      config?.host ?? "localhost",
+
+    retries:
+      config?.retries ?? 3,
+
+    debug:
+      config?.debug ?? false
+  };
+}
+```
+
+Choose based on your architecture.
+
+---
+
+# 105. Mutation Matters
+
+`??=` changes the target.
+
+Compare:
+
+```js
+const timeout =
+  config.timeout ?? 5000;
+```
+
+with:
+
+```js
+config.timeout ??= 5000;
+```
+
+The first creates a local result.
+
+The second changes:
+
+```js
+config.timeout
+```
+
+Mutation can be useful, but it should be intentional.
+
+---
+
+# 106. Getter and Setter Considerations
+
+When using:
+
+```js
+object.property ??= value;
+```
+
+property access can interact with getters and setters.
+
+Do not assume this is equivalent to blindly reading and assigning without considering accessor behavior.
+
+For ordinary objects, the common use is straightforward, but advanced code should account for property descriptors and side effects.
+
+---
+
+# 107. Short-Circuiting With `??=`
+
+If the property is already non-nullish:
+
+```js
+object.value ??= expensive();
+```
+
+the right side does not need to execute.
+
+This makes `??=` useful for lazy defaults.
+
+---
+
+# 108. Lazy Initialization
+
+Example:
+
+```js
+let cache;
+
+cache ??= createCache();
+```
+
+The cache is created only if:
+
+```js
+cache
+```
+
+is nullish.
+
+This is a common practical pattern.
+
+---
+
+# 109. Lazy Object Property
+
+```js
+const app = {};
+
+app.logger ??=
+  createLogger();
+```
+
+The logger is created only if it has not already been assigned.
+
+---
+
+# 110. Be Careful With Side Effects
+
+Avoid unnecessarily complicated fallback expressions:
+
+```js
+value ??= doSomethingImportant();
+```
+
+if the side effect of `doSomethingImportant()` is not obvious.
+
+Readable code should make the initialization intent clear.
+
+---
+
+# 111. `??` and Parentheses
+
+Use parentheses when they clarify a complex expression.
+
+For example:
+
+```js
+const value =
+  (user?.name ?? "Guest")
+    .trim();
+```
+
+The fallback is selected first, and then:
+
+```js
+trim()
+```
+
+is called.
+
+---
+
+# 112. `??` With Method Calls
+
+Consider:
+
+```js
+const name =
+  user?.name
+  ?? "Guest";
+```
+
+Then:
+
+```js
+name.toUpperCase();
+```
+
+This is safe if the fallback is a string and the API contract guarantees the original value is also a string.
+
+Without such a guarantee:
+
+```js
+user?.name
+```
+
+could contain a non-string value.
+
+Again, `??` does not validate types.
+
+---
+
+# 113. String Normalization
+
+A common pattern:
+
+```js
+const name =
+  (user?.name ?? "Guest")
+    .trim()
+    .toLowerCase();
+```
+
+If `name` is nullish, `"Guest"` is used.
+
+But if:
+
+```js
+name = 42
+```
+
+the code still fails at:
+
+```js
+.trim()
+```
+
+unless the input is validated.
+
+---
+
+# 114. Numeric Normalization
+
+For numeric data:
+
+```js
+const quantity =
+  product?.quantity ?? 0;
+```
+
+Then validate:
+
+```js
+if (
+  !Number.isFinite(quantity) ||
+  quantity < 0
+) {
+  throw new Error(
+    "Invalid quantity"
+  );
+}
+```
+
+This separates:
+
+```text
+defaulting
+```
+
+from:
+
+```text
+validation
+```
+
+---
+
+# 115. Boolean Normalization
+
+```js
+const enabled =
+  settings?.enabled ?? false;
+```
+
+This is appropriate when:
+
+```text
+undefined → false
+null → false
+true → true
+false → false
+```
+
+is the intended behavior.
+
+---
+
+# 116. Boolean Validation
+
+But if the API could return:
+
+```js
+enabled: "yes"
+```
+
+then:
+
+```js
+settings?.enabled ?? false
+```
+
+returns:
+
+```text
+"yes"
+```
+
+because the value is not nullish.
+
+Use:
+
+```js
+typeof settings?.enabled === "boolean"
+```
+
+when the type matters.
+
+---
+
+# 117. Object Fallback
+
+```js
+const profile =
+  user?.profile ?? {};
+```
+
+This can make downstream code simpler:
+
+```js
+profile.name
+profile.city
+```
+
+But if a missing profile should be treated as an error, do not silently create an empty object.
+
+---
+
+# 118. Array Fallback
+
+```js
+const tags =
+  user?.tags ?? [];
+```
+
+Then:
+
+```js
+tags.forEach(
+  tag => console.log(tag)
+);
+```
+
+This is useful when missing tags mean "no tags."
+
+---
+
+# 119. Set Fallback
+
+```js
+const permissions =
+  data?.permissions
+  ?? new Set();
+```
+
+If the data is missing, the application receives an empty set.
+
+But if the expected value must be a Set, validate the type when data is external.
+
+---
+
+# 120. Map Fallback
+
+```js
+const metadata =
+  response?.metadata
+  ?? new Map();
+```
+
+Again, ensure that the API or internal contract really expects a Map.
+
+---
+
+# 121. Class Instance Fallback
+
+```js
+const settings =
+  user?.settings
+  ?? new Settings();
+```
+
+This can be useful when the rest of the application expects class behavior.
+
+However, constructing a new instance may have side effects or cost. Use an appropriate factory/default strategy.
+
+---
+
+# 122. Nullish Coalescing in UI
+
+```js
+const title =
+  product?.title
+  ?? "Untitled Product";
+```
+
+Then:
+
+```js
+heading.textContent =
+  title;
+```
+
+This is a common rendering pattern.
+
+---
+
+# 123. UI Counts
+
+```js
+const unread =
+  notificationData
+    ?.unreadCount
+    ?? 0;
+```
+
+This correctly preserves:
+
+```text
+0
+```
+
+while replacing:
+
+```text
+null
+undefined
+```
+
+with:
+
+```text
+0
+```
+
+---
+
+# 124. UI Boolean State
+
+```js
+const loading =
+  state?.loading
+  ?? false;
+```
+
+This is often preferable to:
+
+```js
+state?.loading || false
+```
+
+because the semantics are clearer.
+
+---
+
+# 125. UI Labels
+
+```js
+const label =
+  button?.label
+  ?? "Submit";
+```
+
+If:
+
+```js
+label = ""
+```
+
+the empty string is preserved.
+
+If the UI requires a non-empty label, validate that separately.
+
+---
+
+# 126. API Pagination
+
+```js
+const page =
+  response?.pagination?.page
+  ?? 1;
+
+const total =
+  response?.pagination?.total
+  ?? 0;
+
+const pages =
+  response?.pagination?.pages
+  ?? 0;
+```
+
+This can create stable values for rendering.
+
+But API schema validation is still important.
+
+---
+
+# 127. API Metadata
+
+```js
+const requestId =
+  response
+    ?.metadata
+    ?.requestId
+    ?? "unknown";
+```
+
+This is useful for optional diagnostics.
+
+---
+
+# 128. Error Messages
+
+A common fallback chain:
+
+```js
+const message =
+  error?.response?.data?.message
+  ?? error?.message
+  ?? "Unknown error";
+```
+
+This prioritizes:
+
+```text
+API message
+↓
+JavaScript error message
+↓
+generic message
+```
+
+---
+
+# 129. Error Handling Is Still Separate
+
+The previous pattern only extracts a message.
+
+You still need:
+
+```js
+try {
+  // operation
+} catch (error) {
+  // handle error
+}
+```
+
+`??` does not catch the exception.
+
+---
+
+# 130. Logging Metadata
+
+```js
+const requestId =
+  error?.response?.headers
+    ?.["x-request-id"]
+  ?? "missing";
+```
+
+This can be useful when debugging distributed systems.
+
+---
+
+# 131. Full-Stack Example
+
+Frontend:
+
+```js
+const userName =
+  response?.data?.user?.name
+  ?? "Guest";
+```
+
+Backend:
+
+```js
+const limit =
+  req.query.limit
+  ?? 20;
+```
+
+Database layer:
+
+```js
+const bio =
+  user?.bio
+  ?? "No biography";
+```
+
+Configuration:
+
+```js
+const port =
+  config?.port
+  ?? 3000;
+```
+
+The same operator is useful across the stack.
+
+---
+
+# 132. REST API Request Defaults
+
+Suppose an endpoint accepts:
+
+```text
+page
+limit
+sort
+```
+
+You might normalize:
+
+```js
+const page =
+  req.query?.page ?? 1;
+
+const limit =
+  req.query?.limit ?? 20;
+
+const sort =
+  req.query?.sort ?? "createdAt";
+```
+
+Then validate:
+
+```text
+page is a positive integer
+limit is within allowed range
+sort is an allowed field
+```
+
+Defaulting is not validation.
+
+---
+
+# 133. Security Example
+
+Do not do:
+
+```js
+const role =
+  req.user?.role
+  ?? "guest";
+```
+
+and assume the route is protected.
+
+If the route requires authentication:
+
+```js
+if (!req.user) {
+  throw new Error(
+    "Unauthorized"
+  );
+}
+
+const role =
+  req.user.role;
+```
+
+Then perform explicit authorization checks.
+
+---
+
+# 134. Business Logic Example
+
+Bad:
+
+```js
+const paymentAmount =
+  order?.payment?.amount
+  ?? 0;
+```
+
+if every valid paid order must have an amount.
+
+This can turn missing data into a real-looking:
+
+```text
+0
+```
+
+and hide corruption.
+
+Better:
+
+```js
+if (
+  order?.payment?.amount == null
+) {
+  throw new Error(
+    "Payment amount is missing"
+  );
+}
+
+const paymentAmount =
+  order.payment.amount;
+```
+
+---
+
+# 135. Good Business Logic Usage
+
+Good:
+
+```js
+const discount =
+  coupon?.discount
+  ?? 0;
+```
+
+if:
+
+```text
+No coupon → no discount
+```
+
+is a legitimate business rule.
+
+The difference is domain meaning.
+
+---
+
+# 136. Nullish Coalescing and Defaults
+
+A fallback should be semantically valid.
+
+Good:
+
+```js
+const retries =
+  config?.retries
+  ?? 3;
+```
+
+when three retries is an appropriate default.
+
+Potentially dangerous:
+
+```js
+const accountId =
+  user?.accountId
+  ?? "default-account";
+```
+
+if an account ID is required and the fallback could cause data to be written to the wrong account.
+
+---
+
+# 137. Debugging `??` Problems
+
+When a fallback behaves unexpectedly, inspect the actual value:
+
+```js
+console.log(value);
+console.log(typeof value);
+```
+
+Then ask:
+
+```text
+Is it null?
+Is it undefined?
+Is it false?
+Is it 0?
+Is it an empty string?
+Is it NaN?
+Is it the wrong type?
+```
+
+Only the first two trigger `??`.
+
+---
+
+# 138. Debugging Task 1
+
+What is the output?
+
+```js
+console.log(
+  null ?? "Hello"
+);
+```
+
+---
+
+# 139. Debugging Task 2
+
+What is the output?
+
+```js
+console.log(
+  undefined ?? "Hello"
+);
+```
+
+---
+
+# 140. Debugging Task 3
+
+What is the output?
+
+```js
+console.log(
+  0 ?? 100
+);
+```
+
+---
+
+# 141. Debugging Task 4
+
+What is the output?
+
+```js
+console.log(
+  false ?? true
+);
+```
+
+---
+
+# 142. Debugging Task 5
+
+What is the output?
+
+```js
+console.log(
+  "" ?? "Guest"
+);
+```
+
+---
+
+# 143. Debugging Task 6
+
+Why is this different?
+
+```js
+console.log(
+  0 || 100
+);
+
+console.log(
+  0 ?? 100
+);
+```
+
+---
+
+# 144. Debugging Task 7
+
+Find the issue:
+
+```js
+const username =
+  user?.name ?? "Guest";
+
+username.trim();
+```
+
+What assumptions does this code make about the type of `user.name`?
+
+---
+
+# 145. Debugging Task 8
+
+Why does this not replace an empty string?
+
+```js
+const label =
+  config?.label
+  ?? "Default";
+```
+
+What should you use if empty string should also count as missing?
+
+---
+
+# 146. Debugging Task 9
+
+Explain why this is invalid:
+
+```js
+const value =
+  a ?? b || c;
+```
+
+Provide two valid grouped alternatives.
+
+---
+
+# 147. Debugging Task 10
+
+Fix:
+
+```js
+const value =
+  a || b ?? c;
+```
+
+Choose grouping based on the intended behavior.
+
+---
+
+# 148. Debugging Task 11
+
+Consider:
+
+```js
+const users =
+  response?.data?.users
+  ?? [];
+```
+
+What happens if:
+
+```js
+response.data.users
+```
+
+is:
+
+```js
+null
+```
+
+---
+
+# 149. Debugging Task 12
+
+Consider:
+
+```js
+const users =
+  response?.data?.users
+  ?? [];
+```
+
+What happens if:
+
+```js
+response.data.users
+```
+
+is:
+
+```js
+"hello"
+```
+
+Does `??` validate that it is an array?
+
+---
+
+# 150. Debugging Task 13
+
+Consider:
+
+```js
+const count =
+  response?.data?.count
+  ?? 0;
+```
+
+What happens if count is:
+
+```js
+NaN
+```
+
+Why?
+
+---
+
+# 151. Debugging Task 14
+
+Consider:
+
+```js
+const port =
+  process.env.PORT
+  ?? 3000;
+```
+
+What happens if:
+
+```text
+PORT=""
+```
+
+Explain why.
+
+---
+
+# 152. Debugging Task 15
+
+Consider:
+
+```js
+const enabled =
+  config?.enabled
+  ?? false;
+```
+
+What happens if:
+
+```js
+enabled = "false"
+```
+
+Why can this be dangerous?
+
+---
+
+# 153. Debugging Task 16
+
+Fix:
+
+```js
+let config;
+
+config.database.url ??=
+  "localhost";
+```
+
+What is the problem?
+
+---
+
+# 154. Debugging Task 17
+
+Fix:
+
+```js
+let config;
+
+config?.database?.url ??=
+  "localhost";
+```
+
+Explain why optional chaining cannot be used as the assignment target.
+
+---
+
+# 155. Debugging Task 18
+
+Consider:
+
+```js
+let cache;
+
+cache ??=
+  createCache();
+```
+
+When is `createCache()` executed?
+
+---
+
+# 156. Debugging Task 19
+
+Consider:
+
+```js
+const result =
+  getUser() ?? {};
+```
+
+If `getUser()` throws an exception, will `{}` be used?
+
+Explain why not.
+
+---
+
+# 157. Debugging Task 20
+
+Consider:
+
+```js
+const user =
+  await getUser();
+
+const name =
+  user?.name ?? "Guest";
+```
+
+Does `??` protect against a rejected `getUser()` Promise?
+
+---
+
+# 158. Guess the Output
+
+## Question 1
+
+```js
+console.log(
+  null ?? "Default"
+);
+```
+
+---
+
+## Question 2
+
+```js
+console.log(
+  undefined ?? "Default"
+);
+```
+
+---
+
+## Question 3
+
+```js
+console.log(
+  "JavaScript" ?? "Default"
+);
+```
+
+---
+
+## Question 4
+
+```js
+console.log(
+  0 ?? 100
+);
+```
+
+---
+
+## Question 5
+
+```js
+console.log(
+  false ?? true
+);
+```
+
+---
+
+## Question 6
+
+```js
+console.log(
+  "" ?? "Guest"
+);
+```
+
+---
+
+## Question 7
+
+```js
+console.log(
+  NaN ?? 50
+);
+```
+
+---
+
+## Question 8
+
+```js
+console.log(
+  [] ?? ["Default"]
+);
+```
+
+---
+
+## Question 9
+
+```js
+console.log(
+  {} ?? { name: "Guest" }
+);
+```
+
+---
+
+## Question 10
+
+```js
+console.log(
+  [1, 2][10] ?? "Missing"
+);
+```
+
+---
+
+## Question 11
+
+```js
+const value = null;
+
+console.log(
+  value ?? 10
+);
+```
+
+---
+
+## Question 12
+
+```js
+const value = undefined;
+
+console.log(
+  value ?? 10
+);
+```
+
+---
+
+## Question 13
+
+```js
+const value = 0;
+
+console.log(
+  value ?? 10
+);
+```
+
+---
+
+## Question 14
+
+```js
+const value = false;
+
+console.log(
+  value ?? true
+);
+```
+
+---
+
+## Question 15
+
+```js
+const value = "";
+
+console.log(
+  value ?? "Hello"
+);
+```
+
+---
+
+## Question 16
+
+```js
+const value =
+  null ?? undefined ?? "Guest";
+
+console.log(value);
+```
+
+---
+
+## Question 17
+
+```js
+const value =
+  undefined ?? 0 ?? 100;
+
+console.log(value);
+```
+
+---
+
+## Question 18
+
+```js
+const value =
+  null ?? false ?? true;
+
+console.log(value);
+```
+
+---
+
+## Question 19
+
+```js
+const value =
+  null ?? "" ?? "Guest";
+
+console.log(value);
+```
+
+---
+
+## Question 20
+
+```js
+const user = {};
+
+console.log(
+  user.name ?? "Guest"
+);
+```
+
+---
+
+## Question 21
+
+```js
+const user = {
+  name: null
+};
+
+console.log(
+  user.name ?? "Guest"
+);
+```
+
+---
+
+## Question 22
+
+```js
+const user = {
+  name: ""
+};
+
+console.log(
+  user.name ?? "Guest"
+);
+```
+
+---
+
+## Question 23
+
+```js
+const user = {
+  age: 0
+};
+
+console.log(
+  user.age ?? 18
+);
+```
+
+---
+
+## Question 24
+
+```js
+const user = {
+  active: false
+};
+
+console.log(
+  user.active ?? true
+);
+```
+
+---
+
+## Question 25
+
+```js
+const user = null;
+
+console.log(
+  user?.name ?? "Guest"
+);
+```
+
+---
+
+## Question 26
+
+```js
+const user = {
+  profile: {
+    name: "Anurag"
+  }
+};
+
+console.log(
+  user?.profile?.name
+  ?? "Guest"
+);
+```
+
+---
+
+## Question 27
+
+```js
+const user = {
+  profile: {}
+};
+
+console.log(
+  user?.profile?.name
+  ?? "Guest"
+);
+```
+
+---
+
+## Question 28
+
+```js
+const user = {
+  profile: {
+    name: ""
+  }
+};
+
+console.log(
+  user?.profile?.name
+  ?? "Guest"
+);
+```
+
+---
+
+## Question 29
+
+```js
+const user = {
+  profile: {
+    age: 0
+  }
+};
+
+console.log(
+  user?.profile?.age
+  ?? 18
+);
+```
+
+---
+
+## Question 30
+
+```js
+const user = {
+  profile: {
+    active: false
+  }
+};
+
+console.log(
+  user?.profile?.active
+  ?? true
+);
+```
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="What does the ?? operator do?"
+  options={[
+    "Returns the right side for every falsy left-side value",
+    "Returns the right side when the left side is null or undefined",
+    "Always returns the left side",
+    "Checks whether two values are equal"
+  ]}
+  answer={1}
+  explanation="Nullish coalescing uses the right side only when the left side is null or undefined."
+/>
+
+<Quiz
+  question="Which values are nullish in JavaScript?"
+  options={[
+    "0 and false",
+    "Empty string and NaN",
+    "null and undefined",
+    "All falsy values"
+  ]}
+  answer={2}
+  explanation="Only null and undefined are nullish."
+/>
+
+<Quiz
+  question="What is the result of 0 ?? 10?"
+  options={[
+    "10",
+    "0",
+    "null",
+    "undefined"
+  ]}
+  answer={1}
+  explanation="Zero is falsy but not nullish, so it is preserved."
+/>
+
+<Quiz
+  question="What is the result of false ?? true?"
+  options={[
+    "true",
+    "false",
+    "undefined",
+    "null"
+  ]}
+  answer={1}
+  explanation="False is not nullish, so the left side is preserved."
+/>
+
+<Quiz
+  question="What is the result of '' ?? 'Guest'?"
+  options={[
+    "Guest",
+    "An empty string",
+    "undefined",
+    "null"
+  ]}
+  answer={1}
+  explanation="An empty string is falsy but not nullish."
+/>
+
+<Quiz
+  question="Which operator treats all falsy values as a reason to use a fallback?"
+  options={[
+    "??",
+    "||",
+    "?.",
+    "??="
+  ]}
+  answer={1}
+  explanation="Logical OR uses the right side when the left side is falsy."
+/>
+
+<Quiz
+  question="Which operator is better when zero is a valid value?"
+  options={[
+    "||",
+    "??",
+    "!",
+    "&&"
+  ]}
+  answer={1}
+  explanation="Nullish coalescing preserves zero."
+/>
+
+<Quiz
+  question="What happens when the left side of ?? is a non-nullish value?"
+  options={[
+    "The right side is evaluated and returned",
+    "The left side is returned",
+    "Both sides are always evaluated",
+    "An exception occurs"
+  ]}
+  answer={1}
+  explanation="The left value wins and the right side is not evaluated."
+/>
+
+<Quiz
+  question="Is ?? an error-handling mechanism?"
+  options={[
+    "Yes",
+    "No",
+    "Only for network errors",
+    "Only for Promise errors"
+  ]}
+  answer={1}
+  explanation="?? selects fallback values; it does not catch exceptions or Promise rejections."
+/>
+
+<Quiz
+  question="Does ?? validate the type of its left operand?"
+  options={[
+    "Yes",
+    "No",
+    "Only for objects",
+    "Only for numbers"
+  ]}
+  answer={1}
+  explanation="A non-nullish value is returned regardless of whether it has the expected type."
+/>
+
+<Quiz
+  question="What does user?.profile?.name ?? 'Guest' combine?"
+  options={[
+    "Optional chaining and nullish coalescing",
+    "Logical OR and assignment",
+    "Destructuring and equality",
+    "A loop and a function"
+  ]}
+  answer={0}
+  explanation="Optional chaining safely reads the nested property and ?? supplies a fallback for nullish results."
+/>
+
+<Quiz
+  question="What does ??= do?"
+  options={[
+    "Always assigns",
+    "Assigns only when the current value is nullish",
+    "Compares two values",
+    "Deletes a property"
+  ]}
+  answer={1}
+  explanation="Nullish assignment assigns the right side only when the current value is null or undefined."
+/>
+
+<Quiz
+  question="What happens with let count = 0; count ??= 10?"
+  options={[
+    "count becomes 10",
+    "count remains 0",
+    "count becomes undefined",
+    "An exception occurs"
+  ]}
+  answer={1}
+  explanation="Zero is not nullish, so ??= does not overwrite it."
+/>
+
+<Quiz
+  question="What happens with let enabled = false; enabled ??= true?"
+  options={[
+    "enabled becomes true",
+    "enabled remains false",
+    "enabled becomes null",
+    "An exception occurs"
+  ]}
+  answer={1}
+  explanation="False is not nullish."
+/>
+
+<Quiz
+  question="What happens with let value = null; value ??= 100?"
+  options={[
+    "value remains null",
+    "value becomes 100",
+    "value becomes undefined",
+    "An exception occurs"
+  ]}
+  answer={1}
+  explanation="The current value is null, so the fallback is assigned."
+/>
+
+<Quiz
+  question="Can ?? be directly mixed with || without parentheses?"
+  options={[
+    "Yes, always",
+    "No",
+    "Only in Node.js",
+    "Only in strict mode"
+  ]}
+  answer={1}
+  explanation="JavaScript requires explicit grouping when ?? is mixed directly with || or &&."
+/>
+
+<Quiz
+  question="Which is valid?"
+  options={[
+    "a ?? b || c",
+    "a || b ?? c",
+    "(a ?? b) || c",
+    "a && b ?? c"
+  ]}
+  answer={2}
+  explanation="Parentheses explicitly group the nullish expression."
+/>
+
+<Quiz
+  question="Does ?? replace an empty array?"
+  options={[
+    "Yes",
+    "No",
+    "Only in browsers",
+    "Only in Node.js"
+  ]}
+  answer={1}
+  explanation="An empty array is a real, non-nullish value."
+/>
+
+<Quiz
+  question="Does ?? replace NaN?"
+  options={[
+    "Yes",
+    "No",
+    "Only for numbers",
+    "Only with arrays"
+  ]}
+  answer={1}
+  explanation="NaN is not nullish."
+/>
+
+<Quiz
+  question="What does response?.data?.users ?? [] accomplish?"
+  options={[
+    "Guarantees users are an array in every possible case",
+    "Uses [] when the accessed result is nullish",
+    "Converts strings to arrays",
+    "Validates the API schema"
+  ]}
+  answer={1}
+  explanation="It provides an empty array only when the result is null or undefined; it does not validate the type."
+/>
+
+<Quiz
+  question="What happens if response.data.users is 'hello' in the previous expression?"
+  options={[
+    "It becomes []",
+    "It remains 'hello'",
+    "It throws automatically",
+    "It becomes null"
+  ]}
+  answer={1}
+  explanation="The string is non-nullish, so ?? returns it unchanged."
+/>
+
+<Quiz
+  question="Which operator is best for preserving an explicitly configured false value?"
+  options={[
+    "||",
+    "??",
+    "!",
+    "&&"
+  ]}
+  answer={1}
+  explanation="?? preserves false because false is not nullish."
+/>
+
+<Quiz
+  question="Which statement about ?? is correct?"
+  options={[
+    "It performs type conversion",
+    "It validates data",
+    "It provides nullish fallback behavior",
+    "It catches exceptions"
+  ]}
+  answer={2}
+  explanation="Nullish coalescing specifically provides fallback behavior for null and undefined."
+/>
+
+<Quiz
+  question="What happens if the left side of ?? is a Promise object?"
+  options={[
+    "The Promise is automatically awaited",
+    "The Promise is automatically rejected",
+    "The Promise object is returned because it is non-nullish",
+    "The right side is always used"
+  ]}
+  answer={2}
+  explanation="?? does not await Promises. A Promise object itself is non-nullish."
+/>
+
+<Quiz
+  question="Can ?? catch a rejected Promise?"
+  options={[
+    "Yes",
+    "No",
+    "Only with async",
+    "Only in browsers"
+  ]}
+  answer={1}
+  explanation="Promise rejection requires appropriate asynchronous error handling."
+/>
+
+<Quiz
+  question="Which is a good use of ???"
+  options={[
+    "Defaulting an optional notification count to zero",
+    "Bypassing authentication",
+    "Hiding a required database error",
+    "Validating that a string is numeric"
+  ]}
+  answer={0}
+  explanation="A missing notification count can legitimately default to zero."
+/>
+
+<Quiz
+  question="Which is potentially dangerous?"
+  options={[
+    "optionalTags ?? []",
+    "optionalLabel ?? 'Default'",
+    "requiredAccountId ?? 'default-account'",
+    "optionalRetries ?? 3"
+  ]}
+  answer={2}
+  explanation="A fake default for a required account ID could cause incorrect or unsafe behavior."
+/>
+
+<Quiz
+  question="What should you use when a required value is missing?"
+  options={[
+    "Always use ??",
+    "Explicit validation or an appropriate error",
+    "Convert it to zero",
+    "Ignore it"
+  ]}
+  answer={1}
+  explanation="Required invariants should be validated explicitly rather than silently defaulted."
+/>
+
+<Quiz
+  question="What does ??= allow?"
+  options={[
+    "Lazy initialization when a value is nullish",
+    "Automatic type conversion",
+    "Automatic error recovery",
+    "Automatic schema validation"
+  ]}
+  answer={0}
+  explanation="The right side is evaluated and assigned only when the current value is nullish."
+/>
+
+<Quiz
+  question="What is the main difference between ?? and ||?"
+  options={[
+    "?? only falls back for null and undefined",
+    "|| only falls back for null",
+    "They are always identical",
+    "?? only works with strings"
+  ]}
+  answer={0}
+  explanation="The key semantic distinction is nullish versus all falsy values."
+/>
+
+---
+
+# Practical Project 1: Configuration Normalizer
+
+Create:
+
+```js
+function normalizeConfig(config) {
+  return {
+    host:
+      config?.host
+      ?? "localhost",
+
+    port:
+      config?.port
+      ?? 3000,
+
+    retries:
+      config?.retries
+      ?? 3,
+
+    debug:
+      config?.debug
+      ?? false,
+
+    tags:
+      config?.tags
+      ?? []
+  };
+}
+```
+
+Test:
+
+```js
+normalizeConfig({});
+```
+
+Then test:
+
+```js
+normalizeConfig({
+  host: "",
+  port: 0,
+  retries: 0,
+  debug: false,
+  tags: []
+});
+```
+
+Verify that all explicit falsy values are preserved.
+
+---
+
+# Practical Project 2: User Profile Normalizer
+
+Create:
+
+```js
+function normalizeUser(response) {
+  return {
+    name:
+      response?.data?.user?.name
+      ?? "Guest",
+
+    age:
+      response?.data?.user?.age
+      ?? 0,
+
+    city:
+      response?.data?.user?.address?.city
+      ?? "Unknown",
+
+    bio:
+      response?.data?.user?.bio
+      ?? "No biography",
+
+    tags:
+      response?.data?.user?.tags
+      ?? []
+  };
+}
+```
+
+Test:
+
+```js
+normalizeUser(null);
+normalizeUser({});
+normalizeUser({
+  data: {
+    user: {
+      name: "Anurag",
+      age: 0,
+      bio: ""
+    }
+  }
+});
+```
+
+Observe how:
+
+```text
+0
+""
+```
+
+are preserved.
+
+---
+
+# Practical Project 3: API Pagination Normalizer
+
+Create:
+
+```js
+function normalizePagination(response) {
+  return {
+    page:
+      response?.pagination?.page
+      ?? 1,
+
+    limit:
+      response?.pagination?.limit
+      ?? 20,
+
+    total:
+      response?.pagination?.total
+      ?? 0,
+
+    pages:
+      response?.pagination?.pages
+      ?? 0
+  };
+}
+```
+
+Then add validation:
+
+```text
+page must be an integer >= 1
+limit must be an integer within the allowed range
+total must be a non-negative integer
+pages must be a non-negative integer
+```
+
+This demonstrates:
+
+```text
+Defaulting ≠ validation
+```
+
+---
+
+# Practical Project 4: Error Message Extractor
+
+Create:
+
+```js
+function getErrorMessage(error) {
+  return (
+    error?.response?.data?.message
+    ?? error?.message
+    ?? "Unknown error"
+  );
+}
+```
+
+Test:
+
+```js
+getErrorMessage(
+  new Error("Network failed")
+);
+```
+
+Then:
+
+```js
+getErrorMessage({
+  response: {
+    data: {
+      message:
+        "Invalid credentials"
+    }
+  }
+});
+```
+
+Also test:
+
+```js
+null
+undefined
+{}
+```
+
+---
+
+# Practical Project 5: Settings Manager
+
+Create:
+
+```js
+function createSettings(input) {
+  return {
+    theme:
+      input?.theme
+      ?? "light",
+
+    language:
+      input?.language
+      ?? "en",
+
+    notifications:
+      input?.notifications
+      ?? true,
+
+    pageSize:
+      input?.pageSize
+      ?? 20
+  };
+}
+```
+
+Then test:
+
+```js
+createSettings({
+  theme: "",
+  notifications: false,
+  pageSize: 0
+});
+```
+
+Verify that:
+
+```text
+empty string
+false
+0
+```
+
+are preserved.
+
+---
+
+# Practical Project 6: Shopping Cart Defaults
+
+Create:
+
+```js
+function normalizeCart(cart) {
+  return {
+    items:
+      cart?.items
+      ?? [],
+
+    subtotal:
+      cart?.subtotal
+      ?? 0,
+
+    discount:
+      cart?.discount
+      ?? 0,
+
+    shipping:
+      cart?.shipping
+      ?? 0
+  };
+}
+```
+
+Then calculate:
+
+```js
+const total =
+  subtotal
+  - discount
+  + shipping;
+```
+
+Add validation so negative or non-numeric values do not silently enter the calculation.
+
+---
+
+# Practical Project 7: Optional User Preferences
+
+Create:
+
+```js
+function getPreferences(user) {
+  return {
+    theme:
+      user?.preferences?.theme
+      ?? "light",
+
+    language:
+      user?.preferences?.language
+      ?? "en",
+
+    compactMode:
+      user?.preferences?.compactMode
+      ?? false
+  };
+}
+```
+
+Test:
+
+```js
+getPreferences({});
+getPreferences(null);
+
+getPreferences({
+  preferences: {
+    compactMode: false
+  }
+});
+```
+
+---
+
+# Advanced Project 1: Full API Normalization Layer
+
+Create:
+
+```text
+api/
+├── client.js
+├── normalize-user.js
+├── normalize-pagination.js
+├── normalize-errors.js
+└── user-service.js
+```
+
+The external API may return:
+
+```js
+{
+  data: {
+    account: {
+      profile: {
+        display_name: "Anurag"
+      }
+    }
+  }
+}
+```
+
+Your internal application should receive:
+
+```js
+{
+  name: "Anurag"
+}
+```
+
+Use:
+
+```text
+?.
+??
+validation
+normalization
+```
+
+at the API boundary.
+
+---
+
+# Advanced Project 2: Full-Stack Request Normalizer
+
+Create:
+
+```js
+function normalizeRequest(req) {
+  return {
+    page:
+      req.query?.page
+      ?? 1,
+
+    limit:
+      req.query?.limit
+      ?? 20,
+
+    requestId:
+      req.headers?.["x-request-id"]
+      ?? "unknown"
+  };
+}
+```
+
+Then add explicit validation.
+
+Requirements:
+
+```text
+page must be numeric
+page must be >= 1
+limit must be numeric
+limit must be within allowed bounds
+request ID should have an appropriate format
+```
+
+---
+
+# Advanced Project 3: Environment Configuration Loader
+
+Build:
+
+```text
+config/
+├── load.js
+├── normalize.js
+└── validate.js
+```
+
+Use:
+
+```js
+const config = {
+  port:
+    process.env.PORT
+    ?? "3000",
+
+  host:
+    process.env.HOST
+    ?? "localhost",
+
+  environment:
+    process.env.NODE_ENV
+    ?? "development"
+};
+```
+
+Then convert and validate values.
+
+For example:
+
+```js
+const port =
+  Number(config.port);
+
+if (
+  !Number.isInteger(port) ||
+  port < 1 ||
+  port > 65535
+) {
+  throw new Error(
+    "Invalid port"
+  );
+}
+```
+
+---
+
+# Advanced Project 4: Lazy Cache
+
+Create a cache that initializes only when needed:
+
+```js
+let cache;
+
+function getCache() {
+  cache ??=
+    createCache();
+
+  return cache;
+}
+```
+
+Then investigate:
+
+```text
+lazy initialization
+mutation
+side effects
+singleton behavior
+testing
+resetting state
+```
+
+---
+
+# Advanced Project 5: Dashboard Data Layer
+
+Build:
+
+```js
+function normalizeDashboard(response) {
+  return {
+    userName:
+      response?.data?.user?.name
+      ?? "Guest",
+
+    notifications:
+      response?.data?.notifications?.unread
+      ?? 0,
+
+    tasks:
+      response?.data?.tasks
+      ?? [],
+
+    isPremium:
+      response?.data?.user?.premium
+      ?? false,
+
+    theme:
+      response?.data?.settings?.theme
+      ?? "light"
+  };
+}
+```
+
+Then add a validation layer.
+
+The final architecture should be:
+
+```text
+API response
+     ↓
+Optional access
+     ↓
+Nullish defaults
+     ↓
+Type validation
+     ↓
+Business normalization
+     ↓
+Stable dashboard state
+```
+
+---
+
+# Advanced Project 6: Required vs Optional Domain Data
+
+Create an order processor.
+
+Optional fields:
+
+```text
+coupon
+discount
+notes
+shippingInstructions
+```
+
+Required fields:
+
+```text
+order ID
+customer ID
+currency
+line items
+payment amount
+```
+
+Use:
+
+```js
+const discount =
+  order?.discount
+  ?? 0;
+```
+
+for optional values.
+
+But explicitly validate:
+
+```js
+if (order?.id == null) {
+  throw new Error(
+    "Order ID is required"
+  );
+}
+```
+
+This project should demonstrate when **not** to use `??`.
+
+---
+
+# Advanced Project 7: Configuration With `??=`
+
+Create:
+
+```js
+function prepareConfig(config) {
+  config ??= {};
+
+  config.host ??=
+    "localhost";
+
+  config.port ??=
+    3000;
+
+  config.retries ??=
+    3;
+
+  config.features ??=
+    {};
+
+  config.features.analytics ??=
+    false;
+
+  return config;
+}
+```
+
+Compare this mutable approach with an immutable normalization function.
+
+Discuss:
+
+```text
+Mutation
+References
+Shared state
+Testing
+Functional programming
+```
+
+---
+
+# Debugging Challenge 1
+
+A developer writes:
+
+```js
+const limit =
+  options.limit || 10;
+```
+
+The application supports:
+
+```text
+0 = unlimited
+```
+
+Fix the code.
+
+---
+
+# Debugging Challenge 2
+
+A developer writes:
+
+```js
+const enabled =
+  settings.enabled || true;
+```
+
+The user sets:
+
+```js
+enabled = false;
+```
+
+but the application still enables the feature.
+
+Fix the code.
+
+---
+
+# Debugging Challenge 3
+
+A developer writes:
+
+```js
+const label =
+  settings.label ?? "Default";
+```
+
+The product requirement says:
+
+```text
+Empty string should mean Default.
+```
+
+Determine whether `??` is appropriate.
+
+---
+
+# Debugging Challenge 4
+
+A developer writes:
+
+```js
+const value =
+  a ?? b || c;
+```
+
+Fix the syntax and explain the possible groupings.
+
+---
+
+# Debugging Challenge 5
+
+A developer writes:
+
+```js
+const items =
+  response?.items ?? [];
+```
+
+The API sometimes sends:
+
+```js
+{
+  items: {}
+}
+```
+
+The code later calls:
+
+```js
+items.map(...)
+```
+
+Explain why `??` did not protect the program.
+
+---
+
+# Debugging Challenge 6
+
+A developer writes:
+
+```js
+const age =
+  user?.age ?? 18;
+```
+
+The API sends:
+
+```js
+{
+  age: "unknown"
+}
+```
+
+Explain why `18` is not used.
+
+Then add appropriate validation.
+
+---
+
+# Debugging Challenge 7
+
+A developer writes:
+
+```js
+const value =
+  Number(input) ?? 0;
+```
+
+If:
+
+```js
+input = "hello"
+```
+
+will the result be `0`?
+
+Explain why.
+
+---
+
+# Debugging Challenge 8
+
+A developer writes:
+
+```js
+const result =
+  getData() ?? {};
+```
+
+The function throws:
+
+```js
+throw new Error("Failed");
+```
+
+Will `{}` be used?
+
+Explain.
+
+---
+
+# Debugging Challenge 9
+
+A developer writes:
+
+```js
+const data =
+  await fetchData() ?? {};
+```
+
+What does `??` do if `fetchData()` rejects?
+
+---
+
+# Debugging Challenge 10
+
+A developer writes:
+
+```js
+let settings;
+
+settings?.theme ??=
+  "light";
+```
+
+Explain why this cannot be used as written.
+
+Provide a correct initialization approach.
+
+---
+
+# Debugging Challenge 11
+
+A developer writes:
+
+```js
+let count = 0;
+
+count ??= 100;
+```
+
+They expected:
+
+```text
+100
+```
+
+Explain why the result remains:
+
+```text
+0
+```
+
+---
+
+# Debugging Challenge 12
+
+A developer writes:
+
+```js
+let label = "";
+
+label ??= "Default";
+```
+
+They expected:
+
+```text
+Default
+```
+
+Explain why the empty string remains.
+
+---
+
+# Debugging Challenge 13
+
+A developer writes:
+
+```js
+const port =
+  process.env.PORT
+  ?? 3000;
+```
+
+The environment variable contains:
+
+```text
+""
+```
+
+The application crashes when converting the value.
+
+Explain the problem.
+
+---
+
+# Debugging Challenge 14
+
+A developer writes:
+
+```js
+const accountId =
+  user?.account?.id
+  ?? "default";
+```
+
+Explain why this can be dangerous in a multi-account application.
+
+---
+
+# Debugging Challenge 15
+
+A developer writes:
+
+```js
+const discount =
+  order?.discount
+  ?? 0;
+```
+
+This is correct only if missing discount means zero.
+
+Explain why business semantics matter.
+
+---
+
+# Debugging Challenge 16
+
+A developer writes:
+
+```js
+const retries =
+  config?.retries
+  ?? 3;
+```
+
+The value:
+
+```js
+retries = -1;
+```
+
+passes through.
+
+Explain why.
+
+---
+
+# Debugging Challenge 17
+
+A developer writes:
+
+```js
+const value =
+  NaN ?? 100;
+```
+
+They expected:
+
+```text
+100
+```
+
+Explain the result and provide an explicit NaN check.
+
+---
+
+# Debugging Challenge 18
+
+A developer writes:
+
+```js
+const value =
+  [] ?? ["default"];
+```
+
+They expected the default array.
+
+Explain why the empty array remains.
+
+---
+
+# Debugging Challenge 19
+
+A developer writes:
+
+```js
+const user =
+  getUser() ?? {};
+
+console.log(
+  user.name
+);
+```
+
+Explain what happens if:
+
+```js
+getUser()
+```
+
+returns:
+
+```js
+null
+```
+
+and why the expression may be useful.
+
+---
+
+# Debugging Challenge 20
+
+A developer writes:
+
+```js
+const name =
+  response?.user?.name
+  ?? "Guest";
+
+console.log(
+  name.toUpperCase()
+);
+```
+
+List the assumptions required for this code to be safe.
+
+---
+
+# Professional Checklist
+
+Before using `??`, ask:
+
+```text
+1. Can the value legitimately be null?
+
+2. Can it legitimately be undefined?
+
+3. Is the fallback semantically correct?
+
+4. Is 0 a valid value?
+
+5. Is false a valid value?
+
+6. Is "" a valid value?
+
+7. Is NaN a valid value?
+
+8. Should an empty array be preserved?
+
+9. Should an empty object be preserved?
+
+10. Is the value required by the domain?
+
+11. Would a fallback hide a real bug?
+
+12. Does the value need type validation?
+
+13. Does the value need numeric validation?
+
+14. Does the value need string validation?
+
+15. Is the source external data?
+
+16. Should the data be normalized first?
+
+17. Should the right side be lazily evaluated?
+
+18. Am I accidentally mixing ?? with || or && without parentheses?
+
+19. Would ??= be more appropriate for initialization?
+
+20. Does mutation introduced by ??= make sense?
+
+21. Am I confusing defaulting with error handling?
+
+22. Am I confusing defaulting with validation?
+
+23. Am I confusing defaulting with type conversion?
+
+24. Is the fallback safe from a security perspective?
+
+25. Is the final expression easy to understand?
+```
+
+---
+
+# Common Mistakes
+
+## Mistake 1: Thinking `??` means falsy fallback
+
+Wrong mental model:
+
+```text
+?? means use the fallback when the value is falsy.
+```
+
+Correct:
+
+```text
+?? means use the fallback when the value is null or undefined.
+```
+
+---
+
+## Mistake 2: Replacing Every `||` With `??`
+
+Do not blindly convert:
+
+```js
+value || fallback
+```
+
+to:
+
+```js
+value ?? fallback
+```
+
+The desired semantics may be different.
+
+---
+
+## Mistake 3: Thinking `??` Validates Types
+
+This:
+
+```js
+count ?? 0
+```
+
+does not ensure:
+
+```js
+count
+```
+
+is a number.
+
+---
+
+## Mistake 4: Thinking `??` Handles Errors
+
+This:
+
+```js
+getData() ?? {}
+```
+
+does not catch exceptions.
+
+---
+
+## Mistake 5: Forgetting Empty Strings
+
+```js
+"" ?? "Default"
+```
+
+returns:
+
+```text
+""
+```
+
+---
+
+## Mistake 6: Forgetting Zero
+
+```js
+0 ?? 10
+```
+
+returns:
+
+```text
+0
+```
+
+---
+
+## Mistake 7: Forgetting False
+
+```js
+false ?? true
+```
+
+returns:
+
+```text
+false
+```
+
+---
+
+## Mistake 8: Forgetting `NaN`
+
+```js
+NaN ?? 10
+```
+
+returns:
+
+```text
+NaN
+```
+
+---
+
+## Mistake 9: Ignoring Required Values
+
+Do not turn required values into fake defaults just to avoid errors.
+
+---
+
+## Mistake 10: Forgetting Operator Restrictions
+
+This is invalid:
+
+```js
+a ?? b || c
+```
+
+Use parentheses.
+
+---
+
+# Final Challenge
+
+Build a **Production-Ready Configuration and API Normalization System**.
+
+Your system should receive data like:
+
+```js
+{
+  api: {
+    url: "",
+    timeout: 0
+  },
+
+  user: {
+    profile: {
+      name: "",
+      age: 0
+    }
+  },
+
+  features: {
+    analytics: false
+  }
+}
+```
+
+Some properties may also be:
+
+```text
+null
+undefined
+missing
+```
+
+Your system should produce:
+
+```js
+{
+  apiUrl: "...",
+  timeout: 0,
+  userName: "",
+  userAge: 0,
+  analytics: false
+}
+```
+
+Requirements:
+
+```text
+1. Preserve valid 0 values.
+2. Preserve valid false values.
+3. Preserve valid empty strings when specified by the contract.
+4. Provide defaults only for nullish values.
+5. Normalize optional arrays to [] where appropriate.
+6. Validate required configuration.
+7. Validate numeric values.
+8. Validate boolean values.
+9. Distinguish empty strings from nullish values.
+10. Do not hide security-sensitive errors.
+11. Handle API failures separately.
+12. Use optional chaining for uncertain external paths.
+13. Use ?? for nullish defaults.
+14. Use ??= where lazy mutation is intentionally useful.
+15. Document which values are optional and which are required.
+```
+
+Then write tests for:
+
+```text
+null
+undefined
+missing properties
+0
+false
+""
+NaN
+empty arrays
+empty objects
+invalid types
+valid values
+```
+
+---
+
+# Final Summary
+
+The nullish coalescing operator is:
+
+```js
+??
+```
+
+Its core behavior is:
+
+```js
+value ?? fallback
+```
+
+Use the fallback only when:
+
+```js
+value === null
+```
+
+or:
+
+```js
+value === undefined
+```
+
+Remember:
+
+```text
+0       → preserved
+false   → preserved
+""      → preserved
+NaN     → preserved
+[]      → preserved
+{}      → preserved
+null    → fallback
+undefined → fallback
+```
+
+Compare:
+
+```js
+value || fallback
+```
+
+with:
+
+```js
+value ?? fallback
+```
+
+The difference is:
+
+```text
+||  → falsy fallback
+??  → nullish fallback
+```
+
+A powerful modern pattern is:
+
+```js
+user?.profile?.name
+  ?? "Guest";
+```
+
+This combines:
+
+```text
+Optional chaining
++
+Nullish coalescing
+```
+
+For assignment:
+
+```js
+value ??= fallback;
+```
+
+means:
+
+```text
+Assign fallback only when value is nullish.
+```
+
+Use:
+
+```js
+??=
+```
+
+for intentional lazy initialization or default mutation.
+
+Do not confuse `??` with:
+
+```text
+Error handling
+Type validation
+Schema validation
+Type conversion
+Authorization
+Business-rule validation
+```
+
+The professional approach is:
+
+```text
+Receive data
+    ↓
+Safely access uncertain values
+    ↓
+Apply nullish defaults where appropriate
+    ↓
+Validate types and business rules
+    ↓
+Normalize data
+    ↓
+Use stable internal structures
+```
+
+Most importantly, choose the fallback based on **meaning**, not convenience.
+
+If:
+
+```text
+missing count → 0
+missing tags → []
+missing optional label → default label
+missing optional feature flag → false
+```
+
+is correct, `??` is an excellent choice.
+
+But if:
+
+```text
+missing account ID
+missing payment amount
+missing authenticated user
+missing database URL
+```
+
+indicates a serious problem, explicit validation is usually better than silently supplying a default.
+
+Nullish coalescing is therefore not simply a shorter way to write a fallback.
+
+It gives JavaScript developers a precise way to distinguish:
+
+```text
+"the value is absent"
+```
+
+from:
+
+```text
+"the value exists but happens to be falsy."
+```

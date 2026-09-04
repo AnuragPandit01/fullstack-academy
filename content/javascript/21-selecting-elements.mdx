@@ -1,0 +1,5816 @@
+---
+title: "Selecting Elements"
+description: "Master JavaScript DOM element selection from basic selectors to advanced querying, collections, traversal, debugging, accessibility, performance, and production patterns."
+---
+
+# Selecting Elements
+
+In the previous lesson, you learned what the **DOM** is and how the browser represents an HTML document as a tree of objects.
+
+Now we need to answer one of the most important questions in browser JavaScript:
+
+> **How do we find the HTML element we want to work with?**
+
+Suppose a page contains:
+
+```html
+<h1 id="title">Welcome</h1>
+
+<button class="primary">
+  Save
+</button>
+```
+
+JavaScript needs a way to obtain references to those elements before it can:
+
+- read their content
+- change their content
+- modify classes
+- change attributes
+- attach events
+- read form values
+- create relationships between elements
+- remove elements
+- build interactive interfaces
+
+The DOM provides several APIs for this purpose.
+
+The most important modern API is:
+
+```js
+document.querySelector()
+```
+
+and its multiple-element counterpart:
+
+```js
+document.querySelectorAll()
+```
+
+You will also learn:
+
+```js
+document.getElementById()
+document.getElementsByClassName()
+document.getElementsByTagName()
+element.querySelector()
+element.querySelectorAll()
+```
+
+and how CSS selectors, DOM collections, scoping, accessibility, performance, and debugging all affect element selection.
+
+---
+
+# Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain what DOM element selection means.
+- Understand why element references are necessary.
+- Use `getElementById()`.
+- Use `querySelector()`.
+- Use `querySelectorAll()`.
+- Use `getElementsByClassName()`.
+- Use `getElementsByTagName()`.
+- Understand CSS selector syntax used by DOM APIs.
+- Select elements by ID.
+- Select elements by class.
+- Select elements by tag name.
+- Select elements by attribute.
+- Select elements using descendant selectors.
+- Select direct children.
+- Select siblings using CSS selectors.
+- Combine selectors.
+- Use grouped selectors.
+- Scope searches to a particular element.
+- Understand `NodeList`.
+- Understand `HTMLCollection`.
+- Understand static and live collections.
+- Understand why `querySelector()` returns only one element.
+- Understand what happens when no element matches.
+- Understand the difference between `null`, empty collections, and undefined.
+- Convert DOM collections into arrays when appropriate.
+- Use `:scope`.
+- Use `matches()`.
+- Use `closest()`.
+- Use `contains()`.
+- Debug selector mistakes.
+- Build robust selection helpers.
+- Select elements with accessibility in mind.
+- Avoid fragile selectors.
+- Understand selector performance at a practical level.
+- Build real-world DOM selection projects.
+
+---
+
+# 1. What Does Selecting an Element Mean?
+
+Selecting an element means obtaining a JavaScript reference to an element already present in the DOM.
+
+HTML:
+
+```html
+<h1 id="title">
+  Hello
+</h1>
+```
+
+JavaScript:
+
+```js
+const title =
+  document.querySelector("#title");
+```
+
+Now:
+
+```text
+title
+```
+
+contains a reference to the `<h1>` element.
+
+You can use that reference later:
+
+```js
+console.log(title.textContent);
+```
+
+---
+
+# 2. Why Do We Need Element Selection?
+
+Without selection, JavaScript would have no convenient way to identify the specific element it wants to manipulate.
+
+Consider:
+
+```html
+<h1>Dashboard</h1>
+
+<p>Welcome to your account.</p>
+
+<button>Logout</button>
+```
+
+If JavaScript needs to change the button text, it first needs to identify the button.
+
+For example:
+
+```js
+const button =
+  document.querySelector("button");
+```
+
+Then:
+
+```js
+button.textContent =
+  "Sign Out";
+```
+
+---
+
+# 3. The Basic Selection Flow
+
+A useful mental model is:
+
+```text
+HTML
+  ↓
+Browser creates DOM
+  ↓
+JavaScript selects element
+  ↓
+JavaScript gets reference
+  ↓
+JavaScript reads or modifies element
+```
+
+For example:
+
+```js
+const heading =
+  document.querySelector("h1");
+
+heading.textContent =
+  "Welcome!";
+```
+
+---
+
+# 4. CSS Selectors and the DOM
+
+Many DOM selection APIs use **CSS selector syntax**.
+
+You may already know selectors such as:
+
+```css
+#title
+```
+
+for an ID,
+
+```css
+.card
+```
+
+for a class,
+
+and:
+
+```css
+button
+```
+
+for an element.
+
+JavaScript can use the same selector language with:
+
+```js
+querySelector()
+```
+
+and:
+
+```js
+querySelectorAll()
+```
+
+This is extremely useful because CSS selectors are expressive.
+
+---
+
+# 5. `querySelector()`
+
+The most commonly used modern selection method is:
+
+```js
+document.querySelector(selector)
+```
+
+Example:
+
+```js
+const heading =
+  document.querySelector("h1");
+```
+
+It returns the **first matching element**.
+
+---
+
+# 6. Selecting by Tag Name
+
+HTML:
+
+```html
+<h1>Hello</h1>
+```
+
+JavaScript:
+
+```js
+const heading =
+  document.querySelector("h1");
+```
+
+The selector:
+
+```text
+h1
+```
+
+matches elements with the tag name `h1`.
+
+---
+
+# 7. Selecting by ID
+
+HTML:
+
+```html
+<h1 id="main-title">
+  JavaScript
+</h1>
+```
+
+CSS ID selector:
+
+```css
+#main-title
+```
+
+JavaScript:
+
+```js
+const heading =
+  document.querySelector(
+    "#main-title"
+  );
+```
+
+The `#` means ID.
+
+---
+
+# 8. Selecting by Class
+
+HTML:
+
+```html
+<div class="card">
+  Product
+</div>
+```
+
+JavaScript:
+
+```js
+const card =
+  document.querySelector(
+    ".card"
+  );
+```
+
+The `.` means class.
+
+---
+
+# 9. Multiple Classes
+
+Suppose:
+
+```html
+<button
+  class="button primary">
+  Save
+</button>
+```
+
+To select an element that has **both** classes:
+
+```js
+const button =
+  document.querySelector(
+    ".button.primary"
+  );
+```
+
+There is no space between the class selectors.
+
+---
+
+# 10. Class Selector With a Space
+
+Compare:
+
+```js
+document.querySelector(
+  ".button.primary"
+);
+```
+
+and:
+
+```js
+document.querySelector(
+  ".button .primary"
+);
+```
+
+The first means:
+
+```text
+One element with both classes
+```
+
+The second means:
+
+```text
+An element with class primary
+inside an element with class button
+```
+
+The space changes the meaning.
+
+---
+
+# 11. Selecting by Attribute
+
+HTML:
+
+```html
+<input
+  type="email"
+  name="email">
+```
+
+You can select it with:
+
+```js
+const input =
+  document.querySelector(
+    '[type="email"]'
+  );
+```
+
+Attribute selectors use square brackets.
+
+---
+
+# 12. Attribute Selector by Name
+
+HTML:
+
+```html
+<input name="username">
+```
+
+JavaScript:
+
+```js
+const input =
+  document.querySelector(
+    '[name="username"]'
+  );
+```
+
+---
+
+# 13. Attribute Exists Selector
+
+You can select elements simply because an attribute exists.
+
+HTML:
+
+```html
+<button disabled>
+  Save
+</button>
+```
+
+JavaScript:
+
+```js
+const button =
+  document.querySelector(
+    "[disabled]"
+  );
+```
+
+This selects elements having the `disabled` attribute.
+
+---
+
+# 14. Attribute Value Matching
+
+Example:
+
+```html
+<input
+  type="text">
+```
+
+Select:
+
+```js
+const input =
+  document.querySelector(
+    'input[type="text"]'
+  );
+```
+
+This combines:
+
+```text
+Element selector
++
+Attribute selector
+```
+
+---
+
+# 15. Selecting by Data Attributes
+
+HTML:
+
+```html
+<button
+  data-action="delete">
+  Delete
+</button>
+```
+
+JavaScript:
+
+```js
+const deleteButton =
+  document.querySelector(
+    '[data-action="delete"]'
+  );
+```
+
+Data attributes are commonly used to associate DOM elements with application behavior.
+
+---
+
+# 16. Selecting Descendants
+
+HTML:
+
+```html
+<div class="card">
+  <h2>Product</h2>
+</div>
+```
+
+Select the heading:
+
+```js
+const heading =
+  document.querySelector(
+    ".card h2"
+  );
+```
+
+The space means:
+
+> Find an `h2` descendant of `.card`.
+
+---
+
+# 17. Selecting Direct Children
+
+HTML:
+
+```html
+<ul class="menu">
+  <li>Home</li>
+  <li>About</li>
+</ul>
+```
+
+Use:
+
+```js
+const items =
+  document.querySelectorAll(
+    ".menu > li"
+  );
+```
+
+The `>` combinator means:
+
+> Direct child.
+
+---
+
+# 18. Descendant vs Direct Child
+
+Compare:
+
+```css
+.menu li
+```
+
+with:
+
+```css
+.menu > li
+```
+
+The first:
+
+```text
+Any descendant li
+```
+
+The second:
+
+```text
+Only direct child li
+```
+
+Understanding this difference prevents many selector bugs.
+
+---
+
+# 19. Nested Example
+
+Consider:
+
+```html
+<ul class="menu">
+  <li>
+    Home
+  </li>
+
+  <li>
+    Products
+
+    <ul>
+      <li>Phones</li>
+      <li>Laptops</li>
+    </ul>
+  </li>
+</ul>
+```
+
+This:
+
+```js
+document.querySelectorAll(
+  ".menu li"
+);
+```
+
+matches:
+
+```text
+Home
+Products
+Phones
+Laptops
+```
+
+But:
+
+```js
+document.querySelectorAll(
+  ".menu > li"
+);
+```
+
+matches only:
+
+```text
+Home
+Products
+```
+
+---
+
+# 20. Selecting Siblings
+
+CSS sibling combinators can also be used.
+
+Adjacent sibling:
+
+```css
+h2 + p
+```
+
+means:
+
+> Select a `p` immediately following an `h2`.
+
+General sibling:
+
+```css
+h2 ~ p
+```
+
+means:
+
+> Select `p` siblings that occur after an `h2`.
+
+Example:
+
+```js
+const paragraph =
+  document.querySelector(
+    "h2 + p"
+  );
+```
+
+---
+
+# 21. Grouped Selectors
+
+You can select multiple kinds of elements with one selector.
+
+```js
+const elements =
+  document.querySelectorAll(
+    "h1, h2, h3"
+  );
+```
+
+This selects:
+
+```text
+All h1
+All h2
+All h3
+```
+
+---
+
+# 22. Combining Conditions
+
+You can combine:
+
+```css
+.card.active
+```
+
+or:
+
+```css
+.card[data-status="open"]
+```
+
+or:
+
+```css
+form input[type="email"]
+```
+
+Example:
+
+```js
+const input =
+  document.querySelector(
+    'form input[type="email"]'
+  );
+```
+
+---
+
+# 23. Universal Selector
+
+The CSS universal selector is:
+
+```css
+*
+```
+
+Therefore:
+
+```js
+const elements =
+  document.querySelectorAll("*");
+```
+
+selects all elements in the document.
+
+This can be useful for experiments and diagnostics, but it is usually unnecessary for normal application logic.
+
+---
+
+# 24. `querySelector()` Returns One Element
+
+Suppose:
+
+```html
+<p>Hello</p>
+<p>World</p>
+```
+
+Then:
+
+```js
+const paragraph =
+  document.querySelector("p");
+```
+
+returns only the first matching `<p>`.
+
+It does not return both.
+
+---
+
+# 25. `querySelectorAll()`
+
+If you want all matching elements:
+
+```js
+const paragraphs =
+  document.querySelectorAll("p");
+```
+
+Now:
+
+```text
+paragraphs
+```
+
+contains all matching paragraph elements.
+
+---
+
+# 26. First Match vs All Matches
+
+Remember:
+
+```js
+querySelector()
+```
+
+means:
+
+```text
+First matching element
+```
+
+while:
+
+```js
+querySelectorAll()
+```
+
+means:
+
+```text
+All matching elements
+```
+
+This distinction is fundamental.
+
+---
+
+# 27. Example
+
+HTML:
+
+```html
+<button class="action">
+  Save
+</button>
+
+<button class="action">
+  Delete
+</button>
+```
+
+This:
+
+```js
+const button =
+  document.querySelector(
+    ".action"
+  );
+```
+
+returns:
+
+```text
+Save button
+```
+
+This:
+
+```js
+const buttons =
+  document.querySelectorAll(
+    ".action"
+  );
+```
+
+returns:
+
+```text
+Save button
+Delete button
+```
+
+---
+
+# 28. `querySelectorAll()` and Iteration
+
+A `NodeList` returned by `querySelectorAll()` can be iterated.
+
+```js
+const buttons =
+  document.querySelectorAll(
+    ".action"
+  );
+
+buttons.forEach(
+  (button) => {
+    console.log(
+      button.textContent
+    );
+  }
+);
+```
+
+---
+
+# 29. Converting a NodeList to an Array
+
+You can convert it:
+
+```js
+const buttons =
+  Array.from(
+    document.querySelectorAll(
+      ".action"
+    )
+  );
+```
+
+Now:
+
+```text
+buttons
+```
+
+is a normal Array.
+
+You can also use spread syntax:
+
+```js
+const buttons = [
+  ...document.querySelectorAll(
+    ".action"
+  )
+];
+```
+
+---
+
+# 30. Why Convert to an Array?
+
+Conversion is useful when you specifically need normal Array behavior.
+
+For example:
+
+```js
+const buttons = [
+  ...document.querySelectorAll(
+    ".action"
+  )
+];
+
+const names =
+  buttons.map(
+    (button) =>
+      button.textContent
+  );
+```
+
+Do not convert collections automatically just because you can. Use the simplest structure that meets your needs.
+
+---
+
+# 31. `getElementById()`
+
+An older but still useful API is:
+
+```js
+document.getElementById(
+  "title"
+);
+```
+
+HTML:
+
+```html
+<h1 id="title">
+  Welcome
+</h1>
+```
+
+JavaScript:
+
+```js
+const title =
+  document.getElementById(
+    "title"
+  );
+```
+
+---
+
+# 32. `getElementById()` Does Not Use `#`
+
+This is important.
+
+Correct:
+
+```js
+document.getElementById(
+  "title"
+);
+```
+
+Incorrect:
+
+```js
+document.getElementById(
+  "#title"
+);
+```
+
+`getElementById()` expects the ID value itself.
+
+---
+
+# 33. `getElementById()` vs `querySelector()`
+
+These are different:
+
+```js
+document.getElementById(
+  "title"
+);
+```
+
+and:
+
+```js
+document.querySelector(
+  "#title"
+);
+```
+
+Both can retrieve an element by ID.
+
+But:
+
+```js
+getElementById()
+```
+
+accepts an ID value, while:
+
+```js
+querySelector()
+```
+
+accepts a CSS selector.
+
+---
+
+# 34. When to Use `getElementById()`
+
+Use it when:
+
+```text
+You specifically want an element by ID.
+```
+
+Example:
+
+```js
+const form =
+  document.getElementById(
+    "registrationForm"
+  );
+```
+
+It is clear and straightforward.
+
+---
+
+# 35. When to Use `querySelector()`
+
+Use it when you need CSS selector flexibility.
+
+For example:
+
+```js
+document.querySelector(
+  "#app .card.active"
+);
+```
+
+This cannot be represented by `getElementById()` alone.
+
+---
+
+# 36. `getElementsByClassName()`
+
+Another classic DOM method:
+
+```js
+document.getElementsByClassName(
+  "card"
+);
+```
+
+It returns elements having the specified class.
+
+Example:
+
+```html
+<div class="card">
+  One
+</div>
+
+<div class="card">
+  Two
+</div>
+```
+
+JavaScript:
+
+```js
+const cards =
+  document.getElementsByClassName(
+    "card"
+  );
+```
+
+---
+
+# 37. Multiple Classes With `getElementsByClassName()`
+
+You can pass multiple class names:
+
+```js
+document.getElementsByClassName(
+  "card active"
+);
+```
+
+This selects elements containing both classes.
+
+---
+
+# 38. `getElementsByTagName()`
+
+You can select by tag:
+
+```js
+const paragraphs =
+  document.getElementsByTagName(
+    "p"
+  );
+```
+
+This returns matching paragraph elements.
+
+---
+
+# 39. Comparing Selection Methods
+
+| Method | Selector Style | Multiple Results | Collection |
+|---|---|---:|---|
+| `getElementById()` | ID value | No | Element / `null` |
+| `querySelector()` | CSS selector | No | Element / `null` |
+| `querySelectorAll()` | CSS selector | Yes | Static `NodeList` |
+| `getElementsByClassName()` | Class names | Yes | Live `HTMLCollection` |
+| `getElementsByTagName()` | Tag names | Yes | Live `HTMLCollection` |
+
+The collection behavior is especially important.
+
+---
+
+# 40. `HTMLCollection`
+
+Methods such as:
+
+```js
+getElementsByClassName()
+```
+
+commonly return an:
+
+```text
+HTMLCollection
+```
+
+An `HTMLCollection` is collection-like but is not a normal Array.
+
+It also has important **live collection** behavior.
+
+---
+
+# 41. Live Collections
+
+Consider:
+
+```js
+const cards =
+  document.getElementsByClassName(
+    "card"
+  );
+```
+
+If the DOM changes and an element becomes or ceases to be part of the matching collection, the collection can reflect that change automatically.
+
+This is called a:
+
+> **Live collection**
+
+---
+
+# 42. Static NodeLists
+
+By contrast:
+
+```js
+const cards =
+  document.querySelectorAll(
+    ".card"
+  );
+```
+
+returns a static `NodeList`.
+
+The result does not automatically update just because matching elements are later added or removed.
+
+You can run the selection again:
+
+```js
+const updatedCards =
+  document.querySelectorAll(
+    ".card"
+  );
+```
+
+to obtain a new result.
+
+---
+
+# 43. Live vs Static
+
+Conceptually:
+
+```text
+getElementsByClassName()
+        ↓
+live HTMLCollection
+
+querySelectorAll()
+        ↓
+static NodeList
+```
+
+This difference can affect loops, application state, and debugging.
+
+---
+
+# 44. Example of a Live Collection
+
+HTML:
+
+```html
+<div id="container">
+  <p class="item">One</p>
+</div>
+```
+
+JavaScript:
+
+```js
+const items =
+  document.getElementsByClassName(
+    "item"
+  );
+
+console.log(
+  items.length
+);
+```
+
+Output:
+
+```text
+1
+```
+
+Now add:
+
+```js
+const paragraph =
+  document.createElement("p");
+
+paragraph.className =
+  "item";
+
+paragraph.textContent =
+  "Two";
+
+document
+  .getElementById("container")
+  .append(paragraph);
+```
+
+The live collection can now reflect:
+
+```text
+2
+```
+
+---
+
+# 45. Static Collection Example
+
+```js
+const items =
+  document.querySelectorAll(
+    ".item"
+  );
+
+console.log(
+  items.length
+);
+```
+
+If an item is added afterward, this existing `NodeList` does not automatically become a new selection result.
+
+Run:
+
+```js
+document.querySelectorAll(
+  ".item"
+);
+```
+
+again to obtain the updated set.
+
+---
+
+# 46. `item()` Method
+
+Some DOM collections provide:
+
+```js
+collection.item(index)
+```
+
+For example:
+
+```js
+const cards =
+  document.getElementsByClassName(
+    "card"
+  );
+
+const first =
+  cards.item(0);
+```
+
+You can usually also use bracket notation:
+
+```js
+const first =
+  cards[0];
+```
+
+---
+
+# 47. Indexed Access
+
+Collections commonly support indexed access:
+
+```js
+cards[0]
+cards[1]
+cards[2]
+```
+
+Remember that indexing starts at:
+
+```text
+0
+```
+
+just like JavaScript arrays.
+
+---
+
+# 48. Collection Length
+
+You can inspect:
+
+```js
+cards.length
+```
+
+For example:
+
+```js
+console.log(
+  cards.length
+);
+```
+
+This tells you how many items are currently in the collection.
+
+For a live collection, the value can change as the DOM changes.
+
+---
+
+# 49. Empty Results
+
+`querySelectorAll()` does not return `null` when there are no matches.
+
+Instead:
+
+```js
+const elements =
+  document.querySelectorAll(
+    ".does-not-exist"
+  );
+```
+
+returns an empty `NodeList`.
+
+Its length is:
+
+```js
+elements.length
+```
+
+which is:
+
+```text
+0
+```
+
+---
+
+# 50. Important Difference: `null` vs Empty Collection
+
+Single selection:
+
+```js
+document.querySelector(
+  ".missing"
+);
+```
+
+returns:
+
+```js
+null
+```
+
+Multiple selection:
+
+```js
+document.querySelectorAll(
+  ".missing"
+);
+```
+
+returns:
+
+```text
+empty NodeList
+```
+
+This distinction is extremely important.
+
+---
+
+# 51. `getElementById()` With a Missing ID
+
+```js
+const element =
+  document.getElementById(
+    "missing"
+  );
+```
+
+If no element has that ID:
+
+```js
+element === null
+```
+
+is:
+
+```text
+true
+```
+
+---
+
+# 52. `getElementsByClassName()` With No Matches
+
+```js
+const cards =
+  document.getElementsByClassName(
+    "missing"
+  );
+```
+
+This returns an empty collection.
+
+Therefore:
+
+```js
+cards.length
+```
+
+is:
+
+```text
+0
+```
+
+---
+
+# 53. Selection Should Be Validated
+
+If an element is required:
+
+```js
+const form =
+  document.querySelector(
+    "#registrationForm"
+  );
+
+if (!form) {
+  throw new Error(
+    "Registration form was not found."
+  );
+}
+```
+
+Now later code can safely use:
+
+```js
+form.addEventListener(
+  "submit",
+  handleSubmit
+);
+```
+
+---
+
+# 54. Optional Elements
+
+If an element is intentionally optional:
+
+```js
+const banner =
+  document.querySelector(
+    "#banner"
+  );
+
+banner?.classList.add(
+  "visible"
+);
+```
+
+This avoids throwing if the banner is absent.
+
+Use optional chaining deliberately rather than hiding required-element bugs.
+
+---
+
+# 55. Selection Scope
+
+You do not always need to search the entire document.
+
+Suppose:
+
+```html
+<section id="products">
+  <article class="card">
+    <h2>Phone</h2>
+  </article>
+</section>
+```
+
+You can first select:
+
+```js
+const products =
+  document.getElementById(
+    "products"
+  );
+```
+
+Then search inside it:
+
+```js
+const card =
+  products.querySelector(
+    ".card"
+  );
+```
+
+---
+
+# 56. Element `querySelector()`
+
+`querySelector()` is available on elements too.
+
+```js
+element.querySelector(
+  ".child"
+);
+```
+
+The search is scoped to that element's descendants.
+
+This is often cleaner than repeatedly searching the entire document.
+
+---
+
+# 57. Example of Scoped Selection
+
+HTML:
+
+```html
+<section class="products">
+  <article class="card">
+    <h2>Phone</h2>
+  </article>
+
+  <article class="card">
+    <h2>Laptop</h2>
+  </article>
+</section>
+
+<section class="services">
+  <article class="card">
+    <h2>Hosting</h2>
+  </article>
+</section>
+```
+
+To select a card only inside products:
+
+```js
+const products =
+  document.querySelector(
+    ".products"
+  );
+
+const card =
+  products.querySelector(
+    ".card"
+  );
+```
+
+This returns the first card inside `.products`.
+
+---
+
+# 58. Scoped `querySelectorAll()`
+
+You can select all cards inside the section:
+
+```js
+const cards =
+  products.querySelectorAll(
+    ".card"
+  );
+```
+
+This avoids accidentally selecting cards from:
+
+```text
+.services
+```
+
+---
+
+# 59. Why Scope Matters
+
+Large applications may contain many elements with the same class:
+
+```html
+<div class="card">
+```
+
+A global search:
+
+```js
+document.querySelector(
+  ".card"
+);
+```
+
+may select the wrong card.
+
+A scoped search:
+
+```js
+container.querySelector(
+  ".card"
+);
+```
+
+makes the intended context explicit.
+
+---
+
+# 60. Nested Components
+
+Imagine:
+
+```html
+<div class="user-card">
+  <div class="actions">
+    <button class="edit">
+      Edit
+    </button>
+  </div>
+</div>
+```
+
+Instead of:
+
+```js
+document.querySelector(
+  ".edit"
+);
+```
+
+you can do:
+
+```js
+const card =
+  document.querySelector(
+    ".user-card"
+  );
+
+const editButton =
+  card.querySelector(
+    ".edit"
+  );
+```
+
+This becomes useful when multiple components have similarly named controls.
+
+---
+
+# 61. `:scope`
+
+CSS provides a `:scope` pseudo-class that can be useful for explicitly expressing the current query root.
+
+For example:
+
+```js
+const children =
+  container.querySelectorAll(
+    ":scope > .item"
+  );
+```
+
+This means:
+
+> Select `.item` elements that are direct children of `container`.
+
+This can make complex scoped selectors clearer.
+
+---
+
+# 62. `:scope` Example
+
+HTML:
+
+```html
+<div id="app">
+  <div class="item">A</div>
+
+  <section>
+    <div class="item">B</div>
+  </section>
+</div>
+```
+
+JavaScript:
+
+```js
+const app =
+  document.querySelector(
+    "#app"
+  );
+
+const directItems =
+  app.querySelectorAll(
+    ":scope > .item"
+  );
+```
+
+Only:
+
+```text
+A
+```
+
+is selected.
+
+---
+
+# 63. `matches()`
+
+Once you have an element, you can ask whether it matches a selector.
+
+```js
+const button =
+  document.querySelector(
+    "button"
+  );
+
+console.log(
+  button.matches(".primary")
+);
+```
+
+The result is:
+
+```text
+true
+```
+
+or:
+
+```text
+false
+```
+
+---
+
+# 64. `matches()` Example
+
+HTML:
+
+```html
+<button
+  class="primary">
+  Save
+</button>
+```
+
+JavaScript:
+
+```js
+const button =
+  document.querySelector(
+    "button"
+  );
+
+if (
+  button.matches(
+    ".primary"
+  )
+) {
+  console.log(
+    "Primary button"
+  );
+}
+```
+
+---
+
+# 65. Why `matches()` Is Useful
+
+It is useful when you already have an element and need to test it against a selector.
+
+For example:
+
+```js
+if (
+  element.matches(
+    "[data-action='delete']"
+  )
+) {
+  // handle delete
+}
+```
+
+This becomes particularly useful with event delegation.
+
+---
+
+# 66. `closest()`
+
+The:
+
+```js
+closest()
+```
+
+method searches the element itself and then its ancestors for the nearest matching element.
+
+Example:
+
+```html
+<article class="card">
+  <button class="delete">
+    Delete
+  </button>
+</article>
+```
+
+JavaScript:
+
+```js
+const button =
+  document.querySelector(
+    ".delete"
+  );
+
+const card =
+  button.closest(
+    ".card"
+  );
+```
+
+The result is the surrounding article.
+
+---
+
+# 67. Why `closest()` Is Powerful
+
+It allows code to move upward through the DOM without manually traversing:
+
+```text
+button
+ ↓
+parent
+ ↓
+parent
+ ↓
+matching ancestor
+```
+
+This is very useful for:
+
+- cards
+- list items
+- table rows
+- forms
+- menus
+- component containers
+
+---
+
+# 68. `closest()` Returns `null`
+
+If no matching ancestor exists:
+
+```js
+const result =
+  element.closest(
+    ".does-not-exist"
+  );
+```
+
+the result is:
+
+```js
+null
+```
+
+Therefore, validate it when necessary.
+
+---
+
+# 69. `contains()`
+
+You can test whether one node contains another:
+
+```js
+container.contains(
+  element
+);
+```
+
+Example:
+
+```js
+if (
+  modal.contains(
+    clickedElement
+  )
+) {
+  console.log(
+    "Click occurred inside modal"
+  );
+}
+```
+
+The result is a boolean.
+
+---
+
+# 70. Selection and Component Boundaries
+
+In component-based code, a useful pattern is:
+
+```js
+function initCard(card) {
+  const button =
+    card.querySelector(
+      ".delete"
+    );
+
+  // initialize card
+}
+```
+
+The function receives a component root and selects descendants within it.
+
+This reduces accidental coupling to the rest of the page.
+
+---
+
+# 71. Selector Constants
+
+For large applications, selectors can be stored:
+
+```js
+const SELECTORS = {
+  form: "#registrationForm",
+  email: "#email",
+  submit: "[data-action='submit']"
+};
+```
+
+Then:
+
+```js
+const form =
+  document.querySelector(
+    SELECTORS.form
+  );
+```
+
+This can improve maintainability when selectors are reused.
+
+---
+
+# 72. Avoid Selector Duplication
+
+Instead of repeating:
+
+```js
+document.querySelector(
+  "#registrationForm"
+);
+```
+
+throughout many functions, you can establish references during initialization:
+
+```js
+const form =
+  document.querySelector(
+    "#registrationForm"
+  );
+```
+
+Then pass the reference where needed.
+
+---
+
+# 73. Do Not Over-Abbreviate
+
+Avoid unclear code such as:
+
+```js
+const x =
+  document.querySelector(
+    ".a"
+  );
+```
+
+Prefer:
+
+```js
+const registrationForm =
+  document.querySelector(
+    "#registrationForm"
+  );
+```
+
+Good naming makes DOM-heavy code much easier to understand.
+
+---
+
+# 74. Data Attributes for Behavior
+
+HTML:
+
+```html
+<button
+  data-action="delete">
+  Delete
+</button>
+```
+
+JavaScript:
+
+```js
+const deleteButton =
+  document.querySelector(
+    '[data-action="delete"]'
+  );
+```
+
+This creates a clear relationship between markup and behavior.
+
+---
+
+# 75. IDs vs Classes vs Data Attributes
+
+A useful conceptual distinction:
+
+### ID
+
+Often identifies one specific element:
+
+```html
+<form id="loginForm">
+```
+
+### Class
+
+Often describes a reusable style or category:
+
+```html
+<div class="card">
+```
+
+### Data attribute
+
+Often stores application-specific metadata:
+
+```html
+<button data-action="delete">
+```
+
+These are conventions, not absolute laws.
+
+---
+
+# 76. Accessibility and Selectors
+
+Avoid selecting controls based only on visual implementation details when a semantic relationship is available.
+
+For example:
+
+```html
+<button
+  type="button"
+  data-action="save">
+  Save
+</button>
+```
+
+is generally more meaningful than creating a clickable generic `div` solely because it is convenient to style.
+
+Good DOM architecture begins with semantic HTML.
+
+---
+
+# 77. Selecting by Accessible Role
+
+Native CSS selectors do not provide a complete replacement for accessibility-tree queries.
+
+For example, a button should preferably be a real:
+
+```html
+<button>
+```
+
+rather than:
+
+```html
+<div role="button">
+```
+
+when it is actually a button.
+
+Use semantic HTML so both DOM code and assistive technologies have meaningful structure.
+
+---
+
+# 78. Fragile Selectors
+
+Avoid selectors that depend heavily on accidental structure.
+
+For example:
+
+```js
+document.querySelector(
+  "body > div:nth-child(2) > div > button"
+);
+```
+
+This is fragile.
+
+A small HTML layout change can break it.
+
+---
+
+# 79. Prefer Stable Selectors
+
+Prefer something intentional:
+
+```html
+<button
+  data-action="save">
+  Save
+</button>
+```
+
+Then:
+
+```js
+document.querySelector(
+  '[data-action="save"]'
+);
+```
+
+or a meaningful class/component root.
+
+---
+
+# 80. `nth-child()` Selectors
+
+CSS provides selectors such as:
+
+```css
+li:nth-child(2)
+```
+
+You can use them:
+
+```js
+const second =
+  document.querySelector(
+    "li:nth-child(2)"
+  );
+```
+
+These can be useful when position is genuinely part of the requirement.
+
+But do not use positional selectors when an explicit identifier would be more stable.
+
+---
+
+# 81. `nth-of-type()`
+
+Example:
+
+```js
+const secondParagraph =
+  document.querySelector(
+    "p:nth-of-type(2)"
+  );
+```
+
+This means the second `p` among its type siblings.
+
+It differs from:
+
+```css
+p:nth-child(2)
+```
+
+which depends on overall child position.
+
+---
+
+# 82. Pseudo-Classes
+
+Many CSS pseudo-classes can be used in DOM selectors.
+
+Examples:
+
+```css
+:first-child
+:last-child
+:nth-child(2)
+:not(.active)
+[disabled]
+```
+
+Example:
+
+```js
+const active =
+  document.querySelector(
+    ".item:not(.disabled)"
+  );
+```
+
+---
+
+# 83. `:not()`
+
+You can exclude elements.
+
+HTML:
+
+```html
+<div class="item"></div>
+<div class="item disabled"></div>
+<div class="item"></div>
+```
+
+JavaScript:
+
+```js
+const enabledItems =
+  document.querySelectorAll(
+    ".item:not(.disabled)"
+  );
+```
+
+The disabled item is excluded.
+
+---
+
+# 84. `:first-child`
+
+Example:
+
+```js
+const first =
+  document.querySelector(
+    ".menu li:first-child"
+  );
+```
+
+This selects the first `li` that is a first child of its parent.
+
+---
+
+# 85. `:last-child`
+
+```js
+const last =
+  document.querySelector(
+    ".menu li:last-child"
+  );
+```
+
+This selects the last child when the matching `li` satisfies the selector.
+
+---
+
+# 86. CSS Selector Escaping
+
+Some IDs contain characters that have special meaning in CSS selectors.
+
+For example:
+
+```html
+<div id="item:1">
+```
+
+This cannot always be safely selected by blindly writing:
+
+```js
+document.querySelector(
+  "#item:1"
+);
+```
+
+Use:
+
+```js
+document.querySelector(
+  "#" +
+  CSS.escape("item:1")
+);
+```
+
+This produces a properly escaped selector.
+
+---
+
+# 87. `CSS.escape()`
+
+Example:
+
+```js
+const id =
+  "item:1";
+
+const element =
+  document.querySelector(
+    "#" + CSS.escape(id)
+  );
+```
+
+This is especially useful when selectors are constructed dynamically from external or unpredictable values.
+
+---
+
+# 88. Dynamic Selectors
+
+Suppose:
+
+```js
+const userId =
+  "user-123";
+```
+
+You can build:
+
+```js
+const selector =
+  `[data-user-id="${CSS.escape(
+    userId
+  )}"]`;
+```
+
+Then:
+
+```js
+const user =
+  document.querySelector(
+    selector
+  );
+```
+
+When constructing selectors from arbitrary values, proper escaping matters.
+
+---
+
+# 89. Selection from User Input
+
+Do not blindly construct selectors from user input.
+
+Risky pattern:
+
+```js
+const selector =
+  "#" + userInput;
+
+document.querySelector(
+  selector
+);
+```
+
+A malformed selector can throw a `SyntaxError`, and selector construction should be treated as input processing.
+
+Prefer dedicated APIs such as:
+
+```js
+getElementById()
+```
+
+when you already have an ID.
+
+---
+
+# 90. `getElementById()` for Dynamic IDs
+
+Instead of:
+
+```js
+document.querySelector(
+  "#" + userId
+);
+```
+
+you can often use:
+
+```js
+document.getElementById(
+  userId
+);
+```
+
+This avoids CSS selector parsing for a simple ID lookup.
+
+---
+
+# 91. Selector Errors
+
+Some invalid selectors throw errors.
+
+For example, malformed selector syntax can cause a:
+
+```text
+SyntaxError
+```
+
+This differs from a valid selector that simply matches nothing.
+
+Valid but unmatched:
+
+```js
+document.querySelector(
+  ".does-not-exist"
+);
+```
+
+returns:
+
+```js
+null
+```
+
+Invalid selector syntax may throw.
+
+---
+
+# 92. Debugging Selector Errors
+
+When a selector fails:
+
+```text
+1. Check syntax.
+2. Check spelling.
+3. Check ID/class names.
+4. Check nesting.
+5. Check script timing.
+6. Check whether the expected element exists.
+7. Test the selector in DevTools.
+```
+
+Browser DevTools can often help you verify selectors quickly.
+
+---
+
+# 93. Test Selectors in DevTools
+
+In the browser console, try:
+
+```js
+document.querySelector(
+  "#title"
+);
+```
+
+Then:
+
+```js
+document.querySelectorAll(
+  ".card"
+);
+```
+
+You can inspect the results directly.
+
+---
+
+# 94. `$()` in DevTools
+
+Some browser developer consoles provide convenience functions such as:
+
+```js
+$("selector")
+```
+
+and:
+
+```js
+$$("selector")
+```
+
+These are **DevTools conveniences**, not standard JavaScript DOM APIs.
+
+Do not confuse:
+
+```js
+$("button")
+```
+
+with:
+
+```js
+document.querySelector("button")
+```
+
+in application code.
+
+---
+
+# 95. Browser DevTools Element Search
+
+In the Elements panel, you can also use the browser's search functionality to test selectors.
+
+This is useful for debugging:
+
+```text
+ID
+class
+attribute
+nested selectors
+```
+
+before putting a selector into your JavaScript code.
+
+---
+
+# 96. Selection Timing
+
+Even a correct selector can return no element if it executes before the element exists in the DOM.
+
+For example:
+
+```js
+const heading =
+  document.querySelector(
+    "#heading"
+  );
+```
+
+may return:
+
+```js
+null
+```
+
+if the script runs too early.
+
+Use appropriate script loading:
+
+```html
+<script
+  src="app.js"
+  defer>
+</script>
+```
+
+or another suitable initialization strategy.
+
+---
+
+# 97. Selection in Dynamic Applications
+
+An element may not exist at page initialization.
+
+For example:
+
+```text
+Page loads
+↓
+No modal exists
+↓
+User clicks "Open"
+↓
+JavaScript creates modal
+↓
+Modal now exists
+```
+
+Trying to select it before creation will return:
+
+```js
+null
+```
+
+Your application architecture must account for dynamic DOM creation.
+
+---
+
+# 98. Select After Creation
+
+Example:
+
+```js
+const modal =
+  document.createElement(
+    "div"
+  );
+
+modal.id =
+  "modal";
+
+document.body.append(
+  modal
+);
+
+const selected =
+  document.querySelector(
+    "#modal"
+  );
+```
+
+Now the selection succeeds because the element has been inserted.
+
+---
+
+# 99. Store References When Useful
+
+If you already have the element:
+
+```js
+const modal =
+  document.createElement(
+    "div"
+  );
+```
+
+you usually do not need to immediately re-select it:
+
+```js
+const selected =
+  document.querySelector(
+    "#modal"
+  );
+```
+
+You already have:
+
+```js
+modal
+```
+
+Use the existing reference when appropriate.
+
+---
+
+# 100. Selection and Re-rendering
+
+If an application completely replaces part of the DOM, old references may point to removed elements.
+
+For example:
+
+```js
+const button =
+  container.querySelector(
+    ".save"
+  );
+```
+
+If the container's content is later replaced, that original button may no longer be part of the document.
+
+A new selection may be necessary.
+
+---
+
+# 101. Avoid Unnecessary Re-selection
+
+This:
+
+```js
+document
+  .querySelector("#title")
+  .textContent = "Hello";
+
+document
+  .querySelector("#title")
+  .classList.add("active");
+```
+
+can be clearer as:
+
+```js
+const title =
+  document.querySelector(
+    "#title"
+  );
+
+title.textContent =
+  "Hello";
+
+title.classList.add(
+  "active"
+);
+```
+
+The second version communicates that both operations target the same element.
+
+---
+
+# 102. Selection Helpers
+
+You can create a small helper:
+
+```js
+function $(
+  selector,
+  root = document
+) {
+  return root.querySelector(
+    selector
+  );
+}
+```
+
+Then:
+
+```js
+const title =
+  $("#title");
+```
+
+This can be convenient in a small project.
+
+However, avoid introducing custom abstractions merely to imitate native APIs.
+
+---
+
+# 103. Required Selection Helper
+
+A useful professional helper:
+
+```js
+function getRequiredElement(
+  selector,
+  root = document
+) {
+  const element =
+    root.querySelector(
+      selector
+    );
+
+  if (!element) {
+    throw new Error(
+      `Required element not found: ${selector}`
+    );
+  }
+
+  return element;
+}
+```
+
+Usage:
+
+```js
+const form =
+  getRequiredElement(
+    "#registrationForm"
+  );
+```
+
+---
+
+# 104. Optional Selection Helper
+
+You can also make intent explicit:
+
+```js
+function getOptionalElement(
+  selector,
+  root = document
+) {
+  return root.querySelector(
+    selector
+  );
+}
+```
+
+The benefit is mostly organizational. The native API is already simple.
+
+---
+
+# 105. Multiple Required Elements
+
+Suppose:
+
+```html
+<form id="login">
+  <input id="email">
+  <input id="password">
+  <button id="submit">
+    Login
+  </button>
+</form>
+```
+
+You can initialize:
+
+```js
+const form =
+  getRequiredElement(
+    "#login"
+  );
+
+const email =
+  getRequiredElement(
+    "#email"
+  );
+
+const password =
+  getRequiredElement(
+    "#password"
+  );
+
+const submit =
+  getRequiredElement(
+    "#submit"
+  );
+```
+
+This makes initialization failures obvious.
+
+---
+
+# 106. Scoped Required Selection
+
+A helper becomes more powerful with a root:
+
+```js
+const form =
+  getRequiredElement(
+    "#login"
+  );
+
+const email =
+  getRequiredElement(
+    "#email",
+    form
+  );
+```
+
+Now the email input must exist inside that form.
+
+This is useful when pages contain multiple components with repeated internal selectors.
+
+---
+
+# 107. Component Initialization
+
+Example:
+
+```js
+function initCard(card) {
+  const button =
+    getRequiredElement(
+      "[data-action='delete']",
+      card
+    );
+
+  // initialize card
+}
+```
+
+Then:
+
+```js
+document
+  .querySelectorAll(
+    ".card"
+  )
+  .forEach(initCard);
+```
+
+This pattern scales well.
+
+---
+
+# 108. Selection and Event Delegation
+
+Later you will learn event delegation, but element selection is closely related.
+
+Suppose:
+
+```html
+<ul id="tasks">
+  <li>
+    <button data-action="delete">
+      Delete
+    </button>
+  </li>
+</ul>
+```
+
+You can select the list:
+
+```js
+const tasks =
+  document.getElementById(
+    "tasks"
+  );
+```
+
+Then event handling can use:
+
+```js
+event.target.closest(
+  "[data-action='delete']"
+);
+```
+
+Selection APIs therefore become part of advanced interaction patterns.
+
+---
+
+# 109. Selection and Forms
+
+Form elements are frequently selected by:
+
+```js
+document.querySelector(
+  "#email"
+);
+```
+
+or:
+
+```js
+form.querySelector(
+  "[name='email']"
+);
+```
+
+The second pattern is particularly useful when a page contains multiple forms.
+
+---
+
+# 110. Selection by `name`
+
+HTML:
+
+```html
+<input
+  name="email"
+  type="email">
+```
+
+JavaScript:
+
+```js
+const email =
+  form.querySelector(
+    "[name='email']"
+  );
+```
+
+This creates a clear relationship between the form and its field.
+
+---
+
+# 111. Selecting Radio Buttons
+
+HTML:
+
+```html
+<input
+  type="radio"
+  name="plan"
+  value="basic">
+
+<input
+  type="radio"
+  name="plan"
+  value="pro">
+```
+
+You can select all:
+
+```js
+const plans =
+  document.querySelectorAll(
+    'input[name="plan"]'
+  );
+```
+
+Then iterate:
+
+```js
+plans.forEach(
+  (plan) => {
+    console.log(
+      plan.value
+    );
+  }
+);
+```
+
+---
+
+# 112. Selecting Checked Controls
+
+CSS selectors can express checked controls:
+
+```js
+const selected =
+  document.querySelector(
+    'input[name="plan"]:checked'
+  );
+```
+
+If nothing is selected, the result is:
+
+```js
+null
+```
+
+---
+
+# 113. Selecting Disabled Controls
+
+```js
+const disabled =
+  document.querySelectorAll(
+    "button:disabled"
+  );
+```
+
+This selects all disabled buttons.
+
+---
+
+# 114. Selecting Visible State Classes
+
+Suppose:
+
+```html
+<div class="modal open">
+```
+
+You can select:
+
+```js
+const modal =
+  document.querySelector(
+    ".modal.open"
+  );
+```
+
+This means the same element has both classes.
+
+---
+
+# 115. Selector Specificity vs DOM Selection
+
+CSS specificity affects which CSS rules win.
+
+DOM selection is different.
+
+For:
+
+```js
+document.querySelector(
+  ".card.active"
+);
+```
+
+the selector simply determines which elements match.
+
+CSS specificity does not determine which matching DOM element `querySelector()` returns.
+
+---
+
+# 116. `querySelector()` and Document Order
+
+If multiple elements match:
+
+```js
+document.querySelector(
+  ".card"
+);
+```
+
+the method returns the first matching element in document order.
+
+For:
+
+```html
+<div class="card">A</div>
+<div class="card">B</div>
+```
+
+the result is the first card:
+
+```text
+A
+```
+
+---
+
+# 117. `querySelectorAll()` Order
+
+`querySelectorAll()` returns matching elements in document order.
+
+Example:
+
+```html
+<p class="item">A</p>
+<p class="item">B</p>
+<p class="item">C</p>
+```
+
+Then:
+
+```js
+document.querySelectorAll(
+  ".item"
+);
+```
+
+produces the order:
+
+```text
+A
+B
+C
+```
+
+---
+
+# 118. Selection Performance
+
+Modern browsers optimize selector matching heavily.
+
+For most ordinary applications:
+
+```js
+querySelector()
+```
+
+and:
+
+```js
+querySelectorAll()
+```
+
+are fast enough.
+
+Do not sacrifice code clarity for tiny theoretical selector optimizations.
+
+---
+
+# 119. Practical Performance Guidelines
+
+Prefer:
+
+```text
+Clear selectors
+Scoped queries
+Stored references where appropriate
+Reasonable DOM structure
+Avoiding unnecessary repeated searches in hot loops
+```
+
+If performance is actually a concern:
+
+```text
+Measure
+Profile
+Identify bottleneck
+Optimize
+Measure again
+```
+
+---
+
+# 120. Avoid Global Searches in Tight Loops
+
+Instead of:
+
+```js
+for (...) {
+  document.querySelector(
+    "#container"
+  );
+}
+```
+
+select once:
+
+```js
+const container =
+  document.querySelector(
+    "#container"
+  );
+
+for (...) {
+  // use container
+}
+```
+
+This improves readability and avoids unnecessary repeated work.
+
+---
+
+# 121. Scope Queries for Components
+
+Instead of:
+
+```js
+document.querySelector(
+  ".delete"
+);
+```
+
+inside a card initializer:
+
+```js
+function initCard(card) {
+  const deleteButton =
+    card.querySelector(
+      ".delete"
+    );
+}
+```
+
+This makes the query smaller and the intent clearer.
+
+---
+
+# 122. Avoid Overly Broad Selectors
+
+This:
+
+```js
+document.querySelectorAll(
+  "div"
+);
+```
+
+may select hundreds of elements.
+
+If you need cards:
+
+```js
+document.querySelectorAll(
+  ".card"
+);
+```
+
+is more precise.
+
+---
+
+# 123. Selector Design Is Architecture
+
+A selector is not merely a string.
+
+It represents how your JavaScript understands the HTML structure.
+
+Good selectors should communicate:
+
+```text
+What component?
+What element?
+What behavior?
+What state?
+```
+
+For example:
+
+```html
+<button data-action="delete">
+```
+
+communicates behavior clearly.
+
+---
+
+# 124. Selection and Maintainability
+
+Fragile:
+
+```js
+document.querySelector(
+  "main > div:nth-child(3) > div > button"
+);
+```
+
+More maintainable:
+
+```js
+document.querySelector(
+  "[data-action='delete']"
+);
+```
+
+The second selector describes intent rather than accidental layout.
+
+---
+
+# 125. Selection and Semantic HTML
+
+Prefer semantic structures:
+
+```html
+<nav>
+  <a href="/">Home</a>
+</nav>
+```
+
+over generic structures:
+
+```html
+<div class="nav">
+  <div class="link">
+    Home
+  </div>
+</div>
+```
+
+Semantic HTML provides better accessibility and often makes DOM relationships clearer.
+
+---
+
+# 126. Querying a Shadow DOM
+
+Modern web components can use Shadow DOM.
+
+A normal:
+
+```js
+document.querySelector()
+```
+
+does not automatically cross a shadow boundary.
+
+For example, if:
+
+```js
+const host =
+  document.querySelector(
+    "my-component"
+  );
+```
+
+and it has an open shadow root:
+
+```js
+const shadow =
+  host.shadowRoot;
+```
+
+you can query inside it:
+
+```js
+const button =
+  shadow.querySelector(
+    "button"
+  );
+```
+
+Shadow DOM introduces encapsulation boundaries.
+
+---
+
+# 127. Shadow DOM Boundaries
+
+Conceptually:
+
+```text
+Document
+├── normal DOM
+│
+└── shadow host
+     └── Shadow DOM
+          └── internal elements
+```
+
+A normal document query does not simply traverse into every shadow tree.
+
+This becomes important when working with Web Components.
+
+---
+
+# 128. `shadowRoot`
+
+For an open shadow root:
+
+```js
+const shadow =
+  element.shadowRoot;
+```
+
+It may return:
+
+```text
+ShadowRoot
+```
+
+or:
+
+```js
+null
+```
+
+if no accessible shadow root exists.
+
+Closed shadow roots have different access characteristics.
+
+---
+
+# 129. Selection Across Frames
+
+An `<iframe>` contains a separate document.
+
+A query on the parent document does not automatically search inside the iframe's document.
+
+Conceptually:
+
+```text
+Parent document
+└── iframe
+    └── separate document
+```
+
+Access can also be restricted by browser security rules, especially across different origins.
+
+---
+
+# 130. Same-Origin iframe Concept
+
+For a same-origin iframe, code can potentially access its document:
+
+```js
+const iframe =
+  document.querySelector(
+    "iframe"
+  );
+
+const frameDocument =
+  iframe.contentDocument;
+```
+
+Then:
+
+```js
+frameDocument.querySelector(
+  ".item"
+);
+```
+
+Cross-origin access is restricted by the browser's same-origin policy.
+
+---
+
+# 131. Selection in Real Applications
+
+A typical initialization flow might look like:
+
+```js
+function init() {
+  const app =
+    document.querySelector(
+      "#app"
+    );
+
+  if (!app) {
+    throw new Error(
+      "#app was not found"
+    );
+  }
+
+  const buttons =
+    app.querySelectorAll(
+      "[data-action]"
+    );
+
+  buttons.forEach(
+    setupAction
+  );
+}
+```
+
+This demonstrates:
+
+```text
+Root selection
+Validation
+Scoped selection
+Collection iteration
+Component initialization
+```
+
+---
+
+# 132. A Complete Selection Example
+
+HTML:
+
+```html
+<main id="app">
+  <section class="products">
+    <article
+      class="card"
+      data-id="101">
+
+      <h2 class="title">
+        Laptop
+      </h2>
+
+      <button
+        data-action="delete">
+        Delete
+      </button>
+    </article>
+
+    <article
+      class="card"
+      data-id="102">
+
+      <h2 class="title">
+        Phone
+      </h2>
+
+      <button
+        data-action="delete">
+        Delete
+      </button>
+    </article>
+  </section>
+</main>
+```
+
+JavaScript:
+
+```js
+const app =
+  document.getElementById(
+    "app"
+  );
+
+const cards =
+  app.querySelectorAll(
+    ".card"
+  );
+
+cards.forEach(
+  (card) => {
+    const title =
+      card.querySelector(
+        ".title"
+      );
+
+    const deleteButton =
+      card.querySelector(
+        "[data-action='delete']"
+      );
+
+    console.log(
+      card.dataset.id
+    );
+
+    console.log(
+      title.textContent
+    );
+
+    console.log(
+      deleteButton
+    );
+  }
+);
+```
+
+This is a realistic selection architecture.
+
+---
+
+# 133. Selection Checklist
+
+When selecting an element, ask:
+
+```text
+Is this one element or many?
+Is there a stable ID?
+Is the element part of a component?
+Can the query be scoped?
+Could the element be missing?
+Could the DOM change later?
+Is the selector stable?
+Is the selector accessible and semantic?
+Could the value used in the selector need escaping?
+```
+
+---
+
+# 134. Selection Decision Guide
+
+Use:
+
+```text
+Need one element by ID?
+→ getElementById()
+
+Need one element using CSS selector?
+→ querySelector()
+
+Need many elements using CSS selector?
+→ querySelectorAll()
+
+Need a live class collection?
+→ getElementsByClassName()
+
+Need a live tag collection?
+→ getElementsByTagName()
+```
+
+In modern application code, `querySelector()` and `querySelectorAll()` are often the most flexible choices.
+
+---
+
+# 135. Practical Project 1: Element Inspector
+
+Build a page containing:
+
+```text
+Header
+Navigation
+Main heading
+Three cards
+Footer
+```
+
+Create a JavaScript inspector that reports:
+
+```text
+Heading element
+Number of cards
+First card
+Last card
+Navigation links
+Footer element
+```
+
+Display the information in the console.
+
+---
+
+# 136. Practical Project 2: Product Selector
+
+Create:
+
+```html
+<article
+  class="product"
+  data-id="101">
+  ...
+</article>
+```
+
+Add several products.
+
+Write JavaScript that:
+
+```text
+Selects all products.
+Prints their IDs.
+Prints their names.
+Finds the first product.
+Finds products with a particular class.
+Finds products inside a particular section.
+```
+
+---
+
+# 137. Practical Project 3: Form Selector
+
+Build:
+
+```text
+Registration form
+Name input
+Email input
+Password input
+Country select
+Submit button
+```
+
+Use selectors to retrieve:
+
+```text
+Form
+Inputs
+Select
+Button
+Required fields
+```
+
+Then print the selected elements to the console.
+
+---
+
+# 138. Practical Project 4: Component Scoping
+
+Create:
+
+```html
+<div class="card">
+  <button class="edit">
+    Edit
+  </button>
+</div>
+
+<div class="card">
+  <button class="edit">
+    Edit
+  </button>
+</div>
+```
+
+Initialize each card separately.
+
+Requirements:
+
+```text
+Select all cards.
+For each card, select only its own edit button.
+Do not use a global .edit query inside the loop.
+```
+
+---
+
+# 139. Practical Project 5: Dynamic List Selector
+
+Create a list with:
+
+```text
+HTML
+CSS
+JavaScript
+PHP
+MySQL
+```
+
+Write code that:
+
+```text
+Selects all items.
+Prints the number of items.
+Prints the first item.
+Prints the last item.
+Selects items using a data attribute.
+Converts the collection to an Array.
+```
+
+---
+
+# 140. Practical Project 6: Live vs Static Demonstration
+
+Build a page with:
+
+```html
+<div id="container">
+  <p class="item">One</p>
+</div>
+```
+
+Create both:
+
+```js
+const live =
+  document.getElementsByClassName(
+    "item"
+  );
+
+const staticList =
+  document.querySelectorAll(
+    ".item"
+  );
+```
+
+Add another item dynamically.
+
+Observe:
+
+```text
+live.length
+staticList.length
+```
+
+Then run a new:
+
+```js
+document.querySelectorAll(
+  ".item"
+);
+```
+
+and compare.
+
+---
+
+# 141. Practical Project 7: Data Action Menu
+
+Build:
+
+```html
+<button data-action="edit">
+  Edit
+</button>
+
+<button data-action="delete">
+  Delete
+</button>
+
+<button data-action="view">
+  View
+</button>
+```
+
+Select all action buttons:
+
+```js
+const actions =
+  document.querySelectorAll(
+    "[data-action]"
+  );
+```
+
+Print each:
+
+```text
+action name
+button text
+```
+
+---
+
+# 142. Practical Project 8: Required Element Utility
+
+Implement:
+
+```js
+function getRequiredElement(
+  selector,
+  root = document
+) {
+  // ...
+}
+```
+
+Test:
+
+```js
+getRequiredElement(
+  "#existing"
+);
+```
+
+and:
+
+```js
+getRequiredElement(
+  "#missing"
+);
+```
+
+The second call should produce a useful error.
+
+---
+
+# 143. Advanced Project 1: Component Initializer
+
+Create several cards:
+
+```html
+<article class="card">
+  <h2 class="title">...</h2>
+  <button data-action="edit">Edit</button>
+  <button data-action="delete">Delete</button>
+</article>
+```
+
+Create:
+
+```js
+function initCard(card) {
+  // select internal elements
+}
+```
+
+Requirements:
+
+```text
+Use scoped queries.
+Validate required controls.
+Avoid global selectors inside initCard.
+Store references.
+Return an object containing useful references.
+```
+
+---
+
+# 144. Advanced Project 2: Dashboard Component Registry
+
+Create:
+
+```text
+Header
+Sidebar
+Stats
+Users
+Notifications
+```
+
+Each component should have a root:
+
+```html
+<section
+  data-component="users">
+</section>
+```
+
+Select:
+
+```js
+document.querySelectorAll(
+  "[data-component]"
+);
+```
+
+Initialize each component based on its:
+
+```text
+data-component
+```
+
+value.
+
+---
+
+# 145. Advanced Project 3: Dynamic Table
+
+Create a table:
+
+```text
+Name
+Email
+Role
+Status
+Actions
+```
+
+Each row should contain:
+
+```html
+<tr data-user-id="101">
+```
+
+Implement functions that:
+
+```text
+Find a row by user ID.
+Find its edit button.
+Find its delete button.
+Find all active rows.
+Find all rows with a particular role.
+```
+
+Use stable selectors rather than positional selectors.
+
+---
+
+# 146. Advanced Project 4: Accessible Navigation
+
+Create a semantic navigation:
+
+```html
+<nav aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/courses">Courses</a>
+  <a href="/about">About</a>
+</nav>
+```
+
+Use DOM selection to:
+
+```text
+Find the navigation.
+Find all links.
+Find the current link.
+Handle an optional mobile menu button.
+Keep selectors stable.
+```
+
+---
+
+# 147. Advanced Project 5: Modal Manager
+
+Build multiple modal triggers:
+
+```html
+<button
+  data-modal="login">
+  Login
+</button>
+
+<button
+  data-modal="register">
+  Register
+</button>
+```
+
+And modal containers:
+
+```html
+<section
+  id="login">
+</section>
+
+<section
+  id="register">
+</section>
+```
+
+Write selection logic that:
+
+```text
+Finds the requested modal.
+Handles missing modals.
+Uses stable selectors.
+Scopes internal queries.
+```
+
+---
+
+# 148. Advanced Project 6: Component Query Utility
+
+Build a utility:
+
+```js
+function createComponentQueries(
+  root
+) {
+  return {
+    title:
+      () =>
+        root.querySelector(
+          ".title"
+        ),
+
+    button:
+      () =>
+        root.querySelector(
+          "[data-action]"
+        )
+  };
+}
+```
+
+Use it to keep component DOM access organized.
+
+Then improve it with required-element validation.
+
+---
+
+# 149. Debugging Exercise 1
+
+Why does this return `null`?
+
+```js
+document.querySelector(
+  "#username"
+);
+```
+
+HTML:
+
+```html
+<input id="userName">
+```
+
+Identify the problem.
+
+---
+
+# 150. Debugging Exercise 2
+
+What is wrong?
+
+```js
+document.getElementById(
+  "#title"
+);
+```
+
+Explain why `#` should not be included.
+
+---
+
+# 151. Debugging Exercise 3
+
+HTML:
+
+```html
+<div class="card"></div>
+<div class="card"></div>
+```
+
+A developer writes:
+
+```js
+const cards =
+  document.querySelector(
+    ".card"
+  );
+
+console.log(
+  cards.length
+);
+```
+
+Why is this incorrect?
+
+---
+
+# 152. Debugging Exercise 4
+
+What is the difference between:
+
+```js
+document.querySelector(
+  ".card"
+);
+```
+
+and:
+
+```js
+document.querySelectorAll(
+  ".card"
+);
+```
+
+Explain their return values.
+
+---
+
+# 153. Debugging Exercise 5
+
+A developer writes:
+
+```js
+const cards =
+  document.querySelectorAll(
+    ".card"
+  );
+
+cards.push(
+  newCard
+);
+```
+
+Why does this fail?
+
+How would you create a real Array?
+
+---
+
+# 154. Debugging Exercise 6
+
+Consider:
+
+```js
+const cards =
+  document.getElementsByClassName(
+    "card"
+  );
+
+for (
+  let i = 0;
+  i < cards.length;
+  i++
+) {
+  cards[i].remove();
+}
+```
+
+Why can modifying a live collection during iteration produce surprising results?
+
+How would you solve it?
+
+---
+
+# 155. Debugging Exercise 7
+
+Why can this select the wrong element?
+
+```js
+document.querySelector(
+  ".delete"
+);
+```
+
+when multiple components contain:
+
+```html
+<button class="delete">
+```
+
+Provide a scoped solution.
+
+---
+
+# 156. Debugging Exercise 8
+
+HTML:
+
+```html
+<section class="products">
+  <div class="card"></div>
+</section>
+
+<section class="services">
+  <div class="card"></div>
+</section>
+```
+
+Write JavaScript that selects only the card inside `.products`.
+
+---
+
+# 157. Debugging Exercise 9
+
+What is the difference between:
+
+```js
+".menu li"
+```
+
+and:
+
+```js
+".menu > li"
+```
+
+Use a nested list to demonstrate the difference.
+
+---
+
+# 158. Debugging Exercise 10
+
+Why does:
+
+```js
+document.querySelectorAll(
+  ".missing"
+);
+```
+
+not return `null`?
+
+What should you check instead?
+
+---
+
+# 159. Debugging Exercise 11
+
+A developer writes:
+
+```js
+const button =
+  document.querySelector(
+    "[data-action=delete]"
+  );
+```
+
+Is this selector valid?
+
+Rewrite it in a clear, conventional form.
+
+---
+
+# 160. Debugging Exercise 12
+
+HTML:
+
+```html
+<button
+  class="button primary">
+  Save
+</button>
+```
+
+A developer writes:
+
+```js
+document.querySelector(
+  ".button .primary"
+);
+```
+
+Why might it fail?
+
+What selector should be used if both classes belong to the same element?
+
+---
+
+# 161. Debugging Exercise 13
+
+Why might this throw a syntax error?
+
+```js
+document.querySelector(
+  "#item:1"
+);
+```
+
+How can `CSS.escape()` help?
+
+---
+
+# 162. Debugging Exercise 14
+
+A developer writes:
+
+```js
+const button =
+  document.querySelector(
+    "#submit"
+  );
+
+button.addEventListener(
+  "click",
+  handleSubmit
+);
+```
+
+The application throws:
+
+```text
+Cannot read properties of null
+```
+
+List at least five possible causes.
+
+---
+
+# 163. Debugging Exercise 15
+
+A developer has:
+
+```html
+<script src="app.js"></script>
+```
+
+in the `<head>`.
+
+The JavaScript uses:
+
+```js
+document.querySelector(
+  "#app"
+);
+```
+
+Explain how `defer` can help.
+
+---
+
+# 164. Debugging Exercise 16
+
+Why is this selector fragile?
+
+```js
+document.querySelector(
+  "main > div:nth-child(2) > div > button"
+);
+```
+
+Provide a more maintainable selector design.
+
+---
+
+# 165. Debugging Exercise 17
+
+A developer repeatedly runs:
+
+```js
+document.querySelector(
+  "#dashboard"
+);
+```
+
+inside a large loop.
+
+What would you change?
+
+---
+
+# 166. Debugging Exercise 18
+
+Why does this not automatically update?
+
+```js
+const cards =
+  document.querySelectorAll(
+    ".card"
+  );
+```
+
+after a new `.card` is appended?
+
+---
+
+# 167. Debugging Exercise 19
+
+Why might this update automatically?
+
+```js
+const cards =
+  document.getElementsByClassName(
+    "card"
+  );
+```
+
+Explain live collection behavior.
+
+---
+
+# 168. Debugging Exercise 20
+
+A developer uses:
+
+```js
+const button =
+  document.querySelector(
+    ".edit"
+  );
+```
+
+inside:
+
+```js
+document
+  .querySelectorAll(".card")
+  .forEach(
+    (card) => {
+      // ...
+    }
+  );
+```
+
+Why is this potentially wrong?
+
+Write the correct scoped version.
+
+---
+
+# 169. Debugging Exercise 21
+
+What is the difference between:
+
+```js
+element.matches(
+  ".active"
+);
+```
+
+and:
+
+```js
+element.closest(
+  ".active"
+);
+```
+
+---
+
+# 170. Debugging Exercise 22
+
+Given:
+
+```html
+<article class="card">
+  <button class="delete">
+    Delete
+  </button>
+</article>
+```
+
+How can the button find its containing card?
+
+---
+
+# 171. Debugging Exercise 23
+
+Why does:
+
+```js
+document.querySelector(
+  ".card"
+);
+```
+
+return the first card rather than all cards?
+
+What method should be used to retrieve all matches?
+
+---
+
+# 172. Debugging Exercise 24
+
+A developer says:
+
+> "I converted a NodeList to an Array because NodeList is broken."
+
+Explain why this is not a good reason.
+
+When would conversion actually be useful?
+
+---
+
+# 173. Debugging Exercise 25
+
+A page contains:
+
+```html
+<form id="login">
+  <input name="email">
+</form>
+
+<form id="register">
+  <input name="email">
+</form>
+```
+
+A developer writes:
+
+```js
+document.querySelector(
+  "[name='email']"
+);
+```
+
+Why can this select the wrong field?
+
+Provide a scoped solution.
+
+---
+
+# 174. Guess the Output
+
+## Question 1
+
+HTML:
+
+```html
+<h1 id="title">
+  Hello
+</h1>
+```
+
+What is returned?
+
+```js
+console.log(
+  document.querySelector(
+    "#title"
+  )
+);
+```
+
+---
+
+## Question 2
+
+HTML:
+
+```html
+<p>A</p>
+<p>B</p>
+```
+
+What does this select?
+
+```js
+document.querySelector(
+  "p"
+);
+```
+
+---
+
+## Question 3
+
+What is the result?
+
+```js
+document.querySelector(
+  ".missing"
+);
+```
+
+---
+
+## Question 4
+
+What is the result?
+
+```js
+document.querySelectorAll(
+  ".missing"
+).length;
+```
+
+---
+
+## Question 5
+
+HTML:
+
+```html
+<div class="card"></div>
+<div class="card"></div>
+```
+
+What is:
+
+```js
+document.querySelectorAll(
+  ".card"
+).length;
+```
+
+---
+
+## Question 6
+
+What does this select?
+
+```js
+document.querySelector(
+  ".card.active"
+);
+```
+
+---
+
+## Question 7
+
+What does this mean?
+
+```js
+document.querySelector(
+  ".card .title"
+);
+```
+
+---
+
+## Question 8
+
+What does this mean?
+
+```js
+document.querySelector(
+  ".card > .title"
+);
+```
+
+---
+
+## Question 9
+
+HTML:
+
+```html
+<div class="card">
+  <h2>Title</h2>
+</div>
+```
+
+What does this return?
+
+```js
+document.querySelector(
+  ".card > h2"
+);
+```
+
+---
+
+## Question 10
+
+What is the result?
+
+```js
+document.getElementById(
+  "missing"
+);
+```
+
+---
+
+## Question 11
+
+What is wrong with:
+
+```js
+document.getElementById(
+  "#title"
+);
+```
+
+---
+
+## Question 12
+
+What does this select?
+
+```js
+document.querySelectorAll(
+  "input[type='email']"
+);
+```
+
+---
+
+## Question 13
+
+What does this select?
+
+```js
+document.querySelectorAll(
+  "[data-action]"
+);
+```
+
+---
+
+## Question 14
+
+What does this select?
+
+```js
+document.querySelector(
+  "button:disabled"
+);
+```
+
+---
+
+## Question 15
+
+What does this select?
+
+```js
+document.querySelectorAll(
+  ".item:not(.disabled)"
+);
+```
+
+---
+
+## Question 16
+
+If:
+
+```js
+const element = null;
+```
+
+what is:
+
+```js
+element?.closest(
+  ".card"
+);
+```
+
+---
+
+## Question 17
+
+If an element has class:
+
+```html
+<div class="card active"></div>
+```
+
+what does:
+
+```js
+element.matches(
+  ".card.active"
+);
+```
+
+return?
+
+---
+
+## Question 18
+
+If no ancestor matches:
+
+```js
+element.closest(
+  ".missing"
+);
+```
+
+what does it return?
+
+---
+
+## Question 19
+
+What does this return?
+
+```js
+document.querySelectorAll(
+  "h1, h2, h3"
+);
+```
+
+---
+
+## Question 20
+
+What does this select?
+
+```js
+document.querySelector(
+  "form input[name='email']"
+);
+```
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="Which method returns the first matching element?"
+  options={[
+    "querySelector()",
+    "querySelectorAll()",
+    "getElementsByClassName()",
+    "getElementsByTagName()"
+  ]}
+  answer={0}
+  explanation="querySelector() returns the first element matching the selector."
+/>
+
+<Quiz
+  question="Which method returns all matching elements using CSS selectors?"
+  options={[
+    "querySelector()",
+    "querySelectorAll()",
+    "getElementById()",
+    "closest()"
+  ]}
+  answer={1}
+  explanation="querySelectorAll() returns all elements matching a CSS selector."
+/>
+
+<Quiz
+  question="Which selector targets an element with id='title'?"
+  options={[
+    ".title",
+    "#title",
+    "title",
+    "@title"
+  ]}
+  answer={1}
+  explanation="The # prefix represents an ID selector."
+/>
+
+<Quiz
+  question="Which selector targets elements with class='card'?"
+  options={[
+    "#card",
+    ".card",
+    "card",
+    "@card"
+  ]}
+  answer={1}
+  explanation="The . prefix represents a class selector."
+/>
+
+<Quiz
+  question="What does getElementById() expect?"
+  options={[
+    "A CSS selector",
+    "The ID value without #",
+    "A class name",
+    "An HTML element"
+  ]}
+  answer={1}
+  explanation="getElementById() expects the ID value itself, such as 'title'."
+/>
+
+<Quiz
+  question="What does querySelector() return when there is no match?"
+  options={[
+    "undefined",
+    "false",
+    "null",
+    "An empty Array"
+  ]}
+  answer={2}
+  explanation="querySelector() returns null when no matching element exists."
+/>
+
+<Quiz
+  question="What does querySelectorAll() return when there are no matches?"
+  options={[
+    "null",
+    "undefined",
+    "An empty NodeList",
+    "false"
+  ]}
+  answer={2}
+  explanation="querySelectorAll() returns an empty NodeList when nothing matches."
+/>
+
+<Quiz
+  question="Which method selects by an element's ID without CSS selector syntax?"
+  options={[
+    "getElementById()",
+    "querySelectorAll()",
+    "closest()",
+    "matches()"
+  ]}
+  answer={0}
+  explanation="getElementById() directly accepts an ID value."
+/>
+
+<Quiz
+  question="What does '.card .title' mean?"
+  options={[
+    "An element with both classes",
+    "A title descendant of a card",
+    "A card inside a title",
+    "Only direct children"
+  ]}
+  answer={1}
+  explanation="The space represents a descendant relationship."
+/>
+
+<Quiz
+  question="What does '.card > .title' mean?"
+  options={[
+    "Any title descendant",
+    "A title that is a direct child of card",
+    "A title sibling of card",
+    "Two classes on the same title"
+  ]}
+  answer={1}
+  explanation="The > combinator selects direct children."
+/>
+
+<Quiz
+  question="Which selector targets an element having both card and active classes?"
+  options={[
+    ".card .active",
+    ".card.active",
+    ".card > .active",
+    "#card.active"
+  ]}
+  answer={1}
+  explanation="Adjacent class selectors without a space target one element with both classes."
+/>
+
+<Quiz
+  question="Which method commonly returns a static NodeList?"
+  options={[
+    "querySelectorAll()",
+    "getElementsByClassName()",
+    "getElementsByTagName()",
+    "getElementById()"
+  ]}
+  answer={0}
+  explanation="querySelectorAll() returns a static NodeList."
+/>
+
+<Quiz
+  question="Which method commonly returns a live HTMLCollection?"
+  options={[
+    "querySelector()",
+    "querySelectorAll()",
+    "getElementsByClassName()",
+    "matches()"
+  ]}
+  answer={2}
+  explanation="getElementsByClassName() returns a live HTMLCollection."
+/>
+
+<Quiz
+  question="Which method tests whether an element matches a selector?"
+  options={[
+    "closest()",
+    "matches()",
+    "contains()",
+    "find()"
+  ]}
+  answer={1}
+  explanation="Element.matches() returns a boolean indicating whether the element matches the selector."
+/>
+
+<Quiz
+  question="Which method searches an element and its ancestors for the nearest match?"
+  options={[
+    "closest()",
+    "matches()",
+    "querySelectorAll()",
+    "parentOnly()"
+  ]}
+  answer={0}
+  explanation="closest() searches the element itself and then ancestors."
+/>
+
+<Quiz
+  question="What does element.contains(otherElement) return?"
+  options={[
+    "An element",
+    "A CSS selector",
+    "A boolean",
+    "A NodeList"
+  ]}
+  answer={2}
+  explanation="contains() returns true or false depending on whether the node contains the other node."
+/>
+
+<Quiz
+  question="Why is scoped selection useful?"
+  options={[
+    "It limits the search to a relevant component or container",
+    "It disables CSS",
+    "It always makes selectors shorter",
+    "It converts nodes into arrays"
+  ]}
+  answer={0}
+  explanation="Scoped selection reduces accidental matches and makes component boundaries clearer."
+/>
+
+<Quiz
+  question="Which method can select all elements with a given tag name?"
+  options={[
+    "getElementsByTagName()",
+    "getElementByTag()",
+    "selectTag()",
+    "findTag()"
+  ]}
+  answer={0}
+  explanation="getElementsByTagName() returns matching elements by tag name."
+/>
+
+<Quiz
+  question="Which method selects elements by class name and returns a live collection?"
+  options={[
+    "getElementsByClassName()",
+    "querySelector()",
+    "matches()",
+    "closest()"
+  ]}
+  answer={0}
+  explanation="getElementsByClassName() returns an HTMLCollection that is live."
+/>
+
+<Quiz
+  question="Which selector selects an element with a disabled attribute?"
+  options={[
+    ".disabled",
+    "#disabled",
+    "[disabled]",
+    "disabled()"
+  ]}
+  answer={2}
+  explanation="[disabled] is an attribute-exists selector."
+/>
+
+<Quiz
+  question="Which selector selects an input whose type is email?"
+  options={[
+    "input.email",
+    "input[type='email']",
+    "input#email",
+    "input(email)"
+  ]}
+  answer={1}
+  explanation="input[type='email'] combines an element selector and attribute selector."
+/>
+
+<Quiz
+  question="Which selector selects all elements with data-action?"
+  options={[
+    ".data-action",
+    "#data-action",
+    "[data-action]",
+    "data-action"
+  ]}
+  answer={2}
+  explanation="[data-action] selects elements containing that attribute."
+/>
+
+<Quiz
+  question="What is the main difference between querySelector() and querySelectorAll()?"
+  options={[
+    "One uses CSS and one does not",
+    "One returns the first match and the other returns all matches",
+    "One works only on IDs",
+    "There is no difference"
+  ]}
+  answer={1}
+  explanation="querySelector() returns the first match, while querySelectorAll() returns all matches."
+/>
+
+<Quiz
+  question="Why might a global '.delete' selector be problematic?"
+  options={[
+    "CSS does not support classes",
+    "It can select a delete button from the wrong component",
+    "It always returns null",
+    "It only works in Node.js"
+  ]}
+  answer={1}
+  explanation="When many components contain the same class, a scoped query can identify the correct control."
+/>
+
+<Quiz
+  question="How can a selector be scoped to a component?"
+  options={[
+    "Call querySelector() on the component root",
+    "Always use document.querySelector()",
+    "Use only IDs",
+    "Convert the DOM to JSON"
+  ]}
+  answer={0}
+  explanation="Element.querySelector() searches within that element's descendants."
+/>
+
+<Quiz
+  question="What does :scope commonly help express?"
+  options={[
+    "The current query root",
+    "The browser window",
+    "The CSS stylesheet",
+    "A JavaScript variable"
+  ]}
+  answer={0}
+  explanation=":scope can explicitly represent the element on which a scoped query is performed."
+/>
+
+<Quiz
+  question="What should you use when constructing a CSS selector from an arbitrary identifier?"
+  options={[
+    "CSS.escape() when selector escaping is needed",
+    "eval()",
+    "innerHTML",
+    "JSON.parse()"
+  ]}
+  answer={0}
+  explanation="CSS.escape() safely escapes values intended for CSS selector construction."
+/>
+
+<Quiz
+  question="Which selector is generally more maintainable?"
+  options={[
+    "main > div:nth-child(2) > div > button",
+    "[data-action='delete']",
+    "body div div div button",
+    "div:nth-child(5)"
+  ]}
+  answer={1}
+  explanation="A selector based on explicit behavior metadata is usually more stable than accidental layout structure."
+/>
+
+<Quiz
+  question="What is a good approach when a required element is missing?"
+  options={[
+    "Silently ignore it",
+    "Validate and report an informative error",
+    "Create random elements",
+    "Reload the page"
+  ]}
+  answer={1}
+  explanation="Required dependencies should fail clearly so configuration or markup errors are easy to diagnose."
+/>
+
+<Quiz
+  question="What happens to a static NodeList returned by querySelectorAll() when matching elements are later added?"
+  options={[
+    "It automatically includes them",
+    "It remains the original selection result",
+    "It becomes null",
+    "It becomes an Array"
+  ]}
+  answer={1}
+  explanation="querySelectorAll() returns a static NodeList. Run the query again to obtain an updated result."
+/>
+
+<Quiz
+  question="Why can modifying a live HTMLCollection while iterating be tricky?"
+  options={[
+    "The collection can change as elements are removed or added",
+    "HTMLCollection cannot be indexed",
+    "The DOM becomes immutable",
+    "JavaScript stops executing"
+  ]}
+  answer={0}
+  explanation="A live collection can change during iteration, potentially causing indexes and length to shift."
+/>
+
+<Quiz
+  question="Which method is useful for finding a containing card from a button?"
+  options={[
+    "closest('.card')",
+    "matches('.card')",
+    "children('.card')",
+    "getParent('.card')"
+  ]}
+  answer={0}
+  explanation="closest() searches upward through the element and its ancestors."
+/>
+
+<Quiz
+  question="Which method is useful for testing whether an element belongs inside a container?"
+  options={[
+    "contains()",
+    "matches()",
+    "closest()",
+    "queryAll()"
+  ]}
+  answer={0}
+  explanation="contains() checks whether one node contains another node."
+/>
+
+<Quiz
+  question="What should you generally do before optimizing DOM selection?"
+  options={[
+    "Measure and identify a real bottleneck",
+    "Replace every query with getElementById()",
+    "Avoid all selectors",
+    "Use the longest selector possible"
+  ]}
+  answer={0}
+  explanation="Performance optimization should be based on measurement rather than assumptions."
+/>
+
+---
+
+# Hands-On Practice
+
+Complete these exercises without looking at the solutions first.
+
+## Exercise 1 — ID Selection
+
+Create:
+
+```html
+<h1 id="title">
+  FullStack Academy
+</h1>
+```
+
+Select it using:
+
+```js
+getElementById()
+```
+
+and:
+
+```js
+querySelector()
+```
+
+Compare both approaches.
+
+---
+
+## Exercise 2 — Class Selection
+
+Create three:
+
+```html
+<div class="card">
+```
+
+elements.
+
+Use:
+
+```js
+querySelectorAll()
+```
+
+to select all three.
+
+Print:
+
+```text
+number of cards
+```
+
+---
+
+## Exercise 3 — Attribute Selection
+
+Create:
+
+```html
+<button data-action="save">
+  Save
+</button>
+
+<button data-action="delete">
+  Delete
+</button>
+```
+
+Select only the Delete button.
+
+---
+
+## Exercise 4 — Nested Selection
+
+Create:
+
+```html
+<section id="products">
+  <article class="card">
+    <h2>Phone</h2>
+  </article>
+</section>
+```
+
+Select:
+
+```text
+section
+card
+heading
+```
+
+using progressively scoped queries.
+
+---
+
+## Exercise 5 — Direct Children
+
+Create a nested list.
+
+Use:
+
+```js
+".menu > li"
+```
+
+and:
+
+```js
+".menu li"
+```
+
+Compare the results.
+
+---
+
+## Exercise 6 — Missing Element
+
+Try:
+
+```js
+document.querySelector(
+  "#doesNotExist"
+);
+```
+
+Verify that the result is:
+
+```js
+null
+```
+
+---
+
+## Exercise 7 — Empty Collection
+
+Try:
+
+```js
+document.querySelectorAll(
+  ".doesNotExist"
+);
+```
+
+Check:
+
+```js
+result.length
+```
+
+---
+
+## Exercise 8 — `closest()`
+
+Create:
+
+```html
+<article class="card">
+  <button class="delete">
+    Delete
+  </button>
+</article>
+```
+
+Select the button and find its card using:
+
+```js
+closest()
+```
+
+---
+
+## Exercise 9 — `matches()`
+
+Create:
+
+```html
+<button
+  class="primary">
+  Save
+</button>
+```
+
+Use:
+
+```js
+matches()
+```
+
+to determine whether the button is primary.
+
+---
+
+## Exercise 10 — Live Collection
+
+Create a live HTMLCollection with:
+
+```js
+getElementsByClassName()
+```
+
+Add and remove matching elements.
+
+Observe the collection length.
+
+---
+
+# Final Challenge
+
+Build a **DOM Element Explorer**.
+
+Create a complete webpage containing:
+
+```text
+Header
+Navigation
+Main
+Three product cards
+Search input
+Filter buttons
+Footer
+```
+
+Each product should have:
+
+```html
+<article
+  class="product-card"
+  data-product-id="101"
+  data-category="laptop">
+```
+
+Your JavaScript must implement:
+
+```text
+1. Select the application root.
+2. Select the navigation.
+3. Select all navigation links.
+4. Select all product cards.
+5. Select a product by data-product-id.
+6. Select all products by category.
+7. Select each product's title using scoped selection.
+8. Select each product's action buttons using scoped selection.
+9. Find a product's parent.
+10. Find a product's nearest card.
+11. Test whether an element matches a selector.
+12. Test whether the application root contains a selected element.
+13. Demonstrate querySelector() vs querySelectorAll().
+14. Demonstrate static NodeList behavior.
+15. Demonstrate live HTMLCollection behavior.
+16. Handle missing elements.
+17. Use stable selectors.
+18. Avoid unnecessary positional selectors.
+19. Use semantic HTML.
+20. Test selectors using DevTools.
+```
+
+Then add a debugging mode that prints:
+
+```text
+Application root: found
+Navigation: found
+Navigation links: 5
+Products: 6
+Laptop products: 2
+Selected product: Product Name
+Delete buttons: 6
+```
+
+---
+
+# Final Assessment
+
+Before moving to the next lesson, you should be able to answer these questions confidently:
+
+### Conceptual
+
+```text
+What does DOM selection mean?
+Why do we need element references?
+What is a CSS selector?
+What is the difference between an ID and a class?
+```
+
+### APIs
+
+```text
+What does querySelector() return?
+What does querySelectorAll() return?
+What does getElementById() expect?
+What does getElementsByClassName() return?
+What does getElementsByTagName() return?
+```
+
+### Collections
+
+```text
+What is NodeList?
+What is HTMLCollection?
+What is the difference between live and static collections?
+```
+
+### Selector syntax
+
+```text
+#id
+.class
+tag
+[attr]
+[attr="value"]
+A B
+A > B
+A + B
+A ~ B
+:not()
+:first-child
+:last-child
+:nth-child()
+```
+
+### Advanced APIs
+
+```text
+matches()
+closest()
+contains()
+:scope
+CSS.escape()
+```
+
+### Professional practice
+
+```text
+How do you scope a query?
+How do you handle missing elements?
+How do you design stable selectors?
+When should you store references?
+Why should you avoid fragile positional selectors?
+When should you optimize DOM selection?
+```
+
+---
+
+# Key Takeaways
+
+The DOM provides several ways to select elements.
+
+The most flexible modern APIs are:
+
+```js
+document.querySelector()
+document.querySelectorAll()
+```
+
+Remember:
+
+```js
+querySelector()
+```
+
+returns the first match:
+
+```js
+Element | null
+```
+
+while:
+
+```js
+querySelectorAll()
+```
+
+returns all matches:
+
+```text
+static NodeList
+```
+
+For direct ID lookup:
+
+```js
+document.getElementById(
+  "title"
+);
+```
+
+For class collections:
+
+```js
+document.getElementsByClassName(
+  "card"
+);
+```
+
+For tag collections:
+
+```js
+document.getElementsByTagName(
+  "p"
+);
+```
+
+Classic collection APIs can return live:
+
+```text
+HTMLCollection
+```
+
+while:
+
+```js
+querySelectorAll()
+```
+
+returns a static:
+
+```text
+NodeList
+```
+
+You can scope queries:
+
+```js
+container.querySelector(
+  ".item"
+);
+```
+
+You can test an element:
+
+```js
+element.matches(
+  ".active"
+);
+```
+
+You can find an ancestor:
+
+```js
+element.closest(
+  ".card"
+);
+```
+
+You can test containment:
+
+```js
+container.contains(
+  element
+);
+```
+
+And you can explicitly scope selectors:
+
+```js
+container.querySelectorAll(
+  ":scope > .item"
+);
+```
+
+The most important professional lesson is this:
+
+> **Write selectors that describe intent rather than accidental HTML structure.**
+
+Prefer:
+
+```js
+document.querySelector(
+  "[data-action='delete']"
+);
+```
+
+over:
+
+```js
+document.querySelector(
+  "main > div:nth-child(3) > div > button"
+);
+```
+
+Good element selection creates a stable foundation for everything that follows:
+
+```text
+Selecting Elements
+       ↓
+Changing Content
+       ↓
+Events
+       ↓
+Forms
+       ↓
+Storage
+       ↓
+Fetch
+       ↓
+Dynamic Applications
+```
+
+Once you can reliably find the correct DOM elements, the next step is learning how to **change their content, attributes, classes, and structure**.

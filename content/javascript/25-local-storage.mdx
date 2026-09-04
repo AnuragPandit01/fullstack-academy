@@ -1,0 +1,3357 @@
+---
+title: "Local Storage"
+description: "Learn browser local storage from the fundamentals to advanced persistence patterns, serialization, validation, storage events, quotas, security, migrations, and production-ready client-side data management."
+---
+
+# Local Storage
+
+Web applications often need to remember information after a page is refreshed or the browser is reopened.
+
+Examples include:
+
+```text
+Theme preferences
+Language preferences
+Recently selected filters
+Draft form data
+Shopping-cart state
+Tutorial progress
+UI preferences
+Non-sensitive application settings
+```
+
+The Web Storage API provides two simple browser storage mechanisms:
+
+```text
+localStorage
+sessionStorage
+```
+
+This lesson focuses on `localStorage`.
+
+The important idea is:
+
+> `localStorage` stores string key/value data in the browser and normally persists across browser sessions.
+
+It is useful, but it is **not a replacement for a database**.
+
+---
+
+# What Is `localStorage`?
+
+`localStorage` is a browser-provided object that implements the Web Storage API.
+
+Basic example:
+
+```js
+localStorage.setItem("theme", "dark");
+```
+
+Read it:
+
+```js
+const theme = localStorage.getItem("theme");
+
+console.log(theme);
+```
+
+Remove it:
+
+```js
+localStorage.removeItem("theme");
+```
+
+Remove all local-storage entries for the relevant storage area:
+
+```js
+localStorage.clear();
+```
+
+The four operations you should learn first are:
+
+```text
+setItem()
+getItem()
+removeItem()
+clear()
+```
+
+---
+
+# Why Does Local Storage Exist?
+
+Without persistence, this:
+
+```text
+User selects dark mode
+↓
+Page refreshes
+↓
+Preference disappears
+```
+
+With local storage:
+
+```text
+User selects dark mode
+↓
+Save "dark"
+↓
+Page refreshes
+↓
+Read "dark"
+↓
+Restore preference
+```
+
+This makes it useful for small pieces of client-side state.
+
+---
+
+# Storage Is Browser-Side
+
+Local storage lives in the user's browser.
+
+Conceptually:
+
+```text
+Server
+  │
+  │ HTML / CSS / JS
+  ▼
+Browser
+  │
+  └── localStorage
+```
+
+The stored value is not automatically sent to your server with every HTTP request.
+
+This is an important difference between local storage and server-side persistence.
+
+---
+
+# The Storage Object
+
+You can inspect it:
+
+```js
+console.log(localStorage);
+```
+
+You can also inspect stored entries through browser Developer Tools.
+
+In most modern browsers, look under the application's storage/site-data section.
+
+Useful debugging information includes:
+
+```text
+Origin
+Keys
+Values
+Stored data
+Storage changes
+```
+
+---
+
+# Keys and Values Are Strings
+
+This is one of the most important rules.
+
+```js
+localStorage.setItem("username", "Anurag");
+```
+
+The value is a string.
+
+If you store:
+
+```js
+localStorage.setItem("age", 25);
+```
+
+the stored representation is string-like:
+
+```text
+"25"
+```
+
+When you read it:
+
+```js
+const age = localStorage.getItem("age");
+
+console.log(typeof age);
+```
+
+you should not expect a JavaScript number.
+
+If you need a number:
+
+```js
+const age = Number(
+  localStorage.getItem("age")
+);
+```
+
+---
+
+# `setItem()`
+
+Syntax:
+
+```js
+localStorage.setItem(key, value);
+```
+
+Example:
+
+```js
+localStorage.setItem(
+  "username",
+  "Alex"
+);
+```
+
+Another example:
+
+```js
+localStorage.setItem(
+  "preferredLanguage",
+  "en"
+);
+```
+
+Choose descriptive keys.
+
+Prefer:
+
+```text
+preferredLanguage
+```
+
+over:
+
+```text
+x
+```
+
+Clear naming makes storage easier to maintain.
+
+---
+
+# `getItem()`
+
+Syntax:
+
+```js
+localStorage.getItem(key);
+```
+
+Example:
+
+```js
+const language =
+  localStorage.getItem("preferredLanguage");
+
+console.log(language);
+```
+
+If the key does not exist, the result is `null`.
+
+That means this:
+
+```js
+const theme =
+  localStorage.getItem("theme");
+```
+
+may produce:
+
+```text
+"dark"
+```
+
+or:
+
+```text
+null
+```
+
+Your application should handle the missing-data case.
+
+---
+
+# Missing Values
+
+Do not assume a value exists.
+
+Avoid blindly doing:
+
+```js
+const theme =
+  localStorage.getItem("theme");
+
+theme.toUpperCase();
+```
+
+If `theme` is `null`, this causes an error.
+
+Safer:
+
+```js
+const theme =
+  localStorage.getItem("theme");
+
+if (theme !== null) {
+  console.log(theme.toUpperCase());
+}
+```
+
+Or use an intentional fallback:
+
+```js
+const theme =
+  localStorage.getItem("theme") ?? "light";
+```
+
+---
+
+# `removeItem()`
+
+Remove one key:
+
+```js
+localStorage.removeItem("theme");
+```
+
+Afterward:
+
+```js
+localStorage.getItem("theme");
+```
+
+returns:
+
+```text
+null
+```
+
+This is useful when a preference is reset.
+
+---
+
+# `clear()`
+
+```js
+localStorage.clear();
+```
+
+This removes all local-storage entries for the relevant storage area.
+
+Be careful.
+
+If your application stores:
+
+```text
+theme
+language
+cart
+draft
+preferences
+```
+
+then:
+
+```js
+localStorage.clear();
+```
+
+does not mean "clear my application's theme."
+
+It means clear the entire local-storage area available to that origin.
+
+A reusable application should normally remove only the keys it owns.
+
+---
+
+# Check Whether a Key Exists
+
+One simple approach:
+
+```js
+const value =
+  localStorage.getItem("theme");
+
+if (value === null) {
+  console.log("Theme not stored");
+}
+```
+
+This is usually clearer than trying to infer existence from truthiness.
+
+For example:
+
+```js
+localStorage.setItem("count", "0");
+```
+
+The value exists even though `"0"` represents zero.
+
+---
+
+# Boolean Values
+
+You cannot directly store a JavaScript boolean as a boolean type.
+
+```js
+localStorage.setItem(
+  "sidebarOpen",
+  true
+);
+```
+
+Read it carefully:
+
+```js
+const value =
+  localStorage.getItem("sidebarOpen");
+
+console.log(value);
+```
+
+Convert explicitly:
+
+```js
+const sidebarOpen =
+  localStorage.getItem("sidebarOpen") === "true";
+```
+
+Now:
+
+```text
+"true" → true
+"false" → false
+null   → false
+```
+
+depending on your chosen fallback strategy.
+
+---
+
+# Numbers
+
+Store intentionally:
+
+```js
+const score = 150;
+
+localStorage.setItem(
+  "score",
+  String(score)
+);
+```
+
+Read intentionally:
+
+```js
+const score = Number(
+  localStorage.getItem("score")
+);
+```
+
+But be careful with missing or malformed values.
+
+```js
+const rawScore =
+  localStorage.getItem("score");
+
+const score =
+  rawScore === null
+    ? 0
+    : Number(rawScore);
+```
+
+For stronger applications, also check whether the conversion produced a valid number.
+
+---
+
+# `Number()` and Invalid Data
+
+Consider:
+
+```js
+const value = Number("hello");
+
+console.log(value);
+```
+
+This produces:
+
+```text
+NaN
+```
+
+Therefore:
+
+```js
+const raw =
+  localStorage.getItem("score");
+
+const parsed =
+  raw === null ? null : Number(raw);
+
+if (parsed !== null && Number.isFinite(parsed)) {
+  console.log(parsed);
+}
+```
+
+Never assume browser storage contains perfectly valid data.
+
+---
+
+# Arrays Cannot Be Stored Directly as Arrays
+
+This does not preserve an array as an array:
+
+```js
+const skills = [
+  "HTML",
+  "CSS",
+  "JavaScript"
+];
+
+localStorage.setItem(
+  "skills",
+  skills
+);
+```
+
+The array is converted to a string representation.
+
+For structured data, use JSON.
+
+---
+
+# `JSON.stringify()`
+
+Convert a JavaScript value into JSON text:
+
+```js
+const skills = [
+  "HTML",
+  "CSS",
+  "JavaScript"
+];
+
+localStorage.setItem(
+  "skills",
+  JSON.stringify(skills)
+);
+```
+
+The stored value is text.
+
+---
+
+# `JSON.parse()`
+
+Read the JSON and turn it back into a JavaScript value:
+
+```js
+const raw =
+  localStorage.getItem("skills");
+
+const skills =
+  raw === null
+    ? []
+    : JSON.parse(raw);
+
+console.log(skills);
+```
+
+Now `skills` is an array again.
+
+---
+
+# The Basic JSON Pattern
+
+This pattern is fundamental:
+
+```js
+const data = {
+  theme: "dark",
+  fontSize: 18
+};
+
+localStorage.setItem(
+  "settings",
+  JSON.stringify(data)
+);
+```
+
+Read:
+
+```js
+const raw =
+  localStorage.getItem("settings");
+
+const settings =
+  raw === null
+    ? null
+    : JSON.parse(raw);
+```
+
+The general flow is:
+
+```text
+JavaScript value
+      ↓
+JSON.stringify()
+      ↓
+String
+      ↓
+localStorage
+      ↓
+String
+      ↓
+JSON.parse()
+      ↓
+JavaScript value
+```
+
+---
+
+# Why `JSON.parse()` Can Fail
+
+Stored data can become malformed.
+
+For example:
+
+```js
+localStorage.setItem(
+  "settings",
+  "not valid JSON"
+);
+```
+
+Then:
+
+```js
+JSON.parse(
+  localStorage.getItem("settings")
+);
+```
+
+can throw an exception.
+
+Production code should treat persisted browser data as potentially invalid.
+
+---
+
+# Safe JSON Parsing
+
+A reusable helper:
+
+```js
+function readJSON(key, fallback) {
+  const raw =
+    localStorage.getItem(key);
+
+  if (raw === null) {
+    return fallback;
+  }
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+```
+
+Usage:
+
+```js
+const settings = readJSON(
+  "settings",
+  {}
+);
+```
+
+This prevents malformed storage from crashing the application at that point.
+
+---
+
+# Safe JSON Writing
+
+```js
+function writeJSON(key, value) {
+  localStorage.setItem(
+    key,
+    JSON.stringify(value)
+  );
+}
+```
+
+Usage:
+
+```js
+writeJSON("settings", {
+  theme: "dark",
+  fontSize: 18
+});
+```
+
+A real production helper should also consider storage failures.
+
+---
+
+# Storage Can Fail
+
+Calls to web storage can throw in some circumstances.
+
+For example:
+
+```js
+try {
+  localStorage.setItem(
+    "theme",
+    "dark"
+  );
+} catch (error) {
+  console.error(
+    "Could not save preference",
+    error
+  );
+}
+```
+
+Applications should not assume persistence is guaranteed.
+
+Storage availability, policy, quota, browser configuration, and privacy settings can affect behavior.
+
+---
+
+# Local Storage Is Not a Database
+
+Local storage is useful for:
+
+```text
+Small settings
+Simple preferences
+Small client-side state
+Temporary convenience data
+```
+
+It is not designed to replace:
+
+```text
+A relational database
+A document database
+A server-side account store
+A large client-side data layer
+A secure secret store
+```
+
+Do not put your entire application's database into local storage.
+
+---
+
+# Local Storage Is Not a Secret Store
+
+Never use local storage as a secure place for highly sensitive secrets.
+
+Avoid storing things such as:
+
+```text
+Passwords
+Private encryption keys
+Long-lived sensitive credentials
+Highly sensitive personal information
+Security-critical authorization state
+```
+
+JavaScript running in the page can generally access local-storage data.
+
+If malicious JavaScript executes in your origin, local-storage data may become accessible to it.
+
+---
+
+# Authentication and Local Storage
+
+A common beginner mistake is:
+
+```js
+localStorage.setItem(
+  "isAdmin",
+  "true"
+);
+```
+
+and then:
+
+```js
+if (
+  localStorage.getItem("isAdmin") === "true"
+) {
+  showAdminPanel();
+}
+```
+
+This can control the interface, but it must **never** be the security mechanism.
+
+A user can modify local storage.
+
+The server must independently enforce authorization.
+
+---
+
+# Client State vs Server Truth
+
+A useful distinction:
+
+```text
+Client state
+→ What the interface currently displays
+
+Server truth
+→ What the application is actually allowed to do
+```
+
+For example:
+
+```text
+localStorage says:
+"isAdmin = true"
+
+Server says:
+"user is not an administrator"
+```
+
+The server wins.
+
+Never trust browser-controlled state for authorization.
+
+---
+
+# Namespacing Keys
+
+Large applications should avoid generic keys.
+
+Risky:
+
+```js
+localStorage.setItem(
+  "theme",
+  "dark"
+);
+```
+
+A better application-specific key might be:
+
+```js
+localStorage.setItem(
+  "myapp:theme",
+  "dark"
+);
+```
+
+This reduces collisions and makes storage easier to inspect.
+
+A structured convention might be:
+
+```text
+myapp:preferences
+myapp:theme
+myapp:cart
+myapp:lesson-progress
+```
+
+---
+
+# One Object vs Many Keys
+
+You can store:
+
+```text
+myapp:theme
+myapp:language
+myapp:font-size
+```
+
+or:
+
+```text
+myapp:preferences
+```
+
+containing:
+
+```json
+{
+  "theme": "dark",
+  "language": "en",
+  "fontSize": 18
+}
+```
+
+Neither approach is universally correct.
+
+Use multiple keys when individual values are independent and simple.
+
+Use a structured object when the values form one coherent state object.
+
+---
+
+# Updating Stored Objects
+
+Remember that local storage does not automatically update nested JavaScript objects.
+
+Suppose:
+
+```js
+const settings = {
+  theme: "light",
+  fontSize: 16
+};
+```
+
+Save:
+
+```js
+localStorage.setItem(
+  "settings",
+  JSON.stringify(settings)
+);
+```
+
+Change the JavaScript object:
+
+```js
+settings.theme = "dark";
+```
+
+The stored value has not automatically changed.
+
+You must write it again:
+
+```js
+localStorage.setItem(
+  "settings",
+  JSON.stringify(settings)
+);
+```
+
+---
+
+# A Settings Store
+
+A small abstraction can make this cleaner:
+
+```js
+const settingsStore = {
+  read() {
+    const raw =
+      localStorage.getItem(
+        "myapp:settings"
+      );
+
+    if (raw === null) {
+      return {
+        theme: "light",
+        fontSize: 16
+      };
+    }
+
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return {
+        theme: "light",
+        fontSize: 16
+      };
+    }
+  },
+
+  write(settings) {
+    localStorage.setItem(
+      "myapp:settings",
+      JSON.stringify(settings)
+    );
+  }
+};
+```
+
+Usage:
+
+```js
+const settings =
+  settingsStore.read();
+
+settings.theme = "dark";
+
+settingsStore.write(settings);
+```
+
+This creates a boundary around persistence.
+
+---
+
+# Avoid Scattering Storage Calls Everywhere
+
+Instead of:
+
+```js
+localStorage.getItem("theme");
+```
+
+throughout dozens of files, consider a small storage module.
+
+For example:
+
+```text
+storage/
+  settings.js
+  cart.js
+  progress.js
+```
+
+Then the rest of the application works with functions such as:
+
+```js
+getTheme();
+setTheme();
+getCart();
+saveCart();
+```
+
+Benefits:
+
+```text
+Centralized behavior
+Easier testing
+Easier migration
+Consistent validation
+Consistent key naming
+Less duplicated code
+```
+
+---
+
+# Default Values
+
+Persisted data may not exist.
+
+Design defaults:
+
+```js
+const theme =
+  localStorage.getItem(
+    "myapp:theme"
+  ) ?? "light";
+```
+
+For structured data:
+
+```js
+const defaults = {
+  theme: "light",
+  language: "en",
+  fontSize: 16
+};
+```
+
+Then merge validated stored values with defaults when appropriate.
+
+---
+
+# Merging Stored Settings
+
+Example:
+
+```js
+const defaults = {
+  theme: "light",
+  language: "en",
+  fontSize: 16
+};
+
+const stored = readJSON(
+  "myapp:settings",
+  {}
+);
+
+const settings = {
+  ...defaults,
+  ...stored
+};
+```
+
+This helps older stored objects receive newly introduced default fields.
+
+However, blindly spreading arbitrary stored data can still allow invalid values.
+
+Validation should follow.
+
+---
+
+# Validate Persisted Data
+
+Never assume JSON means valid application data.
+
+This:
+
+```json
+{
+  "theme": 123,
+  "fontSize": "large"
+}
+```
+
+is valid JSON but may be invalid application state.
+
+Validation should check:
+
+```text
+Expected object
+Allowed theme values
+Valid font size
+Expected property types
+Allowed ranges
+```
+
+---
+
+# Simple Validation Example
+
+```js
+function isValidSettings(value) {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    (value.theme === "light" ||
+      value.theme === "dark") &&
+    Number.isInteger(value.fontSize) &&
+    value.fontSize >= 12 &&
+    value.fontSize <= 32
+  );
+}
+```
+
+Then:
+
+```js
+const stored =
+  readJSON("myapp:settings", null);
+
+const settings =
+  isValidSettings(stored)
+    ? stored
+    : {
+        theme: "light",
+        fontSize: 16
+      };
+```
+
+This is much safer than blindly trusting parsed data.
+
+---
+
+# Versioning Stored Data
+
+Applications evolve.
+
+Version 1:
+
+```json
+{
+  "theme": "dark"
+}
+```
+
+Later, version 2 might use:
+
+```json
+{
+  "version": 2,
+  "theme": "dark",
+  "fontSize": 16
+}
+```
+
+A version number allows your application to understand the format of persisted data.
+
+Example:
+
+```js
+const settings = {
+  version: 2,
+  theme: "dark",
+  fontSize: 16
+};
+```
+
+---
+
+# Why Versioning Matters
+
+Users can have old browser data for months or years.
+
+Your current code may expect:
+
+```text
+version 3
+```
+
+while the browser contains:
+
+```text
+version 1
+```
+
+Without a migration strategy, old data can cause:
+
+```text
+Missing properties
+Wrong types
+Unexpected behavior
+Broken UI
+```
+
+---
+
+# Migration
+
+Suppose version 1 stored:
+
+```json
+{
+  "darkMode": true
+}
+```
+
+Version 2 expects:
+
+```json
+{
+  "version": 2,
+  "theme": "dark"
+}
+```
+
+A migration can transform:
+
+```js
+function migrateSettings(data) {
+  if (
+    data &&
+    data.darkMode === true
+  ) {
+    return {
+      version: 2,
+      theme: "dark"
+    };
+  }
+
+  if (
+    data &&
+    data.darkMode === false
+  ) {
+    return {
+      version: 2,
+      theme: "light"
+    };
+  }
+
+  return data;
+}
+```
+
+The exact migration strategy depends on the application.
+
+---
+
+# Storage Schema
+
+Treat persistent browser data as a small schema.
+
+Define:
+
+```text
+Key
+Version
+Shape
+Allowed values
+Defaults
+Migration strategy
+Failure behavior
+```
+
+For example:
+
+```text
+Key:
+myapp:settings
+
+Version:
+2
+
+Shape:
+{
+  version: number,
+  theme: "light" | "dark",
+  fontSize: number
+}
+```
+
+This mindset becomes important as applications grow.
+
+---
+
+# Storage Events
+
+The `storage` event can notify a document when storage changes in another document under the same origin.
+
+Example:
+
+```js
+window.addEventListener(
+  "storage",
+  event => {
+    console.log(event.key);
+    console.log(event.oldValue);
+    console.log(event.newValue);
+  }
+);
+```
+
+The event contains useful information about the change.
+
+---
+
+# Important Storage Event Detail
+
+When one document changes:
+
+```js
+localStorage.setItem(
+  "theme",
+  "dark"
+);
+```
+
+other same-origin documents can receive the storage event.
+
+The document that made the change does not normally receive the event for its own change.
+
+This makes the event useful for synchronizing state between browser contexts such as tabs.
+
+---
+
+# Example: Synchronize Theme Across Tabs
+
+Tab A:
+
+```js
+localStorage.setItem(
+  "myapp:theme",
+  "dark"
+);
+```
+
+Tab B:
+
+```js
+window.addEventListener(
+  "storage",
+  event => {
+    if (
+      event.key === "myapp:theme"
+    ) {
+      applyTheme(
+        event.newValue
+      );
+    }
+  }
+);
+```
+
+Now a theme change in one tab can trigger an update in another.
+
+---
+
+# `StorageEvent` Properties
+
+Useful properties include:
+
+```text
+key
+oldValue
+newValue
+storageArea
+url
+```
+
+Example:
+
+```js
+window.addEventListener(
+  "storage",
+  event => {
+    console.log({
+      key: event.key,
+      oldValue: event.oldValue,
+      newValue: event.newValue,
+      url: event.url
+    });
+  }
+);
+```
+
+---
+
+# Removing Data and Storage Events
+
+Removing:
+
+```js
+localStorage.removeItem(
+  "myapp:theme"
+);
+```
+
+can produce a storage event with:
+
+```text
+key → removed key
+oldValue → previous value
+newValue → null
+```
+
+Clearing storage can produce a different event shape, including a `null` key.
+
+Always inspect the event rather than assuming every change is a simple key replacement.
+
+---
+
+# Storage and Browser Contexts
+
+Local storage is scoped to a web origin.
+
+Think of an origin as involving:
+
+```text
+Scheme
+Host
+Port
+```
+
+Data for one origin is not automatically shared with a completely different origin.
+
+For example, storage for:
+
+```text
+https://example.com
+```
+
+is separate from an unrelated origin.
+
+---
+
+# Local Storage and HTTP Requests
+
+This:
+
+```js
+localStorage.setItem(
+  "theme",
+  "dark"
+);
+```
+
+does not automatically add:
+
+```text
+theme=dark
+```
+
+to every HTTP request.
+
+If the server needs the information, your application must explicitly send it using an appropriate mechanism.
+
+For example, JavaScript could include a preference in a request body or URL when appropriate.
+
+---
+
+# Local Storage Is Synchronous
+
+Web Storage APIs are synchronous.
+
+For example:
+
+```js
+const value =
+  localStorage.getItem("theme");
+```
+
+does not return a Promise.
+
+This is convenient for small values.
+
+However, large or frequent synchronous storage operations can become undesirable because they execute on the main thread.
+
+---
+
+# Do Not Store Huge Data Sets
+
+Avoid using local storage for:
+
+```text
+Large datasets
+Large caches
+Thousands of complex records
+Large images as strings
+Large application databases
+```
+
+For more sophisticated browser-side persistence, investigate technologies such as:
+
+```text
+IndexedDB
+Cache Storage
+Service Worker APIs
+```
+
+Choose the storage technology based on the data and application's requirements.
+
+---
+
+# Local Storage vs Session Storage
+
+Both use the Web Storage API.
+
+```text
+localStorage
+→ normally persists across browser sessions
+
+sessionStorage
+→ associated with the page session
+```
+
+Example:
+
+```js
+localStorage.setItem(
+  "theme",
+  "dark"
+);
+```
+
+versus:
+
+```js
+sessionStorage.setItem(
+  "checkoutStep",
+  "2"
+);
+```
+
+Use the mechanism that matches the lifetime of the data.
+
+---
+
+# When to Use `sessionStorage`
+
+Potential examples:
+
+```text
+Temporary wizard state
+Short-lived page-session preferences
+Temporary navigation state
+Data that should disappear with the page session
+```
+
+Do not choose it simply because it has a different name.
+
+Define the required data lifetime first.
+
+---
+
+# Local Storage vs Cookies
+
+Cookies and local storage have different purposes.
+
+Conceptually:
+
+```text
+localStorage
+→ client-side JavaScript storage
+
+Cookie
+→ small browser-managed data that can be sent with HTTP requests under cookie rules
+```
+
+Cookies also have security and privacy controls such as:
+
+```text
+HttpOnly
+Secure
+SameSite
+Expiration
+```
+
+Do not automatically replace cookies with local storage or vice versa.
+
+The correct mechanism depends on the application's requirements.
+
+---
+
+# Local Storage and XSS
+
+Suppose an application stores sensitive data in local storage:
+
+```js
+localStorage.setItem(
+  "sensitiveData",
+  "..."
+);
+```
+
+If malicious JavaScript executes in the page's origin, it may be able to read:
+
+```js
+localStorage.getItem(
+  "sensitiveData"
+);
+```
+
+This is one reason local storage should not be treated as a secure secret vault.
+
+Preventing XSS is a critical application security responsibility.
+
+---
+
+# Privacy and User Expectations
+
+Stored client data can affect privacy.
+
+Consider:
+
+```text
+What is stored?
+Why is it stored?
+How long does it remain?
+Can users clear it?
+Does it contain personal information?
+Does the application need consent or disclosure?
+```
+
+Storage should follow the application's privacy and regulatory requirements.
+
+Do not store data simply because storage is available.
+
+---
+
+# Data Expiration
+
+Local storage does not provide automatic expiration for each key in the way a dedicated cache might.
+
+If your application needs expiration, store metadata.
+
+Example:
+
+```js
+const cacheEntry = {
+  value: "dark",
+  expiresAt:
+    Date.now() + 60 * 60 * 1000
+};
+
+localStorage.setItem(
+  "myapp:theme-cache",
+  JSON.stringify(cacheEntry)
+);
+```
+
+Then check expiration when reading.
+
+---
+
+# Expiration Helper
+
+```js
+function saveWithExpiry(
+  key,
+  value,
+  ttl
+) {
+  const entry = {
+    value,
+    expiresAt: Date.now() + ttl
+  };
+
+  localStorage.setItem(
+    key,
+    JSON.stringify(entry)
+  );
+}
+```
+
+Read:
+
+```js
+function readWithExpiry(key) {
+  const raw =
+    localStorage.getItem(key);
+
+  if (raw === null) {
+    return null;
+  }
+
+  try {
+    const entry = JSON.parse(raw);
+
+    if (
+      Date.now() >= entry.expiresAt
+    ) {
+      localStorage.removeItem(key);
+      return null;
+    }
+
+    return entry.value;
+  } catch {
+    localStorage.removeItem(key);
+    return null;
+  }
+}
+```
+
+This creates application-level expiration.
+
+---
+
+# Quotas and Limits
+
+Browsers impose storage limits and policies.
+
+Do not write application logic that assumes:
+
+```text
+There is unlimited space.
+```
+
+Storage capacity can vary by browser, device, origin, privacy configuration, and other factors.
+
+Applications should handle write failures gracefully.
+
+---
+
+# Quota Errors
+
+A storage write may fail.
+
+Use:
+
+```js
+try {
+  localStorage.setItem(
+    "myapp:data",
+    JSON.stringify(data)
+  );
+} catch (error) {
+  console.error(
+    "Storage write failed",
+    error
+  );
+}
+```
+
+The application should decide what fallback makes sense.
+
+For example:
+
+```text
+Continue without persistence
+Show a recoverable warning
+Use another storage mechanism
+Reduce cached data
+```
+
+---
+
+# Storage Cleanup
+
+Long-lived applications can accumulate obsolete keys.
+
+Bad:
+
+```text
+oldTheme
+themeV1
+theme_old
+settings_temp
+debug_data
+```
+
+Use a controlled namespace.
+
+For example:
+
+```text
+myapp:settings
+myapp:cart
+myapp:progress
+```
+
+When removing old versions, do so intentionally.
+
+---
+
+# Clearing Only Application Data
+
+Instead of:
+
+```js
+localStorage.clear();
+```
+
+prefer controlled cleanup:
+
+```js
+localStorage.removeItem(
+  "myapp:settings"
+);
+
+localStorage.removeItem(
+  "myapp:cart"
+);
+
+localStorage.removeItem(
+  "myapp:progress"
+);
+```
+
+For a larger application, maintain a list or namespace strategy for keys your application owns.
+
+---
+
+# Local Storage Utility Module
+
+A practical abstraction might look like:
+
+```js
+const PREFIX = "myapp:";
+
+function key(name) {
+  return `${PREFIX}${name}`;
+}
+
+export function read(name) {
+  return localStorage.getItem(
+    key(name)
+  );
+}
+
+export function write(name, value) {
+  localStorage.setItem(
+    key(name),
+    value
+  );
+}
+
+export function remove(name) {
+  localStorage.removeItem(
+    key(name)
+  );
+}
+```
+
+Now callers do not need to repeat the prefix.
+
+---
+
+# JSON Utility Module
+
+```js
+export function readJSON(
+  name,
+  fallback
+) {
+  const raw = read(name);
+
+  if (raw === null) {
+    return fallback;
+  }
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeJSON(
+  name,
+  value
+) {
+  write(
+    name,
+    JSON.stringify(value)
+  );
+}
+```
+
+This creates a reusable persistence boundary.
+
+---
+
+# Testing Storage Code
+
+Storage-dependent code should be tested for:
+
+```text
+Key missing
+Valid string
+Empty string
+Malformed JSON
+Valid JSON with wrong shape
+Correct data
+Old schema
+Storage write failure
+Storage removal
+Expired data
+```
+
+Do not test only the happy path.
+
+---
+
+# Debugging Local Storage
+
+When something is not working, inspect:
+
+```text
+Correct origin?
+Correct key?
+Correct value?
+Correct data type?
+JSON valid?
+Old data still present?
+Was the key removed?
+Did setItem throw?
+Did another tab change the value?
+Is the code running in the browser?
+```
+
+A common debugging mistake is assuming:
+
+```js
+JSON.parse(...)
+```
+
+failed because the storage API failed.
+
+These are separate operations.
+
+---
+
+# Debugging Example
+
+Suppose:
+
+```js
+const data =
+  JSON.parse(
+    localStorage.getItem("settings")
+  );
+```
+
+Break it apart:
+
+```js
+const raw =
+  localStorage.getItem("settings");
+
+console.log("raw:", raw);
+
+const data =
+  JSON.parse(raw);
+
+console.log("parsed:", data);
+```
+
+This makes it easier to identify whether the problem is:
+
+```text
+Missing value
+Malformed JSON
+Unexpected shape
+```
+
+---
+
+# Practice: Fundamentals
+
+## Exercise 1
+
+Store:
+
+```text
+username
+```
+
+in local storage.
+
+## Exercise 2
+
+Read it and display it in the console.
+
+## Exercise 3
+
+Remove it.
+
+## Exercise 4
+
+Handle the case where it does not exist.
+
+## Exercise 5
+
+Create three application-specific keys.
+
+---
+
+# Practice: Data Types
+
+## Exercise 6
+
+Store a number.
+
+## Exercise 7
+
+Read the number and convert it back to a number.
+
+## Exercise 8
+
+Store a boolean.
+
+## Exercise 9
+
+Read the boolean correctly.
+
+## Exercise 10
+
+Store an array using JSON.
+
+## Exercise 11
+
+Read the array using JSON parsing.
+
+---
+
+# Practice: Objects
+
+## Exercise 12
+
+Store:
+
+```js
+{
+  theme: "dark",
+  language: "en",
+  fontSize: 18
+}
+```
+
+## Exercise 13
+
+Read it back.
+
+## Exercise 14
+
+Change only the theme.
+
+## Exercise 15
+
+Save the updated object.
+
+## Exercise 16
+
+Create defaults for missing properties.
+
+---
+
+# Practice: Robust Storage
+
+## Exercise 17
+
+Write a `readJSON()` helper.
+
+## Exercise 18
+
+Write a `writeJSON()` helper.
+
+## Exercise 19
+
+Make `readJSON()` return a fallback for malformed JSON.
+
+## Exercise 20
+
+Add `try/catch` around storage writes.
+
+## Exercise 21
+
+Create a namespaced storage helper.
+
+---
+
+# Practice: Settings System
+
+Build a settings manager with:
+
+```text
+theme
+language
+fontSize
+reducedMotion
+```
+
+Requirements:
+
+```text
+Defaults
+Read
+Write
+Update
+Reset
+Validation
+Namespaced key
+```
+
+Example interface:
+
+```js
+settings.get();
+settings.update({
+  theme: "dark"
+});
+settings.reset();
+```
+
+---
+
+# Practice: Theme Persistence
+
+Build a theme switcher.
+
+Requirements:
+
+```text
+Light
+Dark
+System/default option if appropriate
+Persistence after refresh
+```
+
+Flow:
+
+```text
+Load page
+↓
+Read stored preference
+↓
+Validate it
+↓
+Apply theme
+↓
+User changes theme
+↓
+Save preference
+```
+
+Test:
+
+```text
+First visit
+Refresh
+New tab
+Invalid stored value
+Storage unavailable
+```
+
+---
+
+# Practice: Form Draft
+
+Create a form:
+
+```text
+Name
+Email
+Message
+```
+
+Save a draft to local storage while the user works.
+
+Requirements:
+
+```text
+Restore draft on reload
+Clear draft after successful submission
+Clear draft button
+Handle malformed draft data
+```
+
+Think carefully about:
+
+```text
+How frequently should you save?
+What happens when storage fails?
+What happens if the form structure changes?
+```
+
+---
+
+# Practice: Shopping Cart
+
+Create a small cart:
+
+```js
+[
+  {
+    id: 1,
+    name: "Keyboard",
+    quantity: 2
+  }
+]
+```
+
+Persist it.
+
+Implement:
+
+```text
+Add
+Remove
+Increase quantity
+Decrease quantity
+Clear
+Restore after refresh
+```
+
+Validate stored records before using them.
+
+Do not trust prices or authorization-sensitive values from local storage.
+
+---
+
+# Practice: Lesson Progress
+
+Create a progress store:
+
+```js
+{
+  html: {
+    completed: 12
+  },
+  css: {
+    completed: 8
+  },
+  javascript: {
+    completed: 15
+  }
+}
+```
+
+Persist it.
+
+Then build:
+
+```text
+Progress percentage
+Completed lessons
+Resume last lesson
+Reset progress
+```
+
+Treat this as client-side convenience state, not authoritative server-side progress unless the application synchronizes it with a backend.
+
+---
+
+# Practice: Multi-Tab Synchronization
+
+Open the same application in two tabs.
+
+Tab A:
+
+```text
+Change theme
+```
+
+Tab B:
+
+```text
+Update automatically
+```
+
+Use:
+
+```js
+window.addEventListener(
+  "storage",
+  ...
+);
+```
+
+Test:
+
+```text
+setItem
+removeItem
+clear
+```
+
+and inspect the resulting event data.
+
+---
+
+# Debugging Lab 1
+
+What type does this produce?
+
+```js
+localStorage.setItem(
+  "age",
+  25
+);
+
+const age =
+  localStorage.getItem("age");
+
+console.log(typeof age);
+```
+
+Explain why.
+
+---
+
+# Debugging Lab 2
+
+What is wrong?
+
+```js
+localStorage.setItem(
+  "user",
+  {
+    name: "Alex"
+  }
+);
+```
+
+How should an object normally be stored?
+
+---
+
+# Debugging Lab 3
+
+Why can this fail?
+
+```js
+const settings =
+  JSON.parse(
+    localStorage.getItem("settings")
+  );
+```
+
+List at least two failure cases.
+
+---
+
+# Debugging Lab 4
+
+Find the security problem:
+
+```js
+if (
+  localStorage.getItem("role") ===
+  "admin"
+) {
+  allowDelete();
+}
+```
+
+What must the server do instead?
+
+---
+
+# Debugging Lab 5
+
+What is dangerous about:
+
+```js
+localStorage.clear();
+```
+
+in a reusable application?
+
+---
+
+# Debugging Lab 6
+
+Why might this be incorrect?
+
+```js
+const count =
+  Number(
+    localStorage.getItem("count")
+  );
+
+console.log(count + 1);
+```
+
+What happens when the key is missing or contains invalid data?
+
+---
+
+# Debugging Lab 7
+
+Identify the persistence bug:
+
+```js
+const settings =
+  readJSON(
+    "settings",
+    {
+      theme: "light"
+    }
+  );
+
+settings.theme = "dark";
+```
+
+Why might the browser still contain the old value?
+
+---
+
+# Debugging Lab 8
+
+A second browser tab does not update when the first tab changes local storage.
+
+Check:
+
+```text
+Is the listener registered?
+Are both documents using the same origin?
+Are you expecting the source tab to receive its own storage event?
+Is the correct key being checked?
+```
+
+Explain the behavior.
+
+---
+
+# Output Prediction
+
+## Question 1
+
+```js
+localStorage.setItem(
+  "count",
+  "10"
+);
+
+const count =
+  localStorage.getItem("count");
+
+console.log(
+  count + 5
+);
+```
+
+What is printed and why?
+
+---
+
+## Question 2
+
+```js
+localStorage.removeItem(
+  "username"
+);
+
+console.log(
+  localStorage.getItem("username")
+);
+```
+
+What is the result?
+
+---
+
+## Question 3
+
+```js
+const user = {
+  name: "Alex",
+  age: 20
+};
+
+localStorage.setItem(
+  "user",
+  JSON.stringify(user)
+);
+
+const result =
+  JSON.parse(
+    localStorage.getItem("user")
+  );
+
+console.log(result.name);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+const raw =
+  localStorage.getItem(
+    "missing"
+  );
+
+console.log(raw === null);
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+localStorage.setItem(
+  "enabled",
+  "false"
+);
+
+const enabled =
+  Boolean(
+    localStorage.getItem("enabled")
+  );
+
+console.log(enabled);
+```
+
+Is the result what a beginner might expect? Explain why.
+
+---
+
+## Question 6
+
+```js
+localStorage.setItem(
+  "items",
+  JSON.stringify(["HTML", "CSS"])
+);
+
+const items =
+  JSON.parse(
+    localStorage.getItem("items")
+  );
+
+items.push("JavaScript");
+
+console.log(items);
+```
+
+Does this automatically update local storage? Explain.
+
+---
+
+# Coding Challenge 1 — Preference Store
+
+Create a reusable preference store.
+
+It must support:
+
+```text
+get()
+set()
+update()
+reset()
+```
+
+Store:
+
+```text
+theme
+language
+fontSize
+```
+
+Requirements:
+
+```text
+Namespaced key
+JSON
+Defaults
+Validation
+Malformed-data recovery
+Storage failure handling
+```
+
+---
+
+# Coding Challenge 2 — Persistent Notes
+
+Build a notes application.
+
+Each note should contain:
+
+```text
+id
+title
+body
+createdAt
+updatedAt
+```
+
+Store the collection in local storage.
+
+Implement:
+
+```text
+Create
+Read
+Update
+Delete
+Search
+Clear all
+Restore after reload
+```
+
+Validate persisted records before rendering them.
+
+---
+
+# Coding Challenge 3 — Draft Recovery
+
+Build an application form that automatically saves drafts.
+
+Requirements:
+
+```text
+Save draft
+Restore draft
+Clear draft
+Submit
+Clear after successful submission
+```
+
+Handle:
+
+```text
+Malformed JSON
+Missing fields
+Old draft format
+Storage failure
+```
+
+---
+
+# Coding Challenge 4 — Shopping Cart
+
+Build a client-side cart with:
+
+```text
+Product ID
+Product name
+Quantity
+```
+
+Implement:
+
+```text
+Add item
+Remove item
+Increase quantity
+Decrease quantity
+Clear cart
+Persist cart
+Restore cart
+```
+
+Then add validation for:
+
+```text
+Valid product IDs
+Positive quantities
+Maximum quantity
+Expected data types
+```
+
+---
+
+# Coding Challenge 5 — Multi-Tab Settings
+
+Build a settings page.
+
+When the user changes:
+
+```text
+Theme
+Language
+Font size
+```
+
+save the values.
+
+Open the application in two tabs.
+
+When settings change in one tab, the other tab should react using the `storage` event.
+
+---
+
+# Advanced Challenge 1 — Versioned Storage
+
+Create:
+
+```js
+{
+  version: 2,
+  settings: {
+    theme: "dark",
+    fontSize: 16
+  }
+}
+```
+
+Implement:
+
+```text
+Version detection
+Version 1 migration
+Version 2 validation
+Fallback for unknown versions
+```
+
+Test with manually inserted old data.
+
+---
+
+# Advanced Challenge 2 — Storage Repository
+
+Create a generic repository:
+
+```js
+const repository = createStorageRepository(
+  "myapp:notes"
+);
+```
+
+It should provide:
+
+```text
+getAll()
+getById()
+create()
+update()
+remove()
+clear()
+```
+
+Requirements:
+
+```text
+JSON serialization
+Validation
+Malformed-data handling
+Storage failure handling
+Namespacing
+```
+
+Keep the storage implementation separate from UI code.
+
+---
+
+# Advanced Challenge 3 — Expiring Cache
+
+Create a small cache abstraction:
+
+```js
+cache.set(
+  "courses",
+  data,
+  60 * 1000
+);
+```
+
+Implement:
+
+```text
+set
+get
+remove
+clear
+expiration
+malformed-data recovery
+```
+
+When an entry expires:
+
+```text
+Return null
+Remove the old entry
+```
+
+Then test the cache using a very short expiration time.
+
+---
+
+# Advanced Challenge 4 — Production Storage Layer
+
+Design a storage layer for a real application.
+
+Requirements:
+
+```text
+Application namespace
+Typed data boundaries
+Schema validation
+Versioning
+Migration
+Defaults
+Error handling
+Expiration where required
+Controlled cleanup
+Storage event synchronization
+Testing strategy
+```
+
+Document:
+
+```text
+What is stored?
+Why is it stored?
+How long is it stored?
+What happens if storage fails?
+What happens if the schema changes?
+What happens if data is malformed?
+What data must never be stored?
+```
+
+---
+
+# Production Architecture
+
+A maintainable application might separate:
+
+```text
+UI
+ ↓
+State
+ ↓
+Repository / Storage Layer
+ ↓
+localStorage
+```
+
+For example:
+
+```text
+components/
+stores/
+storage/
+  settings.js
+  cart.js
+  progress.js
+```
+
+The UI should not need to know:
+
+```text
+JSON serialization details
+Storage key prefixes
+Migration logic
+Validation internals
+```
+
+That complexity belongs behind a clear interface.
+
+---
+
+# When Local Storage Is Appropriate
+
+Good candidates:
+
+```text
+Theme preference
+Language preference
+UI density
+Small drafts
+Recently selected filters
+Small client-side preferences
+Non-sensitive convenience state
+```
+
+Potentially questionable:
+
+```text
+Large application state
+Large caches
+Complex relational data
+Sensitive personal information
+Long-lived authentication secrets
+```
+
+Use a more appropriate storage mechanism when requirements grow.
+
+---
+
+# When to Use IndexedDB Instead
+
+Consider IndexedDB when you need:
+
+```text
+Larger structured data
+Indexed queries
+Many records
+More sophisticated client-side persistence
+Asynchronous storage operations
+Offline application data
+```
+
+The choice should come from the data requirements, not from a desire to use a particular technology.
+
+---
+
+# Local Storage and Offline Applications
+
+Local storage can help preserve small pieces of application state while offline.
+
+However, a serious offline-first application usually needs more than local storage.
+
+It may involve:
+
+```text
+Service workers
+Cache Storage
+IndexedDB
+Synchronization
+Conflict resolution
+Retry queues
+Network detection
+```
+
+Do not confuse:
+
+```text
+"Some data survives refresh"
+```
+
+with:
+
+```text
+"Application is fully offline-capable"
+```
+
+---
+
+# Production Checklist
+
+Before using local storage, ask:
+
+```text
+Is this data small?
+Does it need to persist across sessions?
+Is it safe to keep client-side?
+Does the UI actually need it?
+Can the value be modified by the user?
+Does the server need to trust it?
+What happens if it is missing?
+What happens if it is malformed?
+What happens if storage fails?
+Does the data need expiration?
+Could the schema change?
+Does the data need synchronization between tabs?
+Would IndexedDB or another mechanism be more appropriate?
+```
+
+---
+
+<PracticeBox
+  title="Local storage fundamentals lab"
+  description="Build a small preference system that stores a theme, language, and font-size preference. Load defaults, persist changes, and restore them after a page refresh."
+  hint="Remember that localStorage stores strings. Decide explicitly how each value is serialized and parsed."
+/>
+
+<PracticeBox
+  title="Robust persistence lab"
+  description="Create readJSON and writeJSON helpers that handle missing values, malformed JSON, and storage write failures without crashing the application."
+  hint="Treat persisted browser data as untrusted and potentially outdated."
+/>
+
+<PracticeBox
+  title="Multi-tab synchronization lab"
+  description="Open the same application in two tabs and synchronize a theme preference using the storage event."
+  hint="The tab that performs the storage change does not normally receive its own storage event."
+/>
+
+<PracticeBox
+  title="Versioned storage lab"
+  description="Create version 1 and version 2 settings formats, then implement migration, validation, defaults, and recovery for old or malformed data."
+  hint="Persistent data can outlive the code that originally created it."
+/>
+
+<PracticeBox
+  title="Production storage audit"
+  description="Choose a real application feature and decide what belongs in localStorage, what belongs on the server, and what should not be persisted at all."
+  hint="Client-controlled data must never become the authority for security-sensitive decisions."
+/>
+
+<Quiz
+  question="What type of values does localStorage store?"
+  options={[
+    "Only JavaScript objects",
+    "String key/value data",
+    "Only numbers",
+    "Binary database records"
+  ]}
+  answer={1}
+  explanation="Web Storage stores key/value data as strings. Structured JavaScript values commonly need JSON serialization and parsing."
+/>
+
+<Quiz
+  question="What does getItem() return when a key does not exist?"
+  options={[
+    "undefined",
+    "false",
+    "null",
+    "An empty object"
+  ]}
+  answer={2}
+  explanation="getItem() returns null when the requested key is not present."
+/>
+
+<Quiz
+  question="How should an array normally be stored in localStorage?"
+  options={[
+    "Pass the array directly and expect it to remain an array",
+    "Convert it to JSON with JSON.stringify()",
+    "Use CSS",
+    "Use Number()"
+  ]}
+  answer={1}
+  explanation="localStorage stores strings, so JSON.stringify() can serialize an array into JSON text and JSON.parse() can reconstruct it."
+/>
+
+<Quiz
+  question="Why can JSON.parse() cause an exception when reading local storage?"
+  options={[
+    "localStorage only supports numbers",
+    "Stored data may be missing or contain malformed JSON",
+    "JSON cannot represent arrays",
+    "The browser automatically deletes JSON"
+  ]}
+  answer={1}
+  explanation="Stored data can be missing, corrupted, manually modified, or created by an older version of the application. Parsing should therefore be handled defensively."
+/>
+
+<Quiz
+  question="Should localStorage be used as the authority for whether a user is an administrator?"
+  options={[
+    "Yes",
+    "Only when JavaScript is disabled",
+    "No; authorization must be enforced by the server",
+    "Only if the key is hidden"
+  ]}
+  answer={2}
+  explanation="Users control browser-side storage. The server must independently authenticate and authorize security-sensitive operations."
+/>
+
+<Quiz
+  question="What is the main purpose of a namespaced storage key such as myapp:settings?"
+  options={[
+    "To encrypt the value",
+    "To reduce key collisions and organize application-owned data",
+    "To make storage unlimited",
+    "To prevent JavaScript from reading the value"
+  ]}
+  answer={1}
+  explanation="A namespace makes application-owned storage easier to organize and reduces collisions with unrelated keys."
+/>
+
+<Quiz
+  question="When can the storage event be useful?"
+  options={[
+    "Synchronizing local-storage changes across same-origin browser contexts",
+    "Encrypting passwords",
+    "Replacing server-side authorization",
+    "Increasing storage quota"
+  ]}
+  answer={0}
+  explanation="The storage event can allow another same-origin document, such as another tab, to react to local-storage changes."
+/>
+
+<Quiz
+  question="Which statement about the storage event is correct?"
+  options={[
+    "The source document normally receives the event for its own localStorage change",
+    "Only unrelated origins receive it",
+    "Other relevant same-origin documents can receive it",
+    "It only fires when the browser closes"
+  ]}
+  answer={2}
+  explanation="The storage event is intended to notify other same-origin documents about changes; the document that made the change does not normally receive the event."
+/>
+
+<Quiz
+  question="Why should large data sets generally not be stored in localStorage?"
+  options={[
+    "localStorage cannot store strings",
+    "Web Storage is synchronous and is designed for relatively small data",
+    "localStorage automatically sends all data to the server",
+    "JSON cannot store arrays"
+  ]}
+  answer={1}
+  explanation="Web Storage is synchronous and is better suited to small pieces of client-side state. Larger structured data may be better served by technologies such as IndexedDB."
+/>
+
+<Quiz
+  question="What should an application do when persisted data has an unexpected shape?"
+  options={[
+    "Trust it because it came from JSON",
+    "Validate it and use a safe fallback or migration when necessary",
+    "Convert every value to a string",
+    "Treat it as server-authorized"
+  ]}
+  answer={1}
+  explanation="Valid JSON is not necessarily valid application data. Persisted state should be validated, migrated, or replaced with safe defaults."
+/>
+
+<Quiz
+  question="Why might an application version its local-storage schema?"
+  options={[
+    "To make JSON smaller",
+    "To identify old formats and migrate persisted data safely",
+    "To prevent all storage access",
+    "To increase browser CPU speed"
+  ]}
+  answer={1}
+  explanation="Persistent browser data can survive application updates. Versioning provides a way to detect old formats and migrate them."
+/>
+
+<Quiz
+  question="Which statement about localStorage and passwords is safest?"
+  options={[
+    "Store plaintext passwords because localStorage is invisible",
+    "Store passwords only if the key is randomized",
+    "Do not use localStorage as a secure password store",
+    "Passwords become encrypted automatically"
+  ]}
+  answer={2}
+  explanation="Local storage is accessible to JavaScript running in the origin and should not be treated as a secure secret vault."
+/>
+
+<Quiz
+  question="What happens when localStorage.removeItem('theme') is called?"
+  options={[
+    "Every local-storage entry is deleted",
+    "Only the theme key is removed",
+    "The browser is closed",
+    "The server deletes its database"
+  ]}
+  answer={1}
+  explanation="removeItem() removes the specified key from the storage area."
+/>
+
+<Quiz
+  question="Why is localStorage.clear() potentially dangerous in a shared application environment?"
+  options={[
+    "It only removes the current function's variables",
+    "It removes all entries in the relevant local-storage area",
+    "It deletes server data",
+    "It clears browser cookies"
+  ]}
+  answer={1}
+  explanation="clear() removes all local-storage entries for the relevant storage area. Controlled application-specific removal is usually safer."
+/>
+
+<Quiz
+  question="What is the best distinction between client-side validation and server-side authorization?"
+  options={[
+    "They are identical",
+    "Client validation improves input handling; server authorization enforces access control",
+    "Server authorization only affects CSS",
+    "Client validation makes server checks unnecessary"
+  ]}
+  answer={1}
+  explanation="Browser-side state and validation can be manipulated. Security-sensitive access decisions must be enforced by the server."
+/>
+
+<TryIt title="Build a persistent settings system" />
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain what localStorage is.
+- Explain how Web Storage differs from server-side persistence.
+- Use setItem().
+- Use getItem().
+- Use removeItem().
+- Understand clear() and why it requires caution.
+- Understand that storage values are strings.
+- Convert strings to numbers safely.
+- Represent booleans explicitly.
+- Serialize arrays and objects with JSON.stringify().
+- Parse JSON with JSON.parse().
+- Handle missing values.
+- Handle malformed JSON.
+- Build reusable storage helpers.
+- Use application-specific storage namespaces.
+- Validate persisted data.
+- Define defaults.
+- Merge persisted settings with defaults carefully.
+- Version persisted data.
+- Design migration strategies.
+- Understand storage events.
+- Synchronize simple state between same-origin browser contexts.
+- Understand the synchronous nature of Web Storage.
+- Recognize storage quota and write-failure concerns.
+- Add application-level expiration when necessary.
+- Compare localStorage with sessionStorage.
+- Understand major differences between localStorage and cookies.
+- Explain why localStorage is not a secure secret store.
+- Explain why localStorage cannot be trusted for authorization.
+- Separate client state from server truth.
+- Decide when localStorage is appropriate.
+- Recognize when IndexedDB or another storage mechanism is more appropriate.
+- Design a maintainable storage layer.
+- Test missing, malformed, outdated, and invalid persisted data.
+- Build persistent preferences, drafts, carts, and progress systems.
+- Design production-oriented browser persistence.
+
+---
+
+# Final Project — Production Client Persistence Layer
+
+Build a small application with:
+
+```text
+Settings
+Notes
+Shopping cart
+Lesson progress
+```
+
+Persist appropriate client-side data.
+
+Your application should contain a storage layer with:
+
+```text
+Namespaced keys
+JSON serialization
+Safe parsing
+Validation
+Defaults
+Versioning
+Migration
+Controlled cleanup
+Storage error handling
+Optional expiration
+Storage-event synchronization
+```
+
+## Settings
+
+Store:
+
+```text
+Theme
+Language
+Font size
+Reduced-motion preference
+```
+
+## Notes
+
+Store:
+
+```text
+ID
+Title
+Body
+Created timestamp
+Updated timestamp
+```
+
+Support:
+
+```text
+Create
+Read
+Update
+Delete
+Search
+```
+
+## Cart
+
+Store:
+
+```text
+Product ID
+Quantity
+```
+
+Do not treat client-side prices or authorization information as trusted.
+
+## Progress
+
+Store:
+
+```text
+Course
+Completed lessons
+Last visited lesson
+```
+
+Design it so the application can later synchronize progress with a backend without coupling the UI directly to localStorage.
+
+---
+
+# Final Production Review
+
+Before considering the project complete, answer:
+
+```text
+What data is persisted?
+Why is each value persisted?
+Which values are safe to keep client-side?
+Which values must remain server-authoritative?
+What happens when storage is unavailable?
+What happens when JSON is malformed?
+What happens when the schema changes?
+How are old versions migrated?
+How are obsolete keys removed?
+What happens when storage is full?
+How are multiple tabs synchronized?
+Could an attacker modify the stored values?
+Does any security decision depend on localStorage?
+Would IndexedDB be more appropriate for any feature?
+```
+
+A strong implementation is not the one that stores the most data.
+
+It is the one that stores **only the data that genuinely benefits from client-side persistence, handles failure and evolution correctly, and never mistakes browser-controlled state for trusted application state**.
+
+---
+
+# Next Lesson
+
+Continue to the next JavaScript lesson and build on browser APIs, client-side state, and persistent application behavior.

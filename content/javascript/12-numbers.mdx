@@ -1,0 +1,6365 @@
+---
+title: "JavaScript Numbers"
+description: "Learn JavaScript numbers from the fundamentals to advanced numeric programming, arithmetic, floating-point behavior, NaN, Infinity, BigInt, rounding, formatting, parsing, Math, random numbers, internationalization, financial calculations, algorithms, debugging, and practical projects."
+---
+
+# JavaScript Numbers
+
+Numbers are fundamental to almost every JavaScript application.
+
+Applications use numbers for:
+
+```text
+Prices
+Quantities
+Ages
+Scores
+Percentages
+Coordinates
+Measurements
+Counters
+Statistics
+Dates and timestamps
+Pagination
+Dimensions
+Animation
+Financial calculations
+Scientific calculations
+Algorithms
+```
+
+Examples:
+
+```js
+const age = 25;
+const price = 999.99;
+const quantity = 4;
+const score = 87.5;
+```
+
+JavaScript provides several important numeric concepts:
+
+```text
+Number
+NaN
+Infinity
+-Infinity
+BigInt
+Math
+Intl.NumberFormat
+```
+
+To become a strong JavaScript developer, you must understand not only how to perform arithmetic, but also how JavaScript represents numbers, where precision problems come from, how to round correctly, and when BigInt or specialized techniques are required.
+
+---
+
+# What Is a Number?
+
+A JavaScript `Number` is a numeric primitive based on the IEEE 754 double-precision floating-point format.
+
+Examples:
+
+```js
+const age = 25;
+const temperature = -10;
+const price = 499.99;
+const percentage = 72.5;
+```
+
+All of these are JavaScript `Number` values.
+
+---
+
+# Creating Numbers
+
+You can create numeric literals directly:
+
+```js
+const a = 10;
+const b = 25.5;
+const c = -100;
+const d = 0;
+```
+
+You normally do not need:
+
+```js
+new Number(10);
+```
+
+Use primitive numbers instead:
+
+```js
+const value = 10;
+```
+
+---
+
+# Checking the Type
+
+Use `typeof`:
+
+```js
+const value = 100;
+
+console.log(typeof value);
+```
+
+Output:
+
+```text
+number
+```
+
+For:
+
+```js
+const price = 99.99;
+```
+
+the result is also:
+
+```text
+number
+```
+
+JavaScript does not have separate primitive types for:
+
+```text
+integer
+float
+double
+short
+long
+```
+
+ordinary numeric values are represented by the `Number` type.
+
+---
+
+# Integers and Floating-Point Numbers
+
+JavaScript's `Number` type can represent both whole numbers and fractional numbers.
+
+Examples:
+
+```js
+const integer = 100;
+const decimal = 100.25;
+```
+
+Both are:
+
+```text
+number
+```
+
+You can check:
+
+```js
+console.log(Number.isInteger(integer));
+console.log(Number.isInteger(decimal));
+```
+
+Output:
+
+```text
+true
+false
+```
+
+---
+
+# Numeric Separators
+
+Large numeric literals can use underscores for readability.
+
+```js
+const population = 1_400_000_000;
+const price = 99_999.99;
+```
+
+The underscores do not change the numeric value.
+
+For example:
+
+```js
+console.log(1_000_000 === 1000000);
+```
+
+Output:
+
+```text
+true
+```
+
+Numeric separators are especially useful for:
+
+```text
+Large values
+IDs represented numerically
+Limits
+Durations
+Configuration constants
+```
+
+---
+
+# Different Number Bases
+
+JavaScript supports numeric literals in several bases.
+
+Common forms include:
+
+```text
+Decimal
+Binary
+Octal
+Hexadecimal
+```
+
+---
+
+# Decimal Numbers
+
+Normal numbers are decimal:
+
+```js
+const value = 255;
+```
+
+---
+
+# Binary Numbers
+
+Prefix with:
+
+```text
+0b
+```
+
+Example:
+
+```js
+const value = 0b11111111;
+
+console.log(value);
+```
+
+Output:
+
+```text
+255
+```
+
+---
+
+# Octal Numbers
+
+Modern JavaScript supports octal literals using:
+
+```text
+0o
+```
+
+Example:
+
+```js
+const value = 0o377;
+
+console.log(value);
+```
+
+Output:
+
+```text
+255
+```
+
+---
+
+# Hexadecimal Numbers
+
+Use:
+
+```text
+0x
+```
+
+Example:
+
+```js
+const value = 0xff;
+
+console.log(value);
+```
+
+Output:
+
+```text
+255
+```
+
+Hexadecimal is commonly encountered in:
+
+```text
+Bit manipulation
+Colors
+Memory-related concepts
+Identifiers
+Low-level programming
+```
+
+---
+
+# Converting Between Bases
+
+Use:
+
+```js
+toString(radix)
+```
+
+Example:
+
+```js
+const number = 255;
+
+console.log(number.toString(2));
+console.log(number.toString(8));
+console.log(number.toString(16));
+```
+
+Output:
+
+```text
+11111111
+377
+ff
+```
+
+The returned values are strings.
+
+---
+
+# Arithmetic Operators
+
+JavaScript supports the common arithmetic operators:
+
+```text
++   addition
+-   subtraction
+*   multiplication
+/   division
+%   remainder
+**  exponentiation
+```
+
+Example:
+
+```js
+const a = 20;
+const b = 6;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);
+console.log(a ** b);
+```
+
+---
+
+# Addition
+
+```js
+const a = 10;
+const b = 20;
+
+console.log(a + b);
+```
+
+Output:
+
+```text
+30
+```
+
+Remember that `+` also performs string concatenation when strings are involved.
+
+```js
+console.log("10" + 20);
+```
+
+Output:
+
+```text
+1020
+```
+
+This is one reason explicit type handling is important.
+
+---
+
+# Subtraction
+
+```js
+console.log(20 - 5);
+```
+
+Output:
+
+```text
+15
+```
+
+Unlike `+`, subtraction does not concatenate strings.
+
+For example:
+
+```js
+console.log("20" - 5);
+```
+
+JavaScript attempts numeric conversion and produces:
+
+```text
+15
+```
+
+Do not rely on implicit conversion for readable application code.
+
+---
+
+# Multiplication
+
+```js
+console.log(8 * 5);
+```
+
+Output:
+
+```text
+40
+```
+
+---
+
+# Division
+
+```js
+console.log(20 / 4);
+```
+
+Output:
+
+```text
+5
+```
+
+JavaScript's `/` operator produces a numeric result.
+
+It does not perform integer division.
+
+```js
+console.log(7 / 2);
+```
+
+Output:
+
+```text
+3.5
+```
+
+---
+
+# Division by Zero
+
+JavaScript does not throw a normal arithmetic exception for numeric division by zero.
+
+```js
+console.log(10 / 0);
+```
+
+Output:
+
+```text
+Infinity
+```
+
+Negative values can produce:
+
+```js
+console.log(-10 / 0);
+```
+
+Output:
+
+```text
+-Infinity
+```
+
+---
+
+# Zero Divided by Zero
+
+Consider:
+
+```js
+console.log(0 / 0);
+```
+
+The result is:
+
+```text
+NaN
+```
+
+This represents an invalid numeric result.
+
+---
+
+# Remainder Operator
+
+The `%` operator returns the remainder.
+
+```js
+console.log(10 % 3);
+```
+
+Output:
+
+```text
+1
+```
+
+Because:
+
+```text
+10 = 3 × 3 + 1
+```
+
+---
+
+# Checking Even and Odd Numbers
+
+The remainder operator is useful for checking parity.
+
+```js
+const number = 14;
+
+if (number % 2 === 0) {
+  console.log("Even");
+} else {
+  console.log("Odd");
+}
+```
+
+---
+
+# Exponentiation
+
+Use:
+
+```js
+**
+```
+
+Example:
+
+```js
+console.log(2 ** 3);
+```
+
+Output:
+
+```text
+8
+```
+
+This means:
+
+```text
+2 × 2 × 2
+```
+
+---
+
+# Exponentiation with Variables
+
+```js
+const base = 5;
+const exponent = 2;
+
+console.log(base ** exponent);
+```
+
+Output:
+
+```text
+25
+```
+
+---
+
+# Operator Precedence
+
+JavaScript follows operator precedence rules.
+
+For example:
+
+```js
+console.log(2 + 3 * 4);
+```
+
+Output:
+
+```text
+14
+```
+
+because multiplication occurs before addition.
+
+Use parentheses when the intended order should be explicit:
+
+```js
+console.log((2 + 3) * 4);
+```
+
+Output:
+
+```text
+20
+```
+
+Good code makes important calculation order obvious.
+
+---
+
+# Increment Operator
+
+The increment operator:
+
+```js
+++
+```
+
+adds one.
+
+```js
+let count = 5;
+
+count++;
+
+console.log(count);
+```
+
+Output:
+
+```text
+6
+```
+
+---
+
+# Decrement Operator
+
+The decrement operator:
+
+```js
+--
+```
+
+subtracts one.
+
+```js
+let count = 5;
+
+count--;
+
+console.log(count);
+```
+
+Output:
+
+```text
+4
+```
+
+---
+
+# Prefix and Postfix Increment
+
+These two expressions behave differently:
+
+```js
+++count
+```
+
+and:
+
+```js
+count++
+```
+
+Example:
+
+```js
+let count = 5;
+
+console.log(count++);
+console.log(count);
+```
+
+Output:
+
+```text
+5
+6
+```
+
+Postfix returns the old value and then increments.
+
+Prefix:
+
+```js
+let count = 5;
+
+console.log(++count);
+console.log(count);
+```
+
+Output:
+
+```text
+6
+6
+```
+
+Prefer clear code over clever expressions when increment behavior is important.
+
+---
+
+# Assignment Operators
+
+JavaScript supports:
+
+```text
++=
+-=
+*=
+/=
+%=
+**=
+```
+
+Example:
+
+```js
+let score = 100;
+
+score += 20;
+
+console.log(score);
+```
+
+Output:
+
+```text
+120
+```
+
+---
+
+# Compound Calculation
+
+```js
+let price = 100;
+
+price *= 1.18;
+
+console.log(price);
+```
+
+This can represent adding tax, but real financial calculations need careful rounding and representation, which we will discuss later.
+
+---
+
+# Number Conversion
+
+Convert strings to numbers using explicit APIs.
+
+Common options:
+
+```js
+Number()
+parseInt()
+parseFloat()
+```
+
+Each has different behavior.
+
+---
+
+# `Number()`
+
+`Number()` attempts to convert a value to a numeric value.
+
+```js
+console.log(Number("100"));
+console.log(Number("12.5"));
+```
+
+Output:
+
+```text
+100
+12.5
+```
+
+---
+
+# Converting Booleans
+
+```js
+console.log(Number(true));
+console.log(Number(false));
+```
+
+Output:
+
+```text
+1
+0
+```
+
+---
+
+# Converting `null`
+
+```js
+console.log(Number(null));
+```
+
+Output:
+
+```text
+0
+```
+
+This behavior is specific to JavaScript's numeric conversion rules.
+
+Do not assume every falsy value converts to zero.
+
+---
+
+# Converting `undefined`
+
+```js
+console.log(Number(undefined));
+```
+
+Output:
+
+```text
+NaN
+```
+
+---
+
+# Converting Invalid Text
+
+```js
+console.log(Number("hello"));
+```
+
+Output:
+
+```text
+NaN
+```
+
+This is why conversion should often be followed by validation.
+
+---
+
+# Empty String Conversion
+
+```js
+console.log(Number(""));
+```
+
+Output:
+
+```text
+0
+```
+
+This can surprise developers.
+
+If empty input should be rejected, validate it before conversion.
+
+For example:
+
+```js
+const input = "";
+
+if (input.trim() === "") {
+  console.log("Value required");
+}
+```
+
+---
+
+# `parseInt()`
+
+`parseInt()` parses an integer from a string.
+
+```js
+console.log(parseInt("100"));
+```
+
+Output:
+
+```text
+100
+```
+
+It can also accept a radix:
+
+```js
+console.log(parseInt("101", 2));
+```
+
+Output:
+
+```text
+5
+```
+
+Always provide the radix when parsing integer strings if the base matters.
+
+---
+
+# `parseInt()` Stops at Invalid Characters
+
+Consider:
+
+```js
+console.log(parseInt("100px", 10));
+```
+
+Output:
+
+```text
+100
+```
+
+It parses the numeric prefix.
+
+This is different from:
+
+```js
+Number("100px")
+```
+
+which returns:
+
+```text
+NaN
+```
+
+Choose the conversion method according to your validation requirements.
+
+---
+
+# `parseFloat()`
+
+Parses a floating-point number from the beginning of a string.
+
+```js
+console.log(parseFloat("12.50"));
+```
+
+Output:
+
+```text
+12.5
+```
+
+It also parses numeric prefixes:
+
+```js
+console.log(parseFloat("12.5px"));
+```
+
+Output:
+
+```text
+12.5
+```
+
+---
+
+# `Number()` vs `parseInt()` vs `parseFloat()`
+
+Conceptually:
+
+```text
+Number("123")       → 123
+Number("123px")     → NaN
+
+parseInt("123", 10) → 123
+parseInt("123px",10)→ 123
+
+parseFloat("12.5")  → 12.5
+parseFloat("12.5px")→ 12.5
+```
+
+If the entire input must be a valid number, `Number()` followed by appropriate validation is often more suitable.
+
+---
+
+# `Number.isNaN()`
+
+Use:
+
+```js
+Number.isNaN()
+```
+
+to check specifically whether a value is the numeric `NaN` value.
+
+```js
+const value = Number("hello");
+
+console.log(Number.isNaN(value));
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+# Why `NaN === NaN` Is False
+
+A common JavaScript rule:
+
+```js
+console.log(NaN === NaN);
+```
+
+Output:
+
+```text
+false
+```
+
+Therefore, do not check NaN with:
+
+```js
+value === NaN
+```
+
+Use:
+
+```js
+Number.isNaN(value)
+```
+
+instead.
+
+---
+
+# Global `isNaN()` vs `Number.isNaN()`
+
+Avoid confusing:
+
+```js
+isNaN()
+```
+
+with:
+
+```js
+Number.isNaN()
+```
+
+The global `isNaN()` performs coercion.
+
+Example:
+
+```js
+console.log(isNaN("hello"));
+```
+
+returns:
+
+```text
+true
+```
+
+But:
+
+```js
+console.log(Number.isNaN("hello"));
+```
+
+returns:
+
+```text
+false
+```
+
+because the string `"hello"` itself is not the numeric `NaN` value.
+
+`Number.isNaN()` is usually the clearer choice when you want a strict check.
+
+---
+
+# `Infinity`
+
+JavaScript provides positive infinity:
+
+```js
+Infinity
+```
+
+Example:
+
+```js
+console.log(1 / 0);
+```
+
+Output:
+
+```text
+Infinity
+```
+
+Check it with:
+
+```js
+console.log(Number.isFinite(Infinity));
+```
+
+Output:
+
+```text
+false
+```
+
+---
+
+# `-Infinity`
+
+Negative infinity:
+
+```js
+-Infinity
+```
+
+Example:
+
+```js
+console.log(-1 / 0);
+```
+
+Output:
+
+```text
+-Infinity
+```
+
+It is also not finite.
+
+---
+
+# `Number.isFinite()`
+
+Use:
+
+```js
+Number.isFinite()
+```
+
+to check whether a value is a finite number.
+
+```js
+console.log(Number.isFinite(100));
+console.log(Number.isFinite(Infinity));
+console.log(Number.isFinite(NaN));
+console.log(Number.isFinite("100"));
+```
+
+Output:
+
+```text
+true
+false
+false
+false
+```
+
+This is useful when you need strict numeric validation.
+
+---
+
+# Global `isFinite()` vs `Number.isFinite()`
+
+The global:
+
+```js
+isFinite()
+```
+
+performs coercion.
+
+For example:
+
+```js
+console.log(isFinite("100"));
+```
+
+returns:
+
+```text
+true
+```
+
+while:
+
+```js
+console.log(Number.isFinite("100"));
+```
+
+returns:
+
+```text
+false
+```
+
+Prefer `Number.isFinite()` when the input must already be a number.
+
+---
+
+# Number Limits
+
+JavaScript `Number` has important limits.
+
+The largest integer that can be represented exactly is:
+
+```js
+Number.MAX_SAFE_INTEGER
+```
+
+Its value is:
+
+```text
+9007199254740991
+```
+
+The smallest safe integer is:
+
+```js
+Number.MIN_SAFE_INTEGER
+```
+
+---
+
+# Safe Integers
+
+Use:
+
+```js
+Number.isSafeInteger()
+```
+
+to check whether an integer can be represented exactly under JavaScript's safe-integer rules.
+
+```js
+console.log(
+  Number.isSafeInteger(9007199254740991)
+);
+```
+
+Output:
+
+```text
+true
+```
+
+But:
+
+```js
+console.log(
+  Number.isSafeInteger(9007199254740992)
+);
+```
+
+can still be an integer-valued `Number`, but it is outside the safe-integer range.
+
+---
+
+# Why Safe Integer Limits Matter
+
+Consider:
+
+```js
+const value = Number.MAX_SAFE_INTEGER;
+
+console.log(value + 1);
+console.log(value + 2);
+```
+
+Large integer arithmetic can lose precision.
+
+For:
+
+```text
+IDs
+Counters
+Financial quantities
+Cryptographic values
+Large database identifiers
+```
+
+you must choose the representation carefully.
+
+---
+
+# `Number.EPSILON`
+
+`Number.EPSILON` represents a small value related to the spacing between representable floating-point numbers around 1.
+
+It is useful for understanding floating-point comparisons.
+
+For example:
+
+```js
+console.log(Number.EPSILON);
+```
+
+It is approximately:
+
+```text
+2.220446049250313e-16
+```
+
+Do not treat it as a universal tolerance for every numeric comparison.
+
+---
+
+# Floating-Point Precision
+
+One of the most famous JavaScript examples is:
+
+```js
+console.log(0.1 + 0.2);
+```
+
+You may see:
+
+```text
+0.30000000000000004
+```
+
+instead of:
+
+```text
+0.3
+```
+
+This is not simply a JavaScript bug.
+
+It comes from binary floating-point representation.
+
+---
+
+# Why `0.1 + 0.2` Is Not Exactly `0.3`
+
+Many decimal fractions cannot be represented exactly as finite binary floating-point values.
+
+JavaScript's `Number` uses binary floating-point representation.
+
+Therefore:
+
+```text
+0.1
+```
+
+and:
+
+```text
+0.2
+```
+
+are represented approximately.
+
+Their sum can therefore produce:
+
+```text
+0.30000000000000004
+```
+
+This is an important concept for every professional JavaScript developer.
+
+---
+
+# Never Blindly Compare Floating-Point Results
+
+Avoid:
+
+```js
+if (0.1 + 0.2 === 0.3) {
+  console.log("Equal");
+}
+```
+
+This evaluates to:
+
+```text
+false
+```
+
+For calculations where approximate equality is appropriate, compare with a chosen tolerance.
+
+Example:
+
+```js
+function nearlyEqual(a, b, tolerance = 1e-10) {
+  return Math.abs(a - b) <= tolerance;
+}
+
+console.log(
+  nearlyEqual(0.1 + 0.2, 0.3)
+);
+```
+
+The tolerance should be selected based on the application's numeric scale and error requirements.
+
+---
+
+# Rounding
+
+JavaScript provides several rounding-related methods:
+
+```text
+Math.round()
+Math.floor()
+Math.ceil()
+Math.trunc()
+```
+
+Each has a different purpose.
+
+---
+
+# `Math.round()`
+
+Rounds to the nearest integer.
+
+```js
+console.log(Math.round(4.4));
+console.log(Math.round(4.6));
+```
+
+Output:
+
+```text
+4
+5
+```
+
+---
+
+# `Math.floor()`
+
+Rounds toward negative infinity.
+
+```js
+console.log(Math.floor(4.9));
+```
+
+Output:
+
+```text
+4
+```
+
+For negative values:
+
+```js
+console.log(Math.floor(-4.1));
+```
+
+Output:
+
+```text
+-5
+```
+
+This is an important difference from truncation.
+
+---
+
+# `Math.ceil()`
+
+Rounds toward positive infinity.
+
+```js
+console.log(Math.ceil(4.1));
+```
+
+Output:
+
+```text
+5
+```
+
+For negative values:
+
+```js
+console.log(Math.ceil(-4.9));
+```
+
+Output:
+
+```text
+-4
+```
+
+---
+
+# `Math.trunc()`
+
+Removes the fractional part.
+
+```js
+console.log(Math.trunc(4.9));
+console.log(Math.trunc(-4.9));
+```
+
+Output:
+
+```text
+4
+-4
+```
+
+It truncates toward zero.
+
+---
+
+# Comparing Rounding Methods
+
+For:
+
+```text
+4.8
+```
+
+results:
+
+```text
+round → 5
+floor → 4
+ceil  → 5
+trunc → 4
+```
+
+For:
+
+```text
+-4.8
+```
+
+results:
+
+```text
+round → -5
+floor → -5
+ceil  → -4
+trunc → -4
+```
+
+Always choose the method based on the mathematical requirement.
+
+---
+
+# Rounding to Decimal Places
+
+A common technique:
+
+```js
+const value = 12.34567;
+
+const rounded =
+  Math.round(value * 100) / 100;
+
+console.log(rounded);
+```
+
+Output:
+
+```text
+12.35
+```
+
+This is useful for simple presentation, but binary floating-point behavior means it should not be treated as a complete solution for exact decimal arithmetic.
+
+---
+
+# `toFixed()`
+
+`toFixed()` formats a number with a specified number of digits after the decimal point.
+
+```js
+const price = 12.5;
+
+console.log(price.toFixed(2));
+```
+
+Output:
+
+```text
+12.50
+```
+
+Important:
+
+> `toFixed()` returns a string.
+
+```js
+console.log(typeof price.toFixed(2));
+```
+
+Output:
+
+```text
+string
+```
+
+---
+
+# `toPrecision()`
+
+`toPrecision()` formats a number to a specified number of significant digits.
+
+```js
+const value = 123.456;
+
+console.log(value.toPrecision(5));
+```
+
+Output:
+
+```text
+123.46
+```
+
+This is different from decimal-place formatting.
+
+---
+
+# `toExponential()`
+
+Formats a number using exponential notation.
+
+```js
+const value = 123456;
+
+console.log(value.toExponential(2));
+```
+
+Possible output:
+
+```text
+1.23e+5
+```
+
+This is useful for very large or very small values.
+
+---
+
+# `toString()`
+
+Convert a number to a string:
+
+```js
+const value = 100;
+
+console.log(value.toString());
+```
+
+Output:
+
+```text
+100
+```
+
+You can specify a radix:
+
+```js
+console.log(value.toString(2));
+```
+
+---
+
+# `Number.prototype.valueOf()`
+
+`valueOf()` returns the primitive numeric value associated with a Number object or number wrapper behavior.
+
+For ordinary code:
+
+```js
+const value = 10;
+```
+
+you generally do not need to call `valueOf()` manually.
+
+Understanding it is more useful when learning JavaScript object coercion and primitive wrappers.
+
+---
+
+# `Math`
+
+The `Math` object provides mathematical constants and functions.
+
+Examples:
+
+```js
+Math.PI
+Math.E
+Math.sqrt()
+Math.pow()
+Math.abs()
+Math.max()
+Math.min()
+Math.random()
+```
+
+`Math` is not a constructor.
+
+You normally use it directly:
+
+```js
+Math.sqrt(25);
+```
+
+---
+
+# `Math.abs()`
+
+Returns the absolute value.
+
+```js
+console.log(Math.abs(-10));
+```
+
+Output:
+
+```text
+10
+```
+
+Useful for:
+
+```text
+Distance
+Differences
+Error calculations
+Tolerance checks
+```
+
+---
+
+# `Math.max()`
+
+Returns the largest value.
+
+```js
+console.log(Math.max(10, 25, 7));
+```
+
+Output:
+
+```text
+25
+```
+
+---
+
+# `Math.min()`
+
+Returns the smallest value.
+
+```js
+console.log(Math.min(10, 25, 7));
+```
+
+Output:
+
+```text
+7
+```
+
+---
+
+# `Math.max()` with Arrays
+
+Use the spread operator:
+
+```js
+const scores = [70, 90, 82, 95];
+
+console.log(Math.max(...scores));
+```
+
+Output:
+
+```text
+95
+```
+
+Be careful with extremely large arrays because spreading many arguments can hit engine limits.
+
+---
+
+# `Math.min()` with Arrays
+
+```js
+const scores = [70, 90, 82, 95];
+
+console.log(Math.min(...scores));
+```
+
+Output:
+
+```text
+70
+```
+
+---
+
+# `Math.sqrt()`
+
+Returns the square root.
+
+```js
+console.log(Math.sqrt(81));
+```
+
+Output:
+
+```text
+9
+```
+
+---
+
+# `Math.cbrt()`
+
+Returns the cube root.
+
+```js
+console.log(Math.cbrt(27));
+```
+
+Output:
+
+```text
+3
+```
+
+---
+
+# `Math.pow()`
+
+Calculates a number raised to a power.
+
+```js
+console.log(Math.pow(2, 5));
+```
+
+Output:
+
+```text
+32
+```
+
+Modern JavaScript usually makes this clearer:
+
+```js
+console.log(2 ** 5);
+```
+
+---
+
+# `Math.sign()`
+
+Returns the sign of a number.
+
+```js
+console.log(Math.sign(10));
+console.log(Math.sign(-10));
+console.log(Math.sign(0));
+```
+
+Output:
+
+```text
+1
+-1
+0
+```
+
+Be aware that JavaScript also distinguishes `-0` from `+0` in some operations.
+
+---
+
+# Positive Zero and Negative Zero
+
+JavaScript can represent both:
+
+```text
++0
+-0
+```
+
+For example:
+
+```js
+console.log(Object.is(0, -0));
+```
+
+Output:
+
+```text
+false
+```
+
+This is an advanced edge case.
+
+Most application code does not need to distinguish them, but numerical libraries and low-level algorithms sometimes do.
+
+---
+
+# `Math.hypot()`
+
+Calculates the square root of the sum of squares.
+
+```js
+console.log(Math.hypot(3, 4));
+```
+
+Output:
+
+```text
+5
+```
+
+This is useful for:
+
+```text
+Distances
+Geometry
+Vector magnitude
+2D calculations
+```
+
+---
+
+# Trigonometric Functions
+
+`Math` provides:
+
+```text
+sin()
+cos()
+tan()
+asin()
+acos()
+atan()
+atan2()
+```
+
+Example:
+
+```js
+const angle = Math.PI / 2;
+
+console.log(Math.sin(angle));
+```
+
+Output is approximately:
+
+```text
+1
+```
+
+Trigonometric functions use radians.
+
+---
+
+# Degrees and Radians
+
+To convert degrees to radians:
+
+```js
+function toRadians(degrees) {
+  return degrees * Math.PI / 180;
+}
+```
+
+To convert radians to degrees:
+
+```js
+function toDegrees(radians) {
+  return radians * 180 / Math.PI;
+}
+```
+
+Example:
+
+```js
+console.log(toRadians(180));
+```
+
+Output:
+
+```text
+3.141592653589793
+```
+
+---
+
+# `Math.atan2()`
+
+`atan2()` calculates an angle from an x/y coordinate pair.
+
+```js
+const angle = Math.atan2(1, 1);
+
+console.log(angle);
+```
+
+It is especially useful for:
+
+```text
+Games
+Animation
+Geometry
+Direction calculations
+Mouse movement
+```
+
+---
+
+# Random Numbers
+
+`Math.random()` returns a pseudo-random floating-point number in:
+
+```text
+0 inclusive
+1 exclusive
+```
+
+Example:
+
+```js
+console.log(Math.random());
+```
+
+Possible output:
+
+```text
+0.483921...
+```
+
+The exact value changes.
+
+---
+
+# Random Integer in a Range
+
+A common pattern:
+
+```js
+function randomInt(min, max) {
+  return Math.floor(
+    Math.random() * (max - min + 1)
+  ) + min;
+}
+```
+
+Example:
+
+```js
+console.log(randomInt(1, 10));
+```
+
+This produces an integer between:
+
+```text
+1 and 10
+```
+
+inclusive.
+
+---
+
+# Why `Math.random()` Is Not Cryptographically Secure
+
+Do not use:
+
+```js
+Math.random()
+```
+
+for:
+
+```text
+Passwords
+Authentication tokens
+Security keys
+Session secrets
+Cryptographic nonces
+Security-sensitive lotteries
+```
+
+For security-sensitive random values, use the Web Crypto API or another cryptographically secure source appropriate to the runtime.
+
+---
+
+# Random Array Selection
+
+```js
+function randomItem(items) {
+  const index =
+    Math.floor(Math.random() * items.length);
+
+  return items[index];
+}
+```
+
+Example:
+
+```js
+const colors = [
+  "red",
+  "green",
+  "blue"
+];
+
+console.log(randomItem(colors));
+```
+
+This is suitable for ordinary non-security-sensitive random selection.
+
+---
+
+# `Number.isInteger()`
+
+Checks whether a value is an integer.
+
+```js
+console.log(Number.isInteger(10));
+console.log(Number.isInteger(10.5));
+```
+
+Output:
+
+```text
+true
+false
+```
+
+It does not coerce strings:
+
+```js
+console.log(Number.isInteger("10"));
+```
+
+Output:
+
+```text
+false
+```
+
+---
+
+# `Number.isSafeInteger()`
+
+Checks whether a value is an integer that is safely represented.
+
+```js
+console.log(
+  Number.isSafeInteger(100)
+);
+```
+
+Output:
+
+```text
+true
+```
+
+Use this when exact integer arithmetic matters.
+
+---
+
+# Number Constants
+
+Important constants include:
+
+```js
+Number.MAX_VALUE
+Number.MIN_VALUE
+Number.MAX_SAFE_INTEGER
+Number.MIN_SAFE_INTEGER
+Number.POSITIVE_INFINITY
+Number.NEGATIVE_INFINITY
+Number.NaN
+Number.EPSILON
+```
+
+Note that:
+
+```js
+Number.MIN_VALUE
+```
+
+is not the most negative number.
+
+It is the smallest positive non-zero `Number` value.
+
+This distinction is a common source of confusion.
+
+---
+
+# Maximum Finite Number
+
+```js
+console.log(Number.MAX_VALUE);
+```
+
+This represents the largest finite `Number` value.
+
+Values beyond the representable finite range can become:
+
+```text
+Infinity
+```
+
+Example:
+
+```js
+console.log(Number.MAX_VALUE * 2);
+```
+
+Output:
+
+```text
+Infinity
+```
+
+---
+
+# Underflow
+
+Very tiny values can underflow toward zero.
+
+For example, repeated division of very small values can eventually produce:
+
+```text
+0
+```
+
+Floating-point arithmetic has both overflow and underflow considerations.
+
+---
+
+# Scientific Notation
+
+JavaScript supports scientific notation:
+
+```js
+const million = 1e6;
+const tiny = 1e-6;
+```
+
+Therefore:
+
+```js
+console.log(million);
+console.log(tiny);
+```
+
+Output:
+
+```text
+1000000
+0.000001
+```
+
+---
+
+# Numeric Literals and Exponents
+
+Examples:
+
+```js
+1e3
+1e6
+2.5e4
+5e-3
+```
+
+Interpret:
+
+```text
+1e3   → 1000
+1e6   → 1000000
+2.5e4 → 25000
+5e-3  → 0.005
+```
+
+---
+
+# BigInt
+
+JavaScript provides `BigInt` for arbitrarily large integers.
+
+Example:
+
+```js
+const bigNumber = 123456789012345678901234567890n;
+```
+
+The trailing:
+
+```text
+n
+```
+
+marks the literal as a BigInt.
+
+---
+
+# Creating BigInt Values
+
+You can also use:
+
+```js
+const value = BigInt(
+  "123456789012345678901234567890"
+);
+```
+
+This is useful when the integer is too large for a safe `Number`.
+
+---
+
+# Checking BigInt Type
+
+```js
+const value = 100n;
+
+console.log(typeof value);
+```
+
+Output:
+
+```text
+bigint
+```
+
+---
+
+# BigInt Arithmetic
+
+BigInts support integer arithmetic:
+
+```js
+const a = 100n;
+const b = 50n;
+
+console.log(a + b);
+console.log(a * b);
+```
+
+Output:
+
+```text
+150n
+5000n
+```
+
+---
+
+# BigInt and Number Cannot Be Mixed in Ordinary Arithmetic
+
+This is invalid:
+
+```js
+const a = 10n;
+const b = 5;
+
+console.log(a + b);
+```
+
+JavaScript throws a `TypeError`.
+
+Convert explicitly when appropriate:
+
+```js
+console.log(a + BigInt(b));
+```
+
+or:
+
+```js
+console.log(Number(a) + b);
+```
+
+Be careful:
+
+> Converting a large BigInt to Number can lose precision.
+
+---
+
+# BigInt Division
+
+BigInt division produces an integer result.
+
+```js
+console.log(7n / 2n);
+```
+
+Output:
+
+```text
+3n
+```
+
+The fractional part is discarded.
+
+---
+
+# BigInt Remainder
+
+```js
+console.log(7n % 2n);
+```
+
+Output:
+
+```text
+1n
+```
+
+---
+
+# BigInt Exponentiation
+
+```js
+console.log(2n ** 10n);
+```
+
+Output:
+
+```text
+1024n
+```
+
+The exponent must also be a BigInt for BigInt exponentiation.
+
+---
+
+# BigInt Comparisons
+
+BigInt values can be compared with numbers:
+
+```js
+console.log(10n === 10);
+```
+
+Output:
+
+```text
+false
+```
+
+because the types differ.
+
+But:
+
+```js
+console.log(10n == 10);
+```
+
+can return:
+
+```text
+true
+```
+
+Prefer explicit, type-consistent comparisons in application code.
+
+Relational comparisons can also compare BigInt and Number:
+
+```js
+console.log(10n < 20);
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+# BigInt and JSON
+
+Standard JSON does not support BigInt values directly.
+
+This fails:
+
+```js
+JSON.stringify({
+  value: 10n
+});
+```
+
+You need an explicit serialization strategy.
+
+For example:
+
+```js
+JSON.stringify({
+  value: "10"
+});
+```
+
+and convert back to BigInt when appropriate.
+
+This is especially important when working with:
+
+```text
+APIs
+Databases
+Large IDs
+Distributed systems
+```
+
+---
+
+# BigInt Use Cases
+
+BigInt is appropriate for:
+
+```text
+Very large integer calculations
+Large exact integer identifiers
+Counters beyond Number's safe range
+Some cryptographic and algorithmic workloads
+```
+
+It is not a universal replacement for Number.
+
+Use `Number` for ordinary numeric calculations.
+
+---
+
+# Financial Calculations
+
+Money is one of the most important areas where numeric representation matters.
+
+This can produce surprising results:
+
+```js
+console.log(0.1 + 0.2);
+```
+
+Therefore, do not assume binary floating-point arithmetic provides exact decimal currency arithmetic.
+
+---
+
+# Representing Money as Minor Units
+
+A common strategy is to store money as the smallest integer unit.
+
+For example:
+
+```text
+₹10.50
+```
+
+can be represented as:
+
+```text
+1050 paise
+```
+
+Then:
+
+```js
+const price = 1050;
+```
+
+and:
+
+```js
+const quantity = 3;
+
+const total = price * quantity;
+
+console.log(total);
+```
+
+Output:
+
+```text
+3150
+```
+
+The displayed value can later be formatted as:
+
+```text
+₹31.50
+```
+
+This approach can avoid many floating-point problems for currencies with a fixed minor-unit model.
+
+Currency-specific rules still need to be respected.
+
+---
+
+# Money with BigInt
+
+For integer minor units that can become extremely large, BigInt can be used:
+
+```js
+const amount = 1050n;
+const quantity = 3n;
+
+const total = amount * quantity;
+
+console.log(total);
+```
+
+Output:
+
+```text
+3150n
+```
+
+Whether BigInt is appropriate depends on the scale and requirements of the financial system.
+
+---
+
+# Formatting Currency
+
+Use `Intl.NumberFormat()` for presentation.
+
+```js
+const formatter = new Intl.NumberFormat(
+  "en-IN",
+  {
+    style: "currency",
+    currency: "INR"
+  }
+);
+
+console.log(formatter.format(3150));
+```
+
+This treats `3150` as a rupee amount, not 3150 paise.
+
+If your internal representation is paise:
+
+```js
+const paise = 3150;
+const rupees = paise / 100;
+
+console.log(
+  formatter.format(rupees)
+);
+```
+
+Output will be formatted as an INR currency value according to the locale.
+
+---
+
+# Number Formatting
+
+Use:
+
+```js
+Intl.NumberFormat
+```
+
+for locale-aware formatting.
+
+Example:
+
+```js
+const formatter = new Intl.NumberFormat(
+  "en-IN"
+);
+
+console.log(formatter.format(1234567.89));
+```
+
+This can produce Indian-style grouping.
+
+The exact output depends on locale and formatting options.
+
+---
+
+# Percentage Formatting
+
+```js
+const formatter = new Intl.NumberFormat(
+  "en-IN",
+  {
+    style: "percent"
+  }
+);
+
+console.log(formatter.format(0.75));
+```
+
+Output:
+
+```text
+75%
+```
+
+Remember that percentage formatting interprets:
+
+```text
+0.75
+```
+
+as:
+
+```text
+75%
+```
+
+---
+
+# Unit Formatting
+
+`Intl.NumberFormat()` can format units.
+
+```js
+const formatter = new Intl.NumberFormat(
+  "en-IN",
+  {
+    style: "unit",
+    unit: "kilometer",
+    unitDisplay: "long"
+  }
+);
+
+console.log(formatter.format(25));
+```
+
+This can produce a localized representation such as:
+
+```text
+25 kilometers
+```
+
+---
+
+# Compact Number Formatting
+
+```js
+const formatter = new Intl.NumberFormat(
+  "en",
+  {
+    notation: "compact"
+  }
+);
+
+console.log(formatter.format(1500000));
+```
+
+Possible output:
+
+```text
+1.5M
+```
+
+This is useful for:
+
+```text
+Dashboards
+Social media metrics
+Analytics
+Statistics
+```
+
+---
+
+# Significant Digits
+
+`Intl.NumberFormat()` can control significant digits.
+
+```js
+const formatter = new Intl.NumberFormat(
+  "en",
+  {
+    maximumSignificantDigits: 4
+  }
+);
+
+console.log(formatter.format(12345.678));
+```
+
+This is often more appropriate than manually manipulating decimal places when building user-facing numeric output.
+
+---
+
+# Parsing User Input
+
+HTML form controls usually provide values as strings.
+
+For example:
+
+```js
+const input = "250";
+
+const quantity = Number(input);
+```
+
+Then validate:
+
+```js
+if (!Number.isFinite(quantity)) {
+  console.log("Invalid quantity");
+}
+```
+
+If an integer is required:
+
+```js
+if (!Number.isSafeInteger(quantity)) {
+  console.log("Invalid integer");
+}
+```
+
+---
+
+# Numeric Input Validation
+
+Suppose a user enters:
+
+```text
+"25"
+```
+
+A robust basic process is:
+
+```js
+const raw = "25";
+const value = Number(raw);
+
+if (
+  raw.trim() === "" ||
+  !Number.isFinite(value)
+) {
+  console.log("Invalid number");
+} else {
+  console.log("Valid:", value);
+}
+```
+
+Checking the raw input first avoids accepting an empty string simply because:
+
+```js
+Number("")
+```
+
+returns:
+
+```text
+0
+```
+
+---
+
+# Integer Validation
+
+For a quantity:
+
+```js
+const input = "25";
+const quantity = Number(input);
+
+if (
+  input.trim() === "" ||
+  !Number.isSafeInteger(quantity) ||
+  quantity < 1
+) {
+  console.log("Invalid quantity");
+}
+```
+
+This is better than simply:
+
+```js
+if (quantity) {
+}
+```
+
+because zero, negative values, NaN, and formatting requirements may need explicit handling.
+
+---
+
+# Range Validation
+
+Suppose an age must be between 18 and 100:
+
+```js
+const age = Number(input);
+
+if (
+  !Number.isInteger(age) ||
+  age < 18 ||
+  age > 100
+) {
+  console.log("Invalid age");
+}
+```
+
+Validation should reflect the actual domain requirements.
+
+---
+
+# `Number.isInteger()` Is Not Enough
+
+This:
+
+```js
+Number.isInteger(value)
+```
+
+does not ensure that the number is:
+
+```text
+positive
+within a range
+safe
+meaningful for the business domain
+```
+
+For example:
+
+```js
+Number.isInteger(-5)
+```
+
+returns:
+
+```text
+true
+```
+
+but -5 may not be a valid quantity.
+
+---
+
+# Numeric Input and Leading Zeros
+
+Consider:
+
+```js
+Number("00125");
+```
+
+Result:
+
+```text
+125
+```
+
+If the leading zeros are meaningful, the data may actually be an identifier rather than a number.
+
+For example:
+
+```text
+00125
+```
+
+could represent:
+
+```text
+an employee ID
+a postal code
+an account identifier
+```
+
+Do not convert identifier-like strings to numbers just because they contain digits.
+
+---
+
+# Numbers vs IDs
+
+This is an important design principle:
+
+```text
+Numeric measurement → Number
+Exact large integer → possibly BigInt
+Identifier where formatting matters → often String
+```
+
+For example:
+
+```js
+const productId = "00125";
+```
+
+may be more appropriate than:
+
+```js
+const productId = 125;
+```
+
+if the leading zeros are part of the identifier.
+
+---
+
+# Sorting Numbers
+
+JavaScript's default `sort()` converts values to strings.
+
+Example:
+
+```js
+const numbers = [10, 2, 30, 4];
+
+numbers.sort();
+
+console.log(numbers);
+```
+
+You can get:
+
+```text
+[10, 2, 30, 4]
+```
+
+or another lexicographic ordering depending on the values.
+
+For numeric sorting, provide a comparator:
+
+```js
+numbers.sort((a, b) => a - b);
+```
+
+Result:
+
+```text
+[2, 4, 10, 30]
+```
+
+This is one of the most common number-related JavaScript mistakes.
+
+---
+
+# Descending Numeric Sort
+
+```js
+numbers.sort((a, b) => b - a);
+```
+
+Result:
+
+```text
+[30, 10, 4, 2]
+```
+
+---
+
+# Finding the Largest Number
+
+For a small array:
+
+```js
+const numbers = [10, 25, 7, 42];
+
+const largest = Math.max(...numbers);
+
+console.log(largest);
+```
+
+Output:
+
+```text
+42
+```
+
+---
+
+# Finding the Smallest Number
+
+```js
+const smallest = Math.min(...numbers);
+
+console.log(smallest);
+```
+
+Output:
+
+```text
+7
+```
+
+For very large arrays, a loop or reduction can avoid spreading all values into a function call.
+
+---
+
+# Sum of Numbers
+
+Use `reduce()`:
+
+```js
+const numbers = [10, 20, 30, 40];
+
+const total = numbers.reduce(
+  (sum, value) => sum + value,
+  0
+);
+
+console.log(total);
+```
+
+Output:
+
+```text
+100
+```
+
+---
+
+# Average
+
+```js
+const numbers = [10, 20, 30, 40];
+
+const total = numbers.reduce(
+  (sum, value) => sum + value,
+  0
+);
+
+const average = total / numbers.length;
+
+console.log(average);
+```
+
+Output:
+
+```text
+25
+```
+
+Handle the empty-array case in production code.
+
+---
+
+# Median
+
+For an odd number of values:
+
+```js
+[1, 3, 5]
+```
+
+the median is:
+
+```text
+3
+```
+
+For an even number:
+
+```js
+[1, 3, 5, 7]
+```
+
+the median is:
+
+```text
+4
+```
+
+A basic implementation:
+
+```js
+function median(numbers) {
+  if (numbers.length === 0) {
+    return null;
+  }
+
+  const sorted = [...numbers]
+    .sort((a, b) => a - b);
+
+  const middle =
+    Math.floor(sorted.length / 2);
+
+  if (sorted.length % 2 === 1) {
+    return sorted[middle];
+  }
+
+  return (
+    sorted[middle - 1] +
+    sorted[middle]
+  ) / 2;
+}
+```
+
+Notice the use of:
+
+```js
+[...numbers]
+```
+
+so the original array is not modified.
+
+---
+
+# Range
+
+The range of a dataset is:
+
+```text
+maximum - minimum
+```
+
+Example:
+
+```js
+const numbers = [10, 15, 30, 50];
+
+const range =
+  Math.max(...numbers) -
+  Math.min(...numbers);
+
+console.log(range);
+```
+
+Output:
+
+```text
+40
+```
+
+---
+
+# Absolute Difference
+
+```js
+const a = 100;
+const b = 75;
+
+const difference = Math.abs(a - b);
+
+console.log(difference);
+```
+
+Output:
+
+```text
+25
+```
+
+This is useful for distance-like calculations.
+
+---
+
+# Clamping a Number
+
+A clamp keeps a value inside a range.
+
+```js
+function clamp(value, min, max) {
+  return Math.min(
+    Math.max(value, min),
+    max
+  );
+}
+```
+
+Example:
+
+```js
+console.log(clamp(150, 0, 100));
+```
+
+Output:
+
+```text
+100
+```
+
+And:
+
+```js
+console.log(clamp(-10, 0, 100));
+```
+
+Output:
+
+```text
+0
+```
+
+---
+
+# Percentage Calculation
+
+To calculate what percentage one value represents:
+
+```js
+function percentage(part, total) {
+  return (part / total) * 100;
+}
+
+console.log(
+  percentage(25, 100)
+);
+```
+
+Output:
+
+```text
+25
+```
+
+Always define how zero totals should be handled.
+
+---
+
+# Percentage Increase
+
+```js
+function percentageIncrease(oldValue, newValue) {
+  return (
+    (newValue - oldValue) /
+    oldValue
+  ) * 100;
+}
+```
+
+Example:
+
+```js
+console.log(
+  percentageIncrease(100, 120)
+);
+```
+
+Output:
+
+```text
+20
+```
+
+Handle:
+
+```text
+oldValue = 0
+```
+
+explicitly because the formula becomes undefined.
+
+---
+
+# Percentage Decrease
+
+```js
+function percentageDecrease(oldValue, newValue) {
+  return (
+    (oldValue - newValue) /
+    oldValue
+  ) * 100;
+}
+```
+
+Example:
+
+```js
+console.log(
+  percentageDecrease(200, 150)
+);
+```
+
+Output:
+
+```text
+25
+```
+
+---
+
+# Compound Interest
+
+The basic compound-interest formula is:
+
+```text
+A = P(1 + r/n)^(nt)
+```
+
+JavaScript:
+
+```js
+function compoundInterest(
+  principal,
+  annualRate,
+  compoundsPerYear,
+  years
+) {
+  return principal *
+    (1 + annualRate / compoundsPerYear) **
+    (compoundsPerYear * years);
+}
+```
+
+Example:
+
+```js
+const amount = compoundInterest(
+  10000,
+  0.08,
+  12,
+  5
+);
+
+console.log(amount);
+```
+
+Financial software should define rounding and currency rules explicitly.
+
+---
+
+# Distance Between Two Points
+
+For two-dimensional coordinates:
+
+```js
+function distance(x1, y1, x2, y2) {
+  return Math.hypot(
+    x2 - x1,
+    y2 - y1
+  );
+}
+
+console.log(
+  distance(0, 0, 3, 4)
+);
+```
+
+Output:
+
+```text
+5
+```
+
+---
+
+# Random Dice Roll
+
+```js
+function rollDice() {
+  return Math.floor(
+    Math.random() * 6
+  ) + 1;
+}
+
+console.log(rollDice());
+```
+
+Possible results:
+
+```text
+1
+2
+3
+4
+5
+6
+```
+
+This is appropriate for ordinary games and simulations where cryptographic randomness is not required.
+
+---
+
+# Random Password Warning
+
+Do not adapt:
+
+```js
+Math.random()
+```
+
+into a password generator for real security.
+
+For security-sensitive random values, use a cryptographically secure random API.
+
+This distinction is critical.
+
+---
+
+# Number Coercion with Unary Plus
+
+JavaScript provides unary `+`:
+
+```js
+const value = +"123";
+
+console.log(value);
+```
+
+Output:
+
+```text
+123
+```
+
+This is concise, but:
+
+```js
+Number("123")
+```
+
+is often clearer in application code.
+
+Use whichever communicates intent best.
+
+---
+
+# Unary Minus
+
+Unary `-` converts a numeric value and negates it.
+
+```js
+const value = 10;
+
+console.log(-value);
+```
+
+Output:
+
+```text
+-10
+```
+
+---
+
+# `isNaN()` and Conversion
+
+Remember:
+
+```js
+Number.isNaN("123")
+```
+
+is:
+
+```text
+false
+```
+
+while:
+
+```js
+isNaN("hello")
+```
+
+is:
+
+```text
+true
+```
+
+This happens because the global function coerces the input before checking.
+
+Prefer strict numeric APIs in modern code.
+
+---
+
+# Parsing Hexadecimal Strings
+
+You can parse:
+
+```js
+console.log(
+  parseInt("ff", 16)
+);
+```
+
+Output:
+
+```text
+255
+```
+
+Always understand the intended radix.
+
+---
+
+# Parsing Binary Strings
+
+```js
+console.log(
+  parseInt("1010", 2)
+);
+```
+
+Output:
+
+```text
+10
+```
+
+---
+
+# Converting Numbers to Binary
+
+```js
+const value = 10;
+
+console.log(value.toString(2));
+```
+
+Output:
+
+```text
+1010
+```
+
+This is useful for understanding:
+
+```text
+Binary representation
+Bitwise operations
+Encoding
+Low-level data
+```
+
+---
+
+# Bitwise Operators
+
+JavaScript provides bitwise operators:
+
+```text
+&
+|
+^
+~
+<<
+>>
+>>>
+```
+
+They operate on 32-bit integer representations for Number operands.
+
+Example:
+
+```js
+console.log(5 & 3);
+```
+
+Binary:
+
+```text
+0101
+0011
+----
+0001
+```
+
+Result:
+
+```text
+1
+```
+
+Bitwise operations are useful for:
+
+```text
+Flags
+Masks
+Binary protocols
+Performance-oriented low-level tasks
+```
+
+But they are not appropriate for general numeric arithmetic.
+
+---
+
+# Left Shift
+
+```js
+console.log(1 << 3);
+```
+
+Output:
+
+```text
+8
+```
+
+Conceptually, bits are shifted left.
+
+Be careful: Number bitwise operations convert values to signed 32-bit integers.
+
+---
+
+# Unsigned Right Shift
+
+```js
+console.log(16 >>> 2);
+```
+
+Output:
+
+```text
+4
+```
+
+The `>>>` operator performs a zero-fill right shift.
+
+---
+
+# Bitwise Number Limits
+
+Bitwise operators on Number operands work with 32-bit integer representations.
+
+Therefore:
+
+```js
+2 ** 40
+```
+
+and:
+
+```js
+1 << 40
+```
+
+do not mean the same thing.
+
+This is an advanced but important distinction.
+
+---
+
+# Safe Numeric APIs
+
+When accepting numeric input, prefer explicit checks:
+
+```js
+const value = Number(input);
+
+if (
+  input.trim() === "" ||
+  !Number.isFinite(value)
+) {
+  throw new Error("Invalid number");
+}
+```
+
+For integer identifiers or counters:
+
+```js
+if (!Number.isSafeInteger(value)) {
+  throw new Error("Unsafe integer");
+}
+```
+
+For domain-specific input, also validate:
+
+```text
+Range
+Sign
+Precision
+Units
+Business rules
+```
+
+---
+
+# Units Matter
+
+Numbers without units can be misleading.
+
+Instead of:
+
+```js
+const speed = 60;
+```
+
+document:
+
+```text
+60 km/h
+```
+
+or use a variable name:
+
+```js
+const speedKmh = 60;
+```
+
+For dimensions:
+
+```js
+const widthPx = 500;
+const heightPx = 300;
+```
+
+Good names reduce numeric mistakes.
+
+---
+
+# Avoid Magic Numbers
+
+Instead of:
+
+```js
+if (age >= 18) {
+}
+```
+
+you may define:
+
+```js
+const MINIMUM_AGE = 18;
+
+if (age >= MINIMUM_AGE) {
+}
+```
+
+This becomes especially useful for:
+
+```text
+Business rules
+Limits
+Timeouts
+Pagination
+Configuration
+Financial calculations
+```
+
+---
+
+# Numeric Constants
+
+Use descriptive constants:
+
+```js
+const TAX_RATE = 0.18;
+const MAX_LOGIN_ATTEMPTS = 5;
+const PAGE_SIZE = 20;
+```
+
+This makes calculations easier to understand.
+
+---
+
+# Number Formatting vs Numeric Value
+
+Do not confuse:
+
+```js
+1234567.89
+```
+
+with:
+
+```text
+"1,234,567.89"
+```
+
+The first is a number.
+
+The second is a formatted string.
+
+For calculations, keep the numeric value.
+
+For display, format it.
+
+---
+
+# Keep Data Numeric Until Presentation
+
+Good:
+
+```js
+const total = price * quantity;
+
+const formatted =
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR"
+  }).format(total);
+```
+
+Avoid storing formatted strings when later calculations are required:
+
+```js
+const total = "₹1,500";
+```
+
+Once a numeric value becomes presentation text, additional parsing becomes necessary.
+
+---
+
+# Scientific Calculations
+
+JavaScript's `Number` is suitable for many ordinary scientific calculations.
+
+Examples:
+
+```js
+const radius = 10;
+
+const area = Math.PI * radius ** 2;
+
+console.log(area);
+```
+
+For specialized high-precision numerical computing, consider appropriate libraries and numerical representations rather than assuming `Number` is sufficient for every problem.
+
+---
+
+# Avoid Premature Rounding
+
+Suppose:
+
+```js
+const a = 10.234;
+const b = 20.567;
+```
+
+Do not round every intermediate result unless the domain requires it.
+
+Prefer:
+
+```text
+calculate with appropriate precision
+↓
+round/format at the appropriate boundary
+```
+
+However, financial and measurement systems may require explicit rounding at defined steps.
+
+The correct strategy depends on the domain.
+
+---
+
+# Rounding Is a Business Rule
+
+Consider:
+
+```js
+const tax = price * taxRate;
+```
+
+Should tax be rounded:
+
+```text
+per line item?
+per tax category?
+after subtotal?
+after the entire invoice?
+```
+
+There is no universal answer.
+
+Financial applications must follow their applicable business and regulatory rules.
+
+---
+
+# Floating-Point Tolerance
+
+For approximate calculations:
+
+```js
+function nearlyEqual(a, b, epsilon = 1e-10) {
+  return Math.abs(a - b) < epsilon;
+}
+```
+
+For numbers across very different scales, a combined absolute/relative tolerance may be more appropriate than a single fixed epsilon.
+
+The key idea is:
+
+> Floating-point equality should be designed around the application's error requirements.
+
+---
+
+# Number Wrapper Objects
+
+Avoid:
+
+```js
+const value = new Number(100);
+```
+
+Use:
+
+```js
+const value = 100;
+```
+
+Wrapper objects can introduce confusing behavior.
+
+For example:
+
+```js
+const a = new Number(100);
+const b = new Number(100);
+
+console.log(a === b);
+```
+
+Output:
+
+```text
+false
+```
+
+because they are different objects.
+
+Primitive values are preferable.
+
+---
+
+# Number Methods Are Available on Primitives
+
+This works:
+
+```js
+const value = 12.345;
+
+console.log(value.toFixed(2));
+```
+
+JavaScript temporarily provides object-like method access around the primitive.
+
+You do not need:
+
+```js
+new Number()
+```
+
+to use number methods.
+
+---
+
+# Number and Dates
+
+JavaScript dates can be represented using numeric timestamps.
+
+For example:
+
+```js
+const timestamp = Date.now();
+
+console.log(timestamp);
+```
+
+This returns the number of milliseconds since the Unix epoch.
+
+Be careful not to confuse:
+
+```text
+timestamp
+duration
+calendar date
+```
+
+They are different concepts.
+
+---
+
+# Duration Calculations
+
+A duration can be represented in milliseconds:
+
+```js
+const seconds = 5;
+const milliseconds = seconds * 1000;
+```
+
+Better naming:
+
+```js
+const timeoutMs = 5000;
+```
+
+Unit-aware naming helps prevent bugs.
+
+---
+
+# Pagination
+
+Suppose:
+
+```js
+const totalItems = 95;
+const pageSize = 10;
+```
+
+The total pages:
+
+```js
+const totalPages =
+  Math.ceil(totalItems / pageSize);
+
+console.log(totalPages);
+```
+
+Output:
+
+```text
+10
+```
+
+This is a practical use of `Math.ceil()`.
+
+---
+
+# Percentage Progress
+
+```js
+function progress(current, total) {
+  if (total <= 0) {
+    return 0;
+  }
+
+  return Math.min(
+    100,
+    (current / total) * 100
+  );
+}
+```
+
+Then:
+
+```js
+console.log(progress(75, 100));
+```
+
+Output:
+
+```text
+75
+```
+
+The clamp prevents progress from exceeding 100%.
+
+---
+
+# Average with Empty Arrays
+
+This is dangerous:
+
+```js
+const numbers = [];
+
+const average =
+  numbers.reduce(
+    (sum, value) => sum + value,
+    0
+  ) / numbers.length;
+```
+
+The result is:
+
+```text
+NaN
+```
+
+because:
+
+```text
+0 / 0
+```
+
+is `NaN`.
+
+Handle the empty case:
+
+```js
+function average(numbers) {
+  if (numbers.length === 0) {
+    return null;
+  }
+
+  const total = numbers.reduce(
+    (sum, value) => sum + value,
+    0
+  );
+
+  return total / numbers.length;
+}
+```
+
+---
+
+# Validate Arrays Before Numeric Processing
+
+A numeric utility should not assume every array contains valid numbers.
+
+Example:
+
+```js
+function sum(numbers) {
+  return numbers.reduce(
+    (total, value) => {
+      if (!Number.isFinite(value)) {
+        throw new Error("Invalid number");
+      }
+
+      return total + value;
+    },
+    0
+  );
+}
+```
+
+The correct validation policy depends on the application.
+
+---
+
+# Number-Related Security Considerations
+
+Numeric input can also create security problems.
+
+Examples:
+
+```text
+Unexpected huge values
+Integer overflow in other systems
+Resource exhaustion
+NaN propagation
+Infinity propagation
+Unsafe IDs
+Precision loss
+Incorrect authorization limits
+```
+
+Always validate numeric boundaries.
+
+Do not assume:
+
+```js
+Number(input)
+```
+
+means:
+
+```text
+safe input
+```
+
+It only performs conversion.
+
+---
+
+# Denial-of-Service and Huge Numbers
+
+A user-controlled number can influence:
+
+```js
+new Array(size)
+```
+
+or:
+
+```js
+for (let i = 0; i < size; i++) {
+}
+```
+
+If `size` is not bounded, a malicious input could request excessive resources.
+
+Always enforce reasonable limits.
+
+Example:
+
+```js
+const MAX_ITEMS = 1000;
+
+const size = Number(input);
+
+if (
+  !Number.isSafeInteger(size) ||
+  size < 0 ||
+  size > MAX_ITEMS
+) {
+  throw new Error("Invalid size");
+}
+```
+
+---
+
+# Practical Utility: Safe Number Parser
+
+Build:
+
+```js
+function parseNumber(input) {
+  if (
+    typeof input !== "string" ||
+    input.trim() === ""
+  ) {
+    return null;
+  }
+
+  const value = Number(input);
+
+  return Number.isFinite(value)
+    ? value
+    : null;
+}
+```
+
+Example:
+
+```js
+console.log(parseNumber("250"));
+console.log(parseNumber("hello"));
+console.log(parseNumber(""));
+```
+
+Output conceptually:
+
+```text
+250
+null
+null
+```
+
+---
+
+# Practical Utility: Safe Integer Parser
+
+```js
+function parseSafeInteger(input) {
+  if (
+    typeof input !== "string" ||
+    input.trim() === ""
+  ) {
+    return null;
+  }
+
+  const value = Number(input);
+
+  if (!Number.isSafeInteger(value)) {
+    return null;
+  }
+
+  return value;
+}
+```
+
+Then add domain rules as needed.
+
+---
+
+# Practical Utility: Clamp
+
+```js
+function clamp(value, min, max) {
+  if (min > max) {
+    throw new Error(
+      "Minimum cannot exceed maximum"
+    );
+  }
+
+  return Math.min(
+    Math.max(value, min),
+    max
+  );
+}
+```
+
+Testing:
+
+```js
+console.log(clamp(50, 0, 100));
+console.log(clamp(-10, 0, 100));
+console.log(clamp(150, 0, 100));
+```
+
+Output:
+
+```text
+50
+0
+100
+```
+
+---
+
+# Practical Utility: Round to Decimal Places
+
+For presentation-oriented rounding:
+
+```js
+function roundTo(value, decimals) {
+  const factor = 10 ** decimals;
+
+  return Math.round(
+    value * factor
+  ) / factor;
+}
+```
+
+Example:
+
+```js
+console.log(
+  roundTo(12.3456, 2)
+);
+```
+
+Output:
+
+```text
+12.35
+```
+
+Remember that binary floating-point limitations still apply.
+
+For exact decimal arithmetic, use an appropriate decimal strategy.
+
+---
+
+# Practical Utility: Random Integer
+
+```js
+function randomInt(min, max) {
+  if (
+    !Number.isSafeInteger(min) ||
+    !Number.isSafeInteger(max) ||
+    min > max
+  ) {
+    throw new Error("Invalid range");
+  }
+
+  return Math.floor(
+    Math.random() *
+      (max - min + 1)
+  ) + min;
+}
+```
+
+This is suitable for ordinary non-security-sensitive use.
+
+---
+
+# Practical Utility: Format Currency
+
+```js
+function formatCurrency(
+  amount,
+  currency = "INR",
+  locale = "en-IN"
+) {
+  return new Intl.NumberFormat(
+    locale,
+    {
+      style: "currency",
+      currency
+    }
+  ).format(amount);
+}
+
+console.log(
+  formatCurrency(125000)
+);
+```
+
+This separates:
+
+```text
+numeric data
+```
+
+from:
+
+```text
+presentation
+```
+
+---
+
+# Practical Utility: Calculate Average
+
+```js
+function calculateAverage(numbers) {
+  if (numbers.length === 0) {
+    return null;
+  }
+
+  const total = numbers.reduce(
+    (sum, value) => sum + value,
+    0
+  );
+
+  return total / numbers.length;
+}
+```
+
+Test:
+
+```js
+console.log(
+  calculateAverage([10, 20, 30])
+);
+```
+
+Output:
+
+```text
+20
+```
+
+---
+
+# Practical Utility: Statistics Summary
+
+```js
+function statistics(numbers) {
+  if (numbers.length === 0) {
+    return null;
+  }
+
+  const total = numbers.reduce(
+    (sum, value) => sum + value,
+    0
+  );
+
+  const min = Math.min(...numbers);
+  const max = Math.max(...numbers);
+
+  return {
+    count: numbers.length,
+    total,
+    average: total / numbers.length,
+    min,
+    max,
+    range: max - min
+  };
+}
+```
+
+This combines:
+
+```text
+Arrays
+Numbers
+Math
+Objects
+Functions
+```
+
+and is a useful foundation for analytics applications.
+
+---
+
+# Mini Project: Grade Calculator
+
+Build a grade calculator.
+
+Input:
+
+```js
+const scores = [
+  85,
+  92,
+  78,
+  90,
+  88
+];
+```
+
+Calculate:
+
+```text
+Total
+Average
+Highest score
+Lowest score
+Percentage
+Letter grade
+Pass/fail status
+```
+
+Then add:
+
+```text
+Input validation
+Maximum score
+Weighted subjects
+Bonus marks
+Grade boundaries
+```
+
+Make the grade boundaries configurable instead of hard-coding them throughout the program.
+
+---
+
+# Mini Project: Shopping Cart Calculator
+
+Create:
+
+```js
+const cart = [
+  {
+    name: "Keyboard",
+    price: 2500,
+    quantity: 2
+  },
+  {
+    name: "Mouse",
+    price: 1200,
+    quantity: 1
+  }
+];
+```
+
+Calculate:
+
+```text
+Subtotal
+Discount
+Tax
+Shipping
+Grand total
+```
+
+Use:
+
+```js
+Intl.NumberFormat
+```
+
+for presentation.
+
+Then consider how you would represent money safely using:
+
+```text
+minor currency units
+```
+
+instead of floating-point currency amounts.
+
+---
+
+# Mini Project: Expense Analyzer
+
+Create:
+
+```js
+const expenses = [
+  1200,
+  450,
+  800,
+  2200,
+  650,
+  950
+];
+```
+
+Calculate:
+
+```text
+Total expenses
+Average expense
+Largest expense
+Smallest expense
+Monthly budget remaining
+Percentage of budget used
+```
+
+Then add categories using objects:
+
+```js
+{
+  category: "Food",
+  amount: 800
+}
+```
+
+Generate a category summary.
+
+---
+
+# Mini Project: Pagination Calculator
+
+Create a function:
+
+```js
+paginate(totalItems, pageSize, currentPage)
+```
+
+Return:
+
+```js
+{
+  totalPages,
+  currentPage,
+  startIndex,
+  endIndex,
+  hasPrevious,
+  hasNext
+}
+```
+
+Handle:
+
+```text
+Zero items
+Invalid page size
+Page beyond range
+Negative page numbers
+Very large values
+```
+
+Use:
+
+```js
+Math.ceil()
+Math.min()
+Math.max()
+```
+
+where appropriate.
+
+---
+
+# Mini Project: Number Guessing Game
+
+Build a browser or console game.
+
+Requirements:
+
+```text
+Generate a random number
+Accept guesses
+Tell the user higher/lower
+Count attempts
+Stop when correct
+Limit maximum attempts
+```
+
+Then improve it:
+
+```text
+Difficulty levels
+Score calculation
+Replay
+Statistics
+Best score
+```
+
+Do not use `Math.random()` for security-sensitive purposes.
+
+---
+
+# Mini Project: Scientific Calculator
+
+Build functions for:
+
+```text
+Addition
+Subtraction
+Multiplication
+Division
+Power
+Square root
+Absolute value
+Percentage
+Trigonometry
+```
+
+Add:
+
+```text
+Degrees/radians conversion
+History
+Input validation
+Division-by-zero handling
+NaN handling
+Infinity handling
+```
+
+Separate:
+
+```text
+calculation logic
+```
+
+from:
+
+```text
+UI
+```
+
+---
+
+# Mini Project: Unit Converter
+
+Build a numeric conversion utility for:
+
+```text
+Kilometers ↔ miles
+Meters ↔ feet
+Celsius ↔ Fahrenheit
+Kilograms ↔ pounds
+Liters ↔ gallons
+```
+
+Example:
+
+```js
+function celsiusToFahrenheit(celsius) {
+  return celsius * 9 / 5 + 32;
+}
+```
+
+Then use `Intl.NumberFormat()` to display the result with units.
+
+---
+
+# Mini Project: Sales Dashboard Calculations
+
+Given:
+
+```js
+const sales = [
+  12000,
+  18000,
+  15000,
+  22000,
+  27000,
+  25000
+];
+```
+
+Calculate:
+
+```text
+Total sales
+Average sales
+Highest month
+Lowest month
+Growth rate
+Month-over-month changes
+Target achievement
+```
+
+Then represent each month as an object and produce a dashboard-ready summary.
+
+---
+
+# Advanced Challenge: Floating-Point Investigation
+
+Investigate:
+
+```js
+0.1 + 0.2
+```
+
+Then test:
+
+```js
+0.1 + 0.2 === 0.3
+```
+
+Build:
+
+```js
+nearlyEqual(a, b, tolerance)
+```
+
+Test:
+
+```text
+0.1 + 0.2 vs 0.3
+large values
+very small values
+negative values
+```
+
+Then explain why a single universal tolerance is not necessarily appropriate for every scale.
+
+---
+
+# Advanced Challenge: Safe Money Model
+
+Design:
+
+```js
+Money
+```
+
+using integer minor units.
+
+Example conceptual object:
+
+```js
+{
+  amount: 1050,
+  currency: "INR"
+}
+```
+
+Implement:
+
+```text
+add()
+subtract()
+multiply()
+compare()
+format()
+```
+
+Requirements:
+
+```text
+Same-currency checks
+Integer minor units
+Explicit rounding policy for multiplication/division
+Currency-aware formatting
+No accidental string arithmetic
+```
+
+Then investigate whether BigInt is useful for extremely large amounts.
+
+---
+
+# Advanced Challenge: BigInt ID Processor
+
+Create a system that accepts very large integer identifiers.
+
+Example:
+
+```js
+const ids = [
+  9007199254740993n,
+  9007199254740994n,
+  9007199254740995n
+];
+```
+
+Implement:
+
+```text
+Sort
+Search
+Compare
+Increment
+Serialize
+Deserialize
+```
+
+Then design a JSON-compatible representation.
+
+Explain why converting these IDs to Number can cause precision loss.
+
+---
+
+# Advanced Challenge: Numeric Data Validator
+
+Create:
+
+```js
+validateNumber(input, options)
+```
+
+Support options such as:
+
+```text
+required
+integer
+safeInteger
+finite
+min
+max
+positive
+nonNegative
+```
+
+Example conceptual usage:
+
+```js
+validateNumber("25", {
+  required: true,
+  integer: true,
+  min: 1,
+  max: 100
+});
+```
+
+Return a structured result:
+
+```js
+{
+  valid: true,
+  value: 25,
+  errors: []
+}
+```
+
+Then add:
+
+```text
+custom error messages
+multiple validation errors
+locale-aware formatting
+```
+
+---
+
+# Advanced Challenge: Statistical Toolkit
+
+Create reusable functions:
+
+```text
+sum()
+mean()
+median()
+mode()
+min()
+max()
+range()
+variance()
+standardDeviation()
+percentile()
+```
+
+Requirements:
+
+```text
+Empty input handling
+Invalid number handling
+Non-mutating sorting
+Document mathematical definitions
+```
+
+Then test the toolkit against known datasets.
+
+---
+
+# Advanced Challenge: Numeric Algorithm Lab
+
+Implement:
+
+```text
+Factorial
+Fibonacci
+Prime check
+Prime generation
+Greatest common divisor
+Least common multiple
+Power
+Binary conversion
+Decimal conversion
+```
+
+Then consider:
+
+```text
+Time complexity
+Space complexity
+Number safety
+BigInt support
+Input limits
+```
+
+For example, implement factorial using BigInt:
+
+```js
+function factorial(n) {
+  if (
+    !Number.isSafeInteger(n) ||
+    n < 0
+  ) {
+    throw new Error("Invalid input");
+  }
+
+  let result = 1n;
+
+  for (let i = 2; i <= n; i++) {
+    result *= BigInt(i);
+  }
+
+  return result;
+}
+```
+
+Test:
+
+```js
+console.log(factorial(20));
+```
+
+---
+
+# Common Number Mistakes
+
+## Mistake 1: Floating-Point Equality
+
+Incorrect:
+
+```js
+console.log(
+  0.1 + 0.2 === 0.3
+);
+```
+
+Do not assume decimal arithmetic is exact.
+
+---
+
+## Mistake 2: Using `parseInt()` for Validation
+
+This:
+
+```js
+parseInt("123abc", 10)
+```
+
+returns:
+
+```text
+123
+```
+
+If the entire input must be numeric, this may incorrectly accept malformed data.
+
+Consider:
+
+```js
+Number("123abc")
+```
+
+which returns:
+
+```text
+NaN
+```
+
+---
+
+## Mistake 3: Forgetting `sort()` Is Lexicographic by Default
+
+Incorrect:
+
+```js
+[10, 2, 30].sort();
+```
+
+For numeric sorting:
+
+```js
+[10, 2, 30].sort((a, b) => a - b);
+```
+
+---
+
+## Mistake 4: Confusing `Number.MIN_VALUE`
+
+Do not interpret:
+
+```js
+Number.MIN_VALUE
+```
+
+as the most negative number.
+
+It represents the smallest positive non-zero Number.
+
+For the most negative finite value, use:
+
+```js
+-Number.MAX_VALUE
+```
+
+---
+
+## Mistake 5: Using `Number` for Huge Exact Integers
+
+If exact integer precision is required beyond:
+
+```text
+9007199254740991
+```
+
+consider:
+
+```js
+BigInt
+```
+
+or store the value as a string when it is an identifier rather than a value requiring arithmetic.
+
+---
+
+## Mistake 6: Mixing BigInt and Number
+
+Incorrect:
+
+```js
+10n + 5
+```
+
+Convert explicitly when appropriate.
+
+---
+
+## Mistake 7: Using `Math.random()` for Security
+
+Do not use it for:
+
+```text
+Authentication tokens
+Passwords
+Security keys
+Cryptographic secrets
+```
+
+---
+
+## Mistake 8: Formatting Too Early
+
+Avoid:
+
+```js
+const total = "₹1,250.00";
+```
+
+if later calculations are required.
+
+Keep:
+
+```js
+const total = 1250;
+```
+
+and format at the presentation boundary.
+
+---
+
+## Mistake 9: Ignoring Units
+
+Avoid vague names:
+
+```js
+const timeout = 5000;
+```
+
+Prefer:
+
+```js
+const timeoutMs = 5000;
+```
+
+---
+
+## Mistake 10: Accepting Unlimited Numeric Input
+
+Do not let arbitrary user input control expensive operations without limits.
+
+Validate:
+
+```text
+Range
+Integer status
+Safe integer status
+Resource limits
+```
+
+---
+
+# Debugging Challenge 1
+
+What is printed?
+
+```js
+console.log(0.1 + 0.2);
+```
+
+You may see:
+
+```text
+0.30000000000000004
+```
+
+Explain why binary floating-point representation causes this result.
+
+---
+
+# Debugging Challenge 2
+
+Find the problem:
+
+```js
+const numbers = [10, 2, 30, 4];
+
+numbers.sort();
+
+console.log(numbers);
+```
+
+The intention is ascending numeric order.
+
+Fix it with:
+
+```js
+numbers.sort((a, b) => a - b);
+```
+
+---
+
+# Debugging Challenge 3
+
+Find the problem:
+
+```js
+const input = "25px";
+
+const value = parseInt(input, 10);
+
+if (Number.isFinite(value)) {
+  console.log("Valid number");
+}
+```
+
+The code accepts:
+
+```text
+25px
+```
+
+If the entire input must be numeric, use stricter validation rather than parsing a numeric prefix.
+
+---
+
+# Debugging Challenge 4
+
+What happens?
+
+```js
+const value = Number("hello");
+
+if (value === NaN) {
+  console.log("Invalid");
+}
+```
+
+The condition never works because:
+
+```js
+NaN === NaN
+```
+
+is false.
+
+Use:
+
+```js
+Number.isNaN(value)
+```
+
+---
+
+# Debugging Challenge 5
+
+Find the issue:
+
+```js
+const id = 9007199254740993;
+
+console.log(id);
+```
+
+The value is outside the safe integer range.
+
+If exact integer precision is required:
+
+```js
+const id = 9007199254740993n;
+```
+
+or store the identifier as a string when it is not intended for arithmetic.
+
+---
+
+# Debugging Challenge 6
+
+Find the problem:
+
+```js
+const amount = 10n;
+const tax = 0.18;
+
+console.log(amount * tax);
+```
+
+BigInt and Number cannot be mixed in ordinary arithmetic.
+
+Choose an appropriate numeric representation and conversion strategy.
+
+---
+
+# Debugging Challenge 7
+
+Find the problem:
+
+```js
+const quantity = Number("");
+
+if (quantity === 0) {
+  console.log("Quantity is zero");
+}
+```
+
+An empty string converts to zero.
+
+If empty input should be invalid, check the raw input before conversion.
+
+---
+
+# Debugging Challenge 8
+
+Find the problem:
+
+```js
+const price = 12.5;
+
+const formatted = price.toFixed(2);
+
+console.log(formatted + 5);
+```
+
+`toFixed()` returns a string.
+
+Therefore the expression can perform string concatenation.
+
+Convert explicitly if arithmetic is actually intended:
+
+```js
+Number(formatted) + 5
+```
+
+Better yet, keep the numeric value numeric and format only for display.
+
+---
+
+# Debugging Challenge 9
+
+Find the problem:
+
+```js
+const random = Math.random();
+
+const number = Math.floor(
+  random * 10
+);
+
+console.log(number);
+```
+
+This generates:
+
+```text
+0 through 9
+```
+
+not:
+
+```text
+1 through 10
+```
+
+For 1 through 10:
+
+```js
+Math.floor(Math.random() * 10) + 1;
+```
+
+---
+
+# Debugging Challenge 10
+
+Find the issue:
+
+```js
+const total = 100;
+const count = 0;
+
+const average = total / count;
+
+console.log(average);
+```
+
+The result is:
+
+```text
+Infinity
+```
+
+The application should explicitly decide how division by zero is handled.
+
+---
+
+# PracticeBox: Number Fundamentals Lab
+
+<PracticeBox
+  title="Number fundamentals laboratory"
+  description="Create a calculator that accepts two numeric inputs and performs addition, subtraction, multiplication, division, remainder, and exponentiation."
+  hint="Convert and validate inputs explicitly. Handle empty input, invalid numbers, division by zero, and finite-number checks."
+/>
+
+---
+
+# PracticeBox: Numeric Validation Lab
+
+<PracticeBox
+  title="Build a numeric validation utility"
+  description="Create reusable validation for finite numbers, integers, safe integers, minimum values, maximum values, positive values, and non-negative values."
+  hint="Keep conversion separate from validation and return useful structured errors."
+/>
+
+---
+
+# PracticeBox: Floating-Point Lab
+
+<PracticeBox
+  title="Investigate floating-point precision"
+  description="Experiment with decimal arithmetic, floating-point equality, Number.EPSILON, tolerances, rounding, and toFixed()."
+  hint="Compare approximate equality with formatted output and explain why presentation rounding does not change the underlying numeric representation."
+/>
+
+---
+
+# PracticeBox: Math Laboratory
+
+<PracticeBox
+  title="Build a mathematical utility toolkit"
+  description="Implement functions using Math.abs(), Math.round(), Math.floor(), Math.ceil(), Math.trunc(), Math.sqrt(), Math.hypot(), Math.max(), and Math.min()."
+  hint="Test positive, negative, zero, fractional, and boundary values."
+/>
+
+---
+
+# PracticeBox: Random Number Lab
+
+<PracticeBox
+  title="Build a random-number toolkit"
+  description="Create random integer, random array item, dice-roll, and random-range functions."
+  hint="Clearly define whether the maximum is inclusive or exclusive, and remember that Math.random() is not cryptographically secure."
+/>
+
+---
+
+# PracticeBox: BigInt Laboratory
+
+<PracticeBox
+  title="Explore arbitrary-size integers"
+  description="Create a BigInt calculator that supports addition, subtraction, multiplication, division, remainder, comparisons, and factorial."
+  hint="Do not mix BigInt and Number directly. Experiment with conversion and precision boundaries."
+/>
+
+---
+
+# PracticeBox: Number Formatting Lab
+
+<PracticeBox
+  title="Build a localized number formatter"
+  description="Use Intl.NumberFormat() to format decimal values, currency, percentages, units, and compact notation."
+  hint="Experiment with en-IN, en-US, different currencies, fraction digits, significant digits, and compact notation."
+/>
+
+---
+
+# Knowledge Check
+
+<Quiz
+  question="What is the JavaScript primitive type used for ordinary numeric values?"
+  options={[
+    "integer",
+    "float",
+    "number",
+    "numeric"
+  ]}
+  answer={2}
+  explanation="JavaScript uses the Number primitive for ordinary numeric values, including integers and fractional values."
+/>
+
+<Quiz
+  question="Which operator returns the remainder of a division?"
+  options={[
+    "/",
+    "%",
+    "//",
+    "rem"
+  ]}
+  answer={1}
+  explanation="The % operator returns the remainder."
+/>
+
+<Quiz
+  question="What is the result of 10 / 0?"
+  options={[
+    "0",
+    "NaN",
+    "Infinity",
+    "Error"
+  ]}
+  answer={2}
+  explanation="Numeric division by positive zero produces Infinity."
+/>
+
+<Quiz
+  question="What does Number.isNaN(value) check?"
+  options={[
+    "Whether a value can be converted to a number",
+    "Whether the value is the numeric NaN value",
+    "Whether a value is an integer",
+    "Whether a value is zero"
+  ]}
+  answer={1}
+  explanation="Number.isNaN() strictly checks whether the supplied value is the numeric NaN value."
+/>
+
+<Quiz
+  question="Why is 0.1 + 0.2 not necessarily exactly 0.3?"
+  options={[
+    "JavaScript uses decimal strings",
+    "Binary floating-point cannot represent many decimal fractions exactly",
+    "Addition is unreliable",
+    "0.3 is not a number"
+  ]}
+  answer={1}
+  explanation="JavaScript Number uses binary floating-point representation, so many decimal fractions are represented approximately."
+/>
+
+<Quiz
+  question="What does Number.isFinite('100') return?"
+  options={[
+    "true",
+    "false",
+    "100",
+    "NaN"
+  ]}
+  answer={1}
+  explanation="Number.isFinite() does not coerce strings. The input must already be a finite number."
+/>
+
+<Quiz
+  question="Which method rounds toward negative infinity?"
+  options={[
+    "Math.ceil()",
+    "Math.floor()",
+    "Math.trunc()",
+    "Math.round()"
+  ]}
+  answer={1}
+  explanation="Math.floor() returns the greatest integer less than or equal to the value."
+/>
+
+<Quiz
+  question="What does Math.trunc(-4.9) return?"
+  options={[
+    "-5",
+    "-4",
+    "4",
+    "5"
+  ]}
+  answer={1}
+  explanation="Math.trunc() removes the fractional part and moves toward zero."
+/>
+
+<Quiz
+  question="What type does toFixed() return?"
+  options={[
+    "number",
+    "string",
+    "boolean",
+    "BigInt"
+  ]}
+  answer={1}
+  explanation="toFixed() returns a formatted string."
+/>
+
+<Quiz
+  question="What is the default behavior of Array.prototype.sort() for numbers?"
+  options={[
+    "Numeric ascending order",
+    "Numeric descending order",
+    "Lexicographic ordering after string conversion",
+    "Random ordering"
+  ]}
+  answer={2}
+  explanation="Without a comparator, sort() orders elements lexicographically."
+/>
+
+<Quiz
+  question="What is Number.MAX_SAFE_INTEGER?"
+  options={[
+    "The largest possible Number",
+    "The largest integer that can be represented exactly under safe-integer rules",
+    "The smallest positive Number",
+    "The largest BigInt"
+  ]}
+  answer={1}
+  explanation="Number.MAX_SAFE_INTEGER is 9007199254740991."
+/>
+
+<Quiz
+  question="Which type is designed for arbitrarily large integers?"
+  options={[
+    "Number",
+    "Float",
+    "BigInt",
+    "Decimal"
+  ]}
+  answer={2}
+  explanation="BigInt represents arbitrarily large integers."
+/>
+
+<Quiz
+  question="Can BigInt and Number be directly added together?"
+  options={[
+    "Always",
+    "Only when the values are equal",
+    "No, ordinary arithmetic requires compatible numeric types",
+    "Only in strict mode"
+  ]}
+  answer={2}
+  explanation="Mixing BigInt and Number in ordinary arithmetic throws a TypeError."
+/>
+
+<Quiz
+  question="What does Math.random() return?"
+  options={[
+    "An integer from 1 to 10",
+    "A pseudo-random number from 0 inclusive to 1 exclusive",
+    "A cryptographically secure token",
+    "A random BigInt"
+  ]}
+  answer={1}
+  explanation="Math.random() returns a pseudo-random Number in the range [0, 1)."
+/>
+
+<Quiz
+  question="Should Math.random() be used for passwords?"
+  options={[
+    "Yes",
+    "Only for short passwords",
+    "No, it is not cryptographically secure",
+    "Only in Node.js"
+  ]}
+  answer={2}
+  explanation="Security-sensitive randomness should use a cryptographically secure source."
+/>
+
+<Quiz
+  question="What does Number.isInteger(10.5) return?"
+  options={[
+    "true",
+    "false",
+    "10",
+    "NaN"
+  ]}
+  answer={1}
+  explanation="10.5 is not an integer."
+/>
+
+<Quiz
+  question="What does parseInt('101', 2) return?"
+  options={[
+    "101",
+    "5",
+    "2",
+    "10"
+  ]}
+  answer={1}
+  explanation="The binary representation 101 corresponds to decimal 5."
+/>
+
+<Quiz
+  question="What does Number('') return?"
+  options={[
+    "NaN",
+    "undefined",
+    "0",
+    "false"
+  ]}
+  answer={2}
+  explanation="JavaScript numeric conversion converts an empty string to 0."
+/>
+
+<Quiz
+  question="Why can formatted currency strings be problematic for calculations?"
+  options={[
+    "They are always BigInts",
+    "They are presentation strings rather than numeric values",
+    "They cannot contain decimals",
+    "They cannot be displayed"
+  ]}
+  answer={1}
+  explanation="Formatting produces text. Keep numeric values numeric until the presentation boundary."
+/>
+
+<Quiz
+  question="Which API is recommended for locale-aware number formatting?"
+  options={[
+    "NumberFormat",
+    "Intl.NumberFormat",
+    "Math.format",
+    "Number.locale"
+  ]}
+  answer={1}
+  explanation="Intl.NumberFormat provides locale-aware numeric formatting."
+/>
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+console.log(10 + 5);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+console.log(10 % 3);
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+console.log(2 ** 5);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+console.log(10 / 0);
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+console.log(0 / 0);
+```
+
+What is printed?
+
+---
+
+## Question 6
+
+```js
+console.log(
+  Number.isNaN(Number("hello"))
+);
+```
+
+What is printed?
+
+---
+
+## Question 7
+
+```js
+console.log(Math.floor(-4.2));
+```
+
+What is printed?
+
+---
+
+## Question 8
+
+```js
+console.log(Math.trunc(-4.2));
+```
+
+What is printed?
+
+---
+
+## Question 9
+
+```js
+const numbers = [10, 2, 30];
+
+numbers.sort();
+
+console.log(numbers);
+```
+
+What is printed?
+
+---
+
+## Question 10
+
+```js
+console.log(
+  Number.isSafeInteger(
+    Number.MAX_SAFE_INTEGER
+  )
+);
+```
+
+What is printed?
+
+---
+
+## Question 11
+
+```js
+console.log(
+  typeof 100n
+);
+```
+
+What is printed?
+
+---
+
+## Question 12
+
+```js
+console.log(
+  7n / 2n
+);
+```
+
+What is printed?
+
+---
+
+## Question 13
+
+```js
+console.log(
+  Number("100px")
+);
+```
+
+What is printed?
+
+---
+
+## Question 14
+
+```js
+console.log(
+  parseInt("100px", 10)
+);
+```
+
+What is printed?
+
+---
+
+## Question 15
+
+```js
+console.log(
+  (12.5).toFixed(2)
+);
+```
+
+What is printed?
+
+---
+
+# Debugging Tasks
+
+## Debugging Task 1: Numeric Sorting
+
+Fix:
+
+```js
+const values = [100, 20, 3, 40];
+
+values.sort();
+
+console.log(values);
+```
+
+The intended result is:
+
+```text
+[3, 20, 40, 100]
+```
+
+---
+
+## Debugging Task 2: Floating-Point Comparison
+
+Fix:
+
+```js
+if (0.1 + 0.2 === 0.3) {
+  console.log("Equal");
+}
+```
+
+Explain why strict equality is inappropriate for this floating-point calculation and implement a suitable comparison strategy.
+
+---
+
+## Debugging Task 3: Invalid Number Detection
+
+Fix:
+
+```js
+const value = Number("hello");
+
+if (value === NaN) {
+  console.log("Invalid");
+}
+```
+
+Use the correct API.
+
+---
+
+## Debugging Task 4: Empty Input
+
+Fix:
+
+```js
+const input = "";
+
+const quantity = Number(input);
+
+if (quantity === 0) {
+  console.log("Invalid");
+}
+```
+
+The application should reject empty input without confusing it with a legitimate numeric zero.
+
+---
+
+## Debugging Task 5: Unsafe Integer
+
+Fix:
+
+```js
+const id = 9007199254740993;
+
+console.log(id);
+```
+
+Decide whether the value should be represented as:
+
+```text
+Number
+BigInt
+String
+```
+
+and justify the choice.
+
+---
+
+## Debugging Task 6: BigInt Conversion
+
+Fix:
+
+```js
+const amount = 100n;
+const taxRate = 0.18;
+
+const tax = amount * taxRate;
+```
+
+Design a representation that allows the calculation without mixing BigInt and Number.
+
+---
+
+## Debugging Task 7: Currency Formatting
+
+Fix the design:
+
+```js
+const total = "$1,250.50";
+
+const tax = total * 0.18;
+```
+
+The application should keep the numeric value separate from its display format.
+
+---
+
+## Debugging Task 8: Random Range
+
+Fix:
+
+```js
+function randomDice() {
+  return Math.floor(Math.random() * 6);
+}
+```
+
+The function should return:
+
+```text
+1 through 6
+```
+
+---
+
+## Debugging Task 9: Pagination
+
+Fix:
+
+```js
+const totalItems = 101;
+const pageSize = 10;
+
+const totalPages =
+  Math.floor(totalItems / pageSize);
+
+console.log(totalPages);
+```
+
+The correct number of pages should include the partially filled final page.
+
+---
+
+## Debugging Task 10: Average of Empty Data
+
+Fix:
+
+```js
+function average(numbers) {
+  const total = numbers.reduce(
+    (sum, value) => sum + value,
+    0
+  );
+
+  return total / numbers.length;
+}
+```
+
+Define a sensible result for:
+
+```js
+average([]);
+```
+
+---
+
+# Final Number Checklist
+
+You should now be able to:
+
+- Explain the JavaScript `Number` type.
+- Distinguish integers from fractional numbers.
+- Use numeric separators.
+- Work with decimal literals.
+- Work with binary literals.
+- Work with octal literals.
+- Work with hexadecimal literals.
+- Convert numbers between bases.
+- Use arithmetic operators.
+- Understand remainder.
+- Use exponentiation.
+- Understand operator precedence.
+- Use increment and decrement.
+- Use compound assignment.
+- Convert strings to numbers.
+- Understand `Number()`.
+- Understand `parseInt()`.
+- Understand `parseFloat()`.
+- Use `Number.isNaN()`.
+- Understand `NaN`.
+- Understand `Infinity`.
+- Use `Number.isFinite()`.
+- Use `Number.isInteger()`.
+- Use `Number.isSafeInteger()`.
+- Understand safe-integer limits.
+- Understand floating-point representation.
+- Explain the `0.1 + 0.2` issue.
+- Compare floating-point values appropriately.
+- Understand `Number.EPSILON`.
+- Use rounding methods.
+- Understand `Math.round()`.
+- Understand `Math.floor()`.
+- Understand `Math.ceil()`.
+- Understand `Math.trunc()`.
+- Use `toFixed()`.
+- Use `toPrecision()`.
+- Use `toExponential()`.
+- Use `toString()`.
+- Use the `Math` object.
+- Use `Math.abs()`.
+- Use `Math.max()`.
+- Use `Math.min()`.
+- Use `Math.sqrt()`.
+- Use `Math.cbrt()`.
+- Use `Math.hypot()`.
+- Use trigonometric functions.
+- Understand radians and degrees.
+- Generate ordinary pseudo-random values.
+- Generate random integers.
+- Understand why `Math.random()` is not cryptographically secure.
+- Understand BigInt.
+- Create BigInt literals.
+- Convert values to BigInt.
+- Perform BigInt arithmetic.
+- Understand BigInt division.
+- Understand BigInt comparison.
+- Avoid mixing BigInt and Number incorrectly.
+- Understand BigInt and JSON serialization.
+- Choose between Number, BigInt, and String.
+- Represent money using appropriate numeric models.
+- Format numbers with `Intl.NumberFormat()`.
+- Format currencies.
+- Format percentages.
+- Format units.
+- Format compact numbers.
+- Validate form numeric input.
+- Validate ranges.
+- Understand numeric identifiers.
+- Sort numbers correctly.
+- Calculate totals.
+- Calculate averages.
+- Calculate medians.
+- Calculate ranges.
+- Calculate percentages.
+- Calculate growth rates.
+- Calculate distances.
+- Clamp numeric values.
+- Work with timestamps and durations.
+- Build reusable numeric utilities.
+- Handle NaN and Infinity.
+- Handle empty numeric datasets.
+- Consider numeric security and resource limits.
+- Build practical numeric applications.
+- Combine numbers with arrays, objects, functions, strings, and application logic.
+
+---
+
+# Final Reflection
+
+Before moving forward, answer these questions:
+
+```text
+1. What is the difference between Number and BigInt?
+
+2. Why can 0.1 + 0.2 produce 0.30000000000000004?
+
+3. Why should floating-point values not always be compared using ===?
+
+4. What is NaN?
+
+5. Why does NaN === NaN return false?
+
+6. What is the difference between Number.isNaN() and the global isNaN()?
+
+7. What is the difference between Number.isFinite() and the global isFinite()?
+
+8. What is Number.MAX_SAFE_INTEGER?
+
+9. What does "safe integer" mean?
+
+10. When should an identifier be stored as a String instead of a Number?
+
+11. When should BigInt be used?
+
+12. Why can't BigInt and Number normally be mixed in arithmetic?
+
+13. Why does Array.prototype.sort() require a comparator for numeric sorting?
+
+14. What is the difference between Math.floor(), Math.ceil(), Math.round(), and Math.trunc()?
+
+15. Why does toFixed() return a string?
+
+16. Why should formatted currency values usually remain separate from internal numeric values?
+
+17. How can integer minor units help with money calculations?
+
+18. Why is Math.random() unsuitable for security-sensitive randomness?
+
+19. What is the difference between Number("100px") and parseInt("100px", 10)?
+
+20. Why should empty numeric form input be validated before Number() conversion?
+
+21. What is the difference between UTF-style numeric representation concerns and application-level units?
+
+22. How can very large user-controlled numbers create resource-exhaustion risks?
+
+23. When should you use Intl.NumberFormat()?
+
+24. Why should rounding be treated as a domain or business rule rather than merely a formatting trick?
+
+25. How would you design a reusable numeric validation utility?
+
+26. How would you design a safe money representation?
+
+27. How would you decide between Number, BigInt, and String for a large integer?
+
+28. What numeric assumptions could cause bugs in a banking, e-commerce, analytics, or gaming application?
+```
+
+The goal is not simply to memorize:
+
+```js
+Math.round(10.5);
+```
+
+The goal is to understand **how JavaScript represents numeric values, how arithmetic behaves, why floating-point precision matters, how to validate and format numbers, when safe integers and BigInt become important, how to model money correctly, and how numeric decisions affect real-world application correctness, performance, and security.**
+
+---
+
+# Next Lesson
+
+Continue to the next JavaScript lesson to build on numbers and strings with the next major language concept, progressively combining multiple JavaScript features into practical application-level programming.

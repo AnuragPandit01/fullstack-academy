@@ -1,0 +1,5361 @@
+---
+title: "JavaScript Objects"
+description: "Learn JavaScript objects from the fundamentals to advanced object manipulation, methods, nested data, references, copying, prototypes, property descriptors, and practical application design."
+---
+
+# JavaScript Objects
+
+Objects are one of the most important building blocks of JavaScript.
+
+While arrays are primarily used to represent **ordered collections**, objects are used to represent **entities and structured information**.
+
+For example, a student can be represented as:
+
+```js
+const student = {
+  name: "Anurag",
+  age: 22,
+  course: "Full Stack Development"
+};
+```
+
+The object contains related information under meaningful property names.
+
+Objects are used throughout real JavaScript applications:
+
+```text
+Users
+Products
+Orders
+Students
+Employees
+Bank accounts
+API responses
+Configuration
+Application state
+Database records
+```
+
+A modern JavaScript application can contain thousands or millions of objects.
+
+Understanding objects deeply is therefore essential for becoming a professional JavaScript developer.
+
+---
+
+# Why Objects Matter
+
+Imagine storing information about a product using separate variables:
+
+```js
+const productName = "Laptop";
+const productPrice = 75000;
+const productStock = 12;
+const productRating = 4.7;
+```
+
+This works for one product.
+
+But imagine having 100 products.
+
+You would quickly end up with variables such as:
+
+```text
+product1Name
+product1Price
+product1Stock
+
+product2Name
+product2Price
+product2Stock
+
+product3Name
+product3Price
+product3Stock
+```
+
+This is difficult to organize.
+
+Objects allow related information to stay together:
+
+```js
+const product = {
+  name: "Laptop",
+  price: 75000,
+  stock: 12,
+  rating: 4.7
+};
+```
+
+Now the product has a clear structure.
+
+We can think of it as:
+
+```text
+product
+│
+├── name
+├── price
+├── stock
+└── rating
+```
+
+This is the fundamental idea behind objects.
+
+---
+
+# What Is an Object?
+
+An object is a collection of **properties**.
+
+A property associates a name, called a **key**, with a value.
+
+For example:
+
+```js
+const user = {
+  name: "Rahul",
+  age: 25,
+  active: true
+};
+```
+
+The structure is:
+
+```text
+user
+│
+├── name  → "Rahul"
+├── age   → 25
+└── active → true
+```
+
+Each property has:
+
+```text
+key → value
+```
+
+For example:
+
+```text
+name → "Rahul"
+age → 25
+active → true
+```
+
+The values can be almost any JavaScript value.
+
+They can be:
+
+```js
+const example = {
+  name: "JavaScript",
+  version: 2026,
+  stable: true,
+  description: null,
+  tags: ["language", "web"],
+  author: {
+    name: "Community"
+  },
+  greet: function () {
+    console.log("Hello");
+  }
+};
+```
+
+An object can therefore contain:
+
+```text
+Strings
+Numbers
+Booleans
+null
+undefined
+Arrays
+Other objects
+Functions
+Dates
+Regular expressions
+Class instances
+Other complex values
+```
+
+---
+
+# Creating an Object
+
+The most common way to create an object is with an **object literal**.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+The curly braces create the object:
+
+```js
+{}
+```
+
+Properties are placed inside the braces.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25,
+  active: true
+};
+```
+
+Each property is separated by a comma.
+
+---
+
+# An Empty Object
+
+You can create an empty object:
+
+```js
+const user = {};
+```
+
+Properties can be added later.
+
+```js
+user.name = "Alex";
+user.age = 25;
+```
+
+Now:
+
+```js
+console.log(user);
+```
+
+may display:
+
+```text
+{
+  name: "Alex",
+  age: 25
+}
+```
+
+Although this is valid, when the structure is known beforehand, defining the properties during creation is often clearer:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+---
+
+# Object Properties
+
+Consider:
+
+```js
+const student = {
+  name: "Priya",
+  age: 21,
+  course: "JavaScript"
+};
+```
+
+The properties are:
+
+```text
+name
+age
+course
+```
+
+Their values are:
+
+```text
+"Priya"
+21
+"JavaScript"
+```
+
+We can visualize the object as:
+
+```text
+student
+   │
+   ├── name
+   │     ↓
+   │   "Priya"
+   │
+   ├── age
+   │     ↓
+   │    21
+   │
+   └── course
+         ↓
+      "JavaScript"
+```
+
+---
+
+# Accessing Object Properties
+
+There are two primary ways to access object properties:
+
+```text
+Dot notation
+Bracket notation
+```
+
+---
+
+# Dot Notation
+
+Dot notation is the most common approach.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+console.log(user.name);
+console.log(user.age);
+```
+
+Output:
+
+```text
+Alex
+25
+```
+
+The syntax is:
+
+```js
+object.property
+```
+
+For example:
+
+```js
+user.name
+```
+
+means:
+
+```text
+Find the property named "name" inside user.
+```
+
+---
+
+# Bracket Notation
+
+Properties can also be accessed using brackets.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+console.log(user["name"]);
+console.log(user["age"]);
+```
+
+Output:
+
+```text
+Alex
+25
+```
+
+The syntax is:
+
+```js
+object["property"]
+```
+
+---
+
+# Dot Notation vs Bracket Notation
+
+Both of these access the same property:
+
+```js
+user.name
+```
+
+and:
+
+```js
+user["name"]
+```
+
+However, bracket notation becomes especially useful when the property name is stored in a variable.
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const property = "name";
+
+console.log(user[property]);
+```
+
+Output:
+
+```text
+Alex
+```
+
+This is different from:
+
+```js
+console.log(user.property);
+```
+
+That attempts to access a property literally named:
+
+```text
+property
+```
+
+This distinction is extremely important.
+
+---
+
+# Dynamic Property Access
+
+Suppose we have:
+
+```js
+const student = {
+  name: "Priya",
+  age: 21,
+  course: "JavaScript"
+};
+```
+
+We can dynamically choose what to read:
+
+```js
+const field = "course";
+
+console.log(student[field]);
+```
+
+Output:
+
+```text
+JavaScript
+```
+
+This is useful when working with:
+
+```text
+Forms
+Tables
+API responses
+Search systems
+Configuration
+Dynamic user interfaces
+Database records
+```
+
+For example:
+
+```js
+function printField(object, field) {
+  console.log(object[field]);
+}
+
+printField(student, "name");
+printField(student, "course");
+```
+
+---
+
+# Property Names
+
+Object property keys are commonly written as identifiers:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+But property names can also contain spaces or special characters.
+
+For example:
+
+```js
+const profile = {
+  "first-name": "Alex",
+  "email address": "alex@example.com"
+};
+```
+
+Dot notation cannot be used for these property names in the normal way:
+
+```js
+profile.first-name;
+```
+
+This is interpreted incorrectly.
+
+Use bracket notation:
+
+```js
+console.log(profile["first-name"]);
+console.log(profile["email address"]);
+```
+
+---
+
+# Updating Properties
+
+Objects are mutable by default.
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+We can change a property:
+
+```js
+user.age = 26;
+```
+
+Now:
+
+```js
+console.log(user.age);
+```
+
+produces:
+
+```text
+26
+```
+
+The object itself was changed.
+
+---
+
+# Adding Properties
+
+You can add a property that did not previously exist.
+
+```js
+const user = {
+  name: "Alex"
+};
+
+user.age = 25;
+user.active = true;
+```
+
+Now the object contains:
+
+```js
+{
+  name: "Alex",
+  age: 25,
+  active: true
+}
+```
+
+Objects therefore provide flexible data structures.
+
+---
+
+# Removing Properties
+
+The `delete` operator can remove a property.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25,
+  active: true
+};
+
+delete user.age;
+
+console.log(user);
+```
+
+The resulting object contains:
+
+```js
+{
+  name: "Alex",
+  active: true
+}
+```
+
+Use `delete` intentionally.
+
+In application code, removing properties can sometimes create inconsistent object shapes.
+
+Often, it is better to design predictable data structures.
+
+---
+
+# Checking Whether a Property Exists
+
+The `in` operator checks whether a property exists in an object or its prototype chain.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+console.log("name" in user);
+console.log("email" in user);
+```
+
+Output:
+
+```text
+true
+false
+```
+
+You can also use:
+
+```js
+Object.hasOwn(user, "name");
+```
+
+This checks whether the object itself owns the property.
+
+For example:
+
+```js
+console.log(Object.hasOwn(user, "name"));
+```
+
+produces:
+
+```text
+true
+```
+
+This distinction becomes important when prototypes are introduced later.
+
+---
+
+# Missing Properties
+
+Accessing a property that does not exist normally returns:
+
+```js
+undefined
+```
+
+For example:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(user.age);
+```
+
+Output:
+
+```text
+undefined
+```
+
+JavaScript does not automatically throw an error merely because a property is missing.
+
+This is useful, but you must handle missing data carefully in real applications.
+
+---
+
+# Objects Can Contain Different Types
+
+An object can contain different kinds of values:
+
+```js
+const account = {
+  owner: "Alex",
+  balance: 5000,
+  active: true,
+  nickname: null,
+  transactions: [1000, -200, 500]
+};
+```
+
+Each property can have a different type.
+
+```js
+typeof account.owner;
+typeof account.balance;
+typeof account.active;
+```
+
+Objects are therefore excellent for representing structured entities.
+
+---
+
+# Objects and `const`
+
+A common beginner misunderstanding is:
+
+> If an object is declared with `const`, the object cannot be changed.
+
+That is incorrect.
+
+Consider:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+user.name = "Sam";
+
+console.log(user.name);
+```
+
+Output:
+
+```text
+Sam
+```
+
+`const` prevents reassignment of the variable binding.
+
+It does not automatically make the object immutable.
+
+---
+
+# Reassignment vs Mutation
+
+This is allowed:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+user.name = "Sam";
+```
+
+This is not allowed:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+user = {
+  name: "Sam"
+};
+```
+
+The first changes the object's property.
+
+The second attempts to replace the object stored in the binding.
+
+Think:
+
+```text
+const
+ ↓
+prevents changing what the variable points to
+```
+
+It does not mean:
+
+```text
+object
+ ↓
+automatically immutable
+```
+
+---
+
+# Object Identity
+
+Objects are values with identity.
+
+Consider:
+
+```js
+const userA = {
+  name: "Alex"
+};
+
+const userB = {
+  name: "Alex"
+};
+
+console.log(userA === userB);
+```
+
+The result is:
+
+```text
+false
+```
+
+Why?
+
+Because these are two different objects.
+
+Conceptually:
+
+```text
+userA → Object A
+
+userB → Object B
+```
+
+Even though their contents look identical, they are separate objects.
+
+---
+
+# Shared References
+
+Now consider:
+
+```js
+const userA = {
+  name: "Alex"
+};
+
+const userB = userA;
+```
+
+Now both variables refer to the same object.
+
+```text
+userA ─────┐
+           ↓
+        Object
+           ↑
+           │
+userB ─────┘
+```
+
+Therefore:
+
+```js
+userB.name = "Sam";
+
+console.log(userA.name);
+```
+
+Output:
+
+```text
+Sam
+```
+
+Changing the object through `userB` also changes what `userA` observes.
+
+This is called **shared reference behavior**.
+
+---
+
+# Comparing Object References
+
+Consider:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const anotherUser = user;
+
+console.log(user === anotherUser);
+```
+
+Output:
+
+```text
+true
+```
+
+Both variables refer to the same object.
+
+This is different from:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const anotherUser = {
+  name: "Alex"
+};
+
+console.log(user === anotherUser);
+```
+
+which produces:
+
+```text
+false
+```
+
+---
+
+# Objects as Function Arguments
+
+Objects can be passed to functions.
+
+```js
+function printUser(user) {
+  console.log(user.name);
+}
+
+const student = {
+  name: "Priya",
+  age: 21
+};
+
+printUser(student);
+```
+
+Output:
+
+```text
+Priya
+```
+
+Functions can read and modify object properties.
+
+For example:
+
+```js
+function increaseAge(user) {
+  user.age++;
+}
+
+const student = {
+  name: "Priya",
+  age: 21
+};
+
+increaseAge(student);
+
+console.log(student.age);
+```
+
+Output:
+
+```text
+22
+```
+
+The function received access to the same object.
+
+---
+
+# Nested Objects
+
+Objects can contain other objects.
+
+```js
+const student = {
+  name: "Priya",
+  age: 21,
+  address: {
+    city: "Prayagraj",
+    state: "Uttar Pradesh",
+    country: "India"
+  }
+};
+```
+
+The structure is:
+
+```text
+student
+│
+├── name
+├── age
+└── address
+      │
+      ├── city
+      ├── state
+      └── country
+```
+
+Access nested properties:
+
+```js
+console.log(student.address.city);
+console.log(student.address.state);
+```
+
+Output:
+
+```text
+Prayagraj
+Uttar Pradesh
+```
+
+---
+
+# Deeper Nesting
+
+Objects can contain multiple levels.
+
+```js
+const company = {
+  name: "FullStack Academy",
+  address: {
+    office: {
+      city: "Prayagraj",
+      building: {
+        floor: 3,
+        room: 12
+      }
+    }
+  }
+};
+```
+
+Access:
+
+```js
+console.log(company.address.office.city);
+console.log(company.address.office.building.floor);
+```
+
+Deep nesting is possible, but extremely deep structures can become difficult to work with.
+
+Good application design usually keeps data structures understandable.
+
+---
+
+# Objects Containing Arrays
+
+Objects can contain arrays.
+
+```js
+const student = {
+  name: "Priya",
+  skills: [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ]
+};
+```
+
+Access the array:
+
+```js
+console.log(student.skills);
+```
+
+Access an individual item:
+
+```js
+console.log(student.skills[0]);
+```
+
+Output:
+
+```text
+HTML
+```
+
+You can combine object and array access:
+
+```js
+student.skills[1]
+```
+
+---
+
+# Arrays Containing Objects
+
+The reverse is also extremely common.
+
+```js
+const students = [
+  {
+    name: "Alex",
+    age: 21
+  },
+  {
+    name: "Priya",
+    age: 22
+  },
+  {
+    name: "Sam",
+    age: 20
+  }
+];
+```
+
+This structure appears constantly in real applications.
+
+For example:
+
+```text
+API response
+    ↓
+Array
+    ↓
+Objects
+    ↓
+Properties
+```
+
+Access:
+
+```js
+console.log(students[0].name);
+```
+
+Output:
+
+```text
+Alex
+```
+
+---
+
+# Working with Arrays of Objects
+
+Because objects and arrays are frequently combined, you should become comfortable processing them.
+
+```js
+const products = [
+  {
+    name: "Laptop",
+    price: 75000
+  },
+  {
+    name: "Mouse",
+    price: 1500
+  },
+  {
+    name: "Keyboard",
+    price: 3000
+  }
+];
+```
+
+Find a product:
+
+```js
+const product = products.find(
+  product => product.name === "Mouse"
+);
+
+console.log(product);
+```
+
+Filter products:
+
+```js
+const expensiveProducts = products.filter(
+  product => product.price > 5000
+);
+```
+
+Transform products:
+
+```js
+const names = products.map(
+  product => product.name
+);
+```
+
+Objects and arrays together form the foundation of many application data models.
+
+---
+
+# Object Methods
+
+An object can contain functions.
+
+A function stored as an object property is commonly called a **method**.
+
+Example:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet: function () {
+    console.log("Hello!");
+  }
+};
+```
+
+Call the method:
+
+```js
+user.greet();
+```
+
+Output:
+
+```text
+Hello!
+```
+
+The structure is:
+
+```text
+user
+│
+├── name
+│
+└── greet
+      ↓
+   function
+```
+
+---
+
+# Method Shorthand
+
+Modern JavaScript provides shorter syntax for methods.
+
+Instead of:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet: function () {
+    console.log("Hello!");
+  }
+};
+```
+
+you can write:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log("Hello!");
+  }
+};
+```
+
+Both define a method.
+
+The shorthand is widely used in modern JavaScript.
+
+---
+
+# Methods Can Use Properties
+
+A method can access other properties of an object using `this`.
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(`Hello, ${this.name}`);
+  }
+};
+
+user.greet();
+```
+
+Output:
+
+```text
+Hello, Alex
+```
+
+Here:
+
+```js
+this.name
+```
+
+refers to the `name` property of the relevant object when the method is called as:
+
+```js
+user.greet();
+```
+
+---
+
+# Understanding `this`
+
+`this` is one of the most important and sometimes confusing parts of JavaScript.
+
+Inside an object method:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+```
+
+When called as:
+
+```js
+user.greet();
+```
+
+`this` refers to the object used as the method receiver:
+
+```text
+user.greet()
+    ↓
+this
+    ↓
+user
+```
+
+Therefore:
+
+```js
+this.name
+```
+
+is effectively accessing:
+
+```js
+user.name
+```
+
+in this call context.
+
+---
+
+# A Method Can Modify the Object
+
+For example:
+
+```js
+const account = {
+  balance: 1000,
+
+  deposit(amount) {
+    this.balance += amount;
+  }
+};
+
+account.deposit(500);
+
+console.log(account.balance);
+```
+
+Output:
+
+```text
+1500
+```
+
+The method changes the object's state.
+
+---
+
+# Multiple Methods
+
+Objects can contain multiple related operations.
+
+```js
+const account = {
+  owner: "Alex",
+  balance: 1000,
+
+  deposit(amount) {
+    this.balance += amount;
+  },
+
+  withdraw(amount) {
+    if (amount <= this.balance) {
+      this.balance -= amount;
+    }
+  },
+
+  getBalance() {
+    return this.balance;
+  }
+};
+```
+
+Use:
+
+```js
+account.deposit(500);
+account.withdraw(200);
+
+console.log(account.getBalance());
+```
+
+Output:
+
+```text
+1300
+```
+
+This begins to resemble object-oriented design.
+
+---
+
+# Arrow Functions and `this`
+
+Arrow functions behave differently with `this`.
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet: () => {
+    console.log(this.name);
+  }
+};
+```
+
+Do not assume that the arrow function's `this` automatically refers to `user`.
+
+Arrow functions do not create their own `this`.
+
+They capture `this` from their surrounding lexical context.
+
+Therefore, ordinary method syntax is generally preferable when a method needs object-based `this`:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+```
+
+Understanding this distinction prevents many common JavaScript bugs.
+
+---
+
+# Method Calls and Losing `this`
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+
+user.greet();
+```
+
+This works.
+
+But if the method is extracted:
+
+```js
+const greet = user.greet;
+
+greet();
+```
+
+the call is no longer:
+
+```js
+user.greet()
+```
+
+The method has lost the object receiver.
+
+The exact result depends on the execution mode and how the function is invoked.
+
+This is an important reason to understand that:
+
+```text
+this
+```
+
+is not simply another form of lexical scope.
+
+---
+
+# Object Property Shorthand
+
+Suppose:
+
+```js
+const name = "Alex";
+const age = 25;
+```
+
+You can create:
+
+```js
+const user = {
+  name: name,
+  age: age
+};
+```
+
+Modern JavaScript allows:
+
+```js
+const user = {
+  name,
+  age
+};
+```
+
+This is called **property shorthand**.
+
+The property names are inferred from the variable names.
+
+---
+
+# Computed Property Names
+
+Property names can be created dynamically.
+
+```js
+const field = "email";
+
+const user = {
+  [field]: "alex@example.com"
+};
+```
+
+The resulting object is:
+
+```js
+{
+  email: "alex@example.com"
+}
+```
+
+Another example:
+
+```js
+const prefix = "user";
+const id = 42;
+
+const data = {
+  [`${prefix}Id`]: id
+};
+
+console.log(data);
+```
+
+Result:
+
+```text
+{
+  userId: 42
+}
+```
+
+Computed properties are useful when object structures depend on runtime information.
+
+---
+
+# Object Property Existence
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+Use:
+
+```js
+console.log("name" in user);
+```
+
+Result:
+
+```text
+true
+```
+
+Use:
+
+```js
+console.log("email" in user);
+```
+
+Result:
+
+```text
+false
+```
+
+For own properties, prefer:
+
+```js
+Object.hasOwn(user, "name");
+```
+
+This is especially useful when working with objects that have prototypes.
+
+---
+
+# `Object.keys()`
+
+`Object.keys()` returns an array containing an object's own enumerable property names.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25,
+  active: true
+};
+
+console.log(Object.keys(user));
+```
+
+Output:
+
+```text
+["name", "age", "active"]
+```
+
+This is useful when you need to iterate over an object's property names.
+
+---
+
+# Iterating Over Object Keys
+
+```js
+const user = {
+  name: "Alex",
+  age: 25,
+  active: true
+};
+
+const keys = Object.keys(user);
+
+for (const key of keys) {
+  console.log(key);
+}
+```
+
+Output:
+
+```text
+name
+age
+active
+```
+
+You can also retrieve the corresponding value:
+
+```js
+for (const key of Object.keys(user)) {
+  console.log(key, user[key]);
+}
+```
+
+Output:
+
+```text
+name Alex
+age 25
+active true
+```
+
+Notice the use of:
+
+```js
+user[key]
+```
+
+Bracket notation is necessary because `key` contains the property name dynamically.
+
+---
+
+# `Object.values()`
+
+`Object.values()` returns the object's own enumerable property values.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25,
+  active: true
+};
+
+console.log(Object.values(user));
+```
+
+Output:
+
+```text
+["Alex", 25, true]
+```
+
+This is useful when you care about values rather than property names.
+
+---
+
+# `Object.entries()`
+
+`Object.entries()` returns key-value pairs.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+console.log(Object.entries(user));
+```
+
+Conceptually:
+
+```text
+[
+  ["name", "Alex"],
+  ["age", 25]
+]
+```
+
+You can iterate over them:
+
+```js
+for (const [key, value] of Object.entries(user)) {
+  console.log(key, value);
+}
+```
+
+Output:
+
+```text
+name Alex
+age 25
+```
+
+This pattern becomes especially powerful when combined with destructuring.
+
+---
+
+# A Practical Object Inspection Function
+
+```js
+function printObject(object) {
+  for (const [key, value] of Object.entries(object)) {
+    console.log(`${key}: ${value}`);
+  }
+}
+
+const product = {
+  name: "Laptop",
+  price: 75000,
+  stock: 12
+};
+
+printObject(product);
+```
+
+Output:
+
+```text
+name: Laptop
+price: 75000
+stock: 12
+```
+
+This is a simple example of generic object processing.
+
+---
+
+# Object References and Copying
+
+Consider:
+
+```js
+const original = {
+  name: "Alex",
+  age: 25
+};
+
+const copy = original;
+```
+
+This does **not** create an independent object.
+
+Both variables reference the same object.
+
+```text
+original ───→ Object
+copy ───────→ same Object
+```
+
+Therefore:
+
+```js
+copy.age = 26;
+
+console.log(original.age);
+```
+
+Output:
+
+```text
+26
+```
+
+To create a new object with the same top-level properties, you can use object spread:
+
+```js
+const copy = {
+  ...original
+};
+```
+
+Now:
+
+```js
+copy.age = 26;
+
+console.log(original.age);
+```
+
+Output:
+
+```text
+25
+```
+
+The objects are different.
+
+---
+
+# Shallow Copies
+
+Object spread creates a **shallow copy**.
+
+Consider:
+
+```js
+const original = {
+  name: "Alex",
+  address: {
+    city: "Prayagraj"
+  }
+};
+
+const copy = {
+  ...original
+};
+```
+
+The outer objects are different:
+
+```js
+console.log(original === copy);
+```
+
+Output:
+
+```text
+false
+```
+
+But the nested object is shared:
+
+```js
+console.log(original.address === copy.address);
+```
+
+Output:
+
+```text
+true
+```
+
+Therefore:
+
+```js
+copy.address.city = "Delhi";
+
+console.log(original.address.city);
+```
+
+produces:
+
+```text
+Delhi
+```
+
+This is the meaning of a shallow copy.
+
+---
+
+# Visualizing a Shallow Copy
+
+```text
+original ───────→ Object A
+                    │
+                    └── address ───→ Object C
+
+copy ───────────→ Object B
+                    │
+                    └── address ───→ Object C
+```
+
+The outer objects are separate:
+
+```text
+Object A ≠ Object B
+```
+
+But the nested object is shared:
+
+```text
+Object C
+```
+
+This distinction is extremely important when manipulating application state.
+
+---
+
+# Deep Cloning
+
+When an object contains nested objects and arrays, sometimes you need an independent copy of the entire structure.
+
+Modern JavaScript provides:
+
+```js
+structuredClone()
+```
+
+Example:
+
+```js
+const original = {
+  name: "Alex",
+  address: {
+    city: "Prayagraj"
+  }
+};
+
+const copy = structuredClone(original);
+
+copy.address.city = "Delhi";
+
+console.log(original.address.city);
+```
+
+Output:
+
+```text
+Prayagraj
+```
+
+The nested object was cloned as well.
+
+However, `structuredClone()` has supported-value limitations and should not be treated as a universal solution for every object type.
+
+---
+
+# JSON Serialization Is Not a General Deep Clone
+
+A common older technique is:
+
+```js
+JSON.parse(JSON.stringify(object))
+```
+
+For simple JSON-compatible data, this can produce a separate structure.
+
+But it is not a general-purpose cloning mechanism.
+
+It can lose or transform values such as:
+
+```text
+undefined
+functions
+symbols
+Date objects
+Map
+Set
+special numeric values
+custom prototypes
+```
+
+For example:
+
+```js
+const user = {
+  name: "Alex",
+  greet() {
+    console.log("Hello");
+  }
+};
+```
+
+Serializing this object as JSON does not preserve the function.
+
+Use `structuredClone()` when its supported data model matches your requirements.
+
+---
+
+# Object Spread
+
+Object spread allows properties to be copied into another object.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const updatedUser = {
+  ...user,
+  age: 26
+};
+```
+
+The result is:
+
+```js
+{
+  name: "Alex",
+  age: 26
+}
+```
+
+This pattern is very common when creating updated versions of application data without modifying the original object.
+
+---
+
+# Property Overwriting with Spread
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const updatedUser = {
+  ...user,
+  age: 30
+};
+```
+
+The later property wins.
+
+Conceptually:
+
+```text
+name → Alex
+age  → 25
+
+then:
+
+age → 30
+```
+
+Result:
+
+```js
+{
+  name: "Alex",
+  age: 30
+}
+```
+
+The order of object properties in spread expressions therefore matters.
+
+---
+
+# `Object.assign()`
+
+Another way to copy properties is:
+
+```js
+const copy = Object.assign({}, original);
+```
+
+For example:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const copy = Object.assign({}, user);
+```
+
+This is also a shallow copy.
+
+Object spread is often easier to read in modern code:
+
+```js
+const copy = {
+  ...user
+};
+```
+
+Both techniques remain useful.
+
+---
+
+# Merging Objects
+
+Objects can be combined:
+
+```js
+const personal = {
+  name: "Alex",
+  age: 25
+};
+
+const professional = {
+  role: "Developer",
+  experience: 3
+};
+
+const profile = {
+  ...personal,
+  ...professional
+};
+```
+
+Result:
+
+```js
+{
+  name: "Alex",
+  age: 25,
+  role: "Developer",
+  experience: 3
+}
+```
+
+If both objects contain the same property, the later spread overwrites the earlier value.
+
+---
+
+# Object Destructuring Preview
+
+Objects can be destructured.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const { name, age } = user;
+
+console.log(name);
+console.log(age);
+```
+
+Output:
+
+```text
+Alex
+25
+```
+
+You will study destructuring in depth in the **Destructuring** lesson.
+
+For now, understand that object properties can be extracted into variables.
+
+---
+
+# Renaming During Destructuring
+
+You can also rename extracted properties:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const { name: userName } = user;
+
+console.log(userName);
+```
+
+Output:
+
+```text
+Alex
+```
+
+The property is still named:
+
+```text
+name
+```
+
+but the local variable is:
+
+```text
+userName
+```
+
+---
+
+# Default Values During Destructuring
+
+For missing properties:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const {
+  name,
+  age = 18
+} = user;
+
+console.log(age);
+```
+
+Output:
+
+```text
+18
+```
+
+Destructuring becomes especially useful when working with function parameters and API responses.
+
+---
+
+# Optional Chaining with Objects
+
+Deeply nested objects can contain missing properties.
+
+For example:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(user.address.city);
+```
+
+This can throw an error because:
+
+```js
+user.address
+```
+
+is `undefined`.
+
+Optional chaining can safely access nested properties:
+
+```js
+console.log(user.address?.city);
+```
+
+The result is:
+
+```text
+undefined
+```
+
+Optional chaining is covered separately later in the curriculum.
+
+---
+
+# Object Property Descriptors
+
+JavaScript properties have more information than simply:
+
+```text
+key → value
+```
+
+A property can also have attributes controlling how it behaves.
+
+Important descriptor properties include:
+
+```text
+value
+writable
+enumerable
+configurable
+```
+
+For example:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(
+  Object.getOwnPropertyDescriptor(user, "name")
+);
+```
+
+You may see information conceptually similar to:
+
+```text
+{
+  value: "Alex",
+  writable: true,
+  enumerable: true,
+  configurable: true
+}
+```
+
+These descriptors become useful when building advanced libraries and APIs.
+
+---
+
+# Writable
+
+A property's `writable` descriptor determines whether its value can be changed through ordinary assignment.
+
+Example:
+
+```js
+const user = {};
+
+Object.defineProperty(user, "id", {
+  value: 101,
+  writable: false
+});
+```
+
+Now:
+
+```js
+user.id = 202;
+```
+
+cannot successfully change the property.
+
+---
+
+# Enumerable
+
+The `enumerable` property determines whether a property participates in many enumeration operations.
+
+For example:
+
+```js
+const user = {};
+
+Object.defineProperty(user, "id", {
+  value: 101,
+  enumerable: false
+});
+
+user.name = "Alex";
+
+console.log(Object.keys(user));
+```
+
+The non-enumerable `id` property is not included by `Object.keys()`.
+
+This matters when designing objects that expose internal implementation details differently from normal data properties.
+
+---
+
+# Configurable
+
+The `configurable` descriptor controls whether certain property attributes can be changed or whether the property can be deleted.
+
+For example:
+
+```js
+const user = {};
+
+Object.defineProperty(user, "id", {
+  value: 101,
+  configurable: false
+});
+```
+
+The property now has restricted configurability.
+
+Property descriptors are powerful, but they add complexity.
+
+Use them when the design requires them rather than simply because they exist.
+
+---
+
+# `Object.defineProperty()`
+
+Properties can be defined with descriptors:
+
+```js
+const product = {};
+
+Object.defineProperty(product, "id", {
+  value: 1001,
+  writable: false,
+  enumerable: true,
+  configurable: false
+});
+```
+
+Now:
+
+```js
+console.log(product.id);
+```
+
+returns:
+
+```text
+1001
+```
+
+This feature is used internally by JavaScript libraries and frameworks to implement specialized behavior.
+
+---
+
+# `Object.freeze()`
+
+`Object.freeze()` prevents modifications to an object's own properties.
+
+```js
+const settings = {
+  theme: "dark",
+  language: "en"
+};
+
+Object.freeze(settings);
+```
+
+Attempts to modify:
+
+```js
+settings.theme = "light";
+```
+
+will not successfully change the property.
+
+In strict mode, certain illegal modifications can throw an error.
+
+Important:
+
+> `Object.freeze()` is shallow.
+
+Consider:
+
+```js
+const settings = {
+  theme: {
+    mode: "dark"
+  }
+};
+
+Object.freeze(settings);
+```
+
+The nested object:
+
+```js
+settings.theme
+```
+
+is not automatically frozen.
+
+---
+
+# `Object.seal()`
+
+`Object.seal()` prevents adding or deleting properties, but existing writable properties can still be changed.
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+Object.seal(user);
+
+user.age = 26;
+```
+
+The existing property can still be modified.
+
+But adding:
+
+```js
+user.email = "alex@example.com";
+```
+
+is not allowed to create a new property.
+
+Deleting:
+
+```js
+delete user.age;
+```
+
+is also prevented.
+
+---
+
+# Freeze vs Seal
+
+Think of the difference as:
+
+```text
+Object.seal()
+    ↓
+Cannot add properties
+Cannot delete properties
+Can modify existing writable values
+
+
+Object.freeze()
+    ↓
+Cannot add properties
+Cannot delete properties
+Cannot modify existing values
+```
+
+Both are shallow.
+
+---
+
+# Object Immutability
+
+JavaScript does not automatically make ordinary objects immutable.
+
+If your application uses immutable state patterns, you need to deliberately avoid mutation or use appropriate mechanisms.
+
+For example:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const updatedUser = {
+  ...user,
+  age: 26
+};
+```
+
+Instead of:
+
+```js
+user.age = 26;
+```
+
+The first approach creates a new top-level object.
+
+This pattern is especially common in state-management systems.
+
+---
+
+# Prototype Basics
+
+Every ordinary JavaScript object has a relationship with another object called its **prototype**.
+
+For example:
+
+```js
+const user = {
+  name: "Alex"
+};
+```
+
+The object can inherit behavior through its prototype chain.
+
+A simplified mental model is:
+
+```text
+user
+ ↓
+prototype
+ ↓
+prototype's prototype
+ ↓
+null
+```
+
+Property lookup can travel through this chain.
+
+---
+
+# Property Lookup
+
+Suppose:
+
+```js
+const user = {
+  name: "Alex"
+};
+```
+
+When JavaScript evaluates:
+
+```js
+user.name
+```
+
+it first looks for `name` on `user`.
+
+If the property is not found, JavaScript can continue looking through the object's prototype chain.
+
+This explains why objects can access inherited properties and methods.
+
+---
+
+# `Object.getPrototypeOf()`
+
+You can inspect an object's prototype:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const prototype = Object.getPrototypeOf(user);
+
+console.log(prototype);
+```
+
+For ordinary object literals, this will normally be related to:
+
+```js
+Object.prototype
+```
+
+The prototype chain is a fundamental part of JavaScript's object model.
+
+---
+
+# `Object.prototype`
+
+Many built-in object behaviors come through:
+
+```js
+Object.prototype
+```
+
+For example:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(user.toString());
+```
+
+The object literal does not normally define its own `toString()` property.
+
+The method is inherited through the prototype chain.
+
+This is one reason understanding prototypes matters.
+
+---
+
+# Own Properties vs Inherited Properties
+
+Consider:
+
+```js
+const user = {
+  name: "Alex"
+};
+```
+
+`name` is an own property:
+
+```js
+Object.hasOwn(user, "name");
+```
+
+returns:
+
+```text
+true
+```
+
+An inherited property can exist without being an own property.
+
+This distinction is important when:
+
+```text
+Iterating objects
+Checking security-sensitive data
+Processing API data
+Working with prototypes
+Writing libraries
+```
+
+---
+
+# `Object.create()`
+
+You can create an object with a specific prototype:
+
+```js
+const userMethods = {
+  greet() {
+    console.log(`Hello, ${this.name}`);
+  }
+};
+
+const user = Object.create(userMethods);
+
+user.name = "Alex";
+
+user.greet();
+```
+
+Output:
+
+```text
+Hello, Alex
+```
+
+The object `user` inherits `greet()` from `userMethods`.
+
+The relationship is:
+
+```text
+user
+ ↓
+userMethods
+```
+
+This is one of the direct ways to work with JavaScript's prototype system.
+
+---
+
+# Prototype-Based Inheritance
+
+JavaScript traditionally uses prototype-based inheritance.
+
+Consider:
+
+```js
+const animal = {
+  speak() {
+    console.log("Some sound");
+  }
+};
+
+const dog = Object.create(animal);
+
+dog.name = "Bruno";
+```
+
+Now:
+
+```js
+dog.speak();
+```
+
+works because `dog` can find `speak()` through its prototype.
+
+```text
+dog
+│
+├── name
+│
+└── prototype
+       ↓
+     animal
+       │
+       └── speak()
+```
+
+This is the underlying mechanism behind much of JavaScript's object inheritance.
+
+---
+
+# Constructor Functions
+
+Before modern classes became common, constructor functions were frequently used to create related objects.
+
+Example:
+
+```js
+function User(name, age) {
+  this.name = name;
+  this.age = age;
+}
+```
+
+Create an object:
+
+```js
+const user = new User("Alex", 25);
+```
+
+Now:
+
+```js
+console.log(user.name);
+console.log(user.age);
+```
+
+Output:
+
+```text
+Alex
+25
+```
+
+The `new` operator creates an object associated with the constructor's prototype.
+
+---
+
+# Constructor Prototypes
+
+Methods can be placed on a constructor's prototype.
+
+```js
+function User(name) {
+  this.name = name;
+}
+
+User.prototype.greet = function () {
+  console.log(`Hello, ${this.name}`);
+};
+```
+
+Create instances:
+
+```js
+const alex = new User("Alex");
+const priya = new User("Priya");
+```
+
+Both can use:
+
+```js
+alex.greet();
+priya.greet();
+```
+
+The method is shared through the prototype.
+
+Conceptually:
+
+```text
+alex ─────┐
+          ↓
+      User.prototype
+          ↑
+          │
+priya ────┘
+```
+
+This avoids creating a separate copy of the method for every instance.
+
+---
+
+# `instanceof`
+
+The `instanceof` operator can test whether an object's prototype chain contains a constructor's prototype.
+
+```js
+function User(name) {
+  this.name = name;
+}
+
+const user = new User("Alex");
+
+console.log(user instanceof User);
+```
+
+Output:
+
+```text
+true
+```
+
+It can also work with built-in constructors:
+
+```js
+const numbers = [];
+
+console.log(numbers instanceof Array);
+```
+
+Output:
+
+```text
+true
+```
+
+However, `instanceof` should not be treated as a universal test for every kind of object identity or data validation.
+
+---
+
+# Objects and Classes
+
+Modern JavaScript also provides class syntax.
+
+A simple example:
+
+```js
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+
+  greet() {
+    console.log(`Hello, ${this.name}`);
+  }
+}
+```
+
+Create an instance:
+
+```js
+const user = new User("Alex");
+
+user.greet();
+```
+
+Classes provide a more familiar syntax for defining constructor-based object structures.
+
+Underneath, JavaScript classes still use prototypes.
+
+Classes will be studied more deeply in the advanced object-oriented portion of the curriculum.
+
+---
+
+# Object Design
+
+Knowing how to create objects is not enough.
+
+You must also learn how to design them.
+
+Consider this:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25,
+  password: "123456",
+  login: true,
+  cart: [],
+  theme: "dark",
+  notifications: [],
+  temporaryData: {},
+  internalCache: {}
+};
+```
+
+A single object containing unrelated responsibilities can become difficult to maintain.
+
+Instead, separate concepts when appropriate:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const settings = {
+  theme: "dark"
+};
+
+const cart = {
+  items: []
+};
+```
+
+Good object design improves:
+
+```text
+Readability
+Testing
+Maintenance
+Reusability
+Data ownership
+Debugging
+Architecture
+```
+
+---
+
+# Data Objects vs Behavior Objects
+
+Some objects primarily represent data:
+
+```js
+const product = {
+  name: "Laptop",
+  price: 75000,
+  stock: 12
+};
+```
+
+Others combine state and behavior:
+
+```js
+const bankAccount = {
+  balance: 5000,
+
+  deposit(amount) {
+    this.balance += amount;
+  },
+
+  withdraw(amount) {
+    if (amount <= this.balance) {
+      this.balance -= amount;
+    }
+  }
+};
+```
+
+Both are legitimate designs.
+
+The right choice depends on the application.
+
+---
+
+# Avoid Unnecessary Object Complexity
+
+An object does not need to become a class simply because classes exist.
+
+This:
+
+```js
+const user = {
+  name: "Alex"
+};
+```
+
+may be completely appropriate.
+
+Do not automatically create large abstractions for every small piece of data.
+
+Good engineering means choosing the simplest structure that correctly represents the problem.
+
+---
+
+# Real-World Product Object
+
+A realistic product object might look like:
+
+```js
+const product = {
+  id: 1001,
+  name: "Laptop",
+  category: "Electronics",
+  price: 75000,
+  stock: 12,
+  rating: 4.7,
+  active: true,
+
+  getStockValue() {
+    return this.price * this.stock;
+  }
+};
+```
+
+Use:
+
+```js
+console.log(product.getStockValue());
+```
+
+Output:
+
+```text
+900000
+```
+
+The object combines:
+
+```text
+Data
++
+Behavior
+```
+
+---
+
+# Real-World User Object
+
+```js
+const user = {
+  id: 501,
+  name: "Alex",
+  email: "alex@example.com",
+  role: "student",
+  active: true,
+
+  displayName() {
+    return `${this.name} (${this.role})`;
+  }
+};
+```
+
+Then:
+
+```js
+console.log(user.displayName());
+```
+
+Output:
+
+```text
+Alex (student)
+```
+
+---
+
+# Real-World Order Object
+
+```js
+const order = {
+  id: "ORD-1001",
+
+  customer: {
+    id: 501,
+    name: "Alex"
+  },
+
+  items: [
+    {
+      productId: 101,
+      name: "Laptop",
+      price: 75000,
+      quantity: 1
+    },
+    {
+      productId: 102,
+      name: "Mouse",
+      price: 1500,
+      quantity: 2
+    }
+  ],
+
+  status: "processing",
+
+  getTotal() {
+    return this.items.reduce(
+      (total, item) =>
+        total + item.price * item.quantity,
+      0
+    );
+  }
+};
+```
+
+Calculate the order total:
+
+```js
+console.log(order.getTotal());
+```
+
+Result:
+
+```text
+78000
+```
+
+This is much closer to the kind of data you will encounter in real applications.
+
+---
+
+# Objects and API Responses
+
+A JSON API commonly returns data that JavaScript converts into objects and arrays.
+
+For example:
+
+```json
+{
+  "id": 101,
+  "name": "Laptop",
+  "price": 75000,
+  "available": true
+}
+```
+
+JavaScript can work with this structure as an object:
+
+```js
+const product = {
+  id: 101,
+  name: "Laptop",
+  price: 75000,
+  available: true
+};
+```
+
+You can then access:
+
+```js
+product.name
+product.price
+product.available
+```
+
+Understanding objects is therefore essential for frontend and backend development.
+
+---
+
+# Object Validation
+
+Real data cannot always be trusted.
+
+Consider:
+
+```js
+const product = {
+  name: "Laptop",
+  price: "75000"
+};
+```
+
+The price is a string instead of a number.
+
+A validation function can check the structure:
+
+```js
+function isValidProduct(product) {
+  return (
+    product &&
+    typeof product.name === "string" &&
+    typeof product.price === "number"
+  );
+}
+```
+
+Test it:
+
+```js
+console.log(
+  isValidProduct({
+    name: "Laptop",
+    price: 75000
+  })
+);
+```
+
+Result:
+
+```text
+true
+```
+
+Validation becomes increasingly important when data comes from:
+
+```text
+Users
+Forms
+APIs
+Databases
+External services
+Files
+```
+
+---
+
+# Object Transformation
+
+Objects are frequently transformed into other objects.
+
+For example:
+
+```js
+const product = {
+  id: 101,
+  name: "Laptop",
+  price: 75000,
+  stock: 12
+};
+```
+
+We may create a summary:
+
+```js
+const summary = {
+  id: product.id,
+  name: product.name,
+  available: product.stock > 0
+};
+```
+
+Result:
+
+```js
+{
+  id: 101,
+  name: "Laptop",
+  available: true
+}
+```
+
+This technique is fundamental when preparing data for UI rendering or API responses.
+
+---
+
+# Separating Internal and Public Data
+
+Suppose an internal object contains:
+
+```js
+const user = {
+  id: 101,
+  name: "Alex",
+  passwordHash: "...",
+  email: "alex@example.com"
+};
+```
+
+You should not automatically expose the entire object to every part of an application.
+
+Instead, create a public representation:
+
+```js
+const publicUser = {
+  id: user.id,
+  name: user.name,
+  email: user.email
+};
+```
+
+This demonstrates an important software engineering principle:
+
+> Data should only expose what a consumer actually needs.
+
+---
+
+# Object Immutability Patterns
+
+Suppose:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+Instead of:
+
+```js
+user.age = 26;
+```
+
+you can create:
+
+```js
+const updatedUser = {
+  ...user,
+  age: 26
+};
+```
+
+Now:
+
+```text
+user
+ ↓
+original object
+
+updatedUser
+ ↓
+new object
+```
+
+This pattern is useful for predictable state updates.
+
+---
+
+# Updating Nested Objects Immutably
+
+Consider:
+
+```js
+const user = {
+  name: "Alex",
+  address: {
+    city: "Prayagraj",
+    country: "India"
+  }
+};
+```
+
+To update the city without mutating the original top-level structure:
+
+```js
+const updatedUser = {
+  ...user,
+  address: {
+    ...user.address,
+    city: "Delhi"
+  }
+};
+```
+
+Now:
+
+```js
+console.log(user.address.city);
+```
+
+returns:
+
+```text
+Prayagraj
+```
+
+while:
+
+```js
+console.log(updatedUser.address.city);
+```
+
+returns:
+
+```text
+Delhi
+```
+
+Notice that nested immutable updates require copying each relevant level.
+
+---
+
+# Object Mutation vs Immutable Updates
+
+Compare:
+
+```js
+user.address.city = "Delhi";
+```
+
+with:
+
+```js
+const updatedUser = {
+  ...user,
+  address: {
+    ...user.address,
+    city: "Delhi"
+  }
+};
+```
+
+The first mutates existing state.
+
+The second creates new state.
+
+Neither is universally correct.
+
+The appropriate approach depends on the architecture.
+
+The important skill is understanding the difference and choosing deliberately.
+
+---
+
+# Common Object Mistakes
+
+## Mistake 1: Using the wrong property name
+
+```js
+const user = {
+  name: "Alex"
+};
+
+console.log(user.username);
+```
+
+Result:
+
+```text
+undefined
+```
+
+The property does not exist.
+
+---
+
+## Mistake 2: Confusing dot and bracket notation
+
+```js
+const field = "name";
+
+console.log(user.field);
+```
+
+This searches for a property literally called:
+
+```text
+field
+```
+
+Use:
+
+```js
+console.log(user[field]);
+```
+
+for dynamic access.
+
+---
+
+## Mistake 3: Assuming `const` freezes objects
+
+Incorrect assumption:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+user.name = "Sam";
+```
+
+This is allowed.
+
+---
+
+## Mistake 4: Accidentally sharing references
+
+```js
+const original = {
+  settings: {
+    theme: "dark"
+  }
+};
+
+const copy = original;
+
+copy.settings.theme = "light";
+```
+
+The original is affected because both variables refer to the same object.
+
+---
+
+## Mistake 5: Assuming object spread is deep cloning
+
+```js
+const copy = {
+  ...original
+};
+```
+
+Only the top-level object is copied.
+
+Nested objects can remain shared.
+
+---
+
+# Debugging Object Problems
+
+When an object behaves unexpectedly, inspect it.
+
+Use:
+
+```js
+console.log(object);
+```
+
+You can also inspect a specific property:
+
+```js
+console.log(object.name);
+```
+
+Check its type:
+
+```js
+console.log(typeof object.name);
+```
+
+Check whether it exists:
+
+```js
+console.log(Object.hasOwn(object, "name"));
+```
+
+Inspect all entries:
+
+```js
+console.log(Object.entries(object));
+```
+
+For more complex debugging, use browser Developer Tools and inspect the object directly.
+
+---
+
+# Debugging Challenge
+
+What is wrong with this code?
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const field = "name";
+
+console.log(user.field);
+```
+
+The output is:
+
+```text
+undefined
+```
+
+The problem is:
+
+```js
+user.field
+```
+
+means:
+
+```text
+property named "field"
+```
+
+The intended code is:
+
+```js
+console.log(user[field]);
+```
+
+---
+
+# Debugging Challenge: Shared Reference
+
+What will this print?
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const copy = user;
+
+copy.name = "Sam";
+
+console.log(user.name);
+```
+
+Answer:
+
+```text
+Sam
+```
+
+Why?
+
+Because:
+
+```text
+user
+ ↓
+same object
+ ↑
+copy
+```
+
+There was no actual copy.
+
+---
+
+# Debugging Challenge: Shallow Copy
+
+What will this print?
+
+```js
+const user = {
+  name: "Alex",
+  address: {
+    city: "Prayagraj"
+  }
+};
+
+const copy = {
+  ...user
+};
+
+copy.address.city = "Delhi";
+
+console.log(user.address.city);
+```
+
+Answer:
+
+```text
+Delhi
+```
+
+The outer object was copied, but the nested `address` object remained shared.
+
+---
+
+# Debugging Challenge: `this`
+
+Find the problem:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet: () => {
+    console.log(this.name);
+  }
+};
+
+user.greet();
+```
+
+The problem is not that `this.name` is syntactically invalid.
+
+The problem is that an arrow function does not create its own `this`.
+
+Use a normal method:
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+```
+
+---
+
+# Practical Object Exercise 1
+
+Create a student object containing:
+
+```text
+id
+name
+age
+course
+email
+active
+```
+
+Then:
+
+1. Print the student's name.
+2. Print the course.
+3. Change the age.
+4. Add a `city` property.
+5. Remove the `active` property.
+6. Print the final object.
+
+---
+
+# Practical Object Exercise 2
+
+Create a product object:
+
+```js
+{
+  id,
+  name,
+  category,
+  price,
+  stock
+}
+```
+
+Then create a method:
+
+```text
+getStockValue()
+```
+
+It should calculate:
+
+```text
+price × stock
+```
+
+Test it with at least three products.
+
+---
+
+# Practical Object Exercise 3
+
+Create an object:
+
+```js
+const employee = {
+  name: "Alex",
+  department: "Engineering",
+  salary: 60000
+};
+```
+
+Write a function:
+
+```text
+printObject()
+```
+
+that prints every property using:
+
+```js
+Object.entries()
+```
+
+Expected style:
+
+```text
+name: Alex
+department: Engineering
+salary: 60000
+```
+
+---
+
+# Practical Object Exercise 4
+
+Create:
+
+```js
+const products = [
+  {
+    name: "Laptop",
+    price: 75000,
+    stock: 5
+  },
+  {
+    name: "Mouse",
+    price: 1500,
+    stock: 20
+  },
+  {
+    name: "Keyboard",
+    price: 3000,
+    stock: 10
+  }
+];
+```
+
+Implement functions:
+
+```text
+findProduct()
+getAvailableProducts()
+calculateInventoryValue()
+getMostExpensiveProduct()
+```
+
+Use the appropriate array methods.
+
+---
+
+# Practical Object Exercise 5
+
+Create a nested user object:
+
+```js
+const user = {
+  name: "Alex",
+  contact: {
+    email: "alex@example.com",
+    phone: "9999999999"
+  },
+  address: {
+    city: "Prayagraj",
+    country: "India"
+  }
+};
+```
+
+Practice:
+
+```text
+Accessing nested values
+Updating nested values
+Copying the object
+Demonstrating shallow-copy behavior
+Creating an independent clone
+```
+
+Explain the difference between each operation.
+
+---
+
+# PracticeBox: Object Fundamentals Lab
+
+<PracticeBox
+  title="Object fundamentals laboratory"
+  description="Create a complete student management object that supports reading, adding, updating, and removing properties."
+  hint="Start with a simple object literal. Practice dot notation first, then use bracket notation for dynamic property access."
+/>
+
+---
+
+# PracticeBox: Object Methods Lab
+
+<PracticeBox
+  title="Build a bank account object"
+  description="Create an account object with balance, deposit, withdraw, and transaction-report methods."
+  hint="Use this inside normal object methods. Validate amounts before changing the balance."
+/>
+
+---
+
+# PracticeBox: Nested Data Lab
+
+<PracticeBox
+  title="Work with nested application data"
+  description="Build a user profile containing contact information, address information, preferences, and an array of skills."
+  hint="Practice accessing every level of the structure. Then create an updated version without mutating the original object."
+/>
+
+---
+
+# PracticeBox: Object Inspection Lab
+
+<PracticeBox
+  title="Explore object properties"
+  description="Use Object.keys(), Object.values(), Object.entries(), Object.hasOwn(), and property descriptors to inspect an object."
+  hint="Do not simply print the results. Explain what each operation returns and why the result is different."
+/>
+
+---
+
+# PracticeBox: Reference and Copy Laboratory
+
+<PracticeBox
+  title="Understand object references"
+  description="Create examples demonstrating direct references, shallow copies, nested shared references, and deep cloning."
+  hint="Use equality comparisons to prove which objects are identical and which are separate."
+/>
+
+---
+
+# PracticeBox: Prototype Laboratory
+
+<PracticeBox
+  title="Explore the prototype chain"
+  description="Create objects with Object.create(), inspect their prototypes, and demonstrate inherited methods versus own properties."
+  hint="Use Object.getPrototypeOf() and Object.hasOwn() to observe the difference between inherited and own properties."
+/>
+
+---
+
+# Knowledge Check
+
+<Quiz
+  question="What is an object primarily used for?"
+  options={[
+    "Only storing numbers",
+    "Representing structured data using properties",
+    "Only creating loops",
+    "Only storing strings"
+  ]}
+  answer={1}
+  explanation="Objects represent structured entities using named properties and can contain many different kinds of values."
+/>
+
+<Quiz
+  question="Which syntax accesses the name property using dot notation?"
+  options={[
+    'user["name"]',
+    "user.name",
+    "user->name",
+    "user::name"
+  ]}
+  answer={1}
+  explanation="Dot notation uses object.property syntax."
+/>
+
+<Quiz
+  question="When is bracket notation especially useful?"
+  options={[
+    "When a property name is stored in a variable",
+    "Only when the object is empty",
+    "Only for numbers",
+    "Never"
+  ]}
+  answer={0}
+  explanation="Bracket notation allows dynamic property access, such as user[field]."
+/>
+
+<Quiz
+  question="What happens when you assign one object variable to another?"
+  options={[
+    "A deep copy is always created",
+    "A shallow copy is always created",
+    "Both variables can refer to the same object",
+    "The object is frozen"
+  ]}
+  answer={2}
+  explanation="Object assignment copies the reference, so both variables can refer to the same object."
+/>
+
+<Quiz
+  question="What does const prevent when used with an object?"
+  options={[
+    "All object mutations",
+    "Changing any property",
+    "Reassigning the variable binding",
+    "Reading object properties"
+  ]}
+  answer={2}
+  explanation="const prevents reassignment of the binding. It does not automatically make the referenced object immutable."
+/>
+
+<Quiz
+  question="What does Object.keys() return?"
+  options={[
+    "An array of an object's own enumerable property names",
+    "An array of only values",
+    "The object's prototype",
+    "A deep copy of the object"
+  ]}
+  answer={0}
+  explanation="Object.keys() returns an array containing an object's own enumerable property names."
+/>
+
+<Quiz
+  question="What does Object.values() return?"
+  options={[
+    "An array of property names",
+    "An array of an object's own enumerable property values",
+    "The object's prototype",
+    "A boolean"
+  ]}
+  answer={1}
+  explanation="Object.values() returns the object's own enumerable property values."
+/>
+
+<Quiz
+  question="What does Object.entries() return?"
+  options={[
+    "Only the first property",
+    "An array of key-value pairs",
+    "A boolean",
+    "A deep clone"
+  ]}
+  answer={1}
+  explanation="Object.entries() returns key-value pairs such as ['name', 'Alex']."
+/>
+
+<Quiz
+  question="What kind of copy does object spread normally create?"
+  options={[
+    "A deep copy",
+    "A shallow copy",
+    "A frozen copy",
+    "A prototype copy"
+  ]}
+  answer={1}
+  explanation="Object spread creates a new top-level object, but nested objects and arrays can remain shared references."
+/>
+
+<Quiz
+  question="Why can changing copy.address.city also change original.address.city after object spread?"
+  options={[
+    "Objects cannot be copied",
+    "The nested address object may still be shared",
+    "const automatically links objects",
+    "JavaScript converts nested objects to strings"
+  ]}
+  answer={1}
+  explanation="Object spread is shallow. The nested address object can remain the same reference in both objects."
+/>
+
+<Quiz
+  question="What does structuredClone() provide when its supported data model is appropriate?"
+  options={[
+    "A reference to the original object",
+    "A deep structured clone",
+    "Only an array of keys",
+    "A prototype method"
+  ]}
+  answer={1}
+  explanation="structuredClone() can create an independent structured clone of supported values, including nested structures."
+/>
+
+<Quiz
+  question="What is a method?"
+  options={[
+    "A variable containing only a number",
+    "A function stored as an object property",
+    "An array index",
+    "A prototype chain"
+  ]}
+  answer={1}
+  explanation="A method is commonly a function associated with an object."
+/>
+
+<Quiz
+  question="Inside a normally invoked object method, what can this refer to?"
+  options={[
+    "Always the global object",
+    "The object used as the method receiver",
+    "Always null",
+    "The function's parameter"
+  ]}
+  answer={1}
+  explanation="For a call such as user.greet(), this normally refers to user for that method invocation."
+/>
+
+<Quiz
+  question="Why should arrow functions not automatically be treated as object methods?"
+  options={[
+    "Arrow functions cannot contain code",
+    "Arrow functions do not create their own this",
+    "Arrow functions cannot access objects",
+    "Arrow functions cannot return values"
+  ]}
+  answer={1}
+  explanation="Arrow functions capture this lexically instead of creating their own this binding."
+/>
+
+<Quiz
+  question="What does Object.hasOwn(object, property) check?"
+  options={[
+    "Whether the object has the property as its own property",
+    "Whether the property exists only on Object.prototype",
+    "Whether the property is writable",
+    "Whether the object is frozen"
+  ]}
+  answer={0}
+  explanation="Object.hasOwn() checks whether the specified property belongs directly to the object."
+/>
+
+<Quiz
+  question="What is a prototype used for?"
+  options={[
+    "Only storing primitive values",
+    "Providing inherited behavior and properties",
+    "Preventing arrays from working",
+    "Replacing functions"
+  ]}
+  answer={1}
+  explanation="Objects can inherit properties and methods through their prototype chain."
+/>
+
+<Quiz
+  question="What does Object.freeze() do?"
+  options={[
+    "Deeply freezes every nested object automatically",
+    "Prevents changes to an object's own properties",
+    "Deletes every property",
+    "Converts the object into an array"
+  ]}
+  answer={1}
+  explanation="Object.freeze() prevents modifications to an object's own properties, but the operation is shallow."
+/>
+
+<Quiz
+  question="What is the main difference between Object.seal() and Object.freeze()?"
+  options={[
+    "seal allows changing existing writable properties while freeze prevents such changes",
+    "seal creates arrays while freeze creates objects",
+    "freeze allows deleting properties while seal does not",
+    "They are always identical"
+  ]}
+  answer={0}
+  explanation="A sealed object cannot add or delete properties, but existing writable values can still change. A frozen object also prevents those value changes."
+/>
+
+<Quiz
+  question="What does user[field] do when field contains 'name'?"
+  options={[
+    "Accesses the property literally named field",
+    "Dynamically accesses the name property",
+    "Creates a new array",
+    "Deletes name"
+  ]}
+  answer={1}
+  explanation="Bracket notation evaluates the expression inside the brackets and uses its result as the property key."
+/>
+
+---
+
+# Guess the Output
+
+## Question 1
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const copy = user;
+
+copy.name = "Sam";
+
+console.log(user.name);
+```
+
+What is printed?
+
+---
+
+## Question 2
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+
+const field = "age";
+
+console.log(user[field]);
+```
+
+What is printed?
+
+---
+
+## Question 3
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const copy = {
+  ...user
+};
+
+console.log(user === copy);
+```
+
+What is printed?
+
+---
+
+## Question 4
+
+```js
+const user = {
+  name: "Alex",
+
+  greet() {
+    return `Hello ${this.name}`;
+  }
+};
+
+console.log(user.greet());
+```
+
+What is printed?
+
+---
+
+## Question 5
+
+```js
+const user = {
+  name: "Alex",
+  address: {
+    city: "Prayagraj"
+  }
+};
+
+const copy = {
+  ...user
+};
+
+copy.address.city = "Delhi";
+
+console.log(user.address.city);
+```
+
+What is printed?
+
+---
+
+# Debugging Tasks
+
+## Debugging Task 1
+
+Fix this code:
+
+```js
+const user = {
+  name: "Alex"
+};
+
+const field = "name";
+
+console.log(user.field);
+```
+
+The program should print:
+
+```text
+Alex
+```
+
+---
+
+## Debugging Task 2
+
+The following code accidentally modifies the original object:
+
+```js
+const settings = {
+  theme: "dark"
+};
+
+function updateSettings(settings) {
+  settings.theme = "light";
+}
+
+updateSettings(settings);
+```
+
+Determine whether this behavior is intentional.
+
+If mutation should be avoided, redesign the function so it returns a new object.
+
+---
+
+## Debugging Task 3
+
+Find the reference problem:
+
+```js
+const original = {
+  profile: {
+    name: "Alex"
+  }
+};
+
+const copy = {
+  ...original
+};
+
+copy.profile.name = "Sam";
+
+console.log(original.profile.name);
+```
+
+Explain why the original changed.
+
+Then redesign the copying operation.
+
+---
+
+## Debugging Task 4
+
+Fix the method:
+
+```js
+const account = {
+  balance: 1000,
+
+  deposit: () => {
+    this.balance += 500;
+  }
+};
+
+account.deposit();
+
+console.log(account.balance);
+```
+
+The intended result is:
+
+```text
+1500
+```
+
+---
+
+# Mini Project: Student Record Manager
+
+Build a small student record system using objects and arrays.
+
+Start with:
+
+```js
+const students = [
+  {
+    id: 1,
+    name: "Alex",
+    age: 21,
+    course: "JavaScript",
+    marks: 85
+  },
+  {
+    id: 2,
+    name: "Priya",
+    age: 22,
+    course: "JavaScript",
+    marks: 92
+  },
+  {
+    id: 3,
+    name: "Sam",
+    age: 20,
+    course: "JavaScript",
+    marks: 74
+  }
+];
+```
+
+Implement:
+
+```text
+findStudentById()
+findStudentByName()
+getPassedStudents()
+getFailedStudents()
+getAverageMarks()
+getTopStudent()
+updateStudent()
+removeStudent()
+addStudent()
+```
+
+Requirements:
+
+```text
+Use objects correctly
+Use arrays appropriately
+Validate student IDs
+Handle missing students
+Avoid accidental shared references
+Keep functions focused
+Test normal cases
+Test edge cases
+```
+
+---
+
+# Mini Project: Product Inventory Manager
+
+Create an inventory system using objects.
+
+Each product should contain:
+
+```js
+{
+  id,
+  name,
+  category,
+  price,
+  stock,
+  active
+}
+```
+
+Implement:
+
+```text
+addProduct()
+findProduct()
+updateProduct()
+removeProduct()
+getActiveProducts()
+getLowStockProducts()
+getOutOfStockProducts()
+calculateInventoryValue()
+getCategoryProducts()
+```
+
+For example:
+
+```js
+function calculateInventoryValue(products) {
+  return products.reduce(
+    (total, product) =>
+      total + product.price * product.stock,
+    0
+  );
+}
+```
+
+Then extend the system to support:
+
+```text
+Search
+Filtering
+Sorting
+Pagination
+Validation
+Reports
+```
+
+---
+
+# Mini Project: Bank Account Object
+
+Create:
+
+```js
+const account = {
+  accountNumber: "ACC-1001",
+  owner: "Alex",
+  balance: 10000,
+  transactions: []
+};
+```
+
+Add methods:
+
+```text
+deposit()
+withdraw()
+getBalance()
+getTransactions()
+```
+
+When money is deposited:
+
+```text
+Increase balance
+Record transaction
+```
+
+When money is withdrawn:
+
+```text
+Validate balance
+Decrease balance
+Record transaction
+```
+
+A transaction could look like:
+
+```js
+{
+  type: "deposit",
+  amount: 5000,
+  balanceAfter: 15000
+}
+```
+
+Add validation for:
+
+```text
+Zero amount
+Negative amount
+Non-number values
+Insufficient balance
+```
+
+---
+
+# Object Performance Considerations
+
+Objects are extremely useful, but data structure choice matters.
+
+For example, if you repeatedly need to find a user by ID in a large array:
+
+```js
+users.find(user => user.id === id);
+```
+
+the operation may require scanning many elements.
+
+A lookup object can provide a different access pattern:
+
+```js
+const usersById = {
+  101: {
+    name: "Alex"
+  },
+
+  102: {
+    name: "Priya"
+  }
+};
+```
+
+Then:
+
+```js
+usersById[101];
+```
+
+can directly access the corresponding property.
+
+For more specialized key-based collections, JavaScript also provides `Map`.
+
+Do not automatically replace every array with an object.
+
+Choose the data structure according to the required operations.
+
+---
+
+# Objects vs Arrays
+
+Use an **array** when order and collection operations are central:
+
+```js
+const products = [
+  "Laptop",
+  "Mouse",
+  "Keyboard"
+];
+```
+
+Use an **object** when named properties describe an entity:
+
+```js
+const product = {
+  name: "Laptop",
+  price: 75000,
+  stock: 12
+};
+```
+
+Use both together when appropriate:
+
+```js
+const products = [
+  {
+    name: "Laptop",
+    price: 75000
+  },
+  {
+    name: "Mouse",
+    price: 1500
+  }
+];
+```
+
+A large percentage of application data uses exactly this combination.
+
+---
+
+# Objects vs Map
+
+Objects and `Map` can both represent key-value relationships, but they are not identical.
+
+Objects are especially convenient when:
+
+```text
+The data represents an entity
+Properties have meaningful names
+JSON compatibility matters
+The structure is naturally object-shaped
+```
+
+`Map` is often useful when:
+
+```text
+Keys can be arbitrary values
+Frequent insertion/deletion is central
+You specifically need Map semantics
+You need a dedicated key-value collection
+```
+
+Example:
+
+```js
+const user = {
+  name: "Alex",
+  age: 25
+};
+```
+
+versus:
+
+```js
+const scores = new Map();
+
+scores.set("Alex", 95);
+scores.set("Priya", 92);
+```
+
+You will study `Map` and other advanced data structures separately.
+
+---
+
+# Objects and JSON
+
+JavaScript objects and JSON look similar, but they are not the same thing.
+
+JavaScript object:
+
+```js
+const user = {
+  name: "Alex",
+  active: true
+};
+```
+
+JSON representation:
+
+```json
+{
+  "name": "Alex",
+  "active": true
+}
+```
+
+JSON is a text-based data interchange format.
+
+JavaScript objects are runtime values.
+
+You can convert an object to JSON:
+
+```js
+const json = JSON.stringify(user);
+```
+
+And parse JSON:
+
+```js
+const object = JSON.parse(json);
+```
+
+Understanding this distinction is essential when working with APIs.
+
+---
+
+# Object Design Checklist
+
+When designing an object, ask:
+
+```text
+What entity does this object represent?
+
+Which properties belong to it?
+
+Which properties are required?
+
+Which properties are optional?
+
+Which values can be null?
+
+Should the object be mutable?
+
+Should updates create new objects?
+
+Are nested objects required?
+
+Who owns the data?
+
+Who is allowed to modify it?
+
+Should behavior live on the object?
+
+Could a simpler structure work?
+
+Would an array be more appropriate?
+
+Would Map be more appropriate?
+
+Does the object expose unnecessary information?
+```
+
+These questions are more important than memorizing syntax.
+
+---
+
+# Advanced Object Mental Model
+
+A useful mental model is:
+
+```text
+Object
+│
+├── Own properties
+│     │
+│     ├── data
+│     └── methods
+│
+├── Property descriptors
+│
+├── Prototype
+│     │
+│     └── inherited properties/methods
+│
+└── Identity/reference
+```
+
+When you understand these layers, JavaScript objects become much less mysterious.
+
+---
+
+# Object Operations Summary
+
+You should now recognize these operations:
+
+```js
+const user = {};
+```
+
+Create an object.
+
+```js
+user.name = "Alex";
+```
+
+Add or update a property.
+
+```js
+user.name;
+```
+
+Access a property.
+
+```js
+user["name"];
+```
+
+Access dynamically or using a property key.
+
+```js
+delete user.name;
+```
+
+Remove a property.
+
+```js
+Object.keys(user);
+```
+
+Get property names.
+
+```js
+Object.values(user);
+```
+
+Get property values.
+
+```js
+Object.entries(user);
+```
+
+Get key-value pairs.
+
+```js
+Object.hasOwn(user, "name");
+```
+
+Check an own property.
+
+```js
+Object.freeze(user);
+```
+
+Freeze an object's own properties.
+
+```js
+Object.seal(user);
+```
+
+Seal an object's structure.
+
+```js
+Object.create(proto);
+```
+
+Create an object with a specified prototype.
+
+```js
+Object.getPrototypeOf(user);
+```
+
+Inspect the prototype.
+
+```js
+structuredClone(user);
+```
+
+Create a deep structured clone when supported by the data.
+
+---
+
+# What You Should Know Before Continuing
+
+By the end of this lesson, you should be able to:
+
+- Explain what a JavaScript object is.
+- Explain properties and property keys.
+- Create object literals.
+- Create empty objects.
+- Access properties using dot notation.
+- Access properties using bracket notation.
+- Explain when bracket notation is required.
+- Use dynamic property access.
+- Add properties.
+- Update properties.
+- Delete properties.
+- Check whether properties exist.
+- Explain missing properties and `undefined`.
+- Understand object mutability.
+- Explain `const` versus object mutation.
+- Distinguish mutation from reassignment.
+- Explain object identity.
+- Explain object references.
+- Understand shared references.
+- Pass objects to functions.
+- Modify object properties through functions.
+- Create nested objects.
+- Work with arrays inside objects.
+- Work with objects inside arrays.
+- Create object methods.
+- Use method shorthand.
+- Understand `this` in ordinary object method calls.
+- Explain why arrow functions behave differently with `this`.
+- Use property shorthand.
+- Use computed property names.
+- Use `Object.keys()`.
+- Use `Object.values()`.
+- Use `Object.entries()`.
+- Use `Object.hasOwn()`.
+- Understand shallow copying.
+- Use object spread.
+- Use `Object.assign()`.
+- Explain why object spread is not a deep clone.
+- Understand nested reference sharing.
+- Use `structuredClone()` where appropriate.
+- Explain why JSON serialization is not a universal cloning solution.
+- Explain basic property descriptors.
+- Understand writable, enumerable, and configurable properties.
+- Use `Object.defineProperty()`.
+- Explain `Object.freeze()`.
+- Explain `Object.seal()`.
+- Understand shallow immutability.
+- Create immutable-style object updates.
+- Understand nested immutable updates.
+- Explain prototypes.
+- Understand prototype-based property lookup.
+- Distinguish own properties from inherited properties.
+- Use `Object.getPrototypeOf()`.
+- Use `Object.create()`.
+- Understand basic constructor functions.
+- Understand constructor prototypes.
+- Understand `instanceof`.
+- Explain the relationship between classes and prototypes at a high level.
+- Design practical application objects.
+- Validate object data.
+- Transform objects into application-ready structures.
+- Process arrays of objects.
+- Choose between arrays and objects based on intent.
+- Recognize when `Map` may be more appropriate.
+- Debug common object mistakes.
+- Reason about object identity and copying.
+- Build practical systems using objects.
+- Design objects with clear responsibilities.
+
+---
+
+# Final Challenge
+
+Build a **Complete Application Data Management Engine**.
+
+Your system should model a small e-commerce application using objects and arrays.
+
+Start with at least:
+
+```text
+10 users
+20 products
+15 orders
+```
+
+Each user should contain information similar to:
+
+```js
+{
+  id,
+  name,
+  email,
+  role,
+  active,
+  address
+}
+```
+
+Each product should contain:
+
+```js
+{
+  id,
+  name,
+  category,
+  price,
+  stock,
+  rating,
+  active
+}
+```
+
+Each order should contain:
+
+```js
+{
+  id,
+  userId,
+  items,
+  status,
+  createdAt
+}
+```
+
+Each order item should contain:
+
+```js
+{
+  productId,
+  quantity,
+  price
+}
+```
+
+---
+
+## Required Functions
+
+Implement:
+
+```text
+findUserById()
+findProductById()
+findOrderById()
+
+getActiveUsers()
+getActiveProducts()
+
+getProductsByCategory()
+getLowStockProducts()
+getOutOfStockProducts()
+
+calculateProductValue()
+calculateInventoryValue()
+
+calculateOrderTotal()
+calculateUserOrderTotal()
+
+getUserOrders()
+
+createOrder()
+cancelOrder()
+
+updateProduct()
+updateUser()
+
+createPublicUser()
+
+cloneProduct()
+```
+
+---
+
+## Object Requirements
+
+Your implementation must demonstrate:
+
+```text
+Object literals
+Object methods
+Nested objects
+Arrays of objects
+Dynamic property access
+Object.keys()
+Object.values()
+Object.entries()
+Object.hasOwn()
+Object spread
+Shallow-copy behavior
+Deep cloning
+Object validation
+Immutable-style updates
+```
+
+---
+
+## Prototype Requirement
+
+Create a small prototype-based model.
+
+For example:
+
+```text
+Account
+   ↓
+StudentAccount
+   ↓
+PremiumStudentAccount
+```
+
+Demonstrate:
+
+```text
+Prototype inheritance
+Own properties
+Inherited methods
+Object.getPrototypeOf()
+Object.hasOwn()
+instanceof
+```
+
+Do not simply copy code from an example.
+
+Build your own implementation.
+
+---
+
+## Data Safety Requirement
+
+Your system must not expose private information when generating public user data.
+
+For example:
+
+```js
+createPublicUser(user)
+```
+
+should return only appropriate public information.
+
+Do not expose fields such as:
+
+```text
+password
+passwordHash
+private tokens
+internal metadata
+```
+
+---
+
+## Mutation Requirement
+
+Demonstrate the difference between:
+
+```text
+Direct mutation
+Shared references
+Shallow copies
+Deep clones
+Immutable-style updates
+```
+
+Create tests proving each behavior.
+
+---
+
+## Validation Requirement
+
+Validate:
+
+```text
+Missing IDs
+Invalid product IDs
+Invalid user IDs
+Negative prices
+Negative quantities
+Zero quantities
+Invalid stock values
+Missing order items
+Invalid order status
+Empty arrays
+Missing object properties
+Incorrect property types
+```
+
+---
+
+## Debugging Requirement
+
+Intentionally introduce at least:
+
+```text
+1 dynamic-property-access bug
+1 shared-reference bug
+1 shallow-copy bug
+1 incorrect-this bug
+1 missing-property bug
+1 prototype-related bug
+1 validation bug
+```
+
+Then debug each one.
+
+For every bug, document:
+
+```text
+What happened?
+Why did it happen?
+How was it detected?
+What was the fix?
+How can the bug be prevented?
+```
+
+---
+
+## Testing Requirement
+
+Test at least:
+
+```text
+Normal user
+Missing user
+Normal product
+Missing product
+Product with zero stock
+Low-stock product
+Normal order
+Empty order
+Multiple-item order
+Invalid quantity
+Invalid price
+Inactive product
+Inactive user
+Nested object update
+Object copy
+Deep clone
+Prototype lookup
+Missing property
+Dynamic property access
+```
+
+---
+
+## Final Architecture
+
+Your completed program should conceptually follow:
+
+```text
+Raw Application Data
+        ↓
+Validation
+        ↓
+Users / Products / Orders
+        ↓
+Object Lookup
+        ↓
+Business Logic
+        ↓
+Object Transformation
+        ↓
+Immutable Updates
+        ↓
+Application-ready Data
+        ↓
+Reports
+```
+
+Generate reports such as:
+
+```text
+Total users
+Active users
+Total products
+Total inventory value
+Low-stock products
+Out-of-stock products
+Total orders
+Completed orders
+Cancelled orders
+Revenue
+Top-selling products
+Highest-value customers
+```
+
+---
+
+## Final Reflection
+
+After completing the project, answer these questions:
+
+```text
+1. When should I use an object instead of an array?
+
+2. What is the difference between an object and a reference to an object?
+
+3. Why does const not make an object immutable?
+
+4. What is the difference between shallow and deep copying?
+
+5. Why does object spread still share nested objects?
+
+6. When should I use Object.keys(), Object.values(), and Object.entries()?
+
+7. Why is bracket notation important for dynamic property access?
+
+8. What is this inside an object method?
+
+9. Why does this behave differently in arrow functions?
+
+10. What is a prototype?
+
+11. What is the difference between an own property and an inherited property?
+
+12. Why does JavaScript use prototypes?
+
+13. When would Object.freeze() be useful?
+
+14. Why is Object.freeze() only shallow?
+
+15. When might Map be a better choice than an object?
+
+16. When should object data be immutable?
+
+17. How should application objects be designed to avoid unnecessary complexity?
+```
+
+The goal is not merely to memorize:
+
+```js
+const user = {};
+```
+
+The goal is to understand **how JavaScript represents real-world entities, how objects relate to references and prototypes, how structured data is manipulated safely, and how these concepts become the foundation of larger applications.**
+
+---
+
+# Next Lesson
+
+Continue to **Strings** to learn how JavaScript represents, searches, transforms, compares, formats, and processes textual data, including modern string methods and practical text-processing techniques.

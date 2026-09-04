@@ -1,0 +1,5201 @@
+---
+title: "Introduction to the DOM"
+description: "Learn how JavaScript interacts with HTML documents through the Document Object Model, from DOM fundamentals to practical browser manipulation, debugging, traversal, live pages, and production-oriented patterns."
+---
+
+# Introduction to the DOM
+
+JavaScript becomes especially powerful in the browser when it can interact with an HTML document.
+
+HTML gives a webpage its structure:
+
+```html
+<h1>Welcome</h1>
+<p>Hello, world!</p>
+<button>Click Me</button>
+```
+
+CSS controls presentation:
+
+```css
+button {
+  padding: 10px 20px;
+}
+```
+
+JavaScript can make that page interactive:
+
+```js
+button.addEventListener("click", () => {
+  console.log("Button clicked");
+});
+```
+
+But how does JavaScript actually understand the HTML page?
+
+The answer is the **DOM**.
+
+DOM stands for:
+
+> **Document Object Model**
+
+The DOM is the browser's object-based representation of a webpage. JavaScript can use this representation to read, modify, create, remove, and react to elements in the document.
+
+This lesson introduces the DOM from the ground up and prepares you for the next lessons where you will learn element selection, content modification, events, forms, storage, Fetch API, and more.
+
+---
+
+# Learning Objectives
+
+By the end of this lesson, you should be able to:
+
+- Explain what the DOM is.
+- Explain why browsers create a DOM.
+- Understand the relationship between HTML and the DOM.
+- Understand the `document` object.
+- Explain DOM nodes and elements.
+- Understand the DOM tree.
+- Identify common node types.
+- Access basic document information.
+- Understand how JavaScript runs in a webpage.
+- Connect JavaScript files to HTML.
+- Understand script loading behavior.
+- Explain `defer`.
+- Understand why DOM timing matters.
+- Read and modify simple DOM properties.
+- Understand `document.body`.
+- Understand `document.documentElement`.
+- Use basic DOM inspection techniques.
+- Understand parent, child, and sibling relationships.
+- Understand DOM collections at a conceptual level.
+- Debug common DOM mistakes.
+- Build small interactive DOM projects.
+- Prepare for advanced DOM manipulation.
+
+---
+
+# 1. What Is the DOM?
+
+The DOM is a programming interface that represents an HTML document as a tree of objects.
+
+Consider:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+
+  <body>
+    <h1>Hello</h1>
+    <p>Welcome to JavaScript.</p>
+  </body>
+</html>
+```
+
+The browser parses this HTML and creates an in-memory document structure.
+
+Conceptually:
+
+```text
+Document
+└── html
+    ├── head
+    │   └── title
+    │       └── "My Page"
+    │
+    └── body
+        ├── h1
+        │   └── "Hello"
+        │
+        └── p
+            └── "Welcome to JavaScript."
+```
+
+JavaScript can interact with this structure.
+
+---
+
+# 2. Why Do We Need the DOM?
+
+JavaScript is a programming language.
+
+HTML is a markup language.
+
+HTML describes structure:
+
+```html
+<h1>Products</h1>
+```
+
+JavaScript can manipulate that structure through the DOM.
+
+For example:
+
+```js
+document.querySelector("h1").textContent =
+  "Our Products";
+```
+
+The HTML element is changed through JavaScript.
+
+This allows websites to respond to:
+
+- clicks
+- typing
+- form submission
+- mouse movement
+- network responses
+- timers
+- application state
+- user preferences
+- browser events
+
+---
+
+# 3. HTML vs DOM
+
+HTML and the DOM are related, but they are not the same thing.
+
+HTML is the source document.
+
+For example:
+
+```html
+<body>
+  <h1>Hello</h1>
+</body>
+```
+
+The DOM is the browser-created object representation of that document.
+
+JavaScript interacts with the DOM rather than directly editing the HTML source file on disk.
+
+---
+
+# 4. A Simple Mental Model
+
+Think of HTML as a blueprint.
+
+The browser reads the blueprint and builds an object-based structure.
+
+Then JavaScript works with that structure.
+
+```text
+HTML
+  ↓
+Browser parses HTML
+  ↓
+DOM tree
+  ↓
+JavaScript interacts with DOM
+  ↓
+Page changes
+```
+
+This mental model is useful throughout browser JavaScript.
+
+---
+
+# 5. The DOM Tree
+
+The DOM is commonly represented as a tree.
+
+Consider:
+
+```html
+<div>
+  <h1>Hello</h1>
+  <p>Welcome</p>
+</div>
+```
+
+Conceptually:
+
+```text
+div
+├── h1
+│   └── "Hello"
+└── p
+    └── "Welcome"
+```
+
+The `div` is the parent of the `h1` and `p`.
+
+The `h1` and `p` are siblings.
+
+The text inside each element is represented as a text node.
+
+---
+
+# 6. The Document Node
+
+At the top of the DOM is the document.
+
+JavaScript can access it using:
+
+```js
+document
+```
+
+For example:
+
+```js
+console.log(document);
+```
+
+In a browser, the developer console will display the current document object.
+
+---
+
+# 7. The `document` Object
+
+The `document` object provides access to the current webpage.
+
+For example:
+
+```js
+console.log(document.title);
+```
+
+This reads the page title.
+
+You can also inspect:
+
+```js
+console.log(document.body);
+```
+
+and:
+
+```js
+console.log(document.documentElement);
+```
+
+---
+
+# 8. `document.documentElement`
+
+The document element is normally the `<html>` element.
+
+Example:
+
+```js
+console.log(
+  document.documentElement
+);
+```
+
+This represents:
+
+```html
+<html>
+  ...
+</html>
+```
+
+---
+
+# 9. `document.head`
+
+You can access the `<head>` element:
+
+```js
+console.log(document.head);
+```
+
+For:
+
+```html
+<head>
+  <title>My Website</title>
+</head>
+```
+
+the `document.head` reference represents that element.
+
+---
+
+# 10. `document.body`
+
+You can access the `<body>` element:
+
+```js
+console.log(document.body);
+```
+
+For example:
+
+```html
+<body>
+  <h1>Hello</h1>
+</body>
+```
+
+JavaScript can access the body through:
+
+```js
+document.body
+```
+
+---
+
+# 11. Reading the Page Title
+
+Suppose:
+
+```html
+<title>FullStack Academy</title>
+```
+
+JavaScript:
+
+```js
+console.log(
+  document.title
+);
+```
+
+Output:
+
+```text
+FullStack Academy
+```
+
+You can also assign a new title:
+
+```js
+document.title =
+  "JavaScript Course";
+```
+
+Now the browser tab title changes.
+
+---
+
+# 12. Changing the Document Title
+
+Example:
+
+```js
+document.title =
+  "Learning JavaScript";
+```
+
+This demonstrates an important idea:
+
+> JavaScript can change the current document through DOM APIs.
+
+---
+
+# 13. DOM Objects
+
+DOM elements are represented by JavaScript objects.
+
+For example:
+
+```html
+<h1>Hello</h1>
+```
+
+can be represented in JavaScript by an object corresponding to that element.
+
+You can interact with properties and methods on that object.
+
+For example:
+
+```js
+const heading =
+  document.querySelector("h1");
+
+console.log(heading);
+```
+
+---
+
+# 14. Elements vs Nodes
+
+A **node** is a general concept in the DOM tree.
+
+An **element** is a specific kind of node representing an HTML element.
+
+For example:
+
+```html
+<p>Hello</p>
+```
+
+contains:
+
+```text
+Element node: p
+Text node: "Hello"
+```
+
+The DOM includes more than just HTML elements.
+
+---
+
+# 15. Common Node Types
+
+Common DOM node types include:
+
+```text
+Document
+Element
+Text
+Comment
+```
+
+For example:
+
+```html
+<!-- Navigation -->
+<nav>
+  Menu
+</nav>
+```
+
+contains different kinds of nodes.
+
+You do not need to memorize every DOM node type immediately, but understanding the distinction becomes important when traversing the DOM.
+
+---
+
+# 16. Element Nodes
+
+An HTML element such as:
+
+```html
+button
+```
+
+is represented as an element node.
+
+Examples:
+
+```html
+<h1>
+<p>
+<div>
+<button>
+<input>
+<form>
+```
+
+JavaScript can access and manipulate these elements.
+
+---
+
+# 17. Text Nodes
+
+Consider:
+
+```html
+<p>Hello</p>
+```
+
+The browser represents the text:
+
+```text
+Hello
+```
+
+as a text node inside the paragraph element.
+
+Conceptually:
+
+```text
+p
+└── "Hello"
+```
+
+This becomes important when understanding:
+
+```js
+textContent
+childNodes
+firstChild
+lastChild
+```
+
+---
+
+# 18. Comment Nodes
+
+HTML comments also appear in the DOM:
+
+```html
+<!-- This is a comment -->
+```
+
+They are represented as comment nodes.
+
+Comments generally do not appear visually on the page, but they are still part of the document structure.
+
+---
+
+# 19. Parent and Child Relationships
+
+Consider:
+
+```html
+<div>
+  <p>Hello</p>
+</div>
+```
+
+The relationships are:
+
+```text
+div
+└── p
+```
+
+The `div` is the parent.
+
+The `p` is the child.
+
+In JavaScript:
+
+```js
+const paragraph =
+  document.querySelector("p");
+
+console.log(
+  paragraph.parentElement
+);
+```
+
+---
+
+# 20. Sibling Relationships
+
+Consider:
+
+```html
+<div>
+  <h1>Title</h1>
+  <p>Text</p>
+</div>
+```
+
+The `h1` and `p` are siblings because they share the same parent.
+
+Conceptually:
+
+```text
+div
+├── h1
+└── p
+```
+
+---
+
+# 21. Descendants
+
+An element can have descendants several levels deep.
+
+```html
+<div>
+  <section>
+    <article>
+      <h2>Hello</h2>
+    </article>
+  </section>
+</div>
+```
+
+The `h2` is:
+
+- a child of `article`
+- a descendant of `section`
+- a descendant of `div`
+
+Understanding these relationships is essential for DOM traversal.
+
+---
+
+# 22. DOM Traversal
+
+DOM traversal means moving through the document structure.
+
+Common concepts include:
+
+```text
+parent
+child
+first child
+last child
+previous sibling
+next sibling
+descendant
+ancestor
+```
+
+You will use these concepts heavily in later DOM lessons.
+
+---
+
+# 23. Basic Parent Access
+
+```js
+const heading =
+  document.querySelector("h1");
+
+console.log(
+  heading.parentElement
+);
+```
+
+This returns the heading's parent element.
+
+---
+
+# 24. Basic Child Access
+
+Suppose:
+
+```html
+<div id="box">
+  <p>Hello</p>
+  <p>World</p>
+</div>
+```
+
+You can access:
+
+```js
+const box =
+  document.querySelector("#box");
+
+console.log(
+  box.children
+);
+```
+
+This represents the element children.
+
+---
+
+# 25. `children` vs `childNodes`
+
+These are different.
+
+```js
+element.children
+```
+
+contains element children.
+
+```js
+element.childNodes
+```
+
+contains nodes, which can include:
+
+- elements
+- text nodes
+- comments
+
+Whitespace in HTML can result in text nodes.
+
+---
+
+# 26. Example
+
+HTML:
+
+```html
+<div>
+  <p>Hello</p>
+  <p>World</p>
+</div>
+```
+
+Then:
+
+```js
+const div =
+  document.querySelector("div");
+
+console.log(
+  div.children.length
+);
+```
+
+returns:
+
+```text
+2
+```
+
+But:
+
+```js
+console.log(
+  div.childNodes.length
+);
+```
+
+may include whitespace text nodes created from the formatting of the HTML.
+
+---
+
+# 27. Why Whitespace Matters
+
+Consider:
+
+```html
+<div>
+  <p>Hello</p>
+</div>
+```
+
+The newline and spaces can participate in the DOM as text nodes.
+
+Therefore:
+
+```js
+element.firstChild
+```
+
+does not necessarily return the first element.
+
+It may return a text node.
+
+---
+
+# 28. `firstElementChild`
+
+If you specifically want the first child element:
+
+```js
+element.firstElementChild
+```
+
+Example:
+
+```js
+const first =
+  box.firstElementChild;
+```
+
+This avoids accidentally selecting a whitespace text node.
+
+---
+
+# 29. `lastElementChild`
+
+Similarly:
+
+```js
+element.lastElementChild
+```
+
+returns the last child element.
+
+This is often more useful than:
+
+```js
+element.lastChild
+```
+
+when working specifically with HTML elements.
+
+---
+
+# 30. `parentNode` vs `parentElement`
+
+You may encounter:
+
+```js
+node.parentNode
+```
+
+and:
+
+```js
+element.parentElement
+```
+
+They are related but not identical.
+
+`parentNode` works with nodes.
+
+`parentElement` returns the parent element when the parent is an element.
+
+For common HTML traversal, `parentElement` is often convenient.
+
+---
+
+# 31. The Browser Creates the DOM
+
+When the browser loads an HTML document, it parses the markup.
+
+Conceptually:
+
+```text
+HTML bytes
+   ↓
+HTML parser
+   ↓
+DOM tree
+```
+
+JavaScript can then interact with that DOM.
+
+The browser also builds other internal representations for rendering, such as structures related to CSS and layout.
+
+You do not need to manually construct the DOM for normal HTML pages.
+
+---
+
+# 32. HTML Parsing
+
+Suppose the browser receives:
+
+```html
+<h1>Hello</h1>
+<p>Welcome</p>
+```
+
+The parser identifies:
+
+```text
+h1 element
+text node
+p element
+text node
+```
+
+and creates the corresponding document structure.
+
+---
+
+# 33. Browser Rendering
+
+A simplified rendering process can be thought of as:
+
+```text
+HTML
+ ↓
+DOM
+ +
+CSS
+ ↓
+Rendering information
+ ↓
+Layout
+ ↓
+Painting
+ ↓
+Pixels
+```
+
+This is a simplified conceptual model.
+
+Real browser rendering engines perform many additional steps and optimizations.
+
+---
+
+# 34. DOM Is Live
+
+The DOM can change while the webpage is running.
+
+For example:
+
+```js
+document.title =
+  "Updated";
+```
+
+changes the document.
+
+You can also create elements:
+
+```js
+const paragraph =
+  document.createElement("p");
+```
+
+and add them to the document.
+
+You will learn this in depth later.
+
+---
+
+# 35. DOM Is Mutable
+
+JavaScript can modify the current DOM.
+
+For example:
+
+```js
+document.body.innerHTML +=
+  "<p>Hello</p>";
+```
+
+This changes the document representation.
+
+However, directly using `innerHTML` has important safety and performance considerations. Later lessons will cover safer and more precise DOM manipulation patterns.
+
+---
+
+# 36. The DOM Is Not the Original HTML File
+
+This distinction is important.
+
+Suppose the original HTML contains:
+
+```html
+<h1>Hello</h1>
+```
+
+JavaScript changes it:
+
+```js
+document.querySelector("h1")
+  .textContent = "Goodbye";
+```
+
+The live document now contains:
+
+```html
+<h1>Goodbye</h1>
+```
+
+But JavaScript did not rewrite the HTML source file stored on your computer.
+
+It changed the current in-memory document.
+
+---
+
+# 37. View Source vs Inspect
+
+Browsers provide tools such as:
+
+```text
+View Page Source
+```
+
+and:
+
+```text
+Inspect
+```
+
+They are useful for understanding this distinction.
+
+Page source generally shows the original HTML response.
+
+The Elements panel shows the current live DOM after scripts and browser processing have modified it.
+
+---
+
+# 38. Browser Developer Tools
+
+Developer Tools are essential for DOM development.
+
+Common browser DevTools panels include:
+
+```text
+Elements
+Console
+Sources
+Network
+Application
+Performance
+```
+
+For this lesson, focus primarily on:
+
+```text
+Elements
+Console
+Sources
+```
+
+---
+
+# 39. Inspecting an Element
+
+Open DevTools and select the **Elements** panel.
+
+You can inspect:
+
+```html
+<h1>Hello</h1>
+```
+
+and see its position in the DOM tree.
+
+You can also temporarily edit attributes and content directly in DevTools.
+
+These edits help experimentation, but they do not automatically modify your source files.
+
+---
+
+# 40. Console Access
+
+Open the browser console and try:
+
+```js
+document
+```
+
+Then:
+
+```js
+document.body
+```
+
+Then:
+
+```js
+document.head
+```
+
+Then:
+
+```js
+document.documentElement
+```
+
+Observe the objects returned by the browser.
+
+---
+
+# 41. Inspecting the Title
+
+Try:
+
+```js
+document.title
+```
+
+Then:
+
+```js
+document.title =
+  "DOM Practice";
+```
+
+Look at the browser tab.
+
+You have just changed the live document using JavaScript.
+
+---
+
+# 42. The Global `window` Object
+
+In browser JavaScript, the global environment is associated with the `window` object.
+
+For example:
+
+```js
+console.log(window);
+```
+
+The window represents the browser window or browsing context's global object in the traditional browser model.
+
+The DOM's document is available through:
+
+```js
+window.document
+```
+
+Therefore:
+
+```js
+window.document
+```
+
+and:
+
+```js
+document
+```
+
+refer to the document in normal browser code.
+
+---
+
+# 43. `window.document`
+
+You can write:
+
+```js
+console.log(
+  window.document
+);
+```
+
+or simply:
+
+```js
+console.log(
+  document
+);
+```
+
+The shorter form is used most of the time.
+
+---
+
+# 44. Browser APIs
+
+The DOM is part of the larger set of browser APIs.
+
+Browser JavaScript can interact with APIs for:
+
+```text
+DOM
+Events
+Storage
+Network requests
+Timers
+URL
+History
+Geolocation
+Media
+Web Workers
+Clipboard
+```
+
+Not all browser APIs are part of the DOM.
+
+For example, `localStorage` belongs to Web Storage, while `fetch()` belongs to the Fetch API.
+
+---
+
+# 45. JavaScript Language vs Browser APIs
+
+This distinction is important.
+
+JavaScript provides language features such as:
+
+```js
+const
+let
+function
+class
+Promise
+Array
+Map
+Set
+```
+
+The browser provides APIs such as:
+
+```js
+document
+window
+fetch
+localStorage
+navigator
+```
+
+The browser environment makes JavaScript capable of interacting with the webpage and browser.
+
+---
+
+# 46. DOM API
+
+The DOM API provides objects, properties, and methods for interacting with documents.
+
+Examples include:
+
+```js
+document
+document.body
+document.createElement()
+document.querySelector()
+element.textContent
+element.classList
+element.addEventListener()
+```
+
+Several of these will be covered in detail in later lessons.
+
+---
+
+# 47. Running JavaScript From HTML
+
+A common HTML structure is:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Demo</title>
+</head>
+<body>
+
+  <h1>Hello</h1>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+The browser loads:
+
+```text
+HTML
+↓
+JavaScript
+↓
+DOM interaction
+```
+
+The exact timing depends on where and how the script is loaded.
+
+---
+
+# 48. Inline JavaScript
+
+JavaScript can technically be written directly in HTML:
+
+```html
+<script>
+  console.log("Hello");
+</script>
+```
+
+This can be useful for tiny experiments.
+
+However, larger applications should generally separate HTML, CSS, and JavaScript into appropriate files.
+
+---
+
+# 49. External JavaScript
+
+Recommended for most projects:
+
+```html
+<script src="script.js"></script>
+```
+
+Then:
+
+```js
+// script.js
+
+console.log(
+  "JavaScript loaded"
+);
+```
+
+This improves organization and reuse.
+
+---
+
+# 50. Script Placement
+
+Consider:
+
+```html
+<head>
+  <script src="script.js"></script>
+</head>
+```
+
+The script may execute while the browser is still parsing the document.
+
+If the JavaScript immediately tries to access elements that have not yet been parsed, those elements may not exist at that moment.
+
+---
+
+# 51. Example of a Timing Problem
+
+HTML:
+
+```html
+<head>
+  <script src="script.js"></script>
+</head>
+
+<body>
+  <h1>Hello</h1>
+</body>
+```
+
+JavaScript:
+
+```js
+const heading =
+  document.querySelector("h1");
+
+console.log(heading);
+```
+
+Depending on script loading and document parsing, the heading may not yet exist when the script executes.
+
+The result can be:
+
+```js
+null
+```
+
+---
+
+# 52. Why DOM Timing Matters
+
+JavaScript can only access elements that have already been parsed into the document.
+
+Therefore, understanding when scripts execute is essential.
+
+This is called a **DOM timing** or **script loading** concern.
+
+---
+
+# 53. Script at the End of Body
+
+A traditional approach is:
+
+```html
+<body>
+
+  <h1>Hello</h1>
+
+  <script src="script.js"></script>
+</body>
+```
+
+By the time the script is reached, the preceding HTML has already been parsed.
+
+Therefore:
+
+```js
+const heading =
+  document.querySelector("h1");
+
+console.log(heading);
+```
+
+can find the heading.
+
+---
+
+# 54. The `defer` Attribute
+
+A modern approach is:
+
+```html
+<script
+  src="script.js"
+  defer>
+</script>
+```
+
+When using `defer` on a classic external script, the browser can download the script while continuing to parse the document, and the script executes after the HTML document has been parsed.
+
+This is commonly useful for DOM-dependent scripts.
+
+---
+
+# 55. `defer` Example
+
+```html
+<head>
+  <script
+    src="script.js"
+    defer>
+  </script>
+</head>
+
+<body>
+  <h1>Hello</h1>
+</body>
+```
+
+Then:
+
+```js
+const heading =
+  document.querySelector("h1");
+
+console.log(heading);
+```
+
+The document has been parsed before the deferred script executes.
+
+---
+
+# 56. `async` vs `defer`
+
+These attributes have different behavior.
+
+### `defer`
+
+For classic external scripts:
+
+```text
+Download while parsing
+Execute after parsing
+Maintain document order among deferred scripts
+```
+
+### `async`
+
+```text
+Download while parsing
+Execute as soon as the script is ready
+Execution can interrupt parsing
+Order between async scripts is not guaranteed
+```
+
+For scripts that depend on the DOM and each other, `defer` is often more appropriate.
+
+---
+
+# 57. DOMContentLoaded
+
+Another approach is listening for:
+
+```js
+DOMContentLoaded
+```
+
+Example:
+
+```js
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+    console.log(
+      "DOM is ready"
+    );
+  }
+);
+```
+
+This event fires when the initial HTML document has been completely parsed.
+
+---
+
+# 58. DOMContentLoaded Example
+
+```js
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+    const heading =
+      document.querySelector("h1");
+
+    console.log(heading);
+  }
+);
+```
+
+This ensures the initial document parsing has completed before the callback runs.
+
+---
+
+# 59. Three Common Approaches
+
+You may encounter:
+
+```text
+1. Script at the end of body
+2. External script with defer
+3. DOMContentLoaded
+```
+
+All can be valid.
+
+Choose based on application architecture and script dependencies.
+
+---
+
+# 60. DOM vs Window Load
+
+`DOMContentLoaded` and `load` are different events.
+
+`DOMContentLoaded` indicates that the HTML document has been parsed.
+
+The `load` event waits for the page's resources to finish loading, including resources such as images and stylesheets where applicable.
+
+Example:
+
+```js
+window.addEventListener(
+  "load",
+  () => {
+    console.log(
+      "Window loaded"
+    );
+  }
+);
+```
+
+Do not automatically use `load` when you only need the DOM.
+
+---
+
+# 61. First DOM Experiment
+
+Create:
+
+```text
+dom-introduction/
+├── index.html
+└── script.js
+```
+
+`index.html`:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Introduction</title>
+  <script
+    src="script.js"
+    defer>
+  </script>
+</head>
+
+<body>
+  <h1>Hello DOM</h1>
+
+  <p>
+    This page is controlled by JavaScript.
+  </p>
+</body>
+</html>
+```
+
+`script.js`:
+
+```js
+console.log(document);
+
+console.log(
+  document.title
+);
+
+console.log(
+  document.body
+);
+```
+
+Open the page in a browser and inspect the console.
+
+---
+
+# 62. Changing the Title
+
+Add:
+
+```js
+document.title =
+  "DOM Academy";
+```
+
+Reload the page.
+
+The browser tab should show:
+
+```text
+DOM Academy
+```
+
+---
+
+# 63. Finding an Element
+
+Even though element selection is covered in detail in the next lesson, you should understand the basic idea.
+
+HTML:
+
+```html
+<h1 id="title">
+  Hello DOM
+</h1>
+```
+
+JavaScript:
+
+```js
+const title =
+  document.querySelector("#title");
+
+console.log(title);
+```
+
+This returns the corresponding element object.
+
+---
+
+# 64. Reading Text
+
+You can read an element's text:
+
+```js
+const title =
+  document.querySelector("#title");
+
+console.log(
+  title.textContent
+);
+```
+
+If the HTML is:
+
+```html
+<h1 id="title">
+  Hello DOM
+</h1>
+```
+
+the result contains the heading's text.
+
+---
+
+# 65. Changing Text
+
+You can assign:
+
+```js
+title.textContent =
+  "DOM Is Powerful";
+```
+
+The visible heading changes.
+
+This is one of the most important basic DOM operations.
+
+---
+
+# 66. `textContent`
+
+`textContent` represents the text content of a node.
+
+Example:
+
+```js
+const message =
+  document.querySelector("#message");
+
+message.textContent =
+  "Welcome!";
+```
+
+This is commonly used when inserting plain text.
+
+---
+
+# 67. `innerHTML`
+
+You may also encounter:
+
+```js
+element.innerHTML =
+  "<strong>Hello</strong>";
+```
+
+This interprets the assigned string as HTML markup.
+
+That is different from:
+
+```js
+element.textContent =
+  "<strong>Hello</strong>";
+```
+
+which treats the string as text.
+
+---
+
+# 68. `textContent` vs `innerHTML`
+
+Compare:
+
+```js
+element.textContent =
+  "<strong>Hello</strong>";
+```
+
+The page displays the characters:
+
+```text
+<strong>Hello</strong>
+```
+
+Whereas:
+
+```js
+element.innerHTML =
+  "<strong>Hello</strong>";
+```
+
+creates bold HTML content.
+
+---
+
+# 69. Security Consideration
+
+Be careful when assigning untrusted data to:
+
+```js
+innerHTML
+```
+
+For example:
+
+```js
+element.innerHTML =
+  userInput;
+```
+
+can create security problems if untrusted input is interpreted as HTML.
+
+For plain text, prefer:
+
+```js
+element.textContent =
+  userInput;
+```
+
+Later lessons will discuss DOM security in more depth.
+
+---
+
+# 70. Attributes
+
+HTML elements can have attributes.
+
+Example:
+
+```html
+<img
+  src="photo.jpg"
+  alt="A landscape">
+```
+
+The attributes include:
+
+```text
+src
+alt
+```
+
+JavaScript can inspect and modify attributes.
+
+For example:
+
+```js
+const image =
+  document.querySelector("img");
+
+console.log(
+  image.getAttribute("alt")
+);
+```
+
+---
+
+# 71. Properties vs Attributes
+
+This distinction becomes important.
+
+HTML:
+
+```html
+<input
+  id="username"
+  value="Anurag">
+```
+
+The markup contains an attribute:
+
+```text
+value
+```
+
+The DOM element also has JavaScript properties.
+
+For example:
+
+```js
+input.value
+```
+
+Attributes and properties are related but are not always interchangeable.
+
+This topic will be explored more deeply in later DOM lessons.
+
+---
+
+# 72. Classes
+
+HTML:
+
+```html
+<button
+  class="primary">
+  Save
+</button>
+```
+
+The element has a class.
+
+JavaScript can work with classes using:
+
+```js
+element.classList
+```
+
+For example:
+
+```js
+element.classList.add(
+  "active"
+);
+```
+
+This will be covered in detail later.
+
+---
+
+# 73. Styles
+
+JavaScript can interact with element styles.
+
+Example:
+
+```js
+const title =
+  document.querySelector("h1");
+
+title.style.fontSize =
+  "40px";
+```
+
+This changes the element's inline style.
+
+For larger applications, class-based styling is generally easier to maintain.
+
+---
+
+# 74. Creating an Element
+
+JavaScript can create DOM elements:
+
+```js
+const paragraph =
+  document.createElement("p");
+```
+
+At this point, the element exists as a JavaScript object, but it is not necessarily visible in the document yet.
+
+---
+
+# 75. Adding an Element
+
+You can add the element to the document:
+
+```js
+document.body.append(
+  paragraph
+);
+```
+
+Then:
+
+```js
+paragraph.textContent =
+  "Created with JavaScript";
+```
+
+Now it appears in the page.
+
+---
+
+# 76. Removing an Element
+
+An element can be removed:
+
+```js
+paragraph.remove();
+```
+
+This demonstrates that the DOM is mutable.
+
+Later lessons will explore creation, insertion, replacement, and removal in depth.
+
+---
+
+# 77. A Small DOM Application
+
+HTML:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Counter</title>
+
+  <script
+    src="script.js"
+    defer>
+  </script>
+</head>
+
+<body>
+
+  <h1 id="count">
+    0
+  </h1>
+
+  <button id="increase">
+    Increase
+  </button>
+
+</body>
+</html>
+```
+
+JavaScript:
+
+```js
+const count =
+  document.querySelector("#count");
+
+const increase =
+  document.querySelector("#increase");
+
+let value = 0;
+
+increase.addEventListener(
+  "click",
+  () => {
+    value++;
+
+    count.textContent =
+      value;
+  }
+);
+```
+
+This combines:
+
+```text
+DOM selection
+DOM property access
+DOM modification
+Event handling
+JavaScript state
+```
+
+Events will be studied in detail later.
+
+---
+
+# 78. Understanding the Counter
+
+The JavaScript variable:
+
+```js
+let value = 0;
+```
+
+stores application state.
+
+The DOM element:
+
+```js
+count
+```
+
+represents the UI.
+
+When the button is clicked:
+
+```js
+value++;
+```
+
+changes state.
+
+Then:
+
+```js
+count.textContent =
+  value;
+```
+
+updates the UI.
+
+This is a fundamental pattern in browser programming.
+
+---
+
+# 79. DOM as the UI Representation
+
+A useful mental model is:
+
+```text
+Application state
+      ↓
+JavaScript logic
+      ↓
+DOM update
+      ↓
+Browser rendering
+      ↓
+User sees updated UI
+```
+
+This pattern appears in:
+
+- vanilla JavaScript
+- React
+- Vue
+- Angular
+- Svelte
+- other frontend technologies
+
+Frameworks may automate or optimize many parts of this process, but understanding the DOM remains valuable.
+
+---
+
+# 80. DOM and Frontend Frameworks
+
+Even when using a framework, developers benefit from understanding:
+
+```text
+elements
+attributes
+properties
+events
+nodes
+document
+rendering
+browser behavior
+```
+
+Frameworks do not remove the need to understand browser fundamentals.
+
+---
+
+# 81. DOM and Events
+
+The DOM becomes interactive through events.
+
+Examples:
+
+```text
+click
+input
+change
+submit
+keydown
+keyup
+mouseover
+focus
+blur
+```
+
+Example:
+
+```js
+button.addEventListener(
+  "click",
+  () => {
+    console.log(
+      "Clicked"
+    );
+  }
+);
+```
+
+Events will receive a dedicated lesson.
+
+---
+
+# 82. DOM and Forms
+
+Forms are DOM elements too.
+
+Example:
+
+```html
+<form>
+  <input
+    type="text"
+    id="username">
+
+  <button>
+    Submit
+  </button>
+</form>
+```
+
+JavaScript can:
+
+```text
+Read values
+Validate input
+Prevent submission
+Display errors
+Submit data
+Reset fields
+```
+
+The forms lesson will cover these patterns in detail.
+
+---
+
+# 83. DOM and Browser Storage
+
+JavaScript can update the DOM using information stored in:
+
+```js
+localStorage
+```
+
+For example:
+
+```js
+const name =
+  localStorage.getItem(
+    "username"
+  );
+
+document.querySelector(
+  "#welcome"
+).textContent =
+  name ?? "Guest";
+```
+
+This combines:
+
+```text
+Storage
+DOM
+Nullish fallback
+```
+
+---
+
+# 84. DOM and Fetch
+
+The DOM can display data received from an API.
+
+Conceptually:
+
+```text
+Fetch API
+    ↓
+JSON response
+    ↓
+JavaScript data
+    ↓
+DOM update
+    ↓
+User sees data
+```
+
+For example:
+
+```js
+const response =
+  await fetch("/api/users");
+
+const users =
+  await response.json();
+```
+
+The data can then be rendered into DOM elements.
+
+The Fetch lesson will explore this in detail.
+
+---
+
+# 85. DOM and JSON
+
+Suppose an API returns:
+
+```json
+{
+  "name": "Anurag",
+  "role": "Student"
+}
+```
+
+JavaScript can parse the data and update:
+
+```html
+<h1 id="name"></h1>
+<p id="role"></p>
+```
+
+using:
+
+```js
+nameElement.textContent =
+  user.name;
+
+roleElement.textContent =
+  user.role;
+```
+
+---
+
+# 86. DOM Security
+
+DOM programming must consider security.
+
+Avoid blindly inserting untrusted data with:
+
+```js
+innerHTML
+```
+
+Prefer:
+
+```js
+textContent
+```
+
+when inserting plain text.
+
+Also validate:
+
+```text
+URLs
+HTML
+user input
+attributes
+API responses
+```
+
+when appropriate.
+
+Security will become increasingly important as you build full-stack applications.
+
+---
+
+# 87. Common DOM Mistake: Wrong Selector
+
+HTML:
+
+```html
+<h1 id="title">
+  Hello
+</h1>
+```
+
+Incorrect:
+
+```js
+document.querySelector(
+  ".title"
+);
+```
+
+Why?
+
+Because:
+
+```text
+.title
+```
+
+means a class selector.
+
+The HTML uses:
+
+```text
+id="title"
+```
+
+The correct selector is:
+
+```js
+document.querySelector(
+  "#title"
+);
+```
+
+---
+
+# 88. Common DOM Mistake: Element Does Not Exist
+
+```js
+const button =
+  document.querySelector(
+    "#missing"
+  );
+
+button.textContent =
+  "Hello";
+```
+
+If no matching element exists:
+
+```js
+button
+```
+
+is:
+
+```js
+null
+```
+
+Then:
+
+```js
+button.textContent
+```
+
+causes an error.
+
+---
+
+# 89. Debugging a Null Element
+
+First inspect:
+
+```js
+console.log(button);
+```
+
+If the result is:
+
+```text
+null
+```
+
+check:
+
+```text
+Is the selector correct?
+Does the element exist?
+Is the script running too early?
+Is the ID/class spelled correctly?
+Is the correct HTML file loaded?
+```
+
+---
+
+# 90. Common DOM Mistake: Script Timing
+
+If:
+
+```html
+<script src="script.js"></script>
+```
+
+runs before:
+
+```html
+<h1 id="title">
+```
+
+has been parsed, then:
+
+```js
+document.querySelector("#title")
+```
+
+may return:
+
+```js
+null
+```
+
+Possible solutions include:
+
+```text
+defer
+script at the end of body
+DOMContentLoaded
+```
+
+depending on the architecture.
+
+---
+
+# 91. Common DOM Mistake: Typographical Errors
+
+HTML:
+
+```html
+<button id="submitButton">
+  Submit
+</button>
+```
+
+JavaScript:
+
+```js
+document.querySelector(
+  "#submitBtn"
+);
+```
+
+The selector is wrong.
+
+DOM APIs generally do exactly what you ask. A typo can silently result in:
+
+```js
+null
+```
+
+for a selection operation.
+
+---
+
+# 92. Common DOM Mistake: Confusing HTML and JavaScript
+
+Incorrect:
+
+```js
+<h1>Hello</h1>
+```
+
+inside a JavaScript file is invalid JavaScript.
+
+HTML belongs in HTML files or strings/templates where appropriate.
+
+JavaScript interacts with HTML through the DOM.
+
+---
+
+# 93. Common DOM Mistake: Assuming DOM Equals Source
+
+Changing:
+
+```js
+document.title =
+  "New Title";
+```
+
+does not rewrite the original HTML file.
+
+The live browser document changes.
+
+Your source file remains unchanged unless you explicitly edit it.
+
+---
+
+# 94. Common DOM Mistake: Overusing `innerHTML`
+
+This:
+
+```js
+element.innerHTML =
+  userInput;
+```
+
+can be unsafe when `userInput` is untrusted.
+
+For plain text:
+
+```js
+element.textContent =
+  userInput;
+```
+
+is generally safer.
+
+---
+
+# 95. Common DOM Mistake: Forgetting the Browser Environment
+
+This code:
+
+```js
+document.querySelector(
+  "h1"
+);
+```
+
+requires a DOM environment.
+
+It does not work in every JavaScript runtime.
+
+For example, standard Node.js does not automatically provide the browser's `document` object.
+
+This distinction matters in full-stack development.
+
+---
+
+# 96. Browser JavaScript vs Node.js
+
+Browser:
+
+```js
+document
+window
+localStorage
+fetch
+```
+
+Node.js:
+
+```js
+process
+fs
+path
+http
+```
+
+Some APIs may exist in both environments, but the environments are not identical.
+
+Your JavaScript code must know which runtime it is executing in.
+
+---
+
+# 97. `document` in Node.js
+
+If you execute:
+
+```js
+console.log(document);
+```
+
+in a normal Node.js process, you will generally get a `ReferenceError` because there is no browser DOM by default.
+
+For example:
+
+```text
+ReferenceError:
+document is not defined
+```
+
+A DOM emulation library can provide browser-like APIs in some Node.js testing environments, but that is a separate setup.
+
+---
+
+# 98. DOM in Testing
+
+Frontend applications often need DOM testing.
+
+Testing environments may provide a simulated DOM.
+
+For example, tools can create environments where code such as:
+
+```js
+document.querySelector(
+  "#button"
+);
+```
+
+can be tested without a full browser.
+
+Understanding the real browser DOM first makes these tools much easier to understand.
+
+---
+
+# 99. DOM Collections
+
+Some DOM APIs return collection-like objects.
+
+Examples include:
+
+```js
+element.children
+document.forms
+```
+
+You may encounter:
+
+```text
+HTMLCollection
+NodeList
+```
+
+These are not always identical to normal JavaScript arrays.
+
+---
+
+# 100. Collections Are Not Automatically Arrays
+
+Consider:
+
+```js
+const children =
+  document.body.children;
+```
+
+Do not automatically assume:
+
+```js
+children
+```
+
+is an Array.
+
+You may need:
+
+```js
+Array.from(children)
+```
+
+when an actual array is required.
+
+---
+
+# 101. `Array.from`
+
+Example:
+
+```js
+const children =
+  Array.from(
+    document.body.children
+  );
+
+console.log(
+  children
+);
+```
+
+Now:
+
+```text
+children
+```
+
+is a normal JavaScript array.
+
+---
+
+# 102. Live vs Static Collections
+
+Some DOM collections can be **live**, meaning they automatically reflect certain changes to the document.
+
+Others are **static**, meaning they represent the result at the time they were created.
+
+This distinction becomes important when working with DOM collections.
+
+You should not assume every DOM collection behaves like an immutable snapshot.
+
+---
+
+# 103. Why Live Collections Matter
+
+Imagine a collection reflects the current children of an element.
+
+If the DOM changes:
+
+```js
+element.append(
+  newElement
+);
+```
+
+a live collection may automatically reflect the new element.
+
+This can produce behavior that surprises developers who expect a fixed array.
+
+---
+
+# 104. DOM API Naming
+
+DOM APIs commonly use:
+
+```text
+get
+query
+create
+append
+remove
+add
+dispatch
+```
+
+For example:
+
+```js
+document.querySelector()
+document.createElement()
+element.append()
+element.remove()
+element.addEventListener()
+```
+
+Learning these naming patterns helps you discover APIs.
+
+---
+
+# 105. Reading DOM Documentation
+
+When learning a DOM API, ask:
+
+```text
+What object provides it?
+What arguments does it accept?
+What does it return?
+Can it return null?
+Does it mutate the DOM?
+Does it throw errors?
+Is it synchronous?
+Does it trigger events?
+```
+
+This habit is useful for professional development.
+
+---
+
+# 106. DOM API Return Values
+
+Never assume every DOM method returns the element you expect.
+
+For example:
+
+```js
+const element =
+  document.querySelector(
+    "#title"
+  );
+```
+
+may return:
+
+```js
+Element
+```
+
+or:
+
+```js
+null
+```
+
+Understanding return values prevents many bugs.
+
+---
+
+# 107. Nullish Values and the DOM
+
+Your previous lesson covered:
+
+```js
+??
+```
+
+This is useful with DOM selection.
+
+For example:
+
+```js
+const message =
+  document.querySelector(
+    "#message"
+  ) ?? null;
+```
+
+This particular expression does not add much value because `querySelector()` already returns `null` when nothing matches.
+
+A more useful pattern is:
+
+```js
+const text =
+  document.querySelector(
+    "#message"
+  )?.textContent
+  ?? "No message";
+```
+
+This combines:
+
+```text
+Optional chaining
+Nullish coalescing
+DOM access
+```
+
+---
+
+# 108. Optional DOM Access
+
+Example:
+
+```js
+const title =
+  document.querySelector(
+    "#title"
+  )?.textContent
+  ?? "Untitled";
+```
+
+If the element is missing:
+
+```text
+"Untitled"
+```
+
+is used.
+
+But be careful.
+
+For required elements, silently using a fallback may hide a programming error.
+
+---
+
+# 109. Required DOM Elements
+
+If an element is mandatory:
+
+```js
+const button =
+  document.querySelector(
+    "#submit"
+  );
+
+if (!button) {
+  throw new Error(
+    "Submit button is missing"
+  );
+}
+```
+
+Then:
+
+```js
+button.addEventListener(
+  "click",
+  handleSubmit
+);
+```
+
+This makes the invariant explicit.
+
+---
+
+# 110. Optional vs Required UI
+
+Use optional handling when:
+
+```text
+An element is intentionally optional.
+Different pages have different UI.
+A component may or may not render.
+```
+
+Use explicit errors when:
+
+```text
+The element is required.
+The page cannot function without it.
+Its absence indicates a developer mistake.
+```
+
+---
+
+# 111. DOM Initialization Pattern
+
+A professional page might initialize:
+
+```js
+function init() {
+  const button =
+    document.querySelector(
+      "#submit"
+    );
+
+  if (!button) {
+    throw new Error(
+      "#submit is required"
+    );
+  }
+
+  button.addEventListener(
+    "click",
+    handleSubmit
+  );
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  init
+);
+```
+
+If using:
+
+```html
+<script src="app.js" defer></script>
+```
+
+you may not need `DOMContentLoaded` for the same reason, depending on your architecture.
+
+Avoid adding both automatically without understanding why.
+
+---
+
+# 112. DOM Initialization Architecture
+
+As applications grow, avoid putting everything into one large script:
+
+```js
+// thousands of lines
+```
+
+Instead, organize functionality:
+
+```text
+app/
+├── dom/
+│   ├── selectors.js
+│   └── render.js
+├── components/
+│   ├── navbar.js
+│   └── modal.js
+├── features/
+│   ├── auth.js
+│   └── dashboard.js
+└── main.js
+```
+
+This is an architectural example, not a requirement for every small project.
+
+---
+
+# 113. Separation of Concerns
+
+A good frontend separates:
+
+```text
+State
+DOM references
+Business logic
+Rendering
+Event handling
+API communication
+Validation
+```
+
+For example:
+
+```js
+function renderUser(user) {
+  nameElement.textContent =
+    user.name;
+}
+```
+
+instead of mixing API calls, validation, business logic, and every DOM operation inside one event callback.
+
+---
+
+# 114. Render Functions
+
+A simple pattern:
+
+```js
+function renderCount(value) {
+  countElement.textContent =
+    String(value);
+}
+```
+
+Then:
+
+```js
+renderCount(10);
+```
+
+This separates:
+
+```text
+What should appear
+```
+
+from:
+
+```text
+How application state changes
+```
+
+---
+
+# 115. DOM References
+
+Instead of repeatedly selecting the same element:
+
+```js
+document.querySelector(
+  "#count"
+);
+```
+
+you can store a reference:
+
+```js
+const countElement =
+  document.querySelector(
+    "#count"
+  );
+```
+
+Then:
+
+```js
+countElement.textContent =
+  value;
+```
+
+This improves readability and can avoid repeated selection.
+
+Do not over-optimize prematurely; clear code is the priority.
+
+---
+
+# 116. DOM References Can Become Stale
+
+If an element is removed and replaced, a previously stored reference still points to the old element object.
+
+Example:
+
+```js
+const button =
+  document.querySelector(
+    "#save"
+  );
+```
+
+If another part of the program replaces that button with a new element, the old reference does not automatically become the new element.
+
+This matters in dynamic applications.
+
+---
+
+# 117. DOM Is Stateful
+
+The DOM itself has state.
+
+Examples:
+
+```text
+Which elements exist
+Which attributes they have
+Which classes are present
+Which text is displayed
+Which form values are present
+Which elements are hidden
+```
+
+JavaScript modifies this state in response to application logic and user actions.
+
+---
+
+# 118. DOM Mutation
+
+Mutation means changing an existing DOM structure.
+
+Examples:
+
+```js
+element.textContent =
+  "Updated";
+
+element.classList.add(
+  "active"
+);
+
+element.setAttribute(
+  "aria-label",
+  "Close"
+);
+
+element.remove();
+```
+
+Later lessons will explore these operations individually.
+
+---
+
+# 119. DOM Creation
+
+JavaScript can create new nodes:
+
+```js
+const li =
+  document.createElement(
+    "li"
+  );
+```
+
+Then:
+
+```js
+li.textContent =
+  "JavaScript";
+```
+
+and:
+
+```js
+list.append(li);
+```
+
+This is the foundation of dynamically generated interfaces.
+
+---
+
+# 120. DOM Removal
+
+Example:
+
+```js
+const element =
+  document.querySelector(
+    "#temporary"
+  );
+
+element?.remove();
+```
+
+This is safe when the element is optional.
+
+For required elements, explicit validation may be better.
+
+---
+
+# 121. DOM and Accessibility
+
+DOM manipulation should not focus only on visual appearance.
+
+For accessible interfaces, consider:
+
+```text
+semantic HTML
+labels
+button elements
+headings
+ARIA where appropriate
+keyboard interaction
+focus management
+accessible names
+```
+
+Changing:
+
+```html
+<button>
+```
+
+into a generic:
+
+```html
+<div>
+```
+
+just for styling can harm accessibility and interaction behavior.
+
+---
+
+# 122. Semantic HTML + DOM
+
+Prefer:
+
+```html
+<button id="save">
+  Save
+</button>
+```
+
+rather than:
+
+```html
+<div id="save">
+  Save
+</div>
+```
+
+when the element represents a button.
+
+JavaScript should enhance semantic HTML rather than unnecessarily replacing semantics.
+
+---
+
+# 123. DOM and Performance
+
+DOM operations can affect rendering performance.
+
+Repeatedly modifying the DOM in large loops may be less efficient than preparing content and applying fewer updates.
+
+For example, instead of repeatedly causing complex UI work:
+
+```js
+for (...) {
+  container.append(...);
+}
+```
+
+you may sometimes construct content first or use a `DocumentFragment`.
+
+Performance depends on the specific workload, so measure before optimizing.
+
+---
+
+# 124. DocumentFragment
+
+A `DocumentFragment` is a lightweight DOM container that can be used to build a group of nodes before inserting them into the document.
+
+Example:
+
+```js
+const fragment =
+  document.createDocumentFragment();
+
+for (const name of [
+  "HTML",
+  "CSS",
+  "JavaScript"
+]) {
+  const li =
+    document.createElement("li");
+
+  li.textContent =
+    name;
+
+  fragment.append(li);
+}
+
+list.append(fragment);
+```
+
+This is a useful advanced technique for batch DOM construction.
+
+---
+
+# 125. DOM Manipulation Is Synchronous
+
+Many basic DOM operations are synchronous.
+
+For example:
+
+```js
+element.textContent =
+  "Hello";
+```
+
+the JavaScript statement completes immediately.
+
+However, browser rendering and layout may involve additional internal scheduling.
+
+Do not assume that every visible screen update maps one-to-one to an immediate paint.
+
+---
+
+# 126. Layout and Rendering
+
+Changing certain DOM properties can cause the browser to recalculate styles or layout.
+
+For example:
+
+```js
+element.style.width =
+  "500px";
+```
+
+may affect layout.
+
+Reading certain layout-related properties after writes can sometimes cause layout work.
+
+This becomes important in performance-sensitive applications.
+
+---
+
+# 127. Do Not Optimize Prematurely
+
+At beginner level:
+
+```js
+element.textContent =
+  "Hello";
+```
+
+is perfectly normal.
+
+You do not need to obsess over browser rendering internals for every line.
+
+First learn:
+
+```text
+Correctness
+Clarity
+Maintainability
+```
+
+Then optimize when profiling shows a real problem.
+
+---
+
+# 128. DOM Challenge: Page Information
+
+Create a page containing:
+
+```html
+<h1>My Website</h1>
+<p>Learning JavaScript</p>
+```
+
+Write JavaScript that prints:
+
+```text
+Document object
+HTML element
+Head element
+Body element
+Page title
+```
+
+Use:
+
+```js
+document
+document.documentElement
+document.head
+document.body
+document.title
+```
+
+---
+
+# 129. DOM Challenge: Change the Title
+
+Create a page whose title is:
+
+```text
+Old Title
+```
+
+Use JavaScript to change it to:
+
+```text
+New Title
+```
+
+Then verify the browser tab.
+
+---
+
+# 130. DOM Challenge: Change a Heading
+
+HTML:
+
+```html
+<h1 id="heading">
+  Original Heading
+</h1>
+```
+
+Use:
+
+```js
+document.querySelector(
+  "#heading"
+);
+```
+
+and change its text to:
+
+```text
+DOM Is Amazing
+```
+
+---
+
+# 131. DOM Challenge: Create an Element
+
+Create a paragraph using:
+
+```js
+document.createElement(
+  "p"
+);
+```
+
+Set its text to:
+
+```text
+This paragraph was created with JavaScript.
+```
+
+Then append it to:
+
+```js
+document.body
+```
+
+---
+
+# 132. DOM Challenge: Remove an Element
+
+Create:
+
+```html
+<p id="removeMe">
+  Delete this paragraph.
+</p>
+```
+
+Use JavaScript to remove it.
+
+Then inspect the Elements panel to verify that it is gone.
+
+---
+
+# 133. DOM Challenge: Inspect Relationships
+
+Create:
+
+```html
+<div id="parent">
+  <h2>Title</h2>
+  <p>Paragraph</p>
+</div>
+```
+
+Use JavaScript to inspect:
+
+```text
+parent element
+children
+first element child
+last element child
+```
+
+---
+
+# 134. DOM Challenge: Count Children
+
+Given:
+
+```html
+<ul id="languages">
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+  <li>PHP</li>
+</ul>
+```
+
+Find:
+
+```text
+Number of child elements
+First child element
+Last child element
+```
+
+---
+
+# 135. DOM Challenge: Inspect Child Nodes
+
+Use:
+
+```js
+const list =
+  document.querySelector(
+    "#languages"
+  );
+
+console.log(
+  list.childNodes
+);
+```
+
+Compare:
+
+```js
+list.children
+```
+
+and:
+
+```js
+list.childNodes
+```
+
+Observe the difference.
+
+---
+
+# 136. DOM Challenge: Script Timing
+
+Create a page where the script is loaded inside `<head>` without `defer`.
+
+Try selecting an element in the body.
+
+Observe what happens.
+
+Then solve the problem using:
+
+```text
+1. Script at the end of body
+2. defer
+3. DOMContentLoaded
+```
+
+Compare the three approaches.
+
+---
+
+# 137. DOM Challenge: Required Element
+
+Write a function:
+
+```js
+function getRequiredElement(
+  selector
+) {
+  // your implementation
+}
+```
+
+It should:
+
+```text
+Find an element.
+Return it if found.
+Throw an informative error if missing.
+```
+
+Example:
+
+```js
+const button =
+  getRequiredElement(
+    "#submit"
+  );
+```
+
+---
+
+# 138. DOM Challenge: Optional Element
+
+Write:
+
+```js
+function getOptionalText(
+  selector,
+  fallback
+) {
+  // your implementation
+}
+```
+
+It should return the element's text if available and the fallback otherwise.
+
+Use:
+
+```text
+querySelector
+optional chaining
+nullish coalescing
+```
+
+---
+
+# 139. Practical Project 1: DOM Inspector
+
+Build a small page containing:
+
+```text
+Page title
+Heading
+Paragraph
+Button
+List
+```
+
+Add a panel that displays:
+
+```text
+Document title
+Number of list items
+Heading text
+Body child count
+```
+
+Use JavaScript to read the DOM and update the panel.
+
+---
+
+# 140. Practical Project 2: Dynamic Greeting
+
+Create:
+
+```html
+<h1 id="greeting"></h1>
+```
+
+JavaScript:
+
+```js
+const name =
+  "Anurag";
+
+document.querySelector(
+  "#greeting"
+).textContent =
+  `Hello, ${name}!`;
+```
+
+Then extend it so the user can enter a name.
+
+---
+
+# 141. Practical Project 3: Counter
+
+Build:
+
+```text
+Display
+Increase
+Decrease
+Reset
+```
+
+Requirements:
+
+```text
+Increase increments the value.
+Decrease decrements the value.
+Reset returns it to zero.
+The DOM always displays the current value.
+```
+
+Separate:
+
+```text
+state
+rendering
+event handling
+```
+
+---
+
+# 142. Practical Project 4: Dynamic List
+
+Create an input:
+
+```html
+<input id="itemInput">
+```
+
+and button:
+
+```html
+<button id="addItem">
+  Add
+</button>
+```
+
+When the user clicks Add:
+
+```text
+Read input
+Create li
+Set text
+Append li
+Clear input
+```
+
+Do not use `innerHTML` for the user-provided item text.
+
+---
+
+# 143. Practical Project 5: DOM Dashboard
+
+Build a dashboard containing:
+
+```text
+Total Users
+Active Users
+Pending Tasks
+Notifications
+```
+
+Store data in JavaScript:
+
+```js
+const dashboard = {
+  users: 120,
+  active: 95,
+  tasks: 12,
+  notifications: 4
+};
+```
+
+Render each value into the appropriate DOM element.
+
+Then add buttons that update the state and re-render the UI.
+
+---
+
+# 144. Advanced Project 1: Component Renderer
+
+Create a reusable function:
+
+```js
+function createUserCard(user) {
+  // create DOM nodes
+  // populate them
+  // return the root element
+}
+```
+
+Given:
+
+```js
+const user = {
+  name: "Anurag",
+  role: "Student"
+};
+```
+
+return a DOM structure such as:
+
+```text
+article
+├── h2
+└── p
+```
+
+Use:
+
+```js
+document.createElement()
+textContent
+append()
+```
+
+Avoid injecting untrusted strings through `innerHTML`.
+
+---
+
+# 145. Advanced Project 2: Todo Application
+
+Build a complete Todo UI.
+
+Each task should contain:
+
+```text
+id
+title
+completed
+```
+
+The application should support:
+
+```text
+Add task
+Render tasks
+Complete task
+Delete task
+Filter tasks
+Show task count
+```
+
+Separate:
+
+```text
+state
+DOM references
+rendering
+event handling
+```
+
+---
+
+# 146. Advanced Project 3: API User List
+
+Create a user dashboard that:
+
+```text
+Fetches users
+Shows loading state
+Renders users
+Shows empty state
+Shows error state
+```
+
+Conceptual flow:
+
+```text
+Page loads
+   ↓
+Fetch data
+   ↓
+Loading UI
+   ↓
+Success → Render users
+   ↓
+Failure → Render error
+```
+
+Use DOM manipulation to render the results.
+
+---
+
+# 147. Advanced Project 4: Accessible Modal
+
+Build a modal using semantic HTML and JavaScript.
+
+Requirements:
+
+```text
+Open button
+Close button
+Close on Escape
+Close on appropriate backdrop interaction
+Manage focus appropriately
+Prevent inappropriate background interaction
+Restore focus when closed
+```
+
+This project introduces important real-world DOM and accessibility concepts.
+
+---
+
+# 148. Advanced Project 5: Dynamic Navigation
+
+Create a navigation component that:
+
+```text
+Creates links from JavaScript data
+Marks the active page
+Supports keyboard interaction
+Updates the DOM
+```
+
+Example data:
+
+```js
+const links = [
+  {
+    label: "Home",
+    href: "/"
+  },
+  {
+    label: "Courses",
+    href: "/courses"
+  },
+  {
+    label: "About",
+    href: "/about"
+  }
+];
+```
+
+Build the navigation using DOM APIs.
+
+---
+
+# 149. Advanced Project 6: DOM Rendering Engine
+
+Create a small rendering function:
+
+```js
+function renderList(
+  container,
+  items
+) {
+  // render items
+}
+```
+
+Requirements:
+
+```text
+Clear previous content
+Create elements
+Set text safely
+Append elements
+Handle empty lists
+```
+
+Then improve it to avoid unnecessary DOM replacement.
+
+---
+
+# 150. Debugging Exercise 1
+
+Why does this return `null`?
+
+```js
+const heading =
+  document.querySelector(
+    "#title"
+  );
+```
+
+HTML:
+
+```html
+<h1 id="heading">
+  Hello
+</h1>
+```
+
+Identify the mismatch.
+
+---
+
+# 151. Debugging Exercise 2
+
+Why might this fail?
+
+```js
+const button =
+  document.querySelector(
+    "#submit"
+  );
+
+button.addEventListener(
+  "click",
+  handleClick
+);
+```
+
+List at least three possible causes.
+
+---
+
+# 152. Debugging Exercise 3
+
+Find the problem:
+
+```html
+<head>
+  <script src="script.js"></script>
+</head>
+
+<body>
+  <h1 id="title">
+    Hello
+  </h1>
+</body>
+```
+
+```js
+const title =
+  document.querySelector(
+    "#title"
+  );
+
+title.textContent =
+  "Welcome";
+```
+
+Explain how script timing can cause the problem.
+
+---
+
+# 153. Debugging Exercise 4
+
+Fix:
+
+```js
+const title =
+  document.querySelector(
+    "#title"
+  );
+
+title.innerHTML =
+  userInput;
+```
+
+if the requirement is:
+
+```text
+Display userInput as plain text.
+```
+
+---
+
+# 154. Debugging Exercise 5
+
+What is the difference between:
+
+```js
+element.children
+```
+
+and:
+
+```js
+element.childNodes
+```
+
+Why might:
+
+```js
+element.firstChild
+```
+
+not be the first HTML element?
+
+---
+
+# 155. Debugging Exercise 6
+
+Why does this not update the source HTML file?
+
+```js
+document.title =
+  "New Title";
+```
+
+Explain the difference between the live DOM and the original HTML source.
+
+---
+
+# 156. Debugging Exercise 7
+
+Why does this fail in normal Node.js?
+
+```js
+console.log(document);
+```
+
+What environment provides `document`?
+
+---
+
+# 157. Debugging Exercise 8
+
+Consider:
+
+```js
+const title =
+  document.querySelector(
+    "#title"
+  )?.textContent
+  ?? "Default";
+```
+
+When is `"Default"` returned?
+
+List all relevant nullish situations.
+
+---
+
+# 158. Debugging Exercise 9
+
+Consider:
+
+```js
+const button =
+  document.querySelector(
+    "#submit"
+  ) ?? createButton();
+```
+
+What happens if the button exists?
+
+Does `createButton()` need to execute?
+
+Explain short-circuiting.
+
+---
+
+# 159. Debugging Exercise 10
+
+Consider:
+
+```js
+const list =
+  document.querySelector(
+    "#list"
+  );
+
+console.log(
+  list.children.length
+);
+```
+
+What happens if `#list` does not exist?
+
+How would you handle an optional list?
+
+---
+
+# 160. Debugging Exercise 11
+
+Consider:
+
+```js
+const input =
+  document.querySelector(
+    "#name"
+  );
+
+input.value =
+  "Anurag";
+```
+
+List possible reasons this might throw an error.
+
+---
+
+# 161. Debugging Exercise 12
+
+A developer says:
+
+> "I changed the DOM, but when I open the HTML file in an editor, nothing changed."
+
+Explain why this is expected.
+
+---
+
+# 162. Debugging Exercise 13
+
+A developer uses:
+
+```js
+document.querySelectorAll(
+  ".item"
+);
+```
+
+and assumes the result is an Array.
+
+Explain why that assumption can be incorrect and how to create a real Array.
+
+---
+
+# 163. Debugging Exercise 14
+
+A developer writes:
+
+```js
+const first =
+  container.firstChild;
+```
+
+They receive a text node instead of the expected `<p>`.
+
+Explain why and provide a suitable alternative.
+
+---
+
+# 164. Debugging Exercise 15
+
+A developer writes:
+
+```js
+document.addEventListener(
+  "DOMContentLoaded",
+  init
+);
+```
+
+while also loading:
+
+```html
+<script
+  src="app.js"
+  defer>
+</script>
+```
+
+Discuss whether both are necessarily required.
+
+---
+
+# 165. Debugging Exercise 16
+
+A developer uses:
+
+```js
+window.addEventListener(
+  "load",
+  init
+);
+```
+
+but only needs the HTML document to be parsed.
+
+What event or loading strategy might be more appropriate?
+
+---
+
+# 166. Debugging Exercise 17
+
+A developer repeatedly writes:
+
+```js
+document.querySelector(
+  "#count"
+).textContent = value;
+```
+
+throughout the application.
+
+Suggest a cleaner architecture.
+
+---
+
+# 167. Debugging Exercise 18
+
+A developer stores:
+
+```js
+const button =
+  document.querySelector(
+    "#button"
+  );
+```
+
+Later another function removes that button and creates a replacement.
+
+The developer expects `button` to point to the replacement.
+
+Explain why it does not.
+
+---
+
+# 168. Debugging Exercise 19
+
+A developer renders user input using:
+
+```js
+container.innerHTML =
+  input;
+```
+
+Explain the security concern and provide a safer approach for plain text.
+
+---
+
+# 169. Debugging Exercise 20
+
+A required element is missing:
+
+```js
+const form =
+  document.querySelector(
+    "#registrationForm"
+  );
+```
+
+Instead of silently continuing, design a clear initialization strategy that reports the problem.
+
+---
+
+# Guess the Output
+
+## Question 1
+
+Given:
+
+```html
+<title>DOM Lesson</title>
+```
+
+What does this produce?
+
+```js
+console.log(
+  document.title
+);
+```
+
+---
+
+## Question 2
+
+What does this represent?
+
+```js
+document.documentElement
+```
+
+---
+
+## Question 3
+
+What does this represent?
+
+```js
+document.body
+```
+
+---
+
+## Question 4
+
+If the page contains:
+
+```html
+<h1 id="title">
+  Hello
+</h1>
+```
+
+what does this return?
+
+```js
+document.querySelector(
+  "#title"
+);
+```
+
+---
+
+## Question 5
+
+If there is no matching element:
+
+```js
+document.querySelector(
+  "#missing"
+);
+```
+
+what is returned?
+
+---
+
+## Question 6
+
+Given:
+
+```html
+<h1 id="title">
+  Hello
+</h1>
+```
+
+what does:
+
+```js
+document.querySelector(
+  "#title"
+).textContent;
+```
+
+represent?
+
+---
+
+## Question 7
+
+What does this do?
+
+```js
+document.title =
+  "New Title";
+```
+
+---
+
+## Question 8
+
+Given:
+
+```html
+<div>
+  <p>A</p>
+  <p>B</p>
+</div>
+```
+
+what does:
+
+```js
+div.children.length
+```
+
+represent?
+
+---
+
+## Question 9
+
+What is the conceptual difference between:
+
+```js
+div.children
+```
+
+and:
+
+```js
+div.childNodes
+```
+
+---
+
+## Question 10
+
+What does this return if `#message` does not exist?
+
+```js
+document.querySelector(
+  "#message"
+)?.textContent
+?? "No message";
+```
+
+---
+
+## Question 11
+
+What happens here?
+
+```js
+let element = null;
+
+const value =
+  element?.textContent
+  ?? "Default";
+```
+
+---
+
+## Question 12
+
+What happens here?
+
+```js
+let value = 0;
+
+const result =
+  value ?? 100;
+```
+
+---
+
+## Question 13
+
+What happens here?
+
+```js
+let value = "";
+
+const result =
+  value ?? "Default";
+```
+
+---
+
+## Question 14
+
+What happens here?
+
+```js
+let value = false;
+
+const result =
+  value ?? true;
+```
+
+---
+
+## Question 15
+
+What happens here?
+
+```js
+let value = null;
+
+const result =
+  value ?? "Default";
+```
+
+---
+
+# Multiple-Choice Questions
+
+<Quiz
+  question="What does DOM stand for?"
+  options={[
+    "Document Object Model",
+    "Data Object Management",
+    "Document Oriented Method",
+    "Dynamic Object Module"
+  ]}
+  answer={0}
+  explanation="DOM stands for Document Object Model."
+/>
+
+<Quiz
+  question="What does the DOM represent?"
+  options={[
+    "Only CSS files",
+    "An object-based representation of a document",
+    "Only JavaScript variables",
+    "A database table"
+  ]}
+  answer={1}
+  explanation="The browser creates an object-based representation of the HTML document that JavaScript can interact with."
+/>
+
+<Quiz
+  question="Which object represents the current document?"
+  options={[
+    "window.page",
+    "document",
+    "html",
+    "body"
+  ]}
+  answer={1}
+  explanation="The browser exposes the current document through the document object."
+/>
+
+<Quiz
+  question="What does document.body represent?"
+  options={[
+    "The CSS body rule",
+    "The HTML body element",
+    "The browser window",
+    "The JavaScript runtime"
+  ]}
+  answer={1}
+  explanation="document.body refers to the document's body element."
+/>
+
+<Quiz
+  question="What does document.documentElement normally represent?"
+  options={[
+    "The body element",
+    "The head element",
+    "The html element",
+    "The title element"
+  ]}
+  answer={2}
+  explanation="The document element is normally the html element."
+/>
+
+<Quiz
+  question="What is an element in the DOM?"
+  options={[
+    "A JavaScript primitive",
+    "A node representing an HTML element",
+    "A CSS selector only",
+    "A browser tab"
+  ]}
+  answer={1}
+  explanation="HTML elements are represented by element nodes in the DOM."
+/>
+
+<Quiz
+  question="Which is a common DOM node type?"
+  options={[
+    "Element",
+    "Database",
+    "PromiseQueue",
+    "Package"
+  ]}
+  answer={0}
+  explanation="Element is one of the common DOM node types."
+/>
+
+<Quiz
+  question="What is the parent of an element?"
+  options={[
+    "An element or node directly containing it",
+    "Any element anywhere on the page",
+    "The browser window",
+    "The CSS stylesheet"
+  ]}
+  answer={0}
+  explanation="A parent is the node directly containing the child node."
+/>
+
+<Quiz
+  question="What are sibling elements?"
+  options={[
+    "Elements with the same parent",
+    "Elements with different documents",
+    "Elements with no parent",
+    "Elements with the same CSS class only"
+  ]}
+  answer={0}
+  explanation="Siblings share the same parent."
+/>
+
+<Quiz
+  question="What does document.title read?"
+  options={[
+    "The first h1",
+    "The document title",
+    "The body text",
+    "The URL path"
+  ]}
+  answer={1}
+  explanation="document.title represents the document's title."
+/>
+
+<Quiz
+  question="What does document.querySelector() return when no match is found?"
+  options={[
+    "undefined",
+    "false",
+    "null",
+    "An empty string"
+  ]}
+  answer={2}
+  explanation="querySelector returns null when no matching element is found."
+/>
+
+<Quiz
+  question="Which selector targets an element with id='title'?"
+  options={[
+    ".title",
+    "#title",
+    "title",
+    "@title"
+  ]}
+  answer={1}
+  explanation="The # prefix selects an element by ID."
+/>
+
+<Quiz
+  question="Which property is commonly used to read or set plain text content?"
+  options={[
+    "textContent",
+    "htmlText",
+    "plainHTML",
+    "nodeValueOnly"
+  ]}
+  answer={0}
+  explanation="textContent is commonly used to read or set the text content of a node."
+/>
+
+<Quiz
+  question="What is an important difference between textContent and innerHTML?"
+  options={[
+    "textContent interprets strings as HTML",
+    "innerHTML interprets assigned strings as HTML",
+    "They are always identical",
+    "Neither can change the DOM"
+  ]}
+  answer={1}
+  explanation="innerHTML parses the assigned string as HTML, while textContent treats it as text."
+/>
+
+<Quiz
+  question="Which is generally safer for displaying untrusted plain text?"
+  options={[
+    "innerHTML",
+    "textContent",
+    "eval",
+    "document.write"
+  ]}
+  answer={1}
+  explanation="textContent treats the value as text rather than parsing it as HTML."
+/>
+
+<Quiz
+  question="What does element.children represent?"
+  options={[
+    "Only child elements",
+    "All descendants",
+    "Only text nodes",
+    "Only comments"
+  ]}
+  answer={0}
+  explanation="children represents the element's child elements."
+/>
+
+<Quiz
+  question="What can element.childNodes include?"
+  options={[
+    "Only element nodes",
+    "Elements, text nodes, and comments",
+    "Only JavaScript objects",
+    "Only CSS rules"
+  ]}
+  answer={1}
+  explanation="childNodes is a node collection and can include text and comment nodes as well as elements."
+/>
+
+<Quiz
+  question="Why might firstChild not be the first HTML element?"
+  options={[
+    "It can be a text node such as whitespace",
+    "It always returns the body",
+    "It only works in Node.js",
+    "It returns CSS"
+  ]}
+  answer={0}
+  explanation="Formatting whitespace can create text nodes in the DOM."
+/>
+
+<Quiz
+  question="Which property specifically returns the first child element?"
+  options={[
+    "firstChildElement",
+    "firstElementChild",
+    "firstHTML",
+    "firstElementNode"
+  ]}
+  answer={1}
+  explanation="firstElementChild returns the first child element."
+/>
+
+<Quiz
+  question="What is defer useful for?"
+  options={[
+    "Preventing all JavaScript from loading",
+    "Allowing an external classic script to execute after document parsing",
+    "Converting JavaScript to CSS",
+    "Making scripts synchronous before parsing"
+  ]}
+  answer={1}
+  explanation="A deferred classic external script downloads while parsing and executes after the document has been parsed."
+/>
+
+<Quiz
+  question="How does async differ from defer?"
+  options={[
+    "async scripts execute as soon as ready, while defer scripts wait for parsing",
+    "async always waits for parsing",
+    "defer blocks parsing immediately",
+    "There is no difference"
+  ]}
+  answer={0}
+  explanation="Async scripts execute as soon as they are ready; deferred classic scripts execute after parsing."
+/>
+
+<Quiz
+  question="When does DOMContentLoaded fire?"
+  options={[
+    "After the initial HTML document has been parsed",
+    "Only after every image has downloaded",
+    "Only after the user clicks",
+    "Before parsing starts"
+  ]}
+  answer={0}
+  explanation="DOMContentLoaded fires after the document has been completely parsed."
+/>
+
+<Quiz
+  question="Which event generally waits for page resources to finish loading?"
+  options={[
+    "DOMContentLoaded",
+    "load",
+    "parse",
+    "readyStateOnly"
+  ]}
+  answer={1}
+  explanation="The load event waits for the page's resources to finish loading, subject to browser event semantics."
+/>
+
+<Quiz
+  question="What does document.createElement('p') do?"
+  options={[
+    "Creates a JavaScript string only",
+    "Creates a new p element object",
+    "Adds a p automatically to the page",
+    "Deletes a p"
+  ]}
+  answer={1}
+  explanation="createElement creates the element object; it must then be inserted into the document."
+/>
+
+<Quiz
+  question="Does createElement automatically make the new element visible in the document?"
+  options={[
+    "Yes, always",
+    "No, it creates the element but does not automatically insert it",
+    "Only in Node.js",
+    "Only when CSS exists"
+  ]}
+  answer={1}
+  explanation="The new element must be inserted into the DOM."
+/>
+
+<Quiz
+  question="What does element.remove() do?"
+  options={[
+    "Removes the element from its parent in the DOM",
+    "Deletes the source file",
+    "Removes JavaScript from memory",
+    "Disables CSS"
+  ]}
+  answer={0}
+  explanation="remove() removes the element from the live DOM."
+/>
+
+<Quiz
+  question="Does changing the live DOM normally rewrite the original HTML source file?"
+  options={[
+    "Yes",
+    "No",
+    "Only when using textContent",
+    "Only in development"
+  ]}
+  answer={1}
+  explanation="DOM changes affect the live document in memory, not the original source file on disk."
+/>
+
+<Quiz
+  question="What does the browser generally do with HTML before JavaScript manipulates it?"
+  options={[
+    "Parses it into a document structure",
+    "Deletes it",
+    "Converts it into SQL",
+    "Stores it only as plain text"
+  ]}
+  answer={0}
+  explanation="The browser parses HTML and constructs the DOM."
+/>
+
+<Quiz
+  question="Which environment normally provides document?"
+  options={[
+    "A standard browser page",
+    "Every JavaScript runtime automatically",
+    "A plain Node.js process automatically",
+    "A CSS file"
+  ]}
+  answer={0}
+  explanation="The browser provides document as part of its web platform environment."
+/>
+
+<Quiz
+  question="What happens if querySelector cannot find a matching element?"
+  options={[
+    "It returns null",
+    "It returns false",
+    "It creates the element",
+    "It returns the body"
+  ]}
+  answer={0}
+  explanation="querySelector returns null when there is no match."
+/>
+
+<Quiz
+  question="Why can a DOM selection return null unexpectedly?"
+  options={[
+    "Incorrect selector or script timing are possible causes",
+    "CSS always blocks selection",
+    "JavaScript cannot access HTML",
+    "DOM elements are never selectable"
+  ]}
+  answer={0}
+  explanation="A wrong selector or code running before the target is parsed are common causes."
+/>
+
+<Quiz
+  question="What is a good approach for a required DOM element?"
+  options={[
+    "Silently ignore its absence",
+    "Validate it and report an informative error",
+    "Replace it with random content",
+    "Use innerHTML on the body"
+  ]}
+  answer={1}
+  explanation="Required UI elements should have explicit initialization checks."
+/>
+
+<Quiz
+  question="What does Array.from() help with when working with DOM collections?"
+  options={[
+    "Converts an iterable or array-like value into a real Array",
+    "Creates a DOM element",
+    "Deletes a collection",
+    "Converts HTML into CSS"
+  ]}
+  answer={0}
+  explanation="Array.from creates a real Array from supported iterable or array-like values."
+/>
+
+---
+
+# Review Checklist
+
+Before moving to the next lesson, make sure you understand:
+
+```text
+[ ] What DOM stands for
+[ ] Why browsers create a DOM
+[ ] HTML vs DOM
+[ ] DOM tree
+[ ] Document node
+[ ] Element node
+[ ] Text node
+[ ] Comment node
+[ ] document
+[ ] document.documentElement
+[ ] document.head
+[ ] document.body
+[ ] Parent
+[ ] Child
+[ ] Sibling
+[ ] Descendant
+[ ] children
+[ ] childNodes
+[ ] firstChild
+[ ] firstElementChild
+[ ] Script timing
+[ ] defer
+[ ] async
+[ ] DOMContentLoaded
+[ ] load
+[ ] querySelector basics
+[ ] textContent
+[ ] innerHTML
+[ ] createElement
+[ ] append
+[ ] remove
+[ ] Browser vs Node.js
+[ ] DOM collections
+[ ] Optional vs required DOM elements
+[ ] Basic DOM debugging
+[ ] DOM security basics
+[ ] DOM performance basics
+```
+
+---
+
+# Final Challenge
+
+Build a **DOM Explorer**.
+
+Create a webpage containing:
+
+```text
+Header
+Navigation
+Main heading
+Paragraph
+Three cards
+Button
+Footer
+```
+
+Your JavaScript application should display information about the page:
+
+```text
+Document title
+Body child count
+Number of cards
+Heading text
+First navigation item
+Last card
+```
+
+Add controls that allow the user to:
+
+```text
+Change the page title
+Change the main heading
+Add a card
+Remove the last card
+Show the number of cards
+Display the current heading text
+```
+
+Requirements:
+
+```text
+1. Use semantic HTML.
+2. Use an external JavaScript file.
+3. Use defer or an appropriate initialization strategy.
+4. Store important DOM references.
+5. Validate required elements.
+6. Use createElement for dynamically created cards.
+7. Use textContent for user-provided text.
+8. Use append or another appropriate insertion method.
+9. Use remove for deletion.
+10. Keep application state separate from rendering where practical.
+11. Handle empty-card states.
+12. Test missing elements.
+13. Test incorrect selectors.
+14. Inspect the DOM with browser DevTools.
+15. Check the Console for errors.
+```
+
+---
+
+# Final Summary
+
+The **Document Object Model** is the browser's object-based representation of an HTML document.
+
+The basic relationship is:
+
+```text
+HTML
+  ↓
+Browser parser
+  ↓
+DOM
+  ↓
+JavaScript
+  ↓
+DOM changes
+  ↓
+Browser renders updated page
+```
+
+The main object you will work with is:
+
+```js
+document
+```
+
+Important references include:
+
+```js
+document.documentElement
+document.head
+document.body
+```
+
+The DOM is organized as a tree:
+
+```text
+Document
+└── html
+    ├── head
+    └── body
+        ├── element
+        └── element
+```
+
+Nodes can be:
+
+```text
+Document
+Element
+Text
+Comment
+```
+
+Elements have relationships:
+
+```text
+parent
+child
+sibling
+ancestor
+descendant
+```
+
+You can inspect these relationships through APIs such as:
+
+```js
+parentElement
+children
+childNodes
+firstChild
+firstElementChild
+lastElementChild
+```
+
+JavaScript can modify the live document:
+
+```js
+document.title =
+  "New Title";
+```
+
+and create elements:
+
+```js
+const element =
+  document.createElement("p");
+```
+
+then insert them:
+
+```js
+document.body.append(
+  element
+);
+```
+
+and remove them:
+
+```js
+element.remove();
+```
+
+For text:
+
+```js
+element.textContent =
+  "Hello";
+```
+
+is generally preferable to `innerHTML` when you simply need to display untrusted or user-provided text.
+
+DOM timing matters. Common strategies include:
+
+```html
+<script
+  src="app.js"
+  defer>
+</script>
+```
+
+placing scripts appropriately in the document, or using:
+
+```js
+document.addEventListener(
+  "DOMContentLoaded",
+  init
+);
+```
+
+depending on the application's architecture.
+
+Finally, remember that the DOM is part of the **browser environment**.
+
+This:
+
+```js
+document.querySelector(
+  "#title"
+);
+```
+
+is browser-oriented code and should not be assumed to work in a plain Node.js process.
+
+The DOM is the foundation for browser-side JavaScript. Once you understand it, the next lessons become much easier:
+
+```text
+20. Introduction to the DOM
+        ↓
+21. Selecting Elements
+        ↓
+22. Changing Content
+        ↓
+23. Events
+        ↓
+24. Forms
+        ↓
+25. Local Storage
+        ↓
+26. Fetch API
+        ↓
+27. JSON
+```
+
+The goal is not simply to memorize DOM methods.
+
+The professional goal is to understand:
+
+```text
+Document structure
+       ↓
+JavaScript state
+       ↓
+DOM interaction
+       ↓
+User interaction
+       ↓
+Rendering
+       ↓
+Accessible, secure, maintainable UI
+```
+
+That understanding forms the foundation of modern frontend development.
